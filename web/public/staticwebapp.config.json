@@ -8,7 +8,8 @@
       "/ByteSizedTraining/*",
       "/concepts/bytesized-lesson1/*",
       "/*.{svg,png,jpg,jpeg,gif,webp,ico,css,js,json,txt,xml,woff,woff2,ttf,otf,eot,map}",
-      "/pmoflow/*"
+      "/pmoflow/*",
+      "/districtai/*"
     ]
   },
   "routes": [
@@ -47,6 +48,18 @@
       "rewrite": "/pmoflow/compare.html",
       "headers": {
         "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+      }
+    },
+    {
+      "route": "/districtai",
+      "redirect": "/districtai/",
+      "statusCode": 301
+    },
+    {
+      "route": "/districtai/*",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
       }
     },
     {
