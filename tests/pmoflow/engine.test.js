@@ -2540,11 +2540,11 @@ test('R10 §2 earned value reconciles: tile % = EV ÷ budget; SPI/CPI/EAC blank 
   assert.ok(t.ev.SPI < 0.9 && t.label !== 'On track' && t.reasons.some(r => /^Behind on effort: /.test(r)));
   const erp = E.projectTruth(d, 'erp-upgrade-readiness', GOLD_DAY);
   // R11 §6: money spent with nothing finished shows 0.00 and is flagged; one EAC method (bottom-up + spent)
-  assert.deepEqual([erp.ev.SPI, erp.ev.CPI, erp.ev.EAC, erp.ev.started, erp.ev.eacMethod], [0, 0, 6406.25, false, 'bottom-up']);   // R17 (P3 ask): one bottom-up method: spent $1,406.25 + the $5,000 still to do
+  assert.deepEqual([erp.ev.SPI, erp.ev.CPI, erp.ev.EAC, erp.ev.started, erp.ev.eacMethod], [0, 0, 5750, false, 'bottom-up']);   // R17 (P3 ask): one bottom-up method: spent + the $5,000 still to do (R17 P5: spent $750, one day logged since E1 started)
   assert.ok(erp.ev.AC > 0);                                        // hours logged, but nothing earned yet
   assert.deepEqual(erp.evFlags.map(f => f.text), ['Spent with nothing finished']);
   assert.equal(erp.label, 'Behind on effort');                     // SPI 0.00 is never "On track"
-  assert.deepEqual([erp.cost.forecast, erp.cost.actual], [6406.25, 1406.25]);   // R17: one expected-cost method
+  assert.deepEqual([erp.cost.forecast, erp.cost.actual], [5750, 750]);   // R17: one expected-cost method (R17 P5 seed: $750 spent)
   assert.ok(erp.cost.forecast >= erp.cost.actual);
   // a project that would be green but is behind on effort reads "Behind on effort"
   const W = (id, more) => ({ id, data: Object.assign({ id, projectId: 'P', owner: 'mc', title: id, status: 'prog', start: '2026-11-03', due: '2026-12-01', deps: [], effortDays: 2, progress: 0.1, time: [{ by: 'mc', date: '2026-11-04', hours: 4 }] }, more) });
@@ -2557,7 +2557,7 @@ test('R10 §2 earned value reconciles: tile % = EV ÷ budget; SPI/CPI/EAC blank 
 test('R10 §4/§5/§7 testing has one truth; the late split; grammar', () => {
   const d = SEED.seed(GOLD_DAY).docs;
   const t = E.projectTruth(d, PRJ, GOLD_DAY).testing;
-  assert.deepEqual([t.needTests, t.haveTests, t.next], [6, 2, 'Add tests for 4 pieces of information']);   // R17 #4: D3, D4, D7, D8 feed new or changed steps
+  assert.deepEqual([t.needTests, t.haveTests, t.next], [6, 5, 'Add tests for 1 piece of information']);   // R17 #4: D3, D4, D7, D8 feed new or changed steps; R17 P5: the seed carries the engine's tests for D3, D4 and D8, so only D2 is left
   assert.equal(t.done, false);
   assert.equal(t.stages.find(s => s.key === 'uat').total, t.total);   // one denominator
   assert.equal(E.testCoverage(d, PRJ, GOLD_DAY).uat.total, t.total);
@@ -2568,7 +2568,7 @@ test('R10 §4/§5/§7 testing has one truth; the late split; grammar', () => {
   const g = SEED.seed(GOLD_DAY).docs;
   ['Bank name', 'Account number'].forEach((f, i) => g.testCase.push({ id: 'TCX' + i, data: { id: 'TCX' + i, dataId: 'D2', field: f, kind: 'valid', input: 'x', expect: 'accept', origin: 'spec' } }));
   const tt = E.projectTruth(g, PRJ, GOLD_DAY).testing;
-  assert.equal(tt.haveTests, 3);   // R17 #4: D2 now joins D5 and D7 (which already had cases in the seed)
+  assert.equal(tt.haveTests, 6);   // R17 #4: D2 now joins D3, D4, D5, D7 and D8 (R17 P5: which have cases in the seed)
   assert.ok(!/1 tests|1 test that haven't/.test(tt.next), tt.next);
 });
 
@@ -2611,35 +2611,39 @@ test('R11 golden numbers (docs/pmoflow/GOLDEN-NUMBERS.md) at seed day 0', () => 
   assert.deepEqual([v.label, v.tasks.done, v.tasks.total, v.pctDone, v.lateText, v.who.filter(x => x.why === 'blocker').length, v.stepsLeft],
     ['Some tasks late', 7, 13, 48, '5 late (1 past due, 4 will finish after their due date)', 1, 6]);
   assert.deepEqual([v.forecastFinish, v.target, v.bufferDays, v.launch.date], ['2026-12-09', '2026-12-30', 14, '2026-12-29']);
-  assert.deepEqual([v.ev.BAC, v.ev.EV, v.ev.AC, v.ev.SPI, v.ev.CPI, v.ev.EAC, v.cost.forecast], [48000, 23258.28, 23668.75, 0.79, 0.98, 47018.75, 47018.75]);   // R17 (P3 ask): EAC is bottom-up from day one (spent + still to do), never BAC/CPI
+  assert.deepEqual([v.ev.BAC, v.ev.EV, v.ev.AC, v.ev.SPI, v.ev.CPI, v.ev.EAC, v.cost.forecast], [48000, 23258.28, 21168.75, 0.79, 1.1, 45300, 45300]);   // R17 (P3 ask): EAC is bottom-up from day one (spent + still to do), never BAC/CPI. R17 P5: W8's hours are one entry per day it was open (no 28-hour day), so spent is $2,500 lower and the estimate ($45,300) is the expected cost
   // R11 §1: one testing truth; each phase keeps its own count; the test held by the open problem never counts as passed
   // R17 #4 (P1, re-baselined; P5 re-baselines the seed once more): information that feeds a new step or newly feeds a
   // changed one is in scope: Certificate of insurance, Vendor risk tier, Vendor master record and Approver matrix
   // join, so 4 more seeded cases count (26 → 30) and 3 pieces have no tests yet (coverage gaps 1 → 4)
-  assert.deepEqual([v.testing.passed, v.testing.total, v.testing.failed, v.testing.waitingForFix, v.testing.notRun, v.testing.needTests, v.testing.haveTests], [9, 30, 1, 1, 20, 6, 2]);
-  assert.equal(v.testing.count, '9 of 30 tests passed');
-  assert.deepEqual(v.testing.stages.map(s => s.passed + '/' + s.total), ['7/12', '9/30']);
-  assert.deepEqual([v.testing.coverage.gaps, v.testing.coverage.text], [4, '4 coverage gaps: Certificate of insurance has no tests, Vendor risk tier has no tests, Bank remittance details has no test for Bank name and Account number and Vendor master record has no tests']);
+  // R17 P5 (seed rebuild): the seed carries the engine's own tests for those pieces (14 Certificate of insurance, 5 Vendor
+  // risk tier, 14 Vendor master record cases), tried out in Dev and passed in the business check by people allowed to
+  // (Omar for Compliance, Maya for Procurement's scripts), so 33 more cases count (30 → 63) and one gap is left (Bank remittance details)
+  assert.deepEqual([v.testing.passed, v.testing.total, v.testing.failed, v.testing.waitingForFix, v.testing.notRun, v.testing.needTests, v.testing.haveTests], [45, 63, 1, 1, 17, 6, 5]);
+  assert.equal(v.testing.count, '45 of 63 tests passed');
+  assert.deepEqual(v.testing.stages.map(s => s.passed + '/' + s.total), ['40/45', '45/63']);
+  assert.deepEqual([v.testing.coverage.gaps, v.testing.coverage.text], [1, '1 coverage gap: Bank remittance details has no test for Bank name and Account number']);
   assert.deepEqual(Object.entries(v.testing.perBU).map(([k, x]) => [k, x.passed, x.total, x.failed, x.notRun, x.gapCount]),
-    [['Accounts Payable', 0, 7, 1, 6, 3], ['Compliance', 9, 9, 0, 0, 2], ['IT', 0, 8, 0, 8, 0], ['Procurement', 1, 4, 0, 3, 2], ['Treasury', 0, 11, 1, 10, 3]]);
-  assert.equal(v.testing.perBU.Compliance.text, '9 of 11 checks done: 9 of 9 tests passed, and 2 pieces of information have no tests yet (Certificate of insurance and Vendor risk tier)');
-  assert.equal(v.testing.perBU.Treasury.text, '0 of 14 checks done: 0 of 11 tests passed, and 3 pieces of information have no tests yet (Certificate of insurance, Bank remittance details: Bank name and Account number and Vendor master record)');
+    [['Accounts Payable', 28, 35, 1, 6, 1], ['Compliance', 28, 28, 0, 0, 0], ['IT', 0, 8, 0, 8, 0], ['Procurement', 32, 32, 0, 0, 0], ['Treasury', 28, 39, 1, 10, 1]]);
+  assert.equal(v.testing.perBU.Compliance.text, '28 of 28 tests passed');
+  assert.equal(v.testing.perBU.Treasury.text, '28 of 40 checks done: 28 of 39 tests passed, and 1 piece of information has no tests yet (Bank remittance details: Bank name and Account number)');
   assert.equal(v.testing.perBU.Compliance.notChangedText, 'Not tested because this project does not change it: Vendor legal name & Tax ID.');
-  assert.equal(v.who.length, 6);
+  assert.equal(v.who.length, 8);   // R17 P5: + Dave (Compliance is ready) and Rosa (Procurement is ready again after the W1 change)
   assert.deepEqual([v.blocking.count, v.blocking.holdsUp, v.blocking.text], [1, 5, '1 blocking (holds up 5 tasks)']);
   assert.deepEqual([v.lateness.W6.text, v.lateness.W6.dueText, v.lateness.W7.dueText], ['1 business day past due; expected to finish 6 business days late', 'was due Nov 16', 'due Nov 23']);   /* R16 N1 #10 one wording */
   assert.deepEqual([v.grants.waiting, v.grants.open], [1, 1]);
-  // R17 #4: Compliance is no longer ready: Certificate of insurance and Vendor risk tier feed its new step and have no tests yet
-  assert.deepEqual(v.approvals.map(a => [a.bu, a.ready, a.approver]), [['Accounts Payable', false, 'nb'], ['Compliance', false, 'do'], ['IT', false, 'sk'], ['Procurement', false, 'rv'], ['Treasury', false, 'gw']]);
+  // R17 #4 + P5: Compliance is ready again (its new pieces' tests are in the seed); Procurement is ready (it approved when
+  // ready, then W1 changed, so it approves again)
+  assert.deepEqual(v.approvals.map(a => [a.bu, a.ready, a.approver]), [['Accounts Payable', false, 'nb'], ['Compliance', true, 'do'], ['IT', false, 'sk'], ['Procurement', true, 'rv'], ['Treasury', false, 'gw']]);
   // R11 §2 seed: every team has an eligible approver (its department head) who does none of its steps and recorded none
   // of its tests, so separation of duties never makes the demo un-approvable
   assert.ok(v.approvals.every(a => a.approver && !E.approvalBar(d, PRJ, a.bu, a.approver) && !a.blockedBy), JSON.stringify(v.approvals.map(a => [a.bu, a.approver, a.blockedBy])));
   assert.equal(v.who.filter(x => x.why === 'blocker').length, v.blocking.count);
   assert.deepEqual([e.label, e.tasks.done, e.tasks.total, e.pctDone, e.lateCount, e.stepsLeft, e.ev.SPI, e.ev.CPI, e.ev.EAC, e.cost.forecast, e.cost.actual],
-    ['Behind on effort', 0, 2, 0, 0, 6, 0, 0, 6406.25, 6406.25, 1406.25]);   // R17: one expected-cost method
+    ['Behind on effort', 0, 2, 0, 0, 6, 0, 0, 5750, 5750, 750]);   // R17: one expected-cost method (R17 P5: one day logged on E1, $750)
   assert.deepEqual(e.evFlags.map(f => f.text), ['Spent with nothing finished']);
   assert.deepEqual([e.forecastFinish, e.target, e.bufferDays, e.launch.date, e.launch.source], ['2026-12-10', '2027-01-19', 25, '2027-01-19', 'deadline']);
-  assert.deepEqual([e.testing.passed, e.testing.total, e.testing.haveTests], [0, 24, 2]);   // R17 #4: information feeding the ERP project's new or changed steps joins its scope
+  assert.deepEqual([e.testing.passed, e.testing.total, e.testing.haveTests], [0, 57, 5]);   // R17 #4: information feeding the ERP project's new or changed steps joins its scope (R17 P5: + the 33 seeded cases)
   assert.deepEqual([E.changeSummary(d.process.find(p => p.id === 'vendor-onboarding').data).text, E.changeSummary(d.process.find(p => p.id === 'invoice-approval').data).text],
     ['4 new · 6 changed · 1 removed', '1 new · 3 changed']);
 });
@@ -2668,7 +2672,7 @@ test('R11 §1 testingTruth: phases never mix, a pass held by an open problem nev
   assert.equal(gate.passed, fixed.passed); assert.equal(gate.total, fixed.total);
   // audit text uses the phase's own counts
   const run = d.testRun.find(r => r.id === 'TRX').data;
-  assert.match(E.runAuditText(d, PRJ, run), /^Recorded the business check for Vendor Onboarding Modernization: \d+ results \(\d+ passed\)\. Business check now \d+ of 30 tests passed\.$/);   // R17 #4: 30 tests in scope
+  assert.match(E.runAuditText(d, PRJ, run), /^Recorded the business check for Vendor Onboarding Modernization: \d+ results \(\d+ passed\)\. Business check now \d+ of 63 tests passed\.$/);   // R17 #4: 30 tests in scope; R17 P5: 63 (the seeded D3, D4, D8 cases)
 });
 
 test('R11 §2 separation of duties: approvalBar names the rule for every barred person', () => {
@@ -2686,6 +2690,10 @@ test('R11 §3 launch guard and the two-person override', () => {
   const d = SEED.seed(GOLD_DAY).docs;
   const p = d.project.find(x => x.id === PRJ).data;
   p.cutover = { window: '2026-12-29 07:30-10:00', tasks: [{ id: 'CT1', task: 'Freeze vendor master', owner: 'dk', done: false }] };
+  // R17 P5: the seed stores the sponsor (Maya); only she signs as sponsor then. The rest of this test covers a project
+  // with no sponsor set, where any eligible approver may sign in that role.
+  assert.deepEqual([E.overrideSignerRole(d, PRJ, 'mc'), E.overrideSignerRole(d, PRJ, 'do')], ['sponsor', null]);
+  delete p.sponsor;
   let g = E.launchGuard(d, PRJ, '2026-12-29T07:00');
   assert.deepEqual(g.codes, ['window', 'tasks']);
   assert.equal(g.text, 'Ready except: the launch window opens Tue Dec 29, 7:30 AM; 1 launch-day step is not done yet: “Freeze vendor master”');
@@ -2907,8 +2915,8 @@ test('R10 "Not checked yet": imported information (avail unchecked) is never "We
     assert.equal(tw.window.label, 'Week of Mon Nov 16 – Fri Nov 20');
     assert.deepEqual([ids(tw.completed), ids(tw.assigned), ids(tw.started)], [[], ['W12'], ['W12', 'W8']]);
     assert.deepEqual([ids(tw.blockersRaised), ids(tw.blockersResolved), tw.blockersOpenAtEnd.map(b => [b.id, b.daysOpen])], [['work:W12'], [], [['data:D2', 21], ['work:W12', 1]]]);
-    assert.deepEqual([tw.behindAtEnd.length, tw.behindText, tw.testsRun.passed, tw.testsRun.failed], [5, '5 late (1 past due, 4 will finish after their due date)', 12, 1]);   // R14: only ledger tests
-    assert.deepEqual([tw.approvalsGiven.map(a => a.bu), ids(tw.risksOpened), ids(tw.risksClosed), tw.spendInPeriod], [['Procurement'], ['R3'], [], 4350]);
+    assert.deepEqual([tw.behindAtEnd.length, tw.behindText, tw.testsRun.passed, tw.testsRun.failed], [5, '5 late (1 past due, 4 will finish after their due date)', 31, 1]);   // R14: only ledger tests (R17 P5: + Compliance's 19 seeded cases in its business check)
+    assert.deepEqual([tw.approvalsGiven.map(a => a.bu), ids(tw.risksOpened), ids(tw.risksClosed), tw.spendInPeriod], [['Procurement'], ['R3'], [], 1850]);   // R17 P5: no 28-hour day on W8
     assert.deepEqual([tw.forecastFinishThen, tw.forecastFinishNow, tw.slipDays], ['2026-12-07', '2026-12-09', 2]);
     // consistency: the window ends today, so "behind" is exactly the project screen's late list
     assert.deepEqual(ids(tw.behindAtEnd).sort(), t.late.slice().sort());
@@ -2918,16 +2926,17 @@ test('R10 "Not checked yet": imported information (avail unchecked) is never "We
     assert.equal(lw.window.label, 'Week of Mon Nov 9 – Fri Nov 13');
     assert.deepEqual([ids(lw.completed), ids(lw.assigned), ids(lw.started)], [['W3', 'W9', 'W5'], ['W11'], []]);
     assert.deepEqual([ids(lw.blockersRaised), ids(lw.blockersResolved), lw.blockersOpenAtEnd.map(b => [b.id, b.daysOpen])], [[], ['data:D5'], [['data:D2', 19]]]);
-    assert.deepEqual([lw.behindAtEnd.length, lw.behindText, lw.testsRun.passed, lw.testsRun.failed], [4, '4 late (4 will finish after their due date)', 4, 0]);
+    assert.deepEqual([lw.behindAtEnd.length, lw.behindText, lw.testsRun.passed, lw.testsRun.failed], [4, '4 late (4 will finish after their due date)', 54, 0]);   // R17 P5: + the seeded D3, D4, D8 try-outs and Procurement's business check
     assert.deepEqual([lw.approvalsGiven.length, ids(lw.risksOpened), ids(lw.risksClosed), lw.spendInPeriod], [0, [], ['R1'], 2468.75]);
-    assert.deepEqual([lw.forecastFinishThen, lw.forecastFinishEnd, lw.slipDays], ['2026-12-04', '2026-12-07', 1]);
+    assert.deepEqual([lw.forecastFinishThen, lw.forecastFinishEnd, lw.slipDays], ['2026-12-03', '2026-12-07', 2]);   // R17 P5: the forecast log holds the engine's own finish on each report day
     assert.equal(tw.compare.text, '0 done this week vs 3 the week before');
     // overall is projectTruth as of today
-    assert.deepEqual([tw.overall.label, tw.overall.lateText, tw.overall.budget.overBudget, tw.overall.budget.forecast], [t.label, t.lateText, false, 47018.75]);   // R17: one bottom-up expected-cost method
-    assert.match(tw.overall.budget.text, /^Within budget: expected cost \$47,019 against the \$48,000 budget$/);
-    // since last report (Fri Nov 13) covers Mon Nov 16 to today
+    assert.deepEqual([tw.overall.label, tw.overall.lateText, tw.overall.budget.overBudget, tw.overall.budget.forecast], [t.label, t.lateText, false, 45300]);   // R17: one bottom-up expected-cost method (R17 P5: $45,300)
+    assert.match(tw.overall.budget.text, /^Within budget: expected cost \$45,300 against the \$48,000 budget$/);
+    // since last report (sent Fri Nov 13 at 22:00 UTC; R17 P5: the seed stores the server's exact time) covers the rest of
+    // Nov 13 to today
     const sl = E.periodReport(d, PRJ, { preset: 'since-last-report' }, RDAY);
-    assert.deepEqual([sl.from, sl.to], ['2026-11-16', RDAY]);
+    assert.deepEqual([sl.from, sl.to], ['2026-11-13', RDAY]);
   });
 }
 
@@ -3028,7 +3037,7 @@ test('R12 #6 ownership: role steps never fall back to the PM or process owner, o
 test('R12 #2 seeded history obeys separation of duties and records the real approver', () => {
   const s = SEED.seed(GOLD_DAY);
   const appr = s.docs.approval.map(x => x.data).filter(a => a.bu && !a.kind);
-  const approveEvents = s.events.filter(e => e.action === 'approve' && /^approval:/.test(e.ref));
+  const approveEvents = s.events.filter(e => e.action === 'create' && /^approval:/.test(e.ref));   // R17 P5: written as the server writes a sign-off
   assert.equal(approveEvents.length, appr.length);
   approveEvents.forEach(e => {
     const a = appr.find(x => 'approval:' + x.id === e.ref);
@@ -3050,8 +3059,12 @@ test('R12 #7 access: one status per row, the information owner approves, never o
   const launch = E.projectTruth(d, PRJ, GOLD_DAY).launchSteps.find(s => s.key === 'launch');
   assert.deepEqual(launch.who, ['lp'], 'the launch step names the same approver as the table');
   d.grant.forEach(x => { const v = E.grantView(x.data, GOLD_DAY, 360); assert.ok(v.days == null || v.days <= 30, x.id + ' ' + v.days); });
-  const v3 = E.grantView(g('G3'), GOLD_DAY, 360), exp = g('G3').log.find(l => l.action === 'expired');
-  assert.equal(v3.closedOn, E.localDay(exp.at, 360), 'Ends and History give the same local day');
+  // R17 P5: the product writes no "expired" line (access past its end date reads Closed), so the row closes on the day
+  // its access ends, the same day "Open until …" named while it was open
+  const v3 = E.grantView(g('G3'), GOLD_DAY, 360);
+  assert.equal(g('G3').status, 'active');
+  assert.ok(!g('G3').log.some(l => /expire/.test(l.action)), 'no expiry entry the product never writes');
+  assert.equal(v3.closedOn, g('G3').expires, 'Ends on the day its access ended');
   const c = E.grantCounts(d, PRJ, GOLD_DAY);
   assert.deepEqual([c.open, c.waiting, c.closed], [1, 1, 1]);
 });
@@ -3148,7 +3161,7 @@ test('R13 #1 departments are workspace data: the seeded six are ordinary entries
   const ds = E.departments(d);
   assert.deepEqual(ds.map(x => [x.name, x.approvers.join(','), x.configured]),
     [['Accounts Payable', 'nb', true], ['Compliance', 'do', true], ['IT', 'sk', true], ['PMO', '', true], ['Procurement', 'rv', true], ['Treasury', 'gw', true]]);
-  assert.deepEqual(ds.find(x => x.name === 'Compliance').people.map(p => p.id).sort(), ['do', 'ps']);
+  assert.deepEqual(ds.find(x => x.name === 'Compliance').people.map(p => p.id).sort(), ['do', 'oh', 'ps']);   // R17 P5: + Omar, who records Compliance's business checks
   assert.deepEqual(ds.find(x => x.name === 'Compliance').approverNames, ['Dave Ortiz']);
   // the pick list on the process/import pages is the same list
   assert.deepEqual(E.teamRouting(d, 'vendor-onboarding').departments.map(x => x.name), ds.map(x => x.name));
@@ -3222,24 +3235,24 @@ test('R13 #2 one testing ledger: the report counts each test\'s latest result pe
   const d0 = SEED.seed(GOLD_DAY).docs;
   const tw0 = E.periodReport(d0, PRJ, { preset: 'this-week' }, GOLD_DAY).testsRun;
   // this week: Try it out TC3–TC6 (3 passed, TC4 failed; R14: TC1–TC2 test information this project doesn't change, so
-  // they are not in its ledger), Business check 9 passed; 2 runs
-  assert.deepEqual([tw0.stages.system.passed, tw0.stages.system.failed, tw0.stages.uat.passed, tw0.stages.uat.failed, tw0.runs, tw0.tests], [3, 1, 9, 0, 2, 13]);
-  // R17 #4: 4 more seeded cases are in scope (26 → 30 business, 8 → 12 Try it out)
-  assert.equal(tw0.text, 'Business check: 9 tests passed (now 9 of 30 passed). Try it out: 3 passed, 1 failed (now 7 of 12 passed). Latest result of each test, from 2 test runs.');
+  // they are not in its ledger), Business check 28 passed (R17 P5: Compliance's 9 plus its 19 seeded D3/D8 cases); 2 runs
+  assert.deepEqual([tw0.stages.system.passed, tw0.stages.system.failed, tw0.stages.uat.passed, tw0.stages.uat.failed, tw0.runs, tw0.tests], [3, 1, 28, 0, 2, 32]);
+  // R17 #4: 4 more seeded cases are in scope (26 → 30 business, 8 → 12 Try it out); R17 P5: 63 and 45 with the seeded D3, D4, D8 cases
+  assert.equal(tw0.text, 'Business check: 28 tests passed (now 45 of 63 passed). Try it out: 3 passed, 1 failed (now 40 of 45 passed). Latest result of each test, from 2 test runs.');
   // Jordan's repro: re-passing 4 tests already passed raises no count
   const again = { id: 'TR-again', projectId: PRJ, env: 'uat', at: GOLD_DAY + 'T16:00:00.000Z', by: 'ps', results: ['TC11', 'TC12', 'TC13', 'TC14'].map(caseId => ({ caseId, outcome: 'pass' })) };
   const d1 = Object.assign({}, d0, { testRun: d0.testRun.concat([{ id: again.id, data: again }]) });
   const tw1 = E.periodReport(d1, PRJ, { preset: 'this-week' }, GOLD_DAY).testsRun;
-  assert.deepEqual([tw1.stages.uat.passed, tw1.runs, tw1.tests], [9, 3, 13]);
-  assert.equal(E.projectTruth(d1, PRJ, GOLD_DAY).testing.passed, 9);
+  assert.deepEqual([tw1.stages.uat.passed, tw1.runs, tw1.tests], [28, 3, 32]);
+  assert.equal(E.projectTruth(d1, PRJ, GOLD_DAY).testing.passed, 45);
   // a later fail of the same test replaces its pass in the period count
   const fail1 = { id: 'TR-fail', projectId: PRJ, env: 'uat', at: GOLD_DAY + 'T17:00:00.000Z', by: 'ps', results: [{ caseId: 'TC11', outcome: 'fail' }] };
   const d2 = Object.assign({}, d1, { testRun: d1.testRun.concat([{ id: fail1.id, data: fail1 }]) });
   const tw2 = E.periodReport(d2, PRJ, { preset: 'this-week' }, GOLD_DAY).testsRun;
-  assert.deepEqual([tw2.stages.uat.passed, tw2.stages.uat.failed], [8, 1]);
+  assert.deepEqual([tw2.stages.uat.passed, tw2.stages.uat.failed], [27, 1]);
   // a past window never shows today's ledger
   const lw = E.periodReport(d0, PRJ, { preset: 'last-week' }, GOLD_DAY).testsRun;
-  assert.equal(lw.text, 'Try it out: 4 tests passed. Latest result of each test, from 1 test run.');
+  assert.equal(lw.text, 'Business check: 17 tests passed. Try it out: 37 passed. Latest result of each test, from 3 test runs.');   // R17 P5: the seeded D3/D4/D8 try-outs and Procurement's business check were last week
   assert.equal(lw.ledger, null);
 });
 
@@ -3247,15 +3260,16 @@ test('R13 #2 one ledger: the gate\'s tests count = tests not passed; the approve
   const d = SEED.seed(GOLD_DAY).docs;
   const t = E.projectTruth(d, PRJ, GOLD_DAY);
   const ck = E.readiness(d, PRJ, GOLD_DAY).checks.find(c => c.id === 'tests-passed');
-  // "Tests · Blocking 18" summed item kinds; the gate now shows the ledger's 30 − 9 = 21 tests not passed (R17 #4: 26 → 30)
+  // "Tests · Blocking 18" summed item kinds; the gate now shows the ledger's tests not passed (R17 #4: 26 → 30; R17 P5: 63 − 45 = 18)
   assert.equal(ck.count, t.testing.total - t.testing.passed);
-  assert.equal(ck.count, 21);
+  assert.equal(ck.count, 18);
   const comp = t.testing.perBU.Compliance;
   assert.equal(comp.tests.length, comp.total);
   const p = comp.tests.filter(x => x.status === 'passed');
-  assert.equal(p.length, 9);
-  assert.ok(p.every(x => x.passedBy === 'ps' && x.passedByName === 'Priya Shah' && x.passedByDept === 'Compliance' && !x.otherDept && x.passedAt), JSON.stringify(p[0]));
-  assert.equal(comp.passedByText, 'Passed by Priya Shah (Compliance): 9 tests.');
+  assert.equal(p.length, 28);
+  // R17 P5: Omar records Compliance's business check (Priya built its steps, so R17 #5 bars her)
+  assert.ok(p.every(x => x.passedBy === 'oh' && x.passedByName === 'Omar Haddad' && x.passedByDept === 'Compliance' && !x.otherDept && x.passedAt), JSON.stringify(p[0]));
+  assert.equal(comp.passedByText, 'Passed by Omar Haddad (Compliance): 28 tests.');
   // Jordan's repro: Ana (Accounts Payable) passes a Compliance test; Dave's page shows it, flagged as another department
   const id = p[0].id;
   const run = { id: 'TR-ana', projectId: PRJ, env: 'uat', at: GOLD_DAY + 'T18:00:00.000Z', by: 'ar', results: [{ caseId: id, outcome: 'pass' }] };
@@ -3263,7 +3277,7 @@ test('R13 #2 one ledger: the gate\'s tests count = tests not passed; the approve
   const c2 = E.projectTruth(d2, PRJ, GOLD_DAY).testing.perBU.Compliance;
   const x = c2.tests.find(y => y.id === id);
   assert.deepEqual([x.passedBy, x.passedByDept, x.otherDept], ['ar', 'Accounts Payable', true]);
-  assert.equal(c2.passedByText, 'Passed by Priya Shah (Compliance): 8 tests. Passed by Ana Ruiz (Accounts Payable, another department): 1 test.');
+  assert.equal(c2.passedByText, 'Passed by Omar Haddad (Compliance): 27 tests. Passed by Ana Ruiz (Accounts Payable, another department): 1 test.');
 });
 
 test('R13 #5/#12 a held inbound item (status review + syncHold) moves no forecast or EV, and goes to syncHold.confirmBy, never the PM', () => {
@@ -4120,6 +4134,9 @@ test('R16 #6 hand-over approvals never route to an Admin who became Admin after 
   const ws = d.workspace.find(x => x.id === 'settings').data;
   const start = E.projectStartedAt(d, PRJ);
   assert.ok(start && start < GOLD_DAY + 'T00:00:00.000Z', start);
+  // R17 P5: the seed stores the sponsor, who approves; this test covers a project with no sponsor set (an Admin approves)
+  assert.deepEqual([E.deadlineApprover(d, PRJ, 'ta').role, E.deadlineApprover(d, PRJ, 'ta').person], ['sponsor', 'mc']);
+  d.project.forEach(x => { delete x.data.sponsor; });
   const first = E.deadlineApprover(d, PRJ, 'ta');
   assert.equal(first.role, 'admin');
   // that Admin became Admin 20 minutes ago: someone else is asked
@@ -4170,15 +4187,15 @@ test('R16 #7/#8 launch window guard, dependency shift, cost over budget; clearin
 
 test('R16 #7 PMO repro: with the expected cost already over budget, an effort edit 4 → 5 days is a plan change', () => {
   const d = SEED.seed(GOLD_DAY).docs;
-  // R17 (one bottom-up method): the seed's expected cost is $47,018.75, so the repro's budget is set $847 under it
-  d.project.find(p => p.id === PRJ).data.budget = Object.assign({}, d.project.find(p => p.id === PRJ).data.budget, { planned: 46172 });
-  d.project.find(p => p.id === PRJ).data.baselines = (d.project.find(p => p.id === PRJ).data.baselines || []).map(b => Object.assign({}, b, b.budget != null ? { budget: 46172 } : {}));
+  // R17 (one bottom-up method): the seed's expected cost is $45,300 (R17 P5), so the repro's budget is set $847 under it
+  d.project.find(p => p.id === PRJ).data.budget = Object.assign({}, d.project.find(p => p.id === PRJ).data.budget, { planned: 44453 });
+  d.project.find(p => p.id === PRJ).data.baselines = (d.project.find(p => p.id === PRJ).data.baselines || []).map(b => Object.assign({}, b, b.budget != null ? { budget: 44453 } : {}));
   assert.ok(E.projectTruth(d, PRJ, GOLD_DAY).cost.overBudget, 'the project is $847 over');
   const after = JSON.parse(JSON.stringify(d));
   after.workItem.find(x => x.id === 'W7').data.effortDays = 5;
   const cb = E.costBreach(d, after, PRJ, GOLD_DAY);
   assert.ok(cb && cb.overBudget && cb.pct < E.COST_TOLERANCE_PCT, JSON.stringify(cb));
-  assert.match(cb.text, /^This raises the expected cost from \$47,019 to \$[\d,]+, over the \$46,172 budget\.$/);
+  assert.match(cb.text, /^This raises the expected cost from \$45,300 to \$[\d,]+, over the \$44,453 budget\.$/);
 });
 
 test('R16 #9 BPM fourth round: boundary tests at every changed threshold on the gateway scripts; warnings become tests with the right counts; no sample min/max', () => {

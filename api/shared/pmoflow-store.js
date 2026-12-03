@@ -67,11 +67,16 @@ function memMatch(e, filter) {
     return m && String(e[m[1]]) === m[2].replace(/''/g, "'");
   });
 }
+/* R17 P5 (flaky admin "audit export … last entry"): two writes in the same millisecond got the same Timestamp, so the
+   "same ms -> write order" tie-break in listEvents/getState could not tell them apart. Azure Table's Timestamp is
+   finer than a millisecond; here it is kept strictly increasing so it always reflects write order. */
+let memLastTs = 0;
+const memStamp = () => { memLastTs = Math.max(Date.now(), memLastTs + 1); return new Date(memLastTs).toISOString(); };
 const memBackend = {
   async list(table, filter) { return [...(mem.get(table) || new Map()).values()].filter(e => memMatch(e, filter)).map(e => Object.assign({}, e)); },
   async upsert(table, entity) {
     if (!mem.has(table)) mem.set(table, new Map());
-    mem.get(table).set(entity.PartitionKey + '\u0000' + entity.RowKey, Object.assign({ Timestamp: new Date().toISOString() }, entity));
+    mem.get(table).set(entity.PartitionKey + '\u0000' + entity.RowKey, Object.assign({ Timestamp: memStamp() }, entity));
   },
   async del(table, pk, rk) { const t = mem.get(table); if (t) t.delete(pk + '\u0000' + rk); return true; },
 };

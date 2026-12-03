@@ -210,16 +210,17 @@ const NOTE_RE = /\s\(note: “([\s\S]*)”\)$/;
 /* R15 (PMO R14 disagreement 1): sentences the server's own routes write under a create/update/delete action. Each one is
    built by the server, never taken from the request: the generic doc API ("Created/Updated/Deleted …"), a plan change's
    edits (pmoflow-routes-change: "… (plan change “title”)", "Knock-on from the plan change …"), the launch-override sign-off
-   (index.js), and a connection's settings change and disconnect (pmoflow-routes-connect). Seeded demo history (opts.seeded)
-   is the system's too. Only a pre-R14 doc-API sentence (the person's own text) is labelled 'client'. */
+   (index.js), and a connection's settings change and disconnect (pmoflow-routes-connect). R17 P5: the seeded demo history
+   is written in these same sentences, so it needs no exception. Only a pre-R14 doc-API sentence (the person's own text)
+   is labelled 'client'. */
 const SERVER_SENTENCE = [/^(Created|Updated|Deleted) /, / \(plan change “.*”\)$/, /^Knock-on from the plan change “/,
   /^Signed the launch override as /, /^Changed the .+ sync settings for "/, /^Disconnected project ".*" from .+\. Tasks stay in PMOFlow\.$/];
-function summaryParts(summary, action, opts) {
+function summaryParts(summary, action) {
   const sm = String(summary == null ? '' : summary);
   const m = sm.match(NOTE_RE);
   const text = m ? sm.slice(0, m.index) : sm;
   const docApi = action == null || DOC_ACTIONS.includes(String(action));
-  const written = !docApi || (opts && opts.seeded) || SERVER_SENTENCE.some(re => re.test(text)) ? 'server' : 'client';
+  const written = !docApi || SERVER_SENTENCE.some(re => re.test(text)) ? 'server' : 'client';
   return { written, text, note: m && written === 'server' ? m[1] : null };
 }
 const KEY_LABEL = { 'app-setting': 'production key', derived: 'development key', ephemeral: 'development key', missing: 'no key' };
@@ -234,7 +235,7 @@ function chainEvents(wsId, events, names) {
     const hash = sha256(prev + '\n' + canonical(seq, Object.assign({}, e, { actorName })));
     const out = { seq, at: e.at, actor: e.actor, actorName, action: e.action, ref: e.ref, summary: e.summary, prevHash: prev, hash };
     /* R14: derived labels (not hashed): who wrote the sentence, and the person's own note when there is one */
-    const sp = summaryParts(e.summary, e.action, { seeded: !!e.seeded });
+    const sp = summaryParts(e.summary, e.action);
     out.written = sp.written; if (sp.note != null) out.note = sp.note;
     if (e.seeded) out.seeded = true;                         /* R15: the demo's seeded history (a label, not hashed) */
     if (String(e.action) === 'refused') out.refused = true;   /* R14 (Jordan B): a write the server refused, logged by the server */
@@ -335,7 +336,7 @@ function fromCSV(text, opts) {
     e.seq = Number(e.seq);
     /* R14: the same derived labels as the JSON export (not columns, so files exported before R14 still parse) */
     const seeded = seededSeq.has(e.seq);
-    const sp = summaryParts(e.summary, e.action, { seeded });
+    const sp = summaryParts(e.summary, e.action);
     e.written = sp.written; if (sp.note != null) e.note = sp.note;
     if (seeded) e.seeded = true;
     if (e.action === 'refused') e.refused = true;

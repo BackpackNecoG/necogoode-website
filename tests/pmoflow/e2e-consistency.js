@@ -91,14 +91,15 @@ function parseCSV(text) {
    from the engine instead (planned value shifts by a day there; see the doc). */
 const G = {
   vm: { id: 'vendor-modernization', label: 'Some tasks late', done: 7, total: 13, pct: 48, late: 5, lateSplit: '1 past due, 4 will finish after their due date', blocking: 1,
-    who: 6, whoShown: 5, spi: '0.79', cpi: '0.98', cost: '$47,019',   /* R17 (P3 ask): one bottom-up expected-cost method, never BAC/CPI */ planned: '$48,000', spent: '$23,669', stepsLeft: 6, stepsDone: '1 of 7 done',
+    who: 8, whoShown: 5, spi: '0.79', cpi: '1.10', cost: '$45,300',   /* R17 (P3 ask): one bottom-up expected-cost method, never BAC/CPI */ planned: '$48,000', spent: '$21,169', stepsLeft: 6, stepsDone: '1 of 7 done',
     /* R17 #4 (P1): information feeding new or changed steps is in scope (Certificate of insurance, Vendor master record,
-       Vendor risk tier, Approver matrix), so 4 more seeded cases count; Compliance waits on its 2 new pieces' tests, so
-       "who" loses its Compliance approval row (7 → 6). P5 re-baselines when the seed is rebuilt. */
-    tests: '9/30', haveTests: '2/6', next: 'Add tests for 4 pieces of information', dev: '7/12', uat: '9/30',
+       Vendor risk tier, Approver matrix). R17 P5 (seed rebuild): the seed carries the engine's tests for them (33 cases),
+       so Compliance is ready (Dave) and Procurement is ready again after the W1 change (Rosa): "who" is 8. W8 no longer
+       logs 28 hours in one day, so spent is $2,500 lower and the estimate is the expected cost. */
+    tests: '45/63', haveTests: '5/6', next: 'Add tests for 1 piece of information', dev: '40/45', uat: '45/63',
     change: '5 new · 9 changed · 1 removed', deadlineBd: 29, launchBd: 28, forecastBd: 15, buffer: 14 },
-  erp: { id: 'erp-upgrade-readiness', label: 'Behind on effort', done: 0, total: 2, pct: 0, late: 0, blocking: 1, who: 2, spi: '0.00', cpi: '0.00', cost: '$6,406',   /* R17: spent $1,406 + $5,000 still to do */ planned: '$9,000', spent: '$1,406', stepsLeft: 6,
-    tests: '0/24', haveTests: '2/6', next: 'Add tests for 4 pieces of information', dev: '0/12', uat: '0/24',   /* R17 #4 */
+  erp: { id: 'erp-upgrade-readiness', label: 'Behind on effort', done: 0, total: 2, pct: 0, late: 0, blocking: 1, who: 2, spi: '0.00', cpi: '0.00', cost: '$5,750',   /* R17: spent + $5,000 still to do (R17 P5: one day logged on E1, $750) */ planned: '$9,000', spent: '$750', stepsLeft: 6,
+    tests: '0/57', haveTests: '5/6', next: 'Add tests for 1 piece of information', dev: '0/45', uat: '0/57',   /* R17 #4; R17 P5: + the seeded D3, D4, D8 cases */
     change: '4 new · 6 changed · 1 removed', deadlineBd: 41, forecastBd: 16, buffer: 25 },
   procs: { 'vendor-onboarding': '4 new · 6 changed · 1 removed', 'invoice-approval': '1 new · 3 changed', 'access-review': '3 changed', 'expense-reimbursement': '1 changed' },
 };
@@ -148,15 +149,15 @@ async function goldenNumbers(browser, ymd, at, errors) {
   check('D vm header: 7 of 13 tasks done', (await txt('.pmo-shdr .pmo-sline')).includes('7 of 13 tasks done'), await txt('.pmo-shdr .pmo-sline'));
   check('D vm header: "5 late (1 past due, 4 will finish after their due date)" in Simple', /\b5 late \(1 past due, 4 will finish after their due date\)/.test(await txt('.pmo-shdr .pmo-sline')), await txt('.pmo-shdr .pmo-sline'));
   check('D vm header: expected finish and deadline', (await txt('.pmo-shdr .pmo-sline')).includes('Expected ' + fmtD(eng.vm.forecastFinish)) && (await txt('.pmo-shdr .pmo-sline')).includes('Deadline ' + fmtD(eng.vm.target)));
-  /* R17 #4: Compliance is not ready (its 2 newly in-scope pieces need tests), so its approval row is gone: 6, "+1 more" */
-  check('D vm: who needs to act = 6, 5 shown, "+1 more" opens the rest in place with their own links', (await txt('[data-who-count]')) === '6' && await page.locator('[data-who-acts] > .pmo-who-list [data-who-row], [data-who-acts] > .pmo-bl-box [data-who-row]').count() === 5
-    && /^\+1 more$/.test(await txt('[data-who-more] summary')));
+  /* R17 P5: Compliance (Dave) and Procurement (Rosa, again after the W1 change) are ready, so who is 8: 5 shown, "+3 more" */
+  check('D vm: who needs to act = 8, 5 shown, "+3 more" opens the rest in place with their own links', (await txt('[data-who-count]')) === '8' && await page.locator('[data-who-acts] > .pmo-who-list [data-who-row], [data-who-acts] > .pmo-bl-box [data-who-row]').count() === 5
+    && /^\+3 more$/.test(await txt('[data-who-more] summary')));
   await page.click('[data-who-more] summary');
   const moreHrefs = await page.$$eval('[data-who-more] [data-who-row]', as => as.map(a => a.getAttribute('href')));
-  check('D vm: the extra row links to Testing, not the Work tab', moreHrefs.length === 1 && moreHrefs.some(h => /\/testing\/vendor-modernization/.test(h)), moreHrefs);
+  check('D vm: the extra rows link to each approval and to Testing, not the Work tab', moreHrefs.length === 3 && moreHrefs.filter(h => /\/release\/vendor-modernization\?bu=(Compliance|Procurement)$/.test(h)).length === 2 && moreHrefs.some(h => /\/testing\/vendor-modernization/.test(h)), moreHrefs);
   check('D vm: steps to launch "1 of 7 done", 6 left', (await txt('[data-launch-steps] h3 .n')).toLowerCase() === G.vm.stepsDone && (await attr('[data-launch-steps]', 'data-steps-left')) === '6', [await txt('[data-launch-steps] h3 .n'), await attr('[data-launch-steps]', 'data-steps-left')]);
-  /* R17 #4: Compliance waits too (tests to add for its 2 newly in-scope pieces) */
-  check('D vm: approvals step waits for parts whose work is not done', /Accounts Payable, Compliance, IT and Treasury approve their parts once the work on them is done\. Procurement must approve again after changes\./.test(await txt('[data-ls="approvals"]')), await txt('[data-ls="approvals"]'));
+  /* R17 P5: Compliance is ready (its tests are in the seed), so it is asked; the others wait for their work */
+  check('D vm: approvals step waits for parts whose work is not done', /Waiting for Compliance to approve its part\. Accounts Payable, IT and Treasury approve their parts once the work on them is done\. Procurement must approve again after changes\./.test(await txt('[data-ls="approvals"]')), await txt('[data-ls="approvals"]'));
   /* Project header, Advanced: % done, EV, money */
   await page.evaluate(async u => (await import(u)).store.setAdvanced(true), STORE); await page.waitForTimeout(300);
   for (const k of ['vm', 'erp']) {
@@ -222,7 +223,7 @@ async function goldenNumbers(browser, ymd, at, errors) {
   check('D R12 #7 access: no grant runs past 30 days', rows.every(r => r.days === '' || +r.days <= 30), rows.map(r => r.days));
   check('D R12 #10 launch-day plan: every step inside the window on a business day', eng.vm.launchPlan && eng.vm.launchPlan.ok === true, eng.vm.launchPlan);
   check('D R12 #1 routing: no unmapped team in the seeded projects', eng.vm.routing && eng.vm.routing.unmapped.length === 0 && eng.erp.routing.unmapped.length === 0);
-  const hist = await page.evaluate(async u => { const { store } = await import(u); return (await store.events(null, 300)).filter(e => e.action === 'approve' && /^approval:/.test(e.ref)).map(e => [e.ref, e.actor]); }, STORE);
+  const hist = await page.evaluate(async u => { const { store } = await import(u); return (await store.events(null, 300)).filter(e => e.action === 'create' && /^approval:/.test(e.ref)).map(e => [e.ref, e.actor]); }, STORE);   /* R17 P5: a sign-off is logged as the server logs it */
   const cards = await page.evaluate(async u => { const { store } = await import(u); return store.list('approval', a => a.bu && !a.kind).map(a => ['approval:' + a.id, a.approver]); }, STORE);
   check('D R12 #2 History names the approver on the card (Rosa Vega, Sam Keller), never a step owner', hist.length >= 2 && hist.every(([r, a]) => (cards.find(c => c[0] === r) || [])[1] === a) && hist.some(h => h[1] === 'rv') && hist.some(h => h[1] === 'sk'), [hist, cards]);
   /* R17 (P3 ask): ONE expected-cost method (bottom-up: spent + the work still to do), so the R12 #9 "over budget while CPI
@@ -243,11 +244,13 @@ async function goldenNumbers(browser, ymd, at, errors) {
 /* R13 Part E (K1): ONE testing ledger. Every testing count the R12 reviewers flagged, asserted on every screen where it
    appears: the report, Testing (Simple and Advanced), the coverage matrix, the Launch gate and per-team cards (Simple and
    Advanced, 1366 and 390), and the approver page (who passed each test). Values: GOLDEN-NUMBERS.md "R13". */
-/* R17 #4 (P1): 4 more seeded cases are in scope (26 → 30; Try it out 8 → 12); 4 coverage gaps (10 spec fields) */
-const G13 = { total: 30, passed: 9, cases: 12, scripts: 18, try: '7/12', uat: '9/30', gaps: 4, fields: 10, have: '2/6', gateTests: 21, stepsLeft: 6,
-  parts: { 'Accounts Payable': '0/10', Compliance: '9/11', IT: '0/8', Procurement: '1/6', Treasury: '0/14' },
-  compPassedBy: 'Passed by Priya Shah (Compliance): 9 tests.',
-  report: 'Business check: 9 tests passed (now 9 of 30 passed). Try it out: 3 passed, 1 failed (now 7 of 12 passed). Latest result of each test, from 2 test runs.' };
+/* R17 #4 (P1): 4 more seeded cases are in scope (26 → 30; Try it out 8 → 12); 4 coverage gaps (10 spec fields).
+   R17 P5 (seed rebuild): the seed carries the engine's 33 cases for Certificate of insurance, Vendor risk tier and Vendor
+   master record (30 → 63; Try it out 12 → 45); one gap is left (Bank remittance details: 2 spec fields). Omar records
+   Compliance's business check (Priya built its steps); Maya records Procurement's. */
+const G13 = { total: 63, passed: 45, cases: 45, scripts: 18, try: '40/45', uat: '45/63', gaps: 1, fields: 2, have: '5/6', gateTests: 18, stepsLeft: 6,
+  parts: { 'Accounts Payable': '28/36', Compliance: '28/28', IT: '0/8', Procurement: '32/32', Treasury: '28/40' },
+  compPassedBy: 'Passed by Omar Haddad (Compliance): 28 tests.', compPasser: 'oh', compPassed: 28, procOtherDept: 15 };
 async function ledgerE(browser, at, errors) {
   console.log('\nPart E: R13 one testing ledger (fresh sandbox, seed day 0)');
   const ip = `198.51.100.${(Math.random() * 200 | 0) + 20}`;
@@ -263,17 +266,17 @@ async function ledgerE(browser, at, errors) {
   await page.goto(ROOT + '/'); await page.waitForSelector('[data-waiting]', { timeout: 20000 });
   await page.evaluate(async u => { const { store } = await import(u); store.setMe && store.setMe('ta'); }, STORE);
   const t = await page.evaluate(async u => { const { store } = await import(u); return window.PMOEngine.projectTruth(store.state.docs, 'vendor-modernization', store.state.today).testing; }, STORE);
-  check('E engine: ledger 9 of 26 = 8 cases + 18 scripts', t.passed === G13.passed && t.total === G13.total && t.cases === G13.cases && t.scripts === G13.scripts, [t.passed, t.total, t.cases, t.scripts]);
+  check('E engine: ledger 45 of 63 = 45 cases + 18 scripts', t.passed === G13.passed && t.total === G13.total && t.cases === G13.cases && t.scripts === G13.scripts, [t.passed, t.total, t.cases, t.scripts]);
   /* Testing, Simple */
   await adv(false);
   await page.goto(ROOT + '/testing/' + VM); await page.waitForSelector('[data-tests-number]');
-  check('E testing Simple: 9/30, Try it out 7/12, has tests 2/6', (await attr('[data-tests-number]', 'data-tests-number')) === G13.uat && (await attr('[data-stage="try"]', 'data-try-count')) === G13.try && (await attr('[data-s2-count]', 'data-s2-count')) === G13.have);
+  check('E testing Simple: 45/63, Try it out 40/45, has tests 5/6', (await attr('[data-tests-number]', 'data-tests-number')) === G13.uat && (await attr('[data-stage="try"]', 'data-try-count')) === G13.try && (await attr('[data-s2-count]', 'data-s2-count')) === G13.have);
   /* Testing, Advanced: KPIs, trace strip, matrix */
   await adv(true);
   await page.goto(ROOT + '/testing/' + VM); await page.waitForSelector('[data-cov="dev"]');
   const kc = +(await attr('[data-kpi-cases]', 'data-kpi-cases')), ks = +(await attr('[data-kpi-scripts]', 'data-kpi-scripts'));
-  check('E testing Advanced: data cases + UAT scripts = the ledger total (12 + 18 = 30)', kc === G13.cases && ks === G13.scripts && kc + ks === G13.total, [kc, ks]);
-  check('E testing Advanced: tiles 7/12 and 9/30; trace strip 9/30 and 10 spec fields; matrix 4 coverage gaps',
+  check('E testing Advanced: data cases + UAT scripts = the ledger total (45 + 18 = 63)', kc === G13.cases && ks === G13.scripts && kc + ks === G13.total, [kc, ks]);
+  check('E testing Advanced: tiles 40/45 and 45/63; trace strip 45/63 and 2 spec fields; matrix 1 coverage gap',
     (await attr('[data-cov="dev"]', 'data-cov-n')) === G13.try && (await attr('[data-cov="uat"]', 'data-cov-n')) === G13.uat && (await attr('[data-trace-uat]', 'data-trace-uat')) === G13.uat
     && +(await attr('[data-trace-fields]', 'data-trace-fields')) === G13.fields && +(await attr('[data-cov-gaps]', 'data-cov-gaps')) === G13.gaps,
     [await attr('[data-trace-uat]', 'data-trace-uat'), await attr('[data-trace-fields]', 'data-trace-fields'), await attr('[data-cov-gaps]', 'data-cov-gaps')]);
@@ -284,7 +287,7 @@ async function ledgerE(browser, at, errors) {
     await page.goto(ROOT + '/release/' + VM); await page.waitForSelector('[data-check="tests-passed"]', { timeout: 15000 });
     check(`E launch Advanced ${w}: "Not ready to launch: 6 steps left" (never "checks not passed"), checks card says 6 steps left`,
       /Not ready to launch: 6 steps left/.test(await txt('[data-gate]')) && !/checks? not passed/.test(await txt('[data-gate]')) && (await attr('[data-counts]', 'data-steps-left')) === String(G13.stepsLeft), await txt('[data-gate]'));
-    check(`E launch Advanced ${w}: the Tests row counts 21 tests not passed (30 − 9)`, (await attr('[data-check="tests-passed"] [data-check-count]', 'data-check-count')) === String(G13.gateTests), await attr('[data-check="tests-passed"] [data-check-count]', 'data-check-count'));
+    check(`E launch Advanced ${w}: the Tests row counts 18 tests not passed (63 − 45)`, (await attr('[data-check="tests-passed"] [data-check-count]', 'data-check-count')) === String(G13.gateTests), await attr('[data-check="tests-passed"] [data-check-count]', 'data-check-count'));
   }
   await page.setViewportSize({ width: 1366, height: 900 });
   /* Launch, Simple: the same phrase and number; per-team cards */
@@ -295,7 +298,7 @@ async function ledgerE(browser, at, errors) {
     check(`E launch Simple ${w}: "Not ready to launch: 6 steps left"`, (await txt('[data-launch-sentence]')) === 'Not ready to launch: 6 steps left', await txt('[data-launch-sentence]'));
     await page.evaluate(() => document.querySelectorAll('details[data-sec]').forEach(d => { d.open = true; })); await page.waitForTimeout(200);
     const parts = await page.$$eval('[data-part]', els => els.map(e => [e.dataset.part, (e.querySelector('[data-part-tests]') || { dataset: {} }).dataset.partTests || null]));
-    check(`E launch Simple ${w}: per-team cards AP 0/10, Compliance 9/11, IT 0/8, Procurement 1/6, Treasury 0/14`, Object.entries(G13.parts).every(([bu, v]) => parts.some(([b, x]) => b === bu && x === v)), parts);
+    check(`E launch Simple ${w}: per-team cards AP 28/36, Compliance 28/28, IT 0/8, Procurement 32/32, Treasury 28/40`, Object.entries(G13.parts).every(([bu, v]) => parts.some(([b, x]) => b === bu && x === v)), parts);
   }
   await page.setViewportSize({ width: 1366, height: 900 });
   /* approver page: who passed each test (Simple and Advanced) */
@@ -303,17 +306,19 @@ async function ledgerE(browser, at, errors) {
     await adv(on);
     await page.goto(ROOT + '/release/' + VM + '?bu=Compliance'); await page.waitForSelector('[data-bu-view]');
     check(`E approver page (${on ? 'Advanced' : 'Simple'}): "${G13.compPassedBy}" and one row per test with its passer`,
-      (await txt('[data-passed-by-text]')) === G13.compPassedBy && await page.locator('[data-test-passer][data-passed-by="ps"]').count() === 9, await txt('[data-passed-by-text]'));
-    if (!on) check('E approver page Simple: the card count is the same 9/11', (await attr('[data-evidence-line]', 'data-part-tests')) === G13.parts.Compliance);
+      (await txt('[data-passed-by-text]')) === G13.compPassedBy && await page.locator(`[data-test-passer][data-passed-by="${G13.compPasser}"]`).count() === G13.compPassed, await txt('[data-passed-by-text]'));
+    if (!on) check('E approver page Simple: the card count is the same 28/28', (await attr('[data-evidence-line]', 'data-part-tests')) === G13.parts.Compliance);
   }
   await page.goto(ROOT + '/release/' + VM + '?bu=Procurement'); await page.waitForSelector('[data-bu-view]');
-  check('E approver page: a pass from another department is flagged (Procurement, Priya Shah of Compliance)', await page.locator('[data-test-passer][data-other-dept]').count() === 1 && /another department/.test(await txt('[data-passed-by-text]')));
+  check('E approver page: a pass from another department is flagged (Procurement: Omar Haddad of Compliance passed its Certificate of insurance tests and s1)', await page.locator('[data-test-passer][data-other-dept]').count() === G13.procOtherDept && /Omar Haddad \(Compliance, another department\): 15 tests/.test(await txt('[data-passed-by-text]')), await txt('[data-passed-by-text]'));
   /* the status report: latest result per test, per stage, with the ledger's counts */
   await adv(false);
   await page.goto(ROOT + '/project/' + VM); await page.waitForSelector('[data-report]');
   await page.click('[data-report]'); await page.waitForSelector('[data-psec="tests"]', { timeout: 30000 });
   const rep = await txt('[data-psec="tests"]');
-  check('E report: the Tests line uses the ledger (never a sum of runs)', !/\b14 passed\b/.test(rep) && /now 9 of 30 passed/.test(rep) && /now 7 of 12 passed/.test(rep), rep);
+  /* the week's counts depend on the weekday, but never exceed the stage's ledger (a sum of runs would) */
+  const repNums = [...rep.replace(/\(now [^)]*\)/g, '').matchAll(/(\d+) (?:tests )?passed/g)].map(m => +m[1]);
+  check('E report: the Tests line uses the ledger (never a sum of runs)', /now 45 of 63 passed/.test(rep) && /now 40 of 45 passed/.test(rep) && repNums.length > 0 && repNums.every(n => n <= 45), rep);
   await ctx.close();
 }
 
@@ -556,7 +561,7 @@ async function ledgerE(browser, at, errors) {
     let stepLate = 0; const labels = [];
     for (const k of x.steps2) {
       const [pid, sid] = k.split('/');
-      await page.goto(ROOT + `/process/${pid}/step/${sid}`); await page.waitForTimeout(350);
+      await page.goto(ROOT + `/process/${pid}/step/${sid}`, { waitUntil: 'networkidle' }); await page.waitForTimeout(350);   /* R17 P5: wait for the state to load, not a fixed time */
       const r = await page.evaluate(id => ({ label: (document.querySelector('[data-project-label]') || { dataset: {} }).dataset.projectLabel,
         late: [...document.querySelectorAll(`a.wi[href*="/project/${id}?"] [data-sched="late"], a.wi[href*="/project/${id}"] [data-sched="late"]`)].length }), x.id);
       stepLate += r.late; if (r.label) labels.push(r.label);

@@ -347,6 +347,9 @@ async function browserChecks(browser) {
      to your tools if you want; one process; 90 days; credited to year one). No page promises a single setup call, an SLA
      or a guarantee the offer doesn't make. */
   await page.goto(ORIGIN + '/pmoflow/pricing');
+  /* R17 P5 (flaky under load): site.js fills the price from pricing.json after the page loads; until then the pilot price
+     reads "…". Wait for that fill (the condition the checks below depend on), never for a fixed time. */
+  await page.waitForFunction(() => { const el = document.querySelector('.card.pilot [data-price="pilot.price"]'); return !!el && el.textContent.trim() !== '…'; }, null, { timeout: 10000 }).catch(() => {});
   const pilotTxt = (await page.innerText('.card.pilot')).replace(/\s+/g, ' ');
   check('pricing: the pilot says who does the setup, as the offer states it', /We set up PMOFlow for your team, connected to your tools if you want/.test(pilotTxt) && /credited to your first year/.test(pilotTxt), pilotTxt);
   check('pricing: the pilot price and its credit come only from pricing.json ($2,500, 90 days, credited to year one)', pricing.pilot.price === 2500 && pricing.pilot.days === 90 &&

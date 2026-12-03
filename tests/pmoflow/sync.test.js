@@ -697,7 +697,9 @@ test('R14 L4 #1 (route): the tool date past the deadline becomes a proposed plan
     const pre = (await call('GET', `ws/${ws}/state`)).body.docs;
     const due0 = pre.workItem.find(d => d.id === 'W7').data.due;
     const fin0 = E.projectTruth(pre, PRJ, DAY).forecastFinish;
-    const s = await call('POST', `workspaces/${ws}/connections/${c.id}/sim`, { key: keyOf('W7'), due: '2027-01-15', by: 'dev.kumar@northwind.example', actor: pm });
+    /* lead: the seed follows the clock, so the "past the deadline" date is worked out from the deadline, never hardcoded */
+    const pastDl = (() => { const t = new Date(prj.target + 'T12:00:00Z'); let n = 0; while (n < 10) { t.setUTCDate(t.getUTCDate() + 1); if (![0, 6].includes(t.getUTCDay())) n++; } return t.toISOString().slice(0, 10); })();
+    const s = await call('POST', `workspaces/${ws}/connections/${c.id}/sim`, { key: keyOf('W7'), due: pastDl, by: 'dev.kumar@northwind.example', actor: pm });
     assert.equal(s.status, 200);
     assert.match(s.body.sentence, /1 date change past the deadline sent to Change the plan/);
     assert.equal(s.body.summary.planChanges, 1);
@@ -712,7 +714,7 @@ test('R14 L4 #1 (route): the tool date past the deadline becomes a proposed plan
     assert.equal(pcs.length, 1, 'one proposed plan change');
     const pc = pcs[0];
     assert.equal(pc.status, 'proposed');
-    assert.deepEqual(pc.edits.map(e => [e.id, e.field, e.from, e.to]), [['W7', 'due', due0, '2027-01-15']]);
+    assert.deepEqual(pc.edits.map(e => [e.id, e.field, e.from, e.to]), [['W7', 'due', due0, pastDl]]);
     /* R15 (M1 #3): the stored sponsor approves; with no sponsor set, an Admin who is not the requester */
     const deciders = ['sponsor', 'admin'];
     assert.ok(pc.approvers.some(a => deciders.includes(a.role) || (a.roles || []).some(x => deciders.includes(x.role))), 'the sponsor (or, with none set, an Admin) approves: ' + JSON.stringify(pc.approvers));
@@ -724,7 +726,7 @@ test('R14 L4 #1 (route): the tool date past the deadline becomes a proposed plan
     assert.ok(evs.some(e => e.action === 'sync-plan-change' && /^Jira: dev\.kumar@/.test(e.actor)), 'history credits the tool identity');
     assert.ok((docs.notification || []).some(n => pc.approvers.some(a => a.person === n.data.to) && /plan change/.test(n.data.text)), 'approvers are told');
     /* the tool shows PMOFlow's date again; the same date set again does not open a second request */
-    const s2 = await call('POST', `workspaces/${ws}/connections/${c.id}/sim`, { key: keyOf('W7'), due: '2027-01-15', by: 'dev.kumar@northwind.example', actor: pm });
+    const s2 = await call('POST', `workspaces/${ws}/connections/${c.id}/sim`, { key: keyOf('W7'), due: pastDl, by: 'dev.kumar@northwind.example', actor: pm });
     assert.equal(s2.status, 200);
     const docs2 = (await call('GET', `ws/${ws}/state`)).body.docs;
     assert.equal((docs2.planChange || []).filter(d => d.data.source === 'sync').length, 1, 'no duplicate request');

@@ -37,27 +37,6 @@ async function newWs() {
 }
 const state = async ws => (await call('GET', `ws/${ws}/state`)).body;
 const find = (st, type, id) => (st.docs[type] || []).find(d => d.id === id);
-/* R17 #4 (P1): information that feeds a new or changed step is now tested, so the seed's Compliance part also needs tests on
-   Certificate of insurance (D3) and Vendor risk tier (D8) before it is ready. These helpers add them (cases from the
-   engine, passed by Priya in the business check) so the approval tests keep testing approvals. P5 ask: bake these into the
-   rebuilt seed and drop the helpers. */
-function r17ScopeCases(docs) {
-  return engine.generateProjectTests(docs, 'vendor-modernization').filter(x => x.dataId === 'D3' || x.dataId === 'D8')
-    .flatMap(x => x.cases.map((c, i) => Object.assign({ id: 'r17' + x.dataId + '-' + i }, c)));
-}
-function r17ReadyComplianceDocs(docs) {
-  const cs = r17ScopeCases(docs);
-  cs.forEach(c => docs.testCase.push({ id: c.id, data: c }));
-  docs.testRun.push({ id: 'r17cmp', data: { id: 'r17cmp', projectId: 'vendor-modernization', env: 'uat', at: new Date(Date.now() - 120000).toISOString(), by: 'ps', stepUp: true, results: cs.map(c => ({ caseId: c.id, outcome: 'pass' })) } });
-  return docs;
-}
-async function r17ReadyCompliance(ws) {
-  const cs = r17ScopeCases((await state(ws)).docs);
-  for (const c of cs) { const r = await call('PUT', `ws/${ws}/doc/testCase/${c.id}`, { actor: 'ps', data: c }); if (r.status !== 200) throw new Error('r17 case: ' + JSON.stringify(r.body)); }
-  const r = await call('PUT', `ws/${ws}/doc/testRun/r17cmp`, { actor: 'ps', data: { id: 'r17cmp', projectId: 'vendor-modernization', env: 'uat', at: new Date(Date.now() - 120000).toISOString(), by: 'ps', stepUp: true, results: cs.map(c => ({ caseId: c.id, outcome: 'pass' })) } });
-  if (r.status !== 200) throw new Error('r17 run: ' + JSON.stringify(r.body));
-}
-
 test.after(async () => {
   for (const [id, hash] of created) await store.deleteWorkspace(id, hash).catch(() => {});
 });
@@ -78,7 +57,7 @@ test('POST /workspaces creates a workspace; state has every doc type and people'
   assert.equal(s.status, 200);
   assert.equal(s.headers['cache-control'], 'no-store');
   for (const t of DOC_TYPES) assert.ok(Array.isArray(s.body.docs[t]), 'missing type ' + t);
-  assert.equal(s.body.people.length, 11);   /* R9 §7: + Dave Ortiz, Head of Compliance; R11 §2: + the AP, IT, Procurement and Treasury heads */
+  assert.equal(s.body.people.length, 12);   /* R9 §7: + Dave Ortiz, Head of Compliance; R11 §2: + the AP, IT, Procurement and Treasury heads; R17 P5: + Omar Haddad, who records Compliance's business checks */
   assert.ok(s.body.people.every(p => p.bu));
   assert.equal(s.body.today, new Date().toISOString().slice(0, 10));
   assert.equal(s.body.docs.dataElement.length, 8);
@@ -930,7 +909,6 @@ test('R5 release orchestration: gate -> go/no-go -> pipeline failure has no side
 
 test('R5 status report: not-yet-live count and email recipients', async () => {
   const ws = await newWs();
-  await r17ReadyCompliance(ws);   // R17 #4: Compliance's two newly in-scope pieces get their tests
   const r = await call('POST', `ws/${ws}/ai/status-report`, { projectId: 'vendor-modernization' });
   const st = await state(ws);
   const notLive = r.body.facts.notLive.length;
@@ -944,7 +922,9 @@ test('R5 status report: not-yet-live count and email recipients', async () => {
   assert.ok(r.body.summary.includes(`${notLive} ${notLive === 1 ? 'piece of information is' : 'pieces of information are'} not available yet`));
   assert.ok(!/connected|sample only|waiting for confirmation/i.test(r.body.summary + r.body.asks.join(' ')), 'Simple words only');
   assert.deepEqual(r.body.recipients.map(x => x.email), ['tom.alvarez@northwind.example', 'maya.chen@northwind.example', 'priya.shah@northwind.example',
-    'leo.park@northwind.example', 'ana.ruiz@northwind.example', 'dev.kumar@northwind.example', 'dave.ortiz@northwind.example',
+    'leo.park@northwind.example', 'ana.ruiz@northwind.example', 'dev.kumar@northwind.example',
+    /* R17 P5: Omar is on the project team (he records Compliance's business checks) */
+    'omar.haddad@northwind.example', 'dave.ortiz@northwind.example',
     /* R15 (Jordan): an approver asked to approve (again) in the report (Rosa Vega, Procurement) is on the list */
     'rosa.vega@northwind.example']);
   /* R14 (Jordan E): everyone with an ask is on the list (Dave Ortiz approves Compliance's part) */
@@ -1374,7 +1354,6 @@ test('R7 AI status report: plain-language prompt; jargon from the model is trans
 
 test('R7 approvals: saving an approval is never blocked by other failing checks; go-live still re-checks the gate', { skip: !engine && 'no engine' }, async () => {
   const ws = await newWs();
-  await r17ReadyCompliance(ws);   // R17 #4: Compliance's two newly in-scope pieces get their tests
   let st = await state(ws);
   assert.equal(engine.readiness(st.docs, 'vendor-modernization', st.today).pass, false);
   const at = new Date().toISOString();
@@ -1705,10 +1684,70 @@ test('R9 §3 seed: no seeded date lands on a Saturday or Sunday, whatever day th
   }
 });
 
+/* R17 P5 (seed rebuild): the Northwind sample is data the product itself could have produced under today's rules. Every
+   record goes through the server's own validators and the engine's own checks, on several seed days. */
+test('R17 P5 seed: every seeded record passes today\'s rules (hours, Done, access, sponsors, tests, approvals, History)', { skip: !(engine && engine.canPassTest) && 'engine without canPassTest' }, () => {
+  const I = fn._internal;
+  const admin = require(path.join(API, 'shared/pmoflow-routes-admin.js'));
+  for (const day of ['2026-11-04', '2026-11-13', '2026-11-17', '2026-11-27', '2026-12-24']) {
+    const s = seed(day), docs = s.docs, L = t => docs[t].map(x => x.data), bad = [];
+    /* hours: a person's day never passes 24 hours and carries no flag the server would stamp; an entry falls between
+       its task's start and its Done (or today), under the task owner's name */
+    const perDay = {};
+    L('workItem').forEach(w => (w.time || []).forEach(t => { const k = t.by + '|' + t.date; perDay[k] = (perDay[k] || 0) + t.hours; }));
+    L('workItem').forEach(w => {
+      (w.time || []).forEach(t => {
+        const f = engine.hoursFlags(docs, w, t, day, perDay[t.by + '|' + t.date]);
+        if (Object.keys(f).length || t.overDay) bad.push(`${w.id} hours ${t.date} ${JSON.stringify(f)}`);
+        if (t.by !== w.owner) bad.push(`${w.id} hours logged as ${t.by}`);
+        if (w.status === 'done' && t.date > w.doneAt) bad.push(`${w.id} hours after its Done`);
+      });
+      if (w.status === 'idle' && (w.time || []).length) bad.push(`${w.id} hours on work not started`);
+      if (w.status === 'done' && (w.doneAt < w.start || w.doneBy !== w.owner)) bad.push(`${w.id} Done before its start or with no doer`);
+    });
+    /* access: requested before approved, approved by the information owner (the PM when the owner asked), 30-day box */
+    L('grant').forEach(g => {
+      const req = (g.log || []).find(l => l.action === 'requested'), ap = (g.log || []).find(l => l.action === 'approved');
+      if (!req || req.by !== g.requestedBy) bad.push(`${g.id} has no request by its requester`);
+      if (ap && (ap.at < req.at || ap.at !== g.approvedAt || ap.by !== g.approvedBy)) bad.push(`${g.id} approved before it was requested`);
+      if (g.approvedBy && g.approvedBy !== engine.grantApproverOf(docs, g)) bad.push(`${g.id} approved by the wrong person`);
+      if ((g.log || []).some(l => /expire/.test(l.action))) bad.push(`${g.id} has an expiry the product never writes`);
+      const e = I.grantExpiryError(g, null); if (e) bad.push(`${g.id}: ${e}`);
+    });
+    /* every project stores its sponsor (never the PM), as the server allows at creation */
+    L('project').forEach(p => {
+      if (!p.sponsor || !docs.person.some(x => x.id === p.sponsor)) bad.push(`${p.id} has no stored sponsor`);
+      const e = I.projectGuardError(null, p, p.owner, docs); if (e) bad.push(`${p.id}: ${JSON.stringify(e.body)}`);
+    });
+    /* test runs: each pass is one the recorder may give (the server's check; CI runs are the pipeline's) */
+    L('testRun').forEach(r => { const e = I.testRunError(null, r, r.by, docs); if (e) bad.push(`${r.id}: ${e}`); });
+    /* approvals: given by someone allowed, on a ready part, with step-up, and carrying the engine's fingerprint */
+    L('approval').forEach(a => {
+      const e = I.approvalError(null, a, a.approver, docs); if (e) bad.push(`${a.id}: ${e}`);
+      if (!a.fingerprint) bad.push(`${a.id} has no fingerprint`);
+    });
+    /* History: the server's own sentences ("Created …", "Updated …: a → b"), each naming the doc as the server does */
+    s.events.forEach(e => {
+      if (admin.summaryParts(e.summary, e.action).written !== 'server') bad.push(`client-worded: ${e.summary}`);
+      const [type, id] = e.ref.split(':'); const d = docs[type] && docs[type].find(x => x.id === id);
+      if (d && ['create', 'update'].includes(e.action) && !e.summary.startsWith((e.action === 'create' ? 'Created ' : 'Updated ') + I.describe(type, d.data, docs)))
+        bad.push(`not the server's wording: ${e.summary}`);
+      if (e.at.slice(0, 10) > day) bad.push(`future history: ${e.summary}`);
+    });
+    ['approval', 'testRun', 'grant', 'project'].forEach(t => L(t).forEach(x => { if (!s.events.some(e => e.ref === t + ':' + x.id)) bad.push(`${t} ${x.id} has no History entry`); }));
+    L('workItem').filter(w => w.status === 'done').forEach(w => { if (!s.events.some(e => e.ref === 'workItem:' + w.id && e.actor === w.doneBy)) bad.push(`${w.id} Done is not in History`); });
+    /* the forecast log is the finish the engine worked out on each report day */
+    const vm = L('project').find(p => p.id === 'vendor-modernization');
+    vm.forecastLog.forEach(f => { if (f.finish !== engine.projectTruth(docs, vm.id, f.date).forecastFinish) bad.push(`forecast log ${f.date}`); });
+    /* Compliance's part is tested on everything it uses (R17 #4) */
+    assert.equal(engine.buReady(docs, 'vendor-modernization', 'Compliance').ready, true, day);
+    assert.deepEqual(bad, [], 'seed made on ' + day);
+  }
+});
+
 test('R9 §7 seed: Compliance is ready to approve on Vendor Onboarding Modernization; its approver is Dave Ortiz, not the tester', { skip: !(engine && engine.buReady) && 'engine without buReady' }, () => {
   for (const day of ['2026-11-04', '2026-11-07', '2026-11-09']) {
     const docs = seed(day).docs;
-    r17ReadyComplianceDocs(docs);   // R17 #4: Compliance's two newly in-scope pieces get their tests (P5: bake into the seed)
     const dave = docs.person.find(p => p.id === 'do');
     assert.deepEqual([dave.data.name, dave.data.role, dave.data.bu], ['Dave Ortiz', 'Head of Compliance', 'Compliance'], 'a selectable department head');
     const vm = docs.project.find(p => p.id === 'vendor-modernization').data;
@@ -1724,9 +1763,12 @@ test('R9 §7 seed: Compliance is ready to approve on Vendor Onboarding Moderniza
     const open = docs.workItem.map(x => x.data).filter(x => x.projectId === 'vendor-modernization' && x.pid === 'vendor-onboarding' && ['s2', 's2a'].includes(x.step) && x.status !== 'done');
     assert.deepEqual(open, []);
     if (engine.effectiveAvail) assert.equal(engine.effectiveAvail(docs, 'D5'), 'live');
-    /* the other parts stay not ready */
+    /* the other parts stay not ready, except Procurement (R17 P5): it approved when ready, then W1 changed, so it is
+       ready and must approve again */
     const gate = engine.readiness(docs, 'vendor-modernization', day).checks.find(c => c.id === 'bu-signoff');
-    gate.sections.filter(b => b !== 'Compliance').forEach(b => assert.equal(engine.buReady(docs, 'vendor-modernization', b).ready, false, b + ' stays not ready'));
+    gate.sections.filter(b => b !== 'Compliance' && b !== 'Procurement').forEach(b => assert.equal(engine.buReady(docs, 'vendor-modernization', b).ready, false, b + ' stays not ready'));
+    assert.equal(engine.buReady(docs, 'vendor-modernization', 'Procurement').ready, true, 'Procurement is ready');
+    assert.deepEqual(gate.stale.map(x => x.bu), ['Procurement'], 'and must approve again');
     assert.ok(gate.eligible.Compliance.includes('do'), 'Dave may approve the Compliance part');
     /* the cross-project conflict stays */
     if (engine.stepConflict) assert.ok(engine.stepConflict(docs, 'vendor-modernization', 'vendor-onboarding', 's4').conflict);
@@ -1800,12 +1842,12 @@ test('R10.1 status report: {preset} or {from, to}; "Overall" + "This period"; pl
   assert.deepEqual([sec.completed.items, sec.completed.empty], [[], 'Nothing completed this week']);
   assert.equal(sec.behind.items[0], '5 late (1 past due, 4 will finish after their due date)');
   /* R13 #2: each test's latest result per stage, with the stage's current count (one ledger) */
-  // R17 #4: 4 more seeded cases are in scope (26 → 30 business, 8 → 12 Try it out)
-  assert.deepEqual(sec.tests.items, ['Business check: 9 tests passed (now 9 of 30 passed). Try it out: 3 passed, 1 failed (now 7 of 12 passed). Latest result of each test, from 2 test runs.']);
+  // R17 #4: 4 more seeded cases are in scope (26 → 30 business, 8 → 12 Try it out); R17 P5: + the seeded D3, D4, D8 cases
+  assert.deepEqual(sec.tests.items, ['Business check: 28 tests passed (now 45 of 63 passed). Try it out: 3 passed, 1 failed (now 40 of 45 passed). Latest result of each test, from 2 test runs.']);
   assert.ok(b.sections.every(s => s.items.length || s.empty || ['spend', 'schedule'].includes(s.key)), 'never an empty heading');
   assert.equal(b.overall.needsPurpose, false);
   // R17 (P3 ask): one bottom-up expected-cost method (spent + still to do), so the seed is within its budget
-  assert.match(b.overall.budget, /^Within budget: expected cost \$47,019 against the \$48,000 budget$/);
+  assert.match(b.overall.budget, /^Within budget: expected cost \$45,300 against the \$48,000 budget$/);   // R17 P5: no 28-hour day
   assert.equal(b.overall.concerns.length, 3);
   assert.equal(b.period.behindAtEnd.length, b.facts.truth.lateCount, 'the period "behind" list equals the late count the screens show');
   // a custom range and last week
@@ -1882,7 +1924,6 @@ test('R11 §2 bulk pass: only tests assigned to you or unassigned; never as some
 
 test('R11 §2 approvals: step owners, test recorders, the PM, other names and no step-up are refused; Admin is no exemption', { skip: !(engine && engine.approvalBar) && 'engine without R11' }, async () => {
   const ws = await newWs();
-  await r17ReadyCompliance(ws);   // R17 #4: Compliance's two newly in-scope pieces get their tests
   const at = () => new Date(Date.now() + 1000).toISOString();
   const appr = (id, actor, bu, extra) => put(ws, 'approval', id, actor, Object.assign({ projectId: 'vendor-modernization', bu, approver: actor, decision: 'approved', at: at(), snapshotAt: at(), stepUp: true, note: 'ok' }, extra || {}));
   let r = await appr('Q1', 'ps', 'Compliance');                        // Priya does Compliance steps (and recorded its tests)
@@ -2157,7 +2198,7 @@ test('R14 PMO-S1..S3 / PMO-11: deadline guard on task writes, day-off due dates,
   assert.equal(r.status, 409);
   assert.match(r.body.error, /Change the plan/);
   assert.ok(r.body.deadline && r.body.deadline.target === prj.target);
-  assert.ok((await R14events(ws, 'workItem:W11')).every(e => e.action === 'refused'));
+  assert.ok((await R14events(ws, 'workItem:W11')).filter(e => !e.seeded).every(e => e.action === 'refused'));   /* R17 P5: the seed logs W11's reassignment */
   // a holiday due date is refused, naming the day
   const xmas = await R14put(ws, 'workItem', 'W11', Object.assign({}, w11, { due: '2026-12-25' }), w11.owner);
   assert.equal(xmas.status, 400);
@@ -2330,7 +2371,6 @@ const principalHeader = (email, userId) => ({ 'x-ms-client-principal': Buffer.fr
 
 test('R16 N1 #1 identity binding: a hosted sign-in binds the actor; a step-up older than 10 minutes or in the future is refused and logged', async () => {
   const ws = await newWs();
-  await r17ReadyCompliance(ws);   // R17 #4: Compliance's two newly in-scope pieces get their tests
   let st = await state(ws);
   // link Ana to her sign-in (open demo, an Admin edits the person)
   const ana = find(st, 'person', 'ar').data;

@@ -297,7 +297,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.mouse.move(geo.x, geo.y); await page.mouse.down();
   for (let k = 1; k <= 6; k++) await page.mouse.move(geo.x + geo.pxDay * 3 * k / 6, geo.y);
   check('drag shows a live date tip', /\(\+3d\)/.test(await page.locator('.pmo-dragtip').innerText().catch(() => '')));
-  await page.mouse.up(); await settle();
+  /* R17 P5 (flaky "drag left -2d"): store.save re-renders the timeline again when the PUT returns. With the rebuilt seed
+     the PUT can outlast settle(), so that re-render landed in the middle of the next drag and dropped it. Wait for the
+     server's answer to each drag before touching the bar again. */
+  const dragPut = () => page.waitForResponse(r => r.request().method() === 'PUT' && r.url().includes(`/doc/workItem/${encodeURIComponent(dragId)}`), { timeout: 15000 }).catch(() => null);
+  const put1 = dragPut();
+  await page.mouse.up(); await put1; await settle();
   const after = await getDoc('workItem', dragId);
   const shift = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
   /* R15: the server refuses a start or due date on a day off (M1 #4), so a drag that ends on a weekend or holiday snaps to
@@ -312,7 +317,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const geo2 = await page.evaluate(id => { const b = document.querySelector(`[data-bar="${id}"]`); const r = b.getBoundingClientRect(); return { x: r.left + Math.min(20, r.width / 2), y: r.top + r.height / 2 }; }, dragId);
   await page.mouse.move(geo2.x, geo2.y); await page.mouse.down();
   for (let k = 1; k <= 5; k++) await page.mouse.move(geo2.x - geo.pxDay * 2 * k / 5, geo2.y);
-  await page.mouse.up(); await settle();
+  const put2 = dragPut();
+  await page.mouse.up(); await put2; await settle();
   const after2 = await getDoc('workItem', dragId);
   const want2 = await page.evaluate(([s, d]) => { const E = window.PMOEngine; let a = new Date(Date.parse(s + 'T12:00:00Z') - 2 * 864e5).toISOString().slice(0, 10); if (!E.isBusinessDay(a)) a = E.addBusinessDays(E.addBusinessDays(a, 0), -1); return { a, b: E.addBusinessDays(a, E.businessDaysBetween(s, d)) }; }, [after.start, after.due]);
   check('drag left: -2d (to the business day before when that is a day off), same length', after2.start === want2.a && after2.due === want2.b, { after2, want2 });
@@ -432,7 +438,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const bdl = await page.evaluate(([a, b, c, d]) => [window.PMOEngine.businessDaysBetween(a, b), window.PMOEngine.businessDaysBetween(c, d)], [mAfter.start, mAfter.due, mBefore.start || mBefore.due, mBefore.due]);
   check('sprint drag: duration kept (business days)', bdl[0] === bdl[1], { mBefore, mAfter, bdl });
   check('sprint drag: card shows in target sprint', await page.locator(`.pmo-spr[data-sprint="${target.id}"] [data-card="${mId}"]`).count() === 1);
-  check('history: sprint move summarised', await (async () => { const f = await feedText(); return f.includes('Planned ') && f.includes(target.name); })(), (await feedText()).slice(0, 300));
+  /* R17 P5: the History save lands after the drag; poll for it (up to 5 s) instead of reading once */
+  check('history: sprint move summarised', await (async () => { for (let k = 0; k < 10; k++) { const f = await feedText(); if (f.includes('Planned ') && f.includes(target.name)) return true; await sleep(500); } return false; })(), (await feedText()).slice(0, 300));
   /* keyboard alternative + over-capacity: pile one owner's open work into the same sprint */
   for (let k = 0; k < 14 && !(await page.locator(`.pmo-spr[data-sprint="${target.id}"] [data-over]`).count()); k++) {
     /* prefer work owned by someone already in the target sprint, so effort grows faster than capacity */
@@ -451,12 +458,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('plan sprints: validation keeps the dialog', (await page.locator('.overlay .banner').innerText()).includes('between 5 and 42'));
   const spStart = await page.evaluate(t => { const d = new Date(t + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 14); return d.toISOString().slice(0, 10); }, todayStr);
   await page.fill('.overlay input[name="start"]', spStart); await page.fill('.overlay input[name="length"]', '7');
-  await act('save'); await settle();
+  /* R17 P5: store.save renders twice — once locally before the PUT, once after the server has the event. The history
+     panel bound by the first render shows the seeded project history (now non-empty), so wait for the PUT itself. */
+  const cadencePut = page.waitForResponse(r => r.request().method() === 'PUT' && r.url().includes(`/doc/project/${encodeURIComponent(PRJ)}`), { timeout: 15000 }).catch(() => null);
+  await act('save'); await cadencePut; await settle();
   const pj = await getDoc('project', PRJ);
   check('plan sprints: project.sprints saved with the cadence', Array.isArray(pj.sprints) && pj.sprints[0].start === spStart && pj.sprints.every((s, i) => shift(s.start, s.end) === 6 && (!i || shift(pj.sprints[i - 1].start, s.start) === 7)), pj.sprints && pj.sprints.slice(0, 2));
   check('plan sprints: columns follow the new cadence', await page.locator('.pmo-spr[data-sprint]').count() === pj.sprints.length);
-  await openAct(); await page.waitForSelector('[data-history] .ev', { timeout: 10000 }).catch(() => {});
-  check('history: sprint cadence change', (await page.locator('[data-history]').innerText()).includes('Sprint cadence: 7-day sprints'));
+  /* wait on the right condition: any ".ev" also matches the stale seeded rows from the pre-PUT render, so wait (up to 10 s)
+     for the re-render after the PUT to land the new event, then assert on it */
+  await openAct(); await page.waitForFunction(() => { const h = document.querySelector('[data-history]'); return !!h && h.innerText.includes('Sprint cadence: 7-day sprints'); }, null, { timeout: 10000 }).catch(() => {});
+  check('history: sprint cadence change', (await page.locator('[data-history]').innerText()).includes('Sprint cadence: 7-day sprints'), (await page.locator('[data-history]').innerText()).slice(0, 300));
 
   /* ---- shared filter bar + saved views ---- */
   console.log('R4 filters + saved views');
@@ -757,7 +769,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('work history shows delete', feed.includes('Deleted work item'));
   await openAct(); await page.waitForSelector('[data-history] .ev', { timeout: 10000 }).catch(() => {});
   const hist = await page.locator('[data-history]').innerText();
-  check('project history shows baseline + link', hist.includes('Saved baseline') && (canLink ? /linked/i.test(hist) : true), hist.slice(0, 200));
+  /* R17 P5: the product's own words are "Saved the plan" (the seed no longer carries the old "Saved baseline" line) */
+  check('project history shows baseline + link', hist.includes('Saved the plan') && (canLink ? /linked/i.test(hist) : true), hist.slice(0, 200));
   await shot('08-work-after-reload-1440');
 
   /* ---------------- portfolio ---------------- */
@@ -1661,17 +1674,6 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const q = await queueMatches(re);
     check(`R9 home (${re.replace(/[\^]/g, '')}): Waiting for you = personQueue, badge = length`, q.ok, q);
   }
-  /* R17 #4 (P1's wider test scope): the seed's Compliance part also needs tests on Certificate of insurance (D3) and Vendor
-     risk tier (D8) before it is ready. Added here exactly as api.test.js r17ReadyCompliance does (engine cases, passed by
-     Priya in UAT), so this check keeps testing the approver's path. P5: bake them into the rebuilt seed and drop this. */
-  const r17c = await sp.evaluate(async u => { const { store } = await import(u); const E = window.PMOEngine;
-    const cs = E.generateProjectTests(store.state.docs, 'vendor-modernization').filter(x => x.dataId === 'D3' || x.dataId === 'D8').flatMap(x => x.cases.map((c, i) => Object.assign({ id: 'r17' + x.dataId + '-' + i }, c)));
-    const put = (t, id, data) => fetch(`/api/pmoflow/ws/${store.state.ws}/doc/${t}/${id}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actor: 'ps', data }) }).then(r => r.status);
-    const st = []; for (const c of cs) st.push(await put('testCase', c.id, c));
-    st.push(await put('testRun', 'r17cmp', { id: 'r17cmp', projectId: 'vendor-modernization', env: 'uat', at: new Date(Date.now() - 120000).toISOString(), by: 'ps', stepUp: true, results: cs.map(c => ({ caseId: c.id, outcome: 'pass' })) }));
-    await store.load(); return { n: cs.length, ok: st.every(x => x === 200), st }; }, STORE);
-  if (!r17c.ok || !r17c.n) console.log('  note: R17 Compliance tests not added', JSON.stringify(r17c));
-  await sGo('/', '[data-waiting]');
   /* Approve my part: Dave (Head of Compliance) sees it ready and approves in <= 2 taps */
   const ap = sp.locator('[data-wkind="approval"] [data-wopen]').first();
   check('R9 home: Dave has "Approve Compliance\'s part"', await ap.count() === 1 && /Approve Compliance.s part/.test(await sp.innerText('[data-wkind="approval"]')), await sp.innerText('[data-waiting]'));

@@ -626,8 +626,13 @@ test('R14 sponsor: only an Admin who is not the project manager sets the sponsor
   const st = (await call('GET', `ws/${ws}/state`)).body.docs;
   const prj = st.project.find(d => d.id === PRJ14).data;
   assert.equal(prj.owner, 'ta');
+  /* R17 P5: the seed stores Maya as the sponsor; she hands it back (the current sponsor may), so the rules below start
+     from a project with no sponsor */
+  assert.equal(prj.sponsor, 'mc');
+  let r = await call('PUT', `workspaces/${ws}/admin/sponsor/${PRJ14}`, { sponsor: null, actor: 'mc' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
   /* the PM is an Admin by default, but still can't pick the sponsor */
-  let r = await call('PUT', `workspaces/${ws}/admin/sponsor/${PRJ14}`, { sponsor: 'mc', actor: 'ta' });
+  r = await call('PUT', `workspaces/${ws}/admin/sponsor/${PRJ14}`, { sponsor: 'mc', actor: 'ta' });
   assert.equal(r.status, 403); assert.match(r.body.error, /project manager/i);
   r = await call('PUT', `workspaces/${ws}/admin/sponsor/${PRJ14}`, { sponsor: 'ta', actor: 'ta' });
   assert.equal(r.status, 403);
@@ -681,7 +686,7 @@ test('R14 audit: server-written summaries (with a quoted client note) and old cl
   assert.equal(put.status, 200, JSON.stringify(put.body));
   const j = (await call('GET', `workspaces/${ws}/admin/audit`, null, {})).body;
   assert.equal(j.verify.ok, true, j.verify.summary);
-  const mine = j.entries.find(e => e.ref === 'workItem:W12');
+  const mine = j.entries.filter(e => e.ref === 'workItem:W12' && !e.seeded).pop();   /* R17 P5: the seed also logs W12's creation */
   assert.match(mine.summary, /^Updated .*title .* → /, 'server-written sentence first');
   assert.match(mine.summary, /\(note: “Comment added, "nothing" to see\nhere”\)$/);
   assert.equal(mine.written, 'server', 'the export says who wrote the sentence');
@@ -694,7 +699,7 @@ test('R14 audit: server-written summaries (with a quoted client note) and old cl
   assert.equal(v.ok, true, v.summary);
   /* moving text between the server sentence and the note breaks the chain */
   const forged = j.entries.map(e => Object.assign({}, e));
-  const fi = forged.findIndex(e => e.ref === 'workItem:W12');
+  const fi = forged.findIndex(e => e.ref === 'workItem:W12' && !e.seeded);
   forged[fi].summary = 'Comment added';
   v = (await call('POST', `workspaces/${ws}/admin/audit/verify`, { entries: forged, head: j.head })).body.verify;
   assert.equal(v.ok, false); assert.equal(v.firstBreak.seq, fi + 1);
@@ -991,8 +996,12 @@ test('R15 audit labels: entries the system writes today are labelled server-writ
     ['Changed the Jira sync settings for "Vendor Onboarding Modernization"', 'update'],
     ['Disconnected project "Vendor Onboarding Modernization" from Jira. Tasks stay in PMOFlow.', 'delete']])
     assert.equal(admin.summaryParts(sm, act).written, 'server', sm);
-  /* seeded demo history is the system's too; a pre-R14 client sentence still says so */
-  assert.equal(admin.summaryParts('Work item "Open W-9" marked done', 'update', { seeded: true }).written, 'server');
+  /* R17 P5: seeded demo history is written in the server's own sentences, so it needs no exception: every seeded entry
+     is server-written on its own, and the old client wording reads as the person's even when seeded */
+  assert.ok(j.entries.some(e => e.seeded), 'the export carries seeded history');
+  assert.deepEqual(j.entries.filter(e => e.seeded && e.written !== 'server').map(e => e.summary), []);
+  assert.equal(admin.summaryParts('Updated work item "Open W-9 uploads in the vendor portal": status In progress → Done', 'update').written, 'server');
+  assert.equal(admin.summaryParts('Work item "Open W-9" marked done', 'update', { seeded: true }).written, 'client');
   assert.equal(admin.summaryParts('Fixed typo', 'update').written, 'client');
 });
 
@@ -1064,8 +1073,12 @@ test('R16 sponsors: "Approves now" equals E.deadlineApprover for a change the pr
     return g;
   };
   let g = await check();
-  assert.ok(g.projects.some(p => !p.sponsor && p.approvesNow), 'with no sponsor set, an Admin approves (never "Nobody yet")');
+  /* R17 P5: every seeded project stores its sponsor, who approves; with the sponsor cleared, an Admin approves */
+  assert.ok(g.projects.every(p => p.sponsor && p.approvesNow === p.sponsor), JSON.stringify(g.projects.map(p => [p.id, p.sponsor, p.approvesNow])));
   const pid = g.projects.find(p => p.owner === 'ta').id;
+  assert.equal((await call('PUT', `workspaces/${ws}/admin/sponsor/${pid}`, { actor: 'mc', sponsor: null })).status, 200);
+  g = await check();
+  assert.ok(g.projects.some(p => !p.sponsor && p.approvesNow), 'with no sponsor set, an Admin approves (never "Nobody yet")');
   assert.equal((await call('PUT', `workspaces/${ws}/admin/sponsor/${pid}`, { actor: 'mc', sponsor: 'do' })).status, 200);
   g = await check();
   assert.equal(g.projects.find(p => p.id === pid).approvesNow, 'do');

@@ -34,7 +34,31 @@ function ok(cond, msg) { if (cond) { passed++; console.log('  ✓ ' + msg); } el
 
   const settle = (ms) => page.waitForTimeout(ms || 450);
   const shot = name => page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
-  const open = async path => { await page.goto(ROOT + path); await page.waitForSelector('#app .hdr, #app h1', { timeout: 20000 }); await settle(); };
+  /* R17 P5 (flaky "launch page: Compliance approved", then a 409 at go-live): store.save renders locally before its PUT
+     returns, so a navigation right after a save could reload the page while the write was still in flight and read the
+     server state without it. Track the page's API writes and let open() wait until the server has every one of them. */
+  const inflight = new Set();
+  const isWrite = r => r.method() !== 'GET' && /\/api\/pmoflow\//.test(r.url());
+  page.on('request', r => { if (isWrite(r)) inflight.add(r); });
+  page.on('requestfinished', r => inflight.delete(r)); page.on('requestfailed', r => inflight.delete(r));
+  const writesDone = async () => { for (let k = 0; k < 150 && inflight.size; k++) await page.waitForTimeout(100); };
+  /* a CI import is done when its run is saved and every open defect linked to a test it passed is verified (testing.js
+     afterRun), with the server holding every write; returns how many defects it verified */
+  const ciImportDone = async suite => {
+    let n = 0;
+    for (let k = 0; k < 150; k++) {
+      const r = await page.evaluate(async ([p, su]) => { const { store } = await import('/concepts/pmoflow/app/store.js');
+        const run = store.list('testRun', x => x.projectId === p && x.ciSuite === su)[0]; if (!run) return null;
+        const passed = new Set((run.results || []).filter(x => x.outcome === 'pass').map(x => x.caseId || x.scriptId));
+        const defs = store.list('workItem', w => w.projectId === p && w.kind === 'defect' && w.status !== 'done' && w.testRef && passed.has(w.testRef.caseId || w.testRef.scriptId));
+        return { n: defs.length, ok: defs.every(w => w.defectStatus === 'verified') }; }, [VM, suite]);
+      if (r && r.ok) { n = r.n; break; }
+      await page.waitForTimeout(100);
+    }
+    await writesDone();
+    return n;
+  };
+  const open = async path => { await writesDone(); await page.goto(ROOT + path); await page.waitForSelector('#app .hdr, #app h1', { timeout: 20000 }); await settle(); };
   /* R9 §10: at phone width the persona picker sits in the ☰ menu; open it first */
   const setMe = async id => {
     if (!(await page.isVisible('#persona')) && await page.$('#menuBtn') && await page.isVisible('#menuBtn')) { await page.click('#menuBtn'); await settle(200); }
@@ -175,7 +199,7 @@ function ok(cond, msg) { if (cond) { passed++; console.log('  ✓ ' + msg); } el
     await page.click('.overlay [data-act=save]'); await settle(1500); await dismiss();
     const tt2 = await truth();
     ok(tt2.passed > 0 && (await txt('[data-tests-number]')).trim().startsWith(`${tt2.passed} of ${tt2.total}`), `business check results count: ${tt2.passed} of ${tt2.total}`);
-    await page.reload(); await page.waitForSelector('[data-simple-testing]'); await settle(600);
+    await writesDone(); await page.reload(); await page.waitForSelector('[data-simple-testing]'); await settle(600);
     ok(/[1-9]\d* of \d+ tests? passed/.test(await txt('[data-s-progress]')), 'progress persists after reload: ' + (await txt('[data-s-progress]')).trim());
     await shot('s04-testing-after');
     await setAdv(true);
@@ -274,7 +298,7 @@ function ok(cond, msg) { if (cond) { passed++; console.log('  ✓ ' + msg); } el
     const bu0 = await check(AR, 'bu-signoff');
     ok(!(bu0.unsigned || []).includes('Compliance') && !(await rd(AR)).pass, 'the engine counts it even though the gate still fails');
     ok(/Your part is approved/.test(await txt('[data-part-approved]')) && (await page.$$('[data-still-needs] li')).length >= 1, '"Your part is approved. The launch still needs: ' + (await page.$$eval('[data-still-needs] li', l => l.map(x => x.firstChild.textContent).join(', '))) + '"');
-    await page.reload(); await page.waitForSelector('[data-simple-approver]'); await settle(500);
+    await writesDone(); await page.reload(); await page.waitForSelector('[data-simple-approver]'); await settle(500);
     ok(/Approved by Dave Ortiz/.test(await txt('.rs-sub')), 'approval persists after reload');
     await open('/release/' + AR);
     ok(await page.$('[data-my-approved]') && await page.$('[data-part="Compliance"][data-state="approved"]'), 'launch page shows your part approved');
@@ -387,13 +411,7 @@ The process starts when an employee asks to buy something.
       await shot('r9-part-notready');
     }
     console.log('R9 §7: the seeded ready part (Compliance, Dave Ortiz)');
-    /* R17 #4 (P1): information feeding new or changed steps is now in scope, so Compliance also needs tests on Certificate
-       of insurance and Vendor risk tier; Priya adds and passes them through the API before Dave approves (P5: bake into the seed) */
-    await st(`const E = window.PMOEngine; const base = '/api/pmoflow/ws/' + encodeURIComponent(store.state.ws) + '/doc/';
-      const cs = E.generateProjectTests(store.state.docs, a).filter(x => x.dataId === 'D3' || x.dataId === 'D8').flatMap(x => x.cases.map((c, i) => Object.assign({ id: 'r17' + x.dataId + '-' + i }, c)));
-      for (const c of cs) await fetch(base + 'testCase/' + c.id, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actor: 'ps', data: c }) });
-      await fetch(base + 'testRun/r17cmp', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actor: 'ps', data: { id: 'r17cmp', projectId: a, env: 'uat', at: new Date(Date.now() - 60000).toISOString(), by: 'ps', stepUp: true, results: cs.map(c => ({ caseId: c.id, outcome: 'pass' })) } }) });
-      await store.load();`, VM);
+    /* R17 P5: the seed carries Compliance's tests on Certificate of insurance and Vendor risk tier (passed by Omar) */
     t = await truthOf(VM);
     const comp = t.approvals.find(x => x.bu === 'Compliance');
     ok(comp && comp.ready && comp.eligible.includes('do'), 'Compliance on Vendor Onboarding Modernization is ready for approval; Dave Ortiz can approve');
@@ -767,7 +785,7 @@ The process starts when an employee asks to buy something.
     const relF = await st(`return store.list('release', r => r.projectId === a && r.kind !== 'rollback').sort((x, y) => y.at.localeCompare(x.at))[0];`, AR);
     ok(relF.status === 'failed', 'failed release recorded');
     const audF = async () => { await page.waitForFunction(() => { const b = document.querySelector('[data-rl-history]'); return b && !/Loading/.test(b.textContent); }, null, { timeout: 10000 }); return page.$$eval('[data-rl-history] [data-audit]', els => els.map(e => ({ a: e.dataset.audit, t: e.textContent.replace(/\s+/g, ' '), at: e.querySelector('time').getAttribute('datetime') }))); };
-    await page.reload(); await page.waitForSelector('#cutover'); await settle(800);
+    await writesDone(); await page.reload(); await page.waitForSelector('#cutover'); await settle(800);
     let au = await audF();
     ok(au.filter(e => /Go-live pipeline failed/i.test(e.t)).length === 1, 'failed go-live: exactly one failure entry in the audit log (' + au.filter(e => /fail/i.test(e.t)).map(e => e.a).join(',') + ')');
     ok(au.every((e, i) => !i || e.at >= au[i - 1].at), 'audit log is in chronological order (oldest first)');
@@ -801,7 +819,7 @@ The process starts when an employee asks to buy something.
     await jargonFree('launch page after launch');
     await shot('s06-launched-simple');
     await setAdv(true);
-    await page.reload(); await page.waitForSelector('[data-hypercare]'); await settle(800);
+    await writesDone(); await page.reload(); await page.waitForSelector('[data-hypercare]'); await settle(800);
     au = await audF();
     const last = re => { let k = -1; au.forEach((e, i) => { if (re.test(e.a + ' ' + e.t)) k = i; }); return k; };
     const order = [last(/^golive-approved/), last(/^pipeline-succeeded .*Deployment/), last(/^release .*Released/), last(/expired at go-live/)];
@@ -837,7 +855,7 @@ The process starts when an employee asks to buy something.
     await page.waitForSelector('[data-rollback-failed]', { timeout: 15000 }); await settle(800);
     ok(await st(`return store.get('project', a).status;`, AR) === 'live' && await st(`return store.get('process', 'access-review').version;`) === v0 + 1, 'failed rollback: nothing restored, still live');
     ok(/Nothing was restored/.test(await txt('[data-rollback-failed]')), 'rollback failure banner: "Nothing was restored"');
-    await page.reload(); await page.waitForSelector('[data-hypercare]'); await settle(800);
+    await writesDone(); await page.reload(); await page.waitForSelector('[data-hypercare]'); await settle(800);
     au = await audF();
     ok(au.filter(e => /Rollback pipeline failed/i.test(e.t)).length === 1, 'failed rollback: exactly one failure entry');
     await shot('05c-rollback-failed');
@@ -852,7 +870,7 @@ The process starts when an employee asks to buy something.
     const undone = await page.$$eval('.rl-latest [data-undone] li', els => els.map(e => e.textContent));
     ok(undone.length >= 2 && undone.some(x => /Re-published SOP/.test(x)) && undone.some(x => /Restored/.test(x)), 'rollback shows the side effects it undid: ' + undone.slice(0, 2).join(' | '));
     await shot('06-ar-rolledback');
-    await page.reload(); await page.waitForSelector('#cutover'); await settle(1200);
+    await writesDone(); await page.reload(); await page.waitForSelector('#cutover'); await settle(1200);
     await page.waitForFunction(() => !/Loading/.test(document.querySelector('[data-rl-history]').textContent), null, { timeout: 10000 });
     const audit = await txt('[data-rl-history]');
     ok(/pipeline failed/i.test(audit) && /rolled back/i.test(audit), 'gate audit log shows the failed pipeline and the rollback');
@@ -954,6 +972,9 @@ The process starts when an employee asks to buy something.
     ok(await page.$('[data-fields-custom-only]') && /doesn't count/.test(await txt('[data-field-gaps]')) && /free-form check/.test(await txt('[data-field-gaps]')), 'custom-only field flagged with the reason it does not count');
     ok((await check(VM, 'tests-passed')).uncoveredFields.some(x => x.dataId === 'D8' && x.field === 'Risk tier'), 'engine agrees: Risk tier is uncovered');
     ok(/custom only/.test(await txt('[data-cov-row="data:D8"]')), 'coverage matrix row explains the custom-only gap');
+    /* R17 P5: the rule change above re-renders this page again when its PUT returns; generate after it has landed, so the
+       click reaches the button rendered for the new rules */
+    await writesDone(); await settle(300);
     await page.click('[data-gen]'); await page.waitForSelector('.toast >> text=/Generated \\d+ test case/', { timeout: 60000 });
     await page.waitForSelector('[data-gen]:not([data-gen-busy])', { timeout: 60000 }); await settle(500);
     ok(!(await page.$('[data-field-gaps]')) && await page.$('[data-fields-covered]'), 'generating spec cases closes the gap');
@@ -1108,7 +1129,14 @@ The process starts when an employee asks to buy something.
     ok((await page.$$eval('.overlay [data-ci-env] option', o => o.map(x => x.value))).join() === 'dev,sit,uat,prod-verify', 'JUnit import asks for the environment');
     await page.fill('.overlay [data-ci-xml]', xml1); await page.click('.overlay [data-act=preview]'); await page.waitForSelector('.overlay [data-ci-map]');
     ok((await page.$$('.overlay [data-ci-row]')).length === devCases.length && !(await page.$('.overlay [data-ci-row].un')), 'JUnit preview lists every testcase with its matched case before importing');
-    await page.click('.overlay [data-act=import]'); await settle(1500); await dismiss();
+    await page.click('.overlay [data-act=import]');
+    /* R17 P5 (failed "dev coverage complete after the full CI import"): the import ends with afterRun, which marks every
+       open defect linked to a now-passing test verified (the seed's W12 on TC4) and then offers to close them. With the
+       larger seed the run's PUT outlasted the fixed settle(1500): coverage was read while W12 still held TC4, and the
+       close offer opened after dismiss(). Wait for that end state instead. */
+    const linked = await ciImportDone('vendor-full');
+    if (linked) { await page.waitForSelector('.overlay [data-close-offer]', { timeout: 10000 }).catch(() => {}); }
+    await dismiss();
     const ci1 = await st(`return store.list('testRun', r => r.projectId === a && r.ciSuite === 'vendor-full')[0];`, VM);
     ok(ci1 && ci1.results.length === devCases.length && ci1.results.every(x => x.matchedBy === 'label') && ci1.env === 'dev', `every case matched by its TC label (${ci1 && ci1.results.length}/${devCases.length})`);
     const devFull = (await txt('[data-cov=dev]')).trim();
@@ -1121,7 +1149,9 @@ The process starts when an employee asks to buy something.
     await page.fill('.overlay [data-ci-xml]', xml2); await page.click('.overlay [data-act=preview]'); await page.waitForSelector('.overlay [data-ci-map]');
     ok((await page.$$('.overlay [data-ci-row].un')).length === 1 && /unmatched/.test(await txt('.overlay [data-ci-row].un')), 'preview marks the unrelated test as unmatched');
     await page.click('.overlay [data-act=import]');
-    await page.waitForSelector('.overlay .ts-mk', { timeout: 10000 }); await page.click('.overlay [data-act=cancel]'); await settle(1500); await dismiss();
+    /* R17 P5: with the seed's larger ledger the import dialog can still be closing when the problems dialog opens, so
+       cancel the problems dialog itself */
+    await page.waitForSelector('.overlay .ts-mk', { timeout: 10000 }); await page.click('.overlay:has(.ts-mk) [data-act=cancel]'); await settle(1500); await dismiss();
     const ci2 = await st(`return store.list('testRun', r => r.projectId === a && r.ciSuite === 'vendor-partial')[0];`, VM);
     const tHit = ci2 && ci2.results.find(x => x.caseId && x.outcome === 'fail');
     ok(tHit && tHit.matchedBy === 'title' && tHit.caseId === tc.id, `JUnit "${titleName}" matched the ${tc.field} ${tc.kind} case by title`);
@@ -1153,7 +1183,7 @@ The process starts when an employee asks to buy something.
     await open('/testing/' + VM);
     await page.waitForFunction(() => !/Loading/.test(document.querySelector('[data-ts-history]').textContent), null, { timeout: 10000 }); await settle(500);
     ok(/vendor-partial|test cycle|scenario/i.test(await txt('[data-ts-history]')), 'vendor-modernization history shows its own test activity');
-    await page.reload(); await page.waitForSelector('#cycles'); await settle(1200);
+    await writesDone(); await page.reload(); await page.waitForSelector('#cycles'); await settle(1200);
     ok(await page.$(`[data-cycle-id="${cyc.id}"]`) && await page.$(`[data-run-cycle="${cyc.id}"]`) && await page.$(`[data-scenario="${sc0.id}"]`), 'cycle, its runs and the scenarios persist after reload');
 
     /* ---------- 11. import: loop-backs and blank owners ---------- */

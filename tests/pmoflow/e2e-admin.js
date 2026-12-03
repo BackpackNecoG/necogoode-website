@@ -97,8 +97,12 @@ function ok(cond, msg) { if (cond) { passed++; console.log('  ✓ ' + msg); } el
   ok(!(await page.$('[data-invite]')), 'no pending invites left');
   /* R14 L4 #2: project sponsors are set by an Admin who is not the project manager */
   ok(await page.isVisible('[data-sponsors]'), 'People shows the project sponsors');
-  const spOpts = await page.$$eval('[data-sponsor="vendor-modernization"] option', os => os.map(o => o.value));
+  /* R17 P5: the seed stores sponsors (Maya on Vendor Onboarding Modernization, Dave on the access review). Where Maya is
+     not the sponsor, neither she nor the PM is offered; where she is, she shows only as the current (selected) sponsor */
+  const spOpts = await page.$$eval('[data-sponsor="access-review-automation"] option', os => os.map(o => o.value));
   ok(!spOpts.includes('ta') && !spOpts.includes('mc'), 'the project manager and the Admin themself are not offered as sponsor');
+  const vmOpts = await page.$$eval('[data-sponsor="vendor-modernization"] option', os => os.map(o => [o.value, o.selected]));
+  ok(!vmOpts.some(([v]) => v === 'ta') && vmOpts.filter(([v]) => v === 'mc').every(([, sel]) => sel), 'on her own project Maya appears only as the current sponsor');
   ok(!(await page.$eval('[data-sponsor="vendor-modernization"]', el => el.disabled)), 'Maya (Admin, not the PM) can set the sponsor');
   await page.selectOption('[data-sponsor="vendor-modernization"]', 'do');
   ok(await toastSays(/Dave Ortiz is now the sponsor of Vendor Onboarding Modernization/), 'sponsor change confirmed');

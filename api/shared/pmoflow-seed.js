@@ -62,6 +62,10 @@ const PEOPLE = [
   { id: 'sk', name: 'Sam Keller', role: 'Head of IT', color: '#1d4ed8', bu: 'IT' },
   { id: 'rv', name: 'Rosa Vega', role: 'Head of Procurement', color: '#9333ea', bu: 'Procurement' },
   { id: 'gw', name: 'Grant Wu', role: 'Head of Treasury', color: '#c2410c', bu: 'Treasury' },
+  /* R17 P5 (seed rebuild): Priya builds Compliance's part (screening contract, risk tier rules, extra-checks form), so
+     under R17 #5 she can't pass its business checks. Omar, a Compliance analyst, records them (and the access review's
+     business check, whose IT scripts the project manager assigned to him). */
+  { id: 'oh', name: 'Omar Haddad', role: 'Compliance Analyst', color: '#be185d', bu: 'Compliance' },
 ];
 
 /* ---------- synthetic CSV extracts (fake values, deterministic) ---------- */
@@ -302,8 +306,20 @@ const WORK = [
 /* kickoff-plan dues that differ from today's plan (so baseline variance shows) */
 const BASELINE_DUE = { W2: -13, W6: -5, W7: 2, W8: 6, W10: 12, W3: -7, A3: -2, A4: 8 };
 
+/* R17 P5: the seed is built with the engine (tests, fingerprints, forecasts), so it is worked out once per seed day and
+   handed out as a fresh copy each time (callers overlay and change it) */
+const SEED_CACHE = new Map();
 function seed(createdAtISODate) {
   const day = dayOf(createdAtISODate);
+  let json = SEED_CACHE.get(day);
+  if (!json) {
+    json = JSON.stringify(buildSeed(day));
+    if (SEED_CACHE.size >= 32) SEED_CACHE.delete(SEED_CACHE.keys().next().value);
+    SEED_CACHE.set(day, json);
+  }
+  return JSON.parse(json);
+}
+function buildSeed(day) {
   const at = (n, hh) => bizDay(day, n) + 'T' + String(hh == null ? 15 : hh).padStart(2, '0') + ':00:00.000Z';
   const docs = {}; DOC_TYPES.forEach(t => { docs[t] = []; });
   const add = (type, data) => docs[type].push({ id: data.id, data });
@@ -336,19 +352,20 @@ function seed(createdAtISODate) {
 
   add('project', { id: 'vendor-modernization', name: 'Vendor Onboarding Modernization',
     desc: 'Move vendor onboarding from email and PDFs to captured data, and unblock downstream invoice approval.',
-    owner: 'ta', resources: ['ta', 'mc', 'ps', 'lp', 'ar', 'dk'], target: bizDay(day, 41),
+    /* R17 P5: the sponsor is stored, chosen when the project was created (Maya, the process owner, funds the change) */
+    owner: 'ta', sponsor: 'mc', resources: ['ta', 'mc', 'ps', 'lp', 'ar', 'dk', 'oh'], target: bizDay(day, 41),
     processes: ['vendor-onboarding', 'invoice-approval'], status: 'active',
     /* R7 §9: a PMO section's only member is the PM, so the process owner approves it (never a deadlock) */
     approvers: { PMO: 'mc', Compliance: 'do' },
     baselines: [baseline('vendor-modernization', 'Kickoff plan', -30)] });
   add('project', { id: 'access-review-automation', name: 'Quarterly Access Review Automation',
     desc: 'Replace spreadsheet-driven quarterly access certification with an automated campaign and auto-removal.',
-    owner: 'ta', resources: ['ta', 'dk', 'ps'], target: bizDay(day, 18),
+    owner: 'ta', sponsor: 'do', resources: ['ta', 'dk', 'ps', 'oh'], target: bizDay(day, 18),
     processes: ['access-review'], status: 'active',
     baselines: [baseline('access-review-automation', 'Kickoff plan', -25)] });
   add('project', { id: 'erp-upgrade-readiness', name: 'ERP Upgrade Readiness',
     desc: 'Get the vendor record ready for the ERP upgrade: new fields on the vendor record, tried in the upgraded ERP.',
-    owner: 'ta', resources: ['ta', 'ar', 'dk'], target: bizDay(day, 57),
+    owner: 'ta', sponsor: 'mc', resources: ['ta', 'ar', 'dk'], target: bizDay(day, 57),
     processes: ['vendor-onboarding'], status: 'active',
     baselines: [baseline('erp-upgrade-readiness', 'Kickoff plan', -3)] });
   work.forEach(w => add('workItem', w));
@@ -359,13 +376,14 @@ function seed(createdAtISODate) {
   add('grant', { id: 'G2', projectId: 'vendor-modernization', dataId: 'D2', env: 'uat', access: 'read',
     reason: 'Business check of bank capture and micro-deposit verification', requestedBy: 'dk', status: 'requested',
     log: [{ at: at(-1, 21), by: 'dk', action: 'requested' }] });
+  /* R17 P5: the product never writes an "expired" status or log line; access past its end date simply reads Closed */
   add('grant', { id: 'G3', projectId: 'vendor-modernization', dataId: 'D1', env: 'dev', access: 'read',
-    reason: 'Prototype the W-9 upload parser', requestedBy: 'mc', status: 'expired', approvedBy: 'ta', approvedAt: at(-22, 16),
+    reason: 'Prototype the W-9 upload parser', requestedBy: 'mc', status: 'active', approvedBy: 'ta', approvedAt: at(-22, 16),
     /* R12 #7: within the 30-day cap from approval */
-    expires: bizDay(day, -3), log: [{ at: at(-23, 11), by: 'mc', action: 'requested' }, { at: at(-22, 16), by: 'ta', action: 'approved' }, { at: at(-3, 23), by: 'system', action: 'expired' }] });
+    expires: bizDay(day, -3), log: [{ at: at(-23, 11), by: 'mc', action: 'requested' }, { at: at(-22, 16), by: 'ta', action: 'approved' }, { at: at(-22, 17), by: 'mc', action: 'activated' }] });
   add('grant', { id: 'G4', projectId: 'access-review-automation', dataId: 'D7', env: 'dev', access: 'read',
     reason: 'Join entitlements to managers for review campaigns', requestedBy: 'dk', status: 'active', approvedBy: 'ta', approvedAt: at(-15, 13),
-    expires: bizDay(day, 5), log: [{ at: at(-15, 10), by: 'dk', action: 'requested' }, { at: at(-15, 13), by: 'ta', action: 'approved' }] });
+    expires: bizDay(day, 5), log: [{ at: at(-15, 10), by: 'dk', action: 'requested' }, { at: at(-15, 13), by: 'ta', action: 'approved' }, { at: at(-15, 14), by: 'dk', action: 'activated' }] });
 
   /* R11 §2: each part is approved by its department head, never by someone who does its steps (Maya, Dev) */
   add('approval', { id: 'AP1', projectId: 'vendor-modernization', bu: 'Procurement', approver: 'rv', decision: 'approved',
@@ -416,34 +434,13 @@ function seed(createdAtISODate) {
   add('notification', { id: 'N1', to: 'ta', text: 'Maya Chen mentioned you on "Set up the bank details form"', ref: 'workItem:W6', at: at(-1, 20), read: false });
   add('notification', { id: 'N2', to: 'lp', text: 'Dev Kumar requested UAT read access to Bank remittance details', ref: 'grant:G2', at: at(-1, 21), read: false });
 
-  const md = n => new Date(bizDay(day, n) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  const ev = (n, hh, actor, action, ref, summary) => ({ at: at(n, hh), actor, action, ref, summary, seeded: true });
-  const events = [
-    ev(-30, 15, 'ta', 'create', 'project:vendor-modernization', 'Created project Vendor Onboarding Modernization'),
-    ev(-30, 16, 'ta', 'baseline', 'project:vendor-modernization', 'Saved baseline "Kickoff plan"'),
-    ev(-3, 15, 'ta', 'create', 'project:erp-upgrade-readiness', 'Created project ERP Upgrade Readiness'),
-    ev(-23, 11, 'mc', 'request', 'grant:G3', 'Requested Dev read access to Vendor legal name & Tax ID'),
-    ev(-15, 17, 'mc', 'update', 'workItem:W1', 'Work item "Open W-9 and insurance uploads in the vendor portal" marked done'),
-    ev(-13, 10, 'ps', 'update', 'workItem:W2', 'Work item "Sign the screening service contract" marked done'),
-    ev(-4, 16, 'ps', 'update', 'workItem:W5', 'Work item "Make the extra-checks list and sign-off form" marked done'),
-    ev(-2, 15, 'ps', 'create', 'testRun:TR5', 'Business check of the Compliance steps: 9 pass'),
-    ev(-5, 16, 'dk', 'update', 'workItem:W9', 'Work item "Send the \"vendor is ready\" messages automatically" marked done'),
-    ev(-3, 17, 'ar', 'approve', 'grant:G1', 'Approved Dev read access to Vendor master record'),
-    ev(-3, 23, 'system', 'expire', 'grant:G3', 'Dev read access to Vendor legal name & Tax ID expired'),
-    ev(-2, 16, 'rv', 'approve', 'approval:AP1', 'Procurement sign-off (step-up verified)'),
-    ev(-1, 15, 'ps', 'comment', 'process:vendor-onboarding', 'Commented on Vendor Onboarding'),
-    ev(-1, 14, 'sk', 'approve', 'approval:AP2', 'IT sign-off on access review (step-up verified)'),
-    ev(-1, 18, 'dk', 'create', 'testRun:TR1', `Test run, ${md(-1)}: 5 pass, 1 fail`),
-    ev(-1, 20, 'mc', 'comment', 'workItem:W6', 'Commented on work item "Set up the bank details form" and mentioned Tom Alvarez'),
-    ev(-1, 21, 'dk', 'request', 'grant:G2', 'Requested UAT read access to Bank remittance details'),
-  ].sort((a, b) => (a.at < b.at ? 1 : -1));
-
   enrichR2(docs, day, at);
+  const events = enrichR17(docs, day, at);
   return { people: docs.person.map(d => clone(d.data)), docs, events };
 }
 
 /* ---------- Round 2 fields (contract R2) ---------- */
-const CAPACITY = { mc: 3, ta: 2, ps: 4, lp: 3, ar: 4, dk: 4 };           /* days per week */
+const CAPACITY = { mc: 3, ta: 2, ps: 4, lp: 3, ar: 4, dk: 4, oh: 4 };           /* days per week */
 const EFFORT = { E1: 4, E2: 2, W1: 6, W2: 3, W3: 4, W4: 3, W5: 3, W6: 5, W7: 4, W8: 7, W9: 4, W10: 3, W11: 5, W12: 1, W13: 1, A1: 5, A2: 6, A3: 3, A4: 2 };
 const DONE_AT = { W1: -16, W2: -13, W3: -6, W4: -11, W5: -4, W9: -5, W13: -18, A1: -14, A2: -3, A3: -1 };            /* actual finish offsets */
 const SENSITIVITY = { D1: 'confidential', D2: 'pii', D3: 'internal', D4: 'confidential', D5: 'confidential', D6: 'internal', D7: 'internal', D8: 'internal' };
@@ -524,7 +521,10 @@ function enrichR2(docs, day, at) {
   /* vendor-modernization intentionally has no cutover plan: it shows as an open gate item */
   docs.testRun.push({ id: 'TR2', data: { id: 'TR2', projectId: 'access-review-automation', env: 'dev', source: 'ci', at: at(-4, 15), by: 'dk',
     results: ar.uatScripts.map(x => ({ scriptId: x.id, outcome: 'pass', note: '' })).concat(d7Cases) } });
-  docs.testRun.push({ id: 'TR3', data: { id: 'TR3', projectId: 'access-review-automation', env: 'uat', at: at(-2, 15), by: 'ps',
+  /* R17 P5: Priya set up the manager reviews (r2) and IT built r1 and r3, so neither passes them; Tom assigned the IT
+     scripts to Omar (Compliance), who records the business check (R13 #3 assignee rule, R17 #5 builder rule) */
+  ar.uatScripts.filter(x => x.step !== 'r2').forEach(x => Object.assign(x, { tester: 'oh', assignedBy: 'ta' }));
+  docs.testRun.push({ id: 'TR3', data: { id: 'TR3', projectId: 'access-review-automation', env: 'uat', at: at(-2, 15), by: 'oh', stepUp: true,
     results: ar.uatScripts.map(x => ({ scriptId: x.id, outcome: 'pass', note: '', evidence: 'Screenshot pack in UAT folder' })).concat(d7Cases) } });
   /* R9 §7: Compliance's part of vendor-modernization is ready to approve. Priya recorded its tests (a try-out run of
      the screening-result cases, then a business check of the Compliance steps with evidence); Dave Ortiz approves. */
@@ -533,7 +533,8 @@ function enrichR2(docs, day, at) {
   const d5Cases = ['TC11', 'TC12', 'TC13', 'TC14'].map(caseId => ({ caseId, outcome: 'pass', note: '' }));
   docs.testRun.push({ id: 'TR4', data: { id: 'TR4', projectId: 'vendor-modernization', env: 'dev', at: at(-3, 11), by: 'ps', results: d5Cases.slice() } });
   const complianceScripts = ['uat-vendor-onboarding-s1', 'uat-vendor-onboarding-s2', 'uat-vendor-onboarding-s2a', 'uat-vendor-onboarding-d1-high', 'uat-vendor-onboarding-d1-standard'];
-  docs.testRun.push({ id: 'TR5', data: { id: 'TR5', projectId: 'vendor-modernization', env: 'uat', at: at(-2, 15), by: 'ps',
+  /* R17 P5: Omar (Compliance, who built none of its steps) records the business check; Priya built them */
+  docs.testRun.push({ id: 'TR5', data: { id: 'TR5', projectId: 'vendor-modernization', env: 'uat', at: at(-2, 15), by: 'oh', stepUp: true,
     results: complianceScripts.map(scriptId => ({ scriptId, outcome: 'pass', note: '', evidence: 'Screenshots in the Compliance business check folder' })).concat(d5Cases) } });
   docs.notification.push({ id: 'N3', data: { id: 'N3', to: 'do', text: 'Priya Shah mentioned you on Vendor Onboarding: the Compliance part is ready for your approval', ref: 'process:vendor-onboarding', at: at(-1, 15), read: false } });
   enrichR6(docs, day, at);
@@ -589,15 +590,13 @@ function enrichR6(docs, day, at) {
     const effort = w.effortDays || 1;
     const until = w.status === 'done' ? (w.doneAt || w.due) : bizDay(day, -1);
     const n = w.status === 'done' ? Math.min(effort, 7) : Math.max(1, Math.min(Math.ceil(effort / 2), 4));
-    /* R10 §2: always n entries (a date past `until` is logged on `until`), so actual cost never depends on the calendar */
-    const dates = businessDaysFrom(w.start, n).map(x => (x <= until ? x : (until < w.start ? w.start : until)));
+    /* R17 P5: one entry per business day the task was open, from its start through its finish (or yesterday), never
+       more: the product refuses nothing here but flags a day over 24 hours, and a person logs a day once */
+    const dates = businessDaysFrom(w.start, n).filter(x => x <= until);
     w.time = dates.map((date, i) => ({ by: w.owner, date, hours: (i + effort) % 3 === 0 ? 6 : (i % 2 ? 7 : 8), note: TIME_NOTES[w.kind] || 'Work' }));
+    /* R14 PMO-1: the server stamps who marked a task Done */
+    if (w.status === 'done') w.doneBy = w.owner;
   });
-  /* R15 #6 (PMO seed defect: 28 hours in one day): the seed's hours carry the same flags the server stamps, so an
-     impossible day is labelled ("more than 24 hours that day"), never shown as ordinary (golden numbers unchanged) */
-  const perDay = {};
-  docs.workItem.forEach(d => (Array.isArray(d.data.time) ? d.data.time : []).forEach(t => { const k = t.by + '|' + t.date; perDay[k] = (perDay[k] || 0) + (+t.hours || 0); }));
-  docs.workItem.forEach(d => (Array.isArray(d.data.time) ? d.data.time : []).forEach(t => { if (perDay[t.by + '|' + t.date] > 24) t.overDay = true; }));
   enrichR101(docs, day);
 }
 
@@ -627,10 +626,122 @@ function enrichR101(docs, day) {
   /* forecast snapshots saved with the last two weekly reports (Fridays before this week and last week) */
   const vm = projects['vendor-modernization'];
   if (vm) {
-    vm.forecastLog = [{ date: back(-6), finish: fwd(12) }, { date: back(-2), finish: fwd(13) }];
-    vm.reportLog = [{ date: back(-6), preset: 'this-week' }, { date: back(-2), preset: 'this-week' }];
-    vm.lastReportAt = back(-2);
+    /* the server's shape (index.js): {date, at, preset, action}; the forecast log is filled in enrichR17 with the
+       finish the product itself worked out on each report day */
+    const sentAt = d => d + 'T22:00:00.000Z';
+    vm.reportLog = [-6, -2].map(n => ({ date: back(n), at: sentAt(back(n)), preset: 'this-week', action: 'send' }));
+    vm.lastReportAt = back(-2); vm.lastReportAtTime = sentAt(back(-2));
   }
+}
+
+/* ---------- R17 P5: the seed rebuilt under today's rules ----------
+   Everything below is produced by the product's own functions, in the order the product would have done it:
+   the tests come from the engine's test generator, each approval carries the engine's fingerprint of the part as it
+   stood when it was given, the forecast log holds the finish the engine worked out on each report day, and History is
+   written in the server's own sentences (index.js describe/serverSummary/changeText). The api test "R17 P5 seed" runs
+   every record through the server's validators. */
+const STATUS_WORD = { idle: 'Not started', prog: 'In progress', done: 'Done', requested: 'Requested', approved: 'Approved', active: 'Active' };
+const W1_FIRST_TITLE = 'Open W-9 uploads in the vendor portal';
+function enrichR17(docs, day, at) {
+  const byId = type => Object.fromEntries(docs[type].map(d => [d.id, d.data]));
+  const PRJ = 'vendor-modernization';
+  const work = byId('workItem'), runs = byId('testRun'), projects = byId('project'), people = byId('person'), data = byId('dataElement');
+  /* 1. R17 #4: information feeding new or changed steps is tested. The tests are the engine's own (generateProjectTests)
+     for Certificate of insurance and Vendor risk tier (Compliance's part) and Vendor master record (Procurement's) */
+  const gen = ENGINE.generateProjectTests(docs, PRJ);
+  let n = docs.testCase.length;
+  const casesOf = dataId => ((gen.find(x => x.dataId === dataId) || {}).cases || []).map(c => {
+    const id = 'TC' + (++n); docs.testCase.push({ id, data: Object.assign({ id }, clone(c)) }); return id; });
+  const d3 = casesOf('D3'), d8 = casesOf('D8'), d4 = casesOf('D4');
+  const pass = ids => ids.map(caseId => ({ caseId, outcome: 'pass', note: '' }));
+  /* tried out first (Dev), then the business check (UAT) by someone allowed to pass it */
+  runs.TR4.results = runs.TR4.results.concat(pass(d3.concat(d8)));
+  runs.TR5.results = runs.TR5.results.concat(pass(d3.concat(d8)));
+  const tr6 = { id: 'TR6', projectId: PRJ, env: 'dev', at: at(-4, 11), by: 'dk', results: pass(d4) };
+  /* Procurement's business check: Maya does no build task on these steps, so she may pass them (R17 #5) */
+  const tr7 = { id: 'TR8', projectId: PRJ, env: 'uat', at: at(-3, 15), by: 'mc', stepUp: true,
+    results: ['uat-vendor-onboarding-w1', 'uat-vendor-onboarding-s5', 'uat-vendor-onboarding-m1'].map(scriptId => ({ scriptId, outcome: 'pass', note: '', evidence: 'Screenshots in the Procurement business check folder' })).concat(pass(d4)) };
+  docs.testRun.push({ id: 'TR6', data: tr6 }, { id: 'TR8', data: tr7 });
+
+  /* 2. each approval carries the engine's fingerprint of the part when it was given (release.js decide()). Procurement
+     approved before Maya renamed W1, and before the try-out run that found the bank-form problem. */
+  const asOf = (when, edit) => {
+    const d = clone(docs);
+    d.testRun = d.testRun.filter(x => String(x.data.at) <= when);
+    d.workItem = d.workItem.filter(x => !(x.data.createdAt && x.data.createdAt > when.slice(0, 10)));
+    if (edit) edit(d);
+    return d;
+  };
+  const approvals = byId('approval');
+  const ap1 = approvals.AP1, ap2 = approvals.AP2;
+  const before1 = asOf(ap1.at, d => { d.workItem.find(x => x.id === 'W1').data.title = W1_FIRST_TITLE; });
+  [[ap1, before1], [ap2, asOf(ap2.at)]].forEach(([a, d]) => {
+    Object.assign(a, { stepUpAt: a.at, attestation: a.note, fingerprint: ENGINE.sectionFingerprint(d, a.projectId, a.bu) });
+  });
+
+  /* 3. the forecast log: the finish the product worked out on each report day (index.js appends projectTruth's) */
+  const vm = projects[PRJ];
+  vm.forecastLog = (vm.reportLog || []).map(r => ({ date: r.date, finish: ENGINE.projectTruth(docs, PRJ, r.date).forecastFinish, at: r.at }));
+
+  /* 4. History, in the server's own sentences (index.js): "Created …", "Updated …: field a → b", a person's text only as
+     a quoted note */
+  const name = id => (people[id] && people[id].name) || 'the assigned person';
+  const shortDate = iso => new Date(Date.parse(iso)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const ENV = e => (String(e || '').toLowerCase() === 'uat' ? 'UAT' : 'Dev');
+  const val = v => { const t = String(v); return t.length > 40 ? '“' + t.slice(0, 37) + '…”' : '“' + t + '”'; };
+  const desc = {
+    workItem: w => `work item "${w.title}"`,
+    project: p => `project "${p.name}"`,
+    grant: g => `${ENV(g.env)} ${g.access || 'read'} access to ${(data[g.dataId] || {}).name || 'an item'}`,
+    testRun: r => `${ENV(r.env)} run, ${shortDate(r.at)}`,
+    approval: a => `${a.bu} sign-off`,
+    risk: r => `risk "${r.title}"`,
+    process: p => `process "${p.name}"`,
+    comment: c => { const [t, id] = c.ref.split(':'); const target = byId(t)[id]; return 'comment on ' + desc[t](target); },
+  };
+  const events = [];
+  const ev = (when, actor, action, type, doc, changes, note) => {
+    const base = (action === 'create' ? 'Created ' : 'Updated ') + desc[type](doc);
+    const tail = note ? ' (note: “' + note.replace(/\s*(→|->|=>)\s*/g, ' to ').replace(/[“”]/g, '"').slice(0, 200) + '”)' : '';
+    events.push({ at: when, actor, action, ref: type + ':' + doc.id, summary: base + (changes ? ': ' + changes : '') + tail, seeded: true });
+  };
+  const status = (a, b) => 'status ' + STATUS_WORD[a] + ' → ' + STATUS_WORD[b];
+  const dayAt = (d, hh) => d + 'T' + String(hh).padStart(2, '0') + ':00:00.000Z';
+  const kick = { 'vendor-modernization': -30, 'access-review-automation': -25, 'erp-upgrade-readiness': -3 };
+  /* projects: created with their sponsor, then the kickoff plan saved */
+  Object.entries(kick).forEach(([id, off]) => {
+    const p = projects[id];
+    ev(at(off, 15), 'ta', 'create', 'project', p);
+    /* project.js "Save plan": the client's own words survive only as the note */
+    const bl = (p.baselines || [])[0];
+    ev(at(off, 16), 'ta', 'update', 'project', p, 'baselines 0 items → 1 item', `Saved the plan “${bl.label}” (${Object.keys(bl.items).length} tasks)`);
+  });
+  /* tasks: problems raised, a reassignment, and every Done (by its doer) */
+  ev(dayAt(work.W13.createdAt, 14), 'mc', 'create', 'workItem', work.W13);
+  ev(dayAt(work.W11.assignedAt, 14), 'ta', 'update', 'workItem', work.W11, 'owner Ana Ruiz → Dev Kumar');
+  docs.workItem.map(d => d.data).filter(w => w.status === 'done').forEach(w => ev(dayAt(w.doneAt, 17), w.doneBy, 'update', 'workItem', w, status('prog', 'done')));
+  /* access: requested, approved by the information owner (or the PM when the owner asked), then opened */
+  docs.grant.map(d => d.data).forEach(g => (g.log || []).forEach(l => {
+    if (l.action === 'requested') ev(l.at, l.by, 'create', 'grant', g);
+    if (l.action === 'approved') ev(l.at, l.by, 'update', 'grant', g, status('requested', 'approved') + '; approved by none → ' + name(l.by));
+    if (l.action === 'activated') ev(l.at, l.by, 'update', 'grant', g, status('approved', 'active'));
+  }));
+  /* test runs, each recorded by the person who ran it */
+  docs.testRun.map(d => d.data).forEach(r => ev(r.at, r.by, 'create', 'testRun', r));
+  /* sign-offs, with the attestation as the person's note (release.js decide) */
+  [ap1, ap2].forEach(a => ev(a.at, a.approver, 'create', 'approval', a, '', `Approved the ${a.bu} part of ${projects[a.projectId].name} (extra sign-in check): “${a.note}”`));
+  /* Maya widened W1 to the insurance upload after Procurement signed off, so Procurement approves again */
+  ev(work.W1.updatedAt, 'mc', 'update', 'workItem', work.W1, 'title ' + val(W1_FIRST_TITLE) + ' → ' + val(work.W1.title));
+  /* the problem found in the Dev run */
+  ev(dayAt(work.W12.createdAt, 19), 'dk', 'create', 'workItem', work.W12);
+  /* risks raised (and the closed one closed) by their owners */
+  docs.risk.map(d => d.data).forEach(r => {
+    ev(dayAt(r.openedAt, 13), r.owner, 'create', 'risk', r);
+    if (r.closedAt) ev(dayAt(r.closedAt, 13), r.owner, 'update', 'risk', r, 'status “open” → “closed”');
+  });
+  /* comments */
+  docs.comment.map(d => d.data).forEach(c => ev(c.at, c.author, 'create', 'comment', c));
+  return events.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
 }
 
 module.exports = { seed, DOC_TYPES, addDays, dayOf, bizDay };

@@ -35,16 +35,16 @@ async function call(method, p, body, query) {
 }
 /* R15 (M1 #3): the sponsor is STORED (project.sponsor), never computed. The routing tests below were written when the
    sponsor fell back to the process owner (Maya Chen); they now store that sponsor explicitly, so their expectations are
-   unchanged. `opts.noSponsor` keeps the seed as it is (no sponsor: an Admin decides). */
+   unchanged. `opts.noSponsor` clears the sponsor the seed stores (R17 P5), so an Admin decides. */
 const SPONSOR = 'mc';
 async function newWs(opts) {
   const hash = 'test-chg-' + rnd();
   const ws = await store.createWorkspace(hash, { id: 'tstchg' + rnd() + rnd() });
   created.push([ws.id, hash]);
+  const st = await store.getState(ws.id);
   if (!(opts && opts.noSponsor)) {
-    const st = await store.getState(ws.id);
     for (const p of st.docs.project) if (p.data.owner !== SPONSOR) await store.putDoc(ws.id, 'project', p.id, Object.assign({}, p.data, { sponsor: SPONSOR }));
-  }
+  } else for (const p of st.docs.project) if (p.data.sponsor) { const x = Object.assign({}, p.data); delete x.sponsor; await store.putDoc(ws.id, 'project', p.id, x); }
   return ws;
 }
 test.after(async () => { for (const [id, hash] of created) await store.deleteWorkspace(id, hash).catch(() => {}); });
@@ -54,7 +54,7 @@ const task = (docs, id) => (docs.workItem.find(d => d.id === id) || {}).data;
 const proj = docs => docs.project.find(d => d.id === PRJ).data;
 /* the server's "today" is its own UTC day (the client's when sent): use the same day for engine expectations */
 const TODAY = new Date().toISOString().slice(0, 10);
-const seedDocs = opts => { const d = seed(TODAY).docs; if (!(opts && opts.noSponsor)) d.project.forEach(p => { if (p.data.owner !== SPONSOR) p.data.sponsor = SPONSOR; }); return d; };
+const seedDocs = opts => { const d = seed(TODAY).docs; d.project.forEach(p => { if (opts && opts.noSponsor) delete p.data.sponsor; else if (p.data.owner !== SPONSOR) p.data.sponsor = SPONSOR; }); return d; };
 /* a workspace role for a person (Admin › People): settings.roles */
 const setRole = (docs, id, role) => { const w = docs.workspace.find(x => x.id === 'settings'); w.data.roles = Object.assign({}, w.data.roles, { [id]: role }); };
 const preview = (docs, edits, extra) => {
