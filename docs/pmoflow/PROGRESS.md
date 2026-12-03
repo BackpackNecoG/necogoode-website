@@ -56,3 +56,15 @@
 - **Deferred as low value:** the process page reading `partApprovers.invitedText`, so it uses the same invite wording as Launch.
 - **R16 deployed:** 7683c02, live and verified. Unit 438, e2e 3097 (design 1013, pmo 694, release 359, consistency 455, change 124, buyer 188, connect 100, admin 164), lint clean. This is the first review run with tagged findings: [own data], [sample data] or [deliberate attack].
 - **Test fix:** sync test "R14 L4 #1 (route)" hardcoded a date that collided with a clock-relative seed on Nov 19. It now picks its date from W7's due date.
+
+## R17 (Dec 2)
+- **P1–P4 deployed:** 53017a6. Approval pages show the real change, roles link to departments, stale evidence after rule changes, wider test scope, builders can't pass their own tests, cancel instead of delete, budget/capacity warnings, cross-project sponsor, parser roles, draft restore, local dates.
+- **P5 deployed:** 3578124, live and verified (deploy success; app and buyer pages 200).
+  - The Northwind seed was rebuilt through the product's own actions under today's rules.
+  - Golden numbers were re-baselined once: Vendor spent $21,169; expected cost $45,300; CPI 1.10; tests 45/63; who needs to act 8; ERP spent $750.
+  - Dev server: reloads API code only when a file changes (memory went from 4.7 GB to ~190 MB).
+  - Test waits now wait for the save, not for any row.
+  - The in-memory store keeps the order of writes made in the same millisecond.
+  - Gates: unit 466, e2e 3202 (pmo 697, design 1056, release 359, consistency 456, change 167, connect 100, buyer 188, admin 179), lint clean.
+- R17 re-review started (same 4 personas, tagged findings).
+- **Promo video v2:** a 2:40 full cut and a ~1:04 cut. The real app is recorded with cursor and callouts; scripts are in `docs/pmoflow/video/`.
