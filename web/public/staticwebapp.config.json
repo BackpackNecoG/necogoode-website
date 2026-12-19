@@ -9,13 +9,23 @@
       "/concepts/bytesized-lesson1/*",
       "/*.{svg,png,jpg,jpeg,gif,webp,ico,css,js,json,txt,xml,woff,woff2,ttf,otf,eot,map}",
       "/pmoflow/*",
-      "/districtai/*"
+      "/districtai/*",
+      "/janvacation/*"
     ]
   },
   "routes": [
     {
       "route": "/.auth/login/github",
       "statusCode": 404
+    },
+    {
+      "route": "/janvacation",
+      "rewrite": "/janvacation/index.html",
+      "headers": {"X-Robots-Tag": "noindex, nofollow, noarchive", "Cache-Control": "no-cache"}
+    },
+    {
+      "route": "/janvacation/*",
+      "headers": {"X-Robots-Tag": "noindex, nofollow, noarchive", "Cache-Control": "no-cache"}
     },
     {
       "route": "/pmoflow",
