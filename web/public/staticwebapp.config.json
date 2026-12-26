@@ -10,7 +10,9 @@
       "/*.{svg,png,jpg,jpeg,gif,webp,ico,css,js,json,txt,xml,woff,woff2,ttf,otf,eot,map}",
       "/pmoflow/*",
       "/districtai/*",
-      "/janvacation/*"
+      "/janvacation/*",
+      "/GrokGaming/*",
+      "/grokgaming/*"
     ]
   },
   "routes": [
@@ -21,11 +23,17 @@
     {
       "route": "/janvacation",
       "rewrite": "/janvacation/index.html",
-      "headers": {"X-Robots-Tag": "noindex, nofollow, noarchive", "Cache-Control": "no-cache"}
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "no-cache"
+      }
     },
     {
       "route": "/janvacation/*",
-      "headers": {"X-Robots-Tag": "noindex, nofollow, noarchive", "Cache-Control": "no-cache"}
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "no-cache"
+      }
     },
     {
       "route": "/pmoflow",
@@ -112,6 +120,28 @@
       }
     },
     {
+      "route": "/GrokGaming",
+      "redirect": "/GrokGaming/",
+      "statusCode": 301
+    },
+    {
+      "route": "/grokgaming",
+      "redirect": "/GrokGaming/",
+      "statusCode": 301
+    },
+    {
+      "route": "/grokgaming/*",
+      "redirect": "/GrokGaming/",
+      "statusCode": 301
+    },
+    {
+      "route": "/GrokGaming/*",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
       "route": "/api/*",
       "allowedRoles": [
         "anonymous"
@@ -127,7 +157,9 @@
     ".json": "application/json",
     ".svg": "image/svg+xml",
     ".yaml": "text/yaml",
-    ".yml": "text/yaml"
+    ".yml": "text/yaml",
+    ".wasm": "application/wasm",
+    ".pck": "application/octet-stream"
   },
   "responseOverrides": {
     "404": {
