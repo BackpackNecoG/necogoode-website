@@ -132,27 +132,12 @@
       "statusCode": 301
     },
     {
-      "route": "/GoodGaming/EmberRun/",
-      "redirect": "/GrokGaming/EmberRun/",
-      "statusCode": 301
-    },
-    {
       "route": "/goodgaming/emberrun",
       "redirect": "/GrokGaming/EmberRun/",
       "statusCode": 301
     },
     {
-      "route": "/goodgaming/emberrun/",
-      "redirect": "/GrokGaming/EmberRun/",
-      "statusCode": 301
-    },
-    {
       "route": "/grokgaming/emberrun",
-      "redirect": "/GrokGaming/EmberRun/",
-      "statusCode": 301
-    },
-    {
-      "route": "/grokgaming/emberrun/",
       "redirect": "/GrokGaming/EmberRun/",
       "statusCode": 301
     },
