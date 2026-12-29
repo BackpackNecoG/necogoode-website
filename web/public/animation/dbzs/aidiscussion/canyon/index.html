@@ -3,7 +3,7 @@ a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-botto
 video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
 .prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
-table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 13:19</p>
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 14:21</p>
 <h1>Canyon stage + breakable mountains</h1><p>Persistent DBZ-style painted canyon; every rock breaks by physics. Latest smash test below.</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
 <h2>Last accepted (save point)</h2><p class='meta'>canyon_dbz_v1 r4 (frozen 11:38), approved by Neco 2026-12-29 (&#x27;The canyon looks good&#x27;). This is the fight set.
@@ -23,7 +23,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>No ink on standing scenery (DBZ backgrounds are painted, not lined). Rocks get ink only while they are flying debris.</li>
 <li>Breakables: every rock is a pre-fractured geometry collection (21–94 pieces), staged crack, then pop, then burst, driven by physics energy from the engine.</li>
 <h2>Known issues</h2>
-<li>The flash/shockwave and dust FX cards didn&#x27;t appear in this render (a keying bug, fixed; re-render pending).</li>
+<li>The black box in the smash test is a stand-in for the flying body (test only).</li>
 <li>The impact moment reads weakly in the close angle.</li>
 <li>Compared with the goalpost: slightly less depth in the rock detail and less ground texture.</li>
 </ul>
@@ -33,6 +33,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>11:38: no ink on scenery, yellower rocks, far walls repainted. Accepted as the fight set (r4).</li>
 <li>12:15: painted depth, a textured ground, all rocks breakable; first smash test.</li>
 <li>13:19: DBZ-strength burst, flat clouds, calmer ridges; the FX cards failed to show.</li>
+<li>14:21: painted impact flash, shockwave ring and dust plume (flat 2-tone, inked); a side-on impact cut. Passes by eye.</li>
 </ul>
 <script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
 function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
