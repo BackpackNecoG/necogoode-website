@@ -7,17 +7,17 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <h1>Engine checks: every automatic gate, with numbers</h1><p>The engine&#x27;s own pass/fail checks on the reference fights (timing, contact, gaps, camera, faces, crash framing), with numbers and what broke or improved versus the last version. Challenge the rules themselves here, not just the pictures.</p>
 <table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 17:00</td><td>2026-12-29 19:00</td><td><b>2026-12-29 19:00</b></td><td>on target</td></tr></table><p class='meta'>Next: milestone fight passing every gate (D1-D6)</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
-<h2>What we did, what we tried, known issues</h2><p># Engine report (2026-12-29 16:41)</p>
+<h2>What we did, what we tried, known issues</h2><p># Engine report (2026-12-29 17:03)</p>
 <p>Every gate per reference fight, measured on the final fight file (CPU, before render). Rules and thresholds: engine/visual_checks.json, engine/stepping_gate.py, engine/stamps.py. &#x27;Broke&#x27; = passed in the recorded baseline, fails now; &#x27;improved&#x27; = the reverse.</p>
 <h2>M5: milestone FAIL</h2>
-<p>File: `engine/runs/ENG-20261229-E2E-M5/pass1/final/library_showcase.choreo.json` (129 frames)</p>
-<p><b>Engine stamps:</b> played_guard PASS, gate PASS, overlap_bar PASS, visual FAIL, stepping PASS</p>
-<p><b>Stepping (per drawing):</b> 76 drawings; one-frame drawings 39 (untagged 37); max one-frame in a row 21; cuts inside a drawing 3; contact holds block f37 held 4/3, hit f93 held 5/5</p>
+<p>File: `engine/runs/ENG-20261229-E2E-M5-v1651/pass1/final/library_showcase.choreo.json` (129 frames)</p>
+<p><b>Engine stamps:</b> played_guard PASS, gate PASS, overlap_bar PASS, visual FAIL, stepping FAIL, regression FAIL</p>
+<p><b>Stepping (per drawing):</b> 54 drawings; one-frame drawings 6 (untagged 2); max one-frame in a row 2; cuts inside a drawing 0; contact holds block f37 held 7/3, hit f93 held 5/5</p>
 <p><b>Visual checks:</b></p>
 <ul>
 <li>contact_visible: pass</li>
-<li>silhouette_separation: fail (7 failing frames); min_gap_px -84.9</li>
-<li>expression_readable: pass; facing_deg_median 11.9, frames [104, 128]</li>
+<li>silhouette_separation: fail (6 failing frames); min_gap_px -49.9</li>
+<li>expression_readable: pass; facing_deg_median 12.4, frames [105, 127]</li>
 <li>grounding: pass</li>
 <li>camera_safety: pass</li>
 <li>screen_direction: pass</li>
@@ -25,8 +25,8 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>heads_torsos_in_frame: fail (7 failing frames)</li>
 <li>screen_side_per_beat: pass</li>
 <li>fx_cover: unmeasured</li>
-<li>contact_quality: fail (4 failing frames)</li>
-<li>size_floors: pass; head_px 124.8</li>
+<li>contact_quality: pass</li>
+<li>size_floors: pass; head_px 123.4</li>
 <li>expression_gate: pass</li>
 <li>face_shadow: report</li>
 <li>must_see_size: unmeasured</li>
@@ -35,12 +35,10 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <p><b>Why the milestone fails:</b></p>
 <ul>
 <li>hard reject - heads_torsos_in_frame: 7 frames (61..67)</li>
-<li>hard reject - silhouette_zero_gap: 2 drawings (30..90)</li>
-<li>contact quality - block r_fist f37: apart 24.2 cm; shared edge 0 px &lt; 6</li>
-<li>silhouette gap - block beat f30-40: 0 % of drawings &gt;= gap min, min -49.5 px, zero gap at [30]</li>
-<li>silhouette gap - hit beat f85-98: 75 % of drawings &gt;= gap min, min -84.9 px, zero gap at [90]</li>
+<li>hard reject - silhouette_zero_gap: 1 drawings (30..30)</li>
+<li>silhouette gap - block beat f30-40: 0 % of drawings &gt;= gap min, min -49.9 px, zero gap at [30]</li>
 </ul>
-<p><b>Against the baseline (ENG-20261229-E2E-M5):</b> broke none; improved none</p>
+<p><b>Against the baseline (ENG-20261229-E2E-M5):</b> broke stamp_stepping; improved visual_contact_quality</p>
 <h2>DD01: milestone FAIL</h2>
 <p>File: `engine/runs/ENG-20261229-E2E-DD01/pass1/final/library_showcase.choreo.json` (565 frames)</p>
 <p><b>Engine stamps:</b> played_guard PASS, gate PASS, overlap_bar PASS, visual FAIL, stepping PASS</p>
