@@ -1,6 +1,7 @@
 {
   "version": 6,
-  "state": "in_progress",
-  "updated_at": "2026-12-29T23:37:47.214Z",
-  "by": "ChatGPT"
+  "state": "blocked",
+  "updated_at": "2026-12-29T23:38:11.351Z",
+  "by": "ChatGPT",
+  "note": "Round 6 v6 target delivery is blocked: the workspace is read-only, so I cannot save PNGs, spec.json, notes.md, the answer file, or status.json, or create the required per-asset commits. No target assets were generated or committed. Neco’s upload fallback or a writable repository is required."
 }
