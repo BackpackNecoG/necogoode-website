@@ -3,7 +3,7 @@ a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-botto
 video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
 .prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
-table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 17:23</p>
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 17:43</p>
 <h1>Canyon stage + breakable mountains</h1><p>Persistent DBZ-style painted canyon; every rock breaks by physics. Latest smash test below.</p>
 <table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 16:00</td><td><b>2026-12-29 17:30</b></td><td>90 min behind target</td></tr></table><p class='meta'>Next: r7: rounded layered cliff forms with striation (goalpost), painted close rocks, a readable crash-mesa face, machine-checked FX timing</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
@@ -39,6 +39,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>16:51: r7 spurt 2c: rock colour now measured against the goalpost (hue, saturation, value in tolerance); 3 real ledges per rock; flash/ring/dust on one clock (ring on 2s). Still: shadow shapes too small (72% lit vs 52%), ledges read as stacked tiers.</li>
 <li>17:02: r7 spurt 2d: rock colour PASSES the measured goalpost check (lit, shadow and contrast ratio); real red-brown shadow masses. Next: sheer smooth walls instead of tiers, and canyon walls framing the fight like the goalpost.</li>
 <li>17:23: r7 spurt 3: tiered rocks replaced by tall sheer walls with vertical folds and soft crowns; canyon walls frame the fight corridor like the goalpost. Lab colour: rock lit/shadow pass; sky too dark/deep blue; WIDE too lit. Dust fade still fails the 15% rule (being redrawn).</li>
+<li>17:43: r7 spurt 5: WIDE passes every measured check vs the goalpost (Lab colour lit/shadow/sky, lit share, 67% wall / 10% sky). MID is mostly the shadow-side wall (lit share fails). Dark &#x27;window&#x27; marks on one butte (old groove paint) removed in the next spurt.</li>
 </ul>
 <script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
 function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
