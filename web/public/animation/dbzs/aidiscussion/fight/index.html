@@ -3,7 +3,7 @@ a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-botto
 video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
 .prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
-table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 14:05</p>
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 14:24</p>
 <h1>Fight: Dark vs Shadow in the canyon (engine-made, zero AI on frames)</h1><p>A 23.5 s fight written as instructions and produced by the rules engine; rendered in Unreal 5.8.</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
 <h2>Latest video</h2><video src='video.mp4' controls loop muted playsinline></video>
@@ -21,9 +21,9 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>Light per cut, from the camera; the canyon&#x27;s painted sun is separate and fixed.</li>
 <li>Render check: the rendered bodies are exactly the solved bodies.</li>
 <li>From written script to finished video: about 20 min of CPU solve plus about 4 min Unreal render.</li>
-<h2>Known issues (first pass, fixes in progress)</h2>
-<li>A low camera angle around 12–14 s looks up under the skirt; a general camera rule against it is being added.</li>
-<li>Leftovers from the old stage: a black oval on the ground, black blotches on rocks, a black ground streak, brown ball debris.</li>
+<h2>Known issues (second pass, fixes in progress)</h2>
+<li>One knockdown camera (~16 s) still looks up from below at the fallen fighter; the camera rule is being extended to fallen poses.</li>
+<li>Black shapes on the horizon: the old stage&#x27;s background rocks still spawning; being switched off.</li>
 <li>White patches on the sleeves (texture).</li>
 <li>Face shadow, profile expressions and face design: see the Dark topic.</li>
 </ul>
@@ -32,6 +32,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>13:49: first render crashed (a missing scene object).</li>
 <li>13:53: rendered, but Dark was a black silhouette (material instances lost); fixed.</li>
 <li>14:05: first full render in the new look (this video).</li>
+<li>14:24: second pass: low-angle camera rule, the old stage&#x27;s black objects removed, honest PASS stamps (this video).</li>
 </ul>
 <script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
 function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
