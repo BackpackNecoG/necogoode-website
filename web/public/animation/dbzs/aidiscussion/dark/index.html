@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Character: Dark (and her copy Shadow)</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:1100px;margin:0 auto;padding:16px;background:#111;color:#eee;line-height:1.5}
+a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-bottom:4px;margin-top:1.6em}
+video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
+pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 13:15</p>
+<h1>Character: Dark (and her copy Shadow)</h1><p>One VRoid character authored to a DBS-style 3D standard; rendered in Unreal with no AI on frames.</p>
+<div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
+<h2>Stills</h2><div class='grid'>
+<a href='still_0.jpg'><img src='still_0.jpg' loading='lazy'></a>
+<a href='still_1.jpg'><img src='still_1.jpg' loading='lazy'></a>
+<a href='still_2.jpg'><img src='still_2.jpg' loading='lazy'></a>
+</div>
+<h2>What we did, what we tried, known issues</h2><h2>Goal</h2>
+<p>One anime character, Dark (a VRoid model), authored once to a Dragon Ball Super-style 3D standard, fighting a relabelled copy of herself (&quot;Shadow&quot;) in the canyon.</p>
+<h2>Built (Unreal 5.8, zero AI on frames)</h2>
+<ul>
+<li>Own unlit 2-tone material with a character-space light, so the shadow side never flips when the camera orbits.</li>
+<li>Flat DBS colour fills; shade colours from a hue-shift formula, not a darkening multiply.</li>
+<li>Inverted-hull outline that follows the pose and the morphs; no lines on eyes, mouth or hair cards.</li>
+<li>Hair shaded as one mass, with an underside shadow and a stepped highlight band.</li>
+<li>Face shadow from a painted map driven by head angle (a far-cheek wedge, under-chin mark), so no per-pixel lighting on the face.</li>
+<li>Toriyama-style eyes: smaller flat iris, bold tapered upper lid. Expressions come from the model&#x27;s own morphs (angry, joy, sorrow, surprised, blink); battle faces (shout, pain, determined, smirk) are morph mixes.</li>
+<li>Shadow is the same mesh with violet-grey hair and amber eyes.</li>
+<h2>Known issues</h2>
+<li>The face shadow reads as a hard vertical half-face split; it should be a curved cheek wedge (a fix is in progress).</li>
+<li>Profile view: expressions barely change (no visible mouth or brow at the silhouette).</li>
+<li>The face design is still VRoid&#x27;s modern style, not Toriyama&#x27;s proportions.</li>
+</ul>
+<h2>Iteration log</h2><ul>
+<li>12:07: first build on the new method: turntable, both shadow-stability tests pass.</li>
+<li>13:15: face shadow map, Toriyama eyes, mouth repaint, 11 expressions, Shadow copy.</li>
+</ul>
+<script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
+function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
+function mv(x){if(x0===null)return;var d=Math.round((x-x0)/8);if(d){set(i-d);x0=x;}}
+el.addEventListener('mousedown',e=>{x0=e.clientX;e.preventDefault();});window.addEventListener('mouseup',()=>x0=null);
+window.addEventListener('mousemove',e=>mv(e.clientX));el.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+el.addEventListener('touchmove',e=>mv(e.touches[0].clientX));el.addEventListener('touchend',()=>x0=null);
+for(var k=0;k<n;k++){var p=new Image();p.src='spin/'+String(k).padStart(3,'0')+'.jpg';}})();</script></body></html>

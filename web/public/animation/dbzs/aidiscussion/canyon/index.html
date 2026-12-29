@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Canyon stage + breakable mountains</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:1100px;margin:0 auto;padding:16px;background:#111;color:#eee;line-height:1.5}
+a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-bottom:4px;margin-top:1.6em}
+video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
+pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 13:19</p>
+<h1>Canyon stage + breakable mountains</h1><p>Persistent DBZ-style painted canyon; every rock breaks by physics. Latest smash test below.</p>
+<div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
+<h2>Last accepted (save point)</h2><p class='meta'>canyon_dbz_v1 r4 (frozen 11:38), approved by Neco 2026-12-29 (&#x27;The canyon looks good&#x27;). This is the fight set.
+</p><div class='grid'><a href='accepted/canyon_r4_vs_goalpost.png'><img src='accepted/canyon_r4_vs_goalpost.png'></a></div>
+<h2>Latest video</h2><video src='video.mp4' controls loop muted playsinline></video>
+<h2>Stills</h2><div class='grid'>
+<a href='still_0.png'><img src='still_0.png' loading='lazy'></a>
+<a href='still_1.png'><img src='still_1.png' loading='lazy'></a>
+</div>
+<h2>What we did, what we tried, known issues</h2><h2>Goal</h2>
+<p>A persistent Dragon Ball Super-style canyon stage, reusable from any camera angle. Every rock is a breakable asset: a fighter can be sent crashing through a mountain and it explodes.</p>
+<h2>Built (Unreal 5.8, zero AI on frames)</h2>
+<ul>
+<li>29 rocks (mesas, pillars, boulders): rounded tapered buttes with hard per-face shading, a painted 4-tone ramp (deep red-brown shadow, orange lit side), cracks painted into the flat colour, no normal maps.</li>
+<li>Painted depth: recess, ledge-underside and ridge masks baked once per rock.</li>
+<li>Sky: 3 flat stops with painted 2-tone cumulus cards; pale low distance haze.</li>
+<li>No ink on standing scenery (DBZ backgrounds are painted, not lined). Rocks get ink only while they are flying debris.</li>
+<li>Breakables: every rock is a pre-fractured geometry collection (21–94 pieces), staged crack, then pop, then burst, driven by physics energy from the engine.</li>
+<h2>Known issues</h2>
+<li>The flash/shockwave and dust FX cards didn&#x27;t appear in this render (a keying bug, fixed; re-render pending).</li>
+<li>The impact moment reads weakly in the close angle.</li>
+<li>Compared with the goalpost: slightly less depth in the rock detail and less ground texture.</li>
+</ul>
+<h2>Iteration log</h2><ul>
+<li>11:18: first build. Rocks read as boxes, no lit/shadow split, no sky.</li>
+<li>11:28: rounded buttes, a 4-tone ramp, sky visible.</li>
+<li>11:38: no ink on scenery, yellower rocks, far walls repainted. Accepted as the fight set (r4).</li>
+<li>12:15: painted depth, a textured ground, all rocks breakable; first smash test.</li>
+<li>13:19: DBZ-strength burst, flat clouds, calmer ridges; the FX cards failed to show.</li>
+</ul>
+<script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
+function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
+function mv(x){if(x0===null)return;var d=Math.round((x-x0)/8);if(d){set(i-d);x0=x;}}
+el.addEventListener('mousedown',e=>{x0=e.clientX;e.preventDefault();});window.addEventListener('mouseup',()=>x0=null);
+window.addEventListener('mousemove',e=>mv(e.clientX));el.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+el.addEventListener('touchmove',e=>mv(e.touches[0].clientX));el.addEventListener('touchend',()=>x0=null);
+for(var k=0;k<n;k++){var p=new Image();p.src='spin/'+String(k).padStart(3,'0')+'.jpg';}})();</script></body></html>
