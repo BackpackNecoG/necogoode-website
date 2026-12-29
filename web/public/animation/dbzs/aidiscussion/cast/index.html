@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Cast: 3 more characters in the identical look (style-applies-identically test)</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:1100px;margin:0 auto;padding:16px;background:#111;color:#eee;line-height:1.5}
+a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-bottom:4px;margin-top:1.6em}
+video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
+pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 15:53</p>
+<h1>Cast: 3 more characters in the identical look (style-applies-identically test)</h1><p>Three free VRoid characters (samples E, F, G) put through exactly the same anime material layer and settings as Dark, with no per-character tweaks. Only their own auto-converted textures differ. Question: does the look hold up as a reusable style package?</p>
+<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 15:53</td><td>2026-12-29 21:00</td><td><b>2026-12-29 21:00</b></td><td>on target</td></tr></table><p class='meta'>Next: apply Dark&#x27;s round-1 face rules (eye proportions, iris, brows, mouth, face shadow) to every cast member by rule, not by hand; fix outline blobs on thin cloth</p>
+<div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
+<h2>360&deg; view (drag to spin)</h2><img id='spin' class='spin' data-n='36' src='spin/000.jpg'>
+<h2>Stills</h2><div class='grid'>
+<a href='still_0.jpg'><img src='still_0.jpg' loading='lazy'></a>
+<a href='still_1.jpg'><img src='still_1.jpg' loading='lazy'></a>
+<a href='still_2.jpg'><img src='still_2.jpg' loading='lazy'></a>
+<a href='still_3.jpg'><img src='still_3.jpg' loading='lazy'></a>
+</div>
+<h2>What we did, what we tried, known issues</h2><h2>What this shows</h2>
+<p>The same anime material layer and settings as Dark, applied to 3 different VRoid characters with zero per-character tuning. The texture conversion is automatic for any VRoid model.</p>
+<h2>Known issues</h2>
+<ul>
+<li>These characters keep VRoid&#x27;s own large eyes: Dark&#x27;s round-1 face corrections (smaller eyes, battle iris, thicker brows, wider mouth) are Dark-only shape keys so far. They must become a rule applied to every character.</li>
+<li>Outline blobs on sample F&#x27;s thin coat sleeves (the outline method struggles on thin cloth; needs a general rule).</li>
+<li>No hide-key for some face parts on these models (logged).</li>
+</ul>
+<h2>Iteration log</h2><ul>
+<li>15:53: first pass: samples E, F, G through the identical layer; base colours baked automatically (VRoid tints hair in the material, which rendered white hair before the fix).</li>
+</ul>
+<script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
+function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
+function mv(x){if(x0===null)return;var d=Math.round((x-x0)/8);if(d){set(i-d);x0=x;}}
+el.addEventListener('mousedown',e=>{x0=e.clientX;e.preventDefault();});window.addEventListener('mouseup',()=>x0=null);
+window.addEventListener('mousemove',e=>mv(e.clientX));el.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+el.addEventListener('touchmove',e=>mv(e.touches[0].clientX));el.addEventListener('touchend',()=>x0=null);
+for(var k=0;k<n;k++){var p=new Image();p.src='spin/'+String(k).padStart(3,'0')+'.jpg';}})();</script></body></html>
