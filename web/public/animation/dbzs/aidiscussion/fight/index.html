@@ -3,13 +3,14 @@ a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-botto
 video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
 .prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
-table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 16:23</p>
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 17:04</p>
 <h1>Fight: Dark vs Shadow in the canyon (engine-made, zero AI on frames)</h1><p>A 23.5 s fight written as instructions and produced by the rules engine; rendered in Unreal 5.8.</p>
-<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 16:40</td><td><b>2026-12-29 17:00</b></td><td>20 min behind target</td></tr></table><p class='meta'>Next: 5-second milestone fight rendered in 3 diagnostic versions (full / effects off / silhouettes), honestly labelled with its 3 remaining framing failures; Dark vs Shadow re-rendered on true 2s/3s</p>
+<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 16:40</td><td><b>2026-12-29 19:30</b></td><td>170 min behind target</td></tr></table><p class='meta'>Next: milestone fight passing every gate: re-staged dodge + wind-up, hand poses</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
 <h2>Latest video</h2><video src='video.mp4' controls loop muted playsinline></video>
 <h2>Stills</h2><div class='grid'>
 <a href='still_0.jpg'><img src='still_0.jpg' loading='lazy'></a>
+<a href='still_1.jpg'><img src='still_1.jpg' loading='lazy'></a>
 </div>
 <h2>What we did, what we tried, known issues</h2><h2>Goal</h2>
 <p>A full fight written as plain instructions and produced entirely by the engine: Dark vs Shadow (her relabelled copy), 23.5 s, in the canyon, rendered in Unreal with no AI on any frame. The script says who does what (hits, blocks, dodge, clash); the engine solves the choreography, physics, camera and per-cut light.</p>
@@ -21,7 +22,15 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>Light per cut, from the camera; the canyon&#x27;s painted sun is separate and fixed.</li>
 <li>Render check: the rendered bodies are exactly the solved bodies.</li>
 <li>From written script to finished video: about 20 min of CPU solve plus about 4 min Unreal render.</li>
+<h2>Known issues (M5 milestone fight, 17:04: attack, block, dodge, heavy counter, 5.4 s)</h2>
+<li>Timing correct: 60 distinct drawings in 129 frames, hits held 4-5 frames.</li>
+<li>Contacts land within 1 cm; outcomes all as scripted.</li>
+<li>Milestone verdict FAIL on framing: heads/torsos cut in the dodge shot (f61-67), the block wind-up arm crosses the defender on screen (f30). A re-staging fix lands ~19:30.</li>
+<li>Dark&#x27;s face here predates part 3 (thicker brows).</li>
+<li>The 3-version diagnostic video (full / effects off / silhouettes) follows.</li>
+</ul>
 <h2>Known issues (CR01, 16:23: Dark vs Shadow, crash through the mesa, canyon r6)</h2>
+<ul>
 <li>Timing now correct: drawings held on 2s/3s, every contact held (170 distinct of 325 frames; the earlier 14:44 fight was on 1s).</li>
 <li>The crash itself doesn&#x27;t read: an extreme wide shot with the fighter tiny, not visible at the burst.</li>
 <li>Many shots see both fighters from behind (no faces) for a whole beat.</li>
@@ -49,6 +58,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>15:20: round 2 (Grok): the render is on 1s, not 2s/3s; verified (551 of 565 frames distinct). Fight renders held until a stepping check passes.</li>
 <li>16:05: timing fixed: the camera holds with the drawings; a required stepping check (5-second fight: 62 of 128 frames held, hits frozen 4 frames). Contacts land within 1 cm. Handed to Unreal.</li>
 <li>16:23: crash-through-the-mesa fight rendered on canyon r6: first render with true 2s/3s timing (this video). Camera readability problems listed above.</li>
+<li>17:04: 5-second milestone fight rendered (full pass), true 2s/3s, contacts landing. Framing still fails 2 items.</li>
 </ul>
 <script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
 function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
