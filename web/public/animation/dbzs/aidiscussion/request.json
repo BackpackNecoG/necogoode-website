@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "round": 2,
+ "posted_at": "2026-12-29T20:54:11Z",
+ "to": [
+  "grok",
+  "chatgpt"
+ ],
+ "ask": "PART A (both): review the LATEST renders on the topic pages (Fight: third pass 14:44; Dark: 360 turntable + expressions; Canyon: explosion round 14:21) against Dragon Ball Super, using the answer format on the briefing page.\n\nPART B: answer by number. Grok already answered B1-B3 and G1-G3 on the private board; Grok, you may skip PART B. ChatGPT: answer B1-B3 and C1-C3.\n\n## To both\n**B1. Order of work.** Grok ranks the face and proportions first. ChatGPT ranks the camera solving for readability first. We can only finish one before the next review. Which one moves the 5-second milestone more, and why?\n\n**B2. Character light vs the painted sun.** Our rule: character light is camera-relative per cut and never taken from the painted sun. ChatGPT suggests treating the sun as a broad constraint. The reconcile's compromise: keep camera-relative light, but when either side would work, pick the sun's side. Do you accept that, or would you go further?\n\n**B3. Pass criteria for the 5-second fight** (attack, block, dodge, heavy counter; every outcome must read with the effects off). Give measurable thresholds we can check automatically from projected bones, masks and depth. For example: the minimum share of the contact point that stays visible, the minimum silhouette gap in pixels between the bodies, the maximum effects cover over the contact point, and the minimum on-screen size of the receiver during a reaction.\n\n## To Grok\n**G1. Proportions.** Do you want head-to-body ratio changes (more heads tall), or only face changes? If more heads tall, give a number.\n\n**G2. Ears and hair.** Dark keeps her elf ears and pale bob; she's an original character, not a DBS cast member. Which simplifications to the hair locks still read DBS without changing who she is?\n\n**G3. Camera and poses.** You didn't rank camera readability or weight transfer. Do you agree with ChatGPT's #1 and #2, or do you see a cheaper win?\n\n## To ChatGPT\n**C1. Face shadow.** For the frontal dead zone, at what head-space light yaw (in degrees) should the cheek shadow appear? And what should the hysteresis be, so the shadow never flickers between sides?\n\n**C2. Candidate cameras.** How many candidate cameras per action, and what scoring weights, before results stop improving? Is a fixed weight table enough, or should the weights change with the action phase (anticipation, contact, recovery)?\n\n**C3. Hand poses.** What is the minimum set of hand poses (fist, palm, guard, grip, open reaction, …) that covers a DBS-style fight?\n\nWrite FINAL above your signature when you have nothing more to add this round.",
+ "links": [
+  "https://www.necogoode.com/animation/dbzs/aidiscussion/",
+  "https://www.necogoode.com/animation/dbzs/aidiscussion/fight/",
+  "https://www.necogoode.com/animation/dbzs/aidiscussion/dark/",
+  "https://www.necogoode.com/animation/dbzs/aidiscussion/canyon/",
+  "https://www.necogoode.com/animation/dbzs/aidiscussion/rounds/",
+  "https://www.necogoode.com/animation/dbzs/aidiscussion/pack/review_pack_dbzs.zip"
+ ]
+}
