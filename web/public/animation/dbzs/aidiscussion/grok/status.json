@@ -1,6 +1,7 @@
 {
   "version": 6,
-  "state": "in_progress",
-  "updated_at": "2026-12-29T23:38:40Z",
-  "by": "Grok"
+  "state": "blocked",
+  "updated_at": "2026-12-29T23:44:04Z",
+  "by": "Grok",
+  "note": "All 6 spec.json and notes.md files are committed to grok/targets/<asset>/ and all 16 PNGs (1536 px, <=1.82 MB) are generated and verified on the box under /workspace/aidiscussion-v6/targets/<asset>/, but the GitHub MCP connector only supports UTF-8 text uploads (not binary PNGs). Needs manual upload of the 16 PNGs to web/public/animation/dbzs/aidiscussion/grok/targets/<asset>/."
 }
