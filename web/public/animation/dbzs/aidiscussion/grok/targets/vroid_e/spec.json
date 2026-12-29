@@ -1,0 +1,90 @@
+{
+  "asset": "vroid_e",
+  "author": "grok",
+  "version": 6,
+  "images": [
+    "sheet_body.png",
+    "sheet_head.png"
+  ],
+  "palette": {
+    "skin": {
+      "lit": "#F3D7C3",
+      "shadow": "#D9B398",
+      "highlight": null
+    },
+    "hair": {
+      "lit": "#C49264",
+      "shadow": "#956B45",
+      "highlight": "#E0B68A"
+    },
+    "eye_iris": {
+      "lit": "#2E9E95",
+      "shadow": "#195E59",
+      "highlight": "#FFFFFF"
+    },
+    "eye_white": {
+      "lit": "#FFFFFF",
+      "shadow": "#DCDCE0",
+      "highlight": null
+    },
+    "brow": {
+      "lit": "#7A5536",
+      "shadow": "#523821",
+      "highlight": null
+    },
+    "mouth_interior": {
+      "lit": "#963E42",
+      "shadow": "#592023",
+      "highlight": "#FFFFFF"
+    },
+    "dress_bodice": {
+      "lit": "#EDE6D8",
+      "shadow": "#CFC6B4",
+      "highlight": null
+    },
+    "dress_skirt": {
+      "lit": "#97B06A",
+      "shadow": "#6D8247",
+      "highlight": null
+    },
+    "sleeve": {
+      "lit": "#EDE6D8",
+      "shadow": "#CFC6B4",
+      "highlight": null
+    },
+    "boots": {
+      "lit": "#7D5236",
+      "shadow": "#523420",
+      "highlight": null
+    },
+    "trim": {
+      "lit": "#3D4F3C",
+      "shadow": "#273326",
+      "highlight": null
+    }
+  },
+  "proportions": {
+    "heads_tall": 6.5,
+    "eye_width_pct_face_width": 24.5,
+    "eye_height_pct_face_height": 13.5,
+    "iris_pct_eye_height": 80,
+    "brow_thickness_pct_face_height": 4,
+    "outline_px_1080p": {
+      "outer": 2,
+      "inner": 1.1
+    }
+  },
+  "shadows": {
+    "skin": "Upper-left key light: clean front face, warm peach-tan neck shadow under chin, soft-edged cheek wedge in profile.",
+    "hair": "Warm chestnut shadow on inner bob underside and right side; stepped lighter tan highlight band across crown.",
+    "dress_bodice": "Bounded warm beige shadow on right torso and sleeve undersides (hue shift <= 15 deg, no muddy brown).",
+    "dress_skirt": "Olive-green cel shadow along right skirt folds and apron waist seam; no black outline blobs on hem.",
+    "boots": "Darker leather brown shadow on right boot sides and sole edges."
+  },
+  "outline_rules": [
+    "Uniform 2.0 px outer contour, 1.1 px inner folds; open skirt hem uses 1.5 px screen-space edge (0 inverted-hull blobs).",
+    "Outer hair contour 1.5 px tinted dark brown; clean clumped bangs.",
+    "Flat 2-tone teal iris (<= 3 luminance bands, 1 hard highlight); bold tapered upper lid."
+  ],
+  "composition": null
+}
