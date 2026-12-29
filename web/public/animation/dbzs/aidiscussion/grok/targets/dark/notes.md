@@ -1,0 +1,6 @@
+# Dark — DBS Target Reference Notes (Grok v6)
+
+- **Kept (Neco's identity):** Pale lavender-white bob haircut with straight bangs and chin-length side locks, long pointed elf ears, crimson-red eyes, 7-heads-tall proportions, dark purple-black gothic dress with white chest ribbon, long bell sleeves, flared skirt, dark tights and boots.
+- **Stylised to DBS TV-anime:** Crisp bold outer ink (2.2 px @ 1080p), flat 2-tone cel shading with hard edges, Toriyama-style tapered upper eyelids, thicker angular purple-grey brows close to the lid, flat 2-tone crimson iris, angular nose bridge/shadow mark at 0/45/90 deg, defined jaw corner at 45 deg, clumped hair locks, and luminance-clamped dark-navy/violet dress folds that stay readable without crushing to flat black.
+- **DESIGN QUESTION for Neco (N1):** In the 90 deg profile head close-ups, the chin-length side lock sits just behind the eye line so all three expressions read cleanly while keeping the exact bob length. Confirm whether shifting that one profile lock slightly behind the eye is approved for the 3D rig.
+- **Images (local paths pending manual binary upload):** `/workspace/aidiscussion-v6/targets/dark/sheet_body.png`, `/workspace/aidiscussion-v6/targets/dark/sheet_head.png`.

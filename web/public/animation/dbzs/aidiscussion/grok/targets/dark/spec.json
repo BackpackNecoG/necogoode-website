@@ -1,0 +1,90 @@
+{
+  "asset": "dark",
+  "author": "grok",
+  "version": 6,
+  "images": [
+    "sheet_body.png",
+    "sheet_head.png"
+  ],
+  "palette": {
+    "skin": {
+      "lit": "#F6E2D5",
+      "shadow": "#D9B9AA",
+      "highlight": null
+    },
+    "hair": {
+      "lit": "#E7DFF0",
+      "shadow": "#B8B0CC",
+      "highlight": "#F7F4FC"
+    },
+    "eye_iris": {
+      "lit": "#B81D2B",
+      "shadow": "#6E0E18",
+      "highlight": "#FFFFFF"
+    },
+    "eye_white": {
+      "lit": "#FFFFFF",
+      "shadow": "#DCDCE4",
+      "highlight": null
+    },
+    "brow": {
+      "lit": "#847D99",
+      "shadow": "#5C566E",
+      "highlight": null
+    },
+    "mouth_interior": {
+      "lit": "#8A353D",
+      "shadow": "#4F1B21",
+      "highlight": "#FFFFFF"
+    },
+    "dress_bodice": {
+      "lit": "#35304C",
+      "shadow": "#222035",
+      "highlight": null
+    },
+    "dress_skirt": {
+      "lit": "#35304C",
+      "shadow": "#222035",
+      "highlight": null
+    },
+    "sleeve": {
+      "lit": "#35304C",
+      "shadow": "#222035",
+      "highlight": null
+    },
+    "boots": {
+      "lit": "#312C45",
+      "shadow": "#1E1B2E",
+      "highlight": null
+    },
+    "trim": {
+      "lit": "#F2F0F5",
+      "shadow": "#C9C5D4",
+      "highlight": null
+    }
+  },
+  "proportions": {
+    "heads_tall": 7,
+    "eye_width_pct_face_width": 24,
+    "eye_height_pct_face_height": 12.5,
+    "iris_pct_eye_height": 78,
+    "brow_thickness_pct_face_height": 4.5,
+    "outline_px_1080p": {
+      "outer": 2.2,
+      "inner": 1.2
+    }
+  },
+  "shadows": {
+    "skin": "Clean upper-left key light: 0 cheek-shadow pixels in front view (|yaw|<15 deg); crisp under-chin neck shadow and curved far-cheek wedge in 3/4 and profile.",
+    "hair": "Single-mass underside shadow along the lower bob edge and back crown, with one stepped crescent highlight band across upper bangs.",
+    "dress_bodice": "Hard-edged 2-tone cel shadow along right torso flank, under-bust seam, and collar underside.",
+    "dress_skirt": "Vertical pleated cel shadow wedges on right-facing folds and skirt underside, preserving lit-vs-shadow separation without crushing to pure black.",
+    "boots": "Hard shadow along right side of boot shafts and ankle creases."
+  },
+  "outline_rules": [
+    "Outer body and dress contour 2.2 px at 1080p in near-black (#1A1724); inner folds 1.2 px.",
+    "Outer silhouette contour only on hair (1.5 px tinted dark violet-grey); no heavy inner ink lines on individual hair strands.",
+    "Bold tapered upper eyelid line; thin lower lid; no outline on iris or mouth interior."
+  ],
+  "composition": null
+}
