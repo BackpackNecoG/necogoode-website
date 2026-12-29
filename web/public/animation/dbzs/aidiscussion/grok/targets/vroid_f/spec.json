@@ -1,0 +1,90 @@
+{
+  "asset": "vroid_f",
+  "author": "grok",
+  "version": 6,
+  "images": [
+    "sheet_body.png",
+    "sheet_head.png"
+  ],
+  "palette": {
+    "skin": {
+      "lit": "#F3D1B7",
+      "shadow": "#D4AC8E",
+      "highlight": null
+    },
+    "hair": {
+      "lit": "#EAEBEC",
+      "shadow": "#BFC4CA",
+      "highlight": "#FFFFFF"
+    },
+    "eye_iris": {
+      "lit": "#66C72E",
+      "shadow": "#25A9E0",
+      "highlight": "#FFFFFF"
+    },
+    "eye_white": {
+      "lit": "#FFFFFF",
+      "shadow": "#D8DCE2",
+      "highlight": null
+    },
+    "brow": {
+      "lit": "#9CA2AD",
+      "shadow": "#6E7480",
+      "highlight": null
+    },
+    "mouth_interior": {
+      "lit": "#963E42",
+      "shadow": "#592023",
+      "highlight": "#FFFFFF"
+    },
+    "dress_bodice": {
+      "lit": "#9894AA",
+      "shadow": "#6E6982",
+      "highlight": null
+    },
+    "dress_skirt": {
+      "lit": "#1D3263",
+      "shadow": "#122042",
+      "highlight": null
+    },
+    "sleeve": {
+      "lit": "#1D3263",
+      "shadow": "#122042",
+      "highlight": null
+    },
+    "boots": {
+      "lit": "#1B2E59",
+      "shadow": "#101C38",
+      "highlight": null
+    },
+    "trim": {
+      "lit": "#A9EDE4",
+      "shadow": "#73BDB4",
+      "highlight": "#D9FFF9"
+    }
+  },
+  "proportions": {
+    "heads_tall": 7,
+    "eye_width_pct_face_width": 24,
+    "eye_height_pct_face_height": 13,
+    "iris_pct_eye_height": 78,
+    "brow_thickness_pct_face_height": 4.2,
+    "outline_px_1080p": {
+      "outer": 2,
+      "inner": 1.1
+    }
+  },
+  "shadows": {
+    "skin": "Upper-left key light: clean front face, crisp under-chin neck shadow and profile cheek wedge.",
+    "hair": "Cool silver-blue shadow mass (#BFC4CA) on underside and right crown against clamped lit white (#EAEBEC) so hair never blows out.",
+    "dress_bodice": "Bounded plum-lavender cel shadow on right bodysuit flank and inner thighs.",
+    "dress_skirt": "Clamped lit navy (#1D3263) vs deep navy shadow (#122042) on split coat tails and flared sleeves — never crushed to flat black.",
+    "boots": "Deep navy shadow on right boot sides and platform heels."
+  },
+  "outline_rules": [
+    "Thickness-aware outline: thin flared coat sleeves and open coat tails use 1.5-2.0 px screen-space edge (0 black outline blobs).",
+    "1.5 px outer-silhouette-only contour on white hair in cool grey (#6E7480) for >= 2.5:1 sky separation.",
+    "Heterochromia preserved (right eye green #66C72E, left eye cyan #25A9E0), flat 2-tone cel with 1 small highlight."
+  ],
+  "composition": null
+}
