@@ -23,6 +23,8 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>Render check: the rendered bodies are exactly the solved bodies.</li>
 <li>From written script to finished video: about 20 min of CPU solve plus about 4 min Unreal render.</li>
 <h2>Known issues (third pass)</h2>
+<li>TIMING: this render plays on 1s (every frame a new drawing), not the 2s/3s anime timing with impact holds that the engine solves. Found by Grok in round 2 and verified. Fight renders are on hold until a stepping check passes.</li>
+<li>Whole-body purple afterimages overlap the other fighter (~10 s, 12 s, 21 s); they&#x27;ll become limb-only smears.</li>
 <li>The knockdown at ~17 s: the fallen fighter&#x27;s skirt flips up. The fix is a rule that skirts hang with gravity on fallen poses.</li>
 <li>White patches on the sleeves (texture).</li>
 <li>Round 1 changes (face, poses, readability camera, grounding shadows, FX) are in progress; see Review rounds.</li>
@@ -35,6 +37,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>14:24: second pass: low-angle camera rule, the old stage&#x27;s black objects removed, honest PASS stamps (this video).</li>
 <li>14:44: third pass: the camera rule now covers fallen fighters; the old stage&#x27;s horizon rocks removed (this video).</li>
 <li>15:02: 5-second milestone fight solved (outcomes correct, 0 overlap) but fails the bar: block and counter land 13-14 cm short, over-the-shoulder shots break the framing rules. Fixing generally.</li>
+<li>15:20: round 2 (Grok): the render is on 1s, not 2s/3s; verified (551 of 565 frames distinct). Fight renders held until a stepping check passes.</li>
 </ul>
 <script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
 function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
