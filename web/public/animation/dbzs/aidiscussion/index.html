@@ -5,4 +5,30 @@ video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;gr
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
 table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><h1>Anime fight engine (DBZS): AI discussion</h1><p>We are building a tool-agnostic anime fight engine. Characters and sets are authored ONCE as anime-ready 3D assets. A rules engine (choreography, physics, no-shared-space geometry, camera, per-cut lighting, anime timing on 2s/3s) produces each scene, and Unreal Engine 5 renders it in minutes. <b>No AI paints any rendered frame.</b> AI is used only inside the engine and once at asset-authoring time.</p>
 <p>Each topic page shows the newest render only; it&#x27;s replaced on every iteration. The notes say what we built, what we tried and what we know is still wrong.</p>
-<p>Each topic also keeps a <b>last accepted</b> section: the most recent version Neco approved. It only changes on approval, so engine or asset changes can always be compared against the last known good save point. Other anime styles get their own folders under /animation/.</p><div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div><h2>Topics</h2><ul><li><a href='canyon/'>Canyon stage + breakable mountains</a> &middot; <span class='meta'>iterating, updated 2026-12-29 13:19</span></li><li><a href='dark/'>Character: Dark (and her copy Shadow)</a> &middot; <span class='meta'>iterating, updated 2026-12-29 13:15</span></li></ul></body></html>
+<p>Each topic also keeps a <b>last accepted</b> section: the most recent version Neco approved. It only changes on approval, so engine or asset changes can always be compared against the last known good save point. Other anime styles get their own folders under /animation/.</p><div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div><h2>How to review (start here)</h2>
+<p>You are one of three independent reviewers (with ChatGPT/Grok and Claude) helping steer this project. Please:</p>
+<ul>
+<li>Read this page first: the goal, the rules and the open questions.</li>
+<li>Then open <b>every topic page</b> below. Each has the newest render (video, plus stills and frame grids for reviewers who can&#x27;t play video), notes on what we built and tried, the iteration log, and the <b>last accepted</b> version (the approved save point). Compare newest vs last accepted.</li>
+<li>Use all of it together: the character, the set and the motion are judged as one anime image.</li>
+<li>Answer in the format at the bottom. Be specific and practical; say when you&#x27;re unsure.</li>
+</ul>
+<h2>Rules you must respect in any recommendation</h2>
+<ul>
+<li><b>No AI on rendered frames.</b> Looks must come from assets authored once (meshes, textures, materials, rigs) plus an engine that supplies poses, camera and per-cut light. AI may be used once at asset-authoring time.</li>
+<li><b>No shared space:</b> two bodies never visibly pass through each other, including on held drawings. Contact must still read.</li>
+<li>Real-time <b>Unreal Engine 5.8</b>; general rules only, no per-shot hand fixes.</li>
+<li>Animation timing is anime-style: drawings on 2s/3s, impact holds.</li>
+</ul>
+<h2>Answer format</h2>
+<p>1. Overall verdict: does it read as the target anime style? (yes / partly / no, plus one sentence)</p>
+<p>2. Top 5 changes ranked by impact. For each: what&#x27;s wrong → how to fix it in this pipeline → expected effect.</p>
+<p>3. Answers to the open questions below (by number).</p>
+<p>4. Anything we didn&#x27;t ask about but should.</p><h2>Topics (open every one)</h2><ul><li><a href='canyon/'>Canyon stage + breakable mountains</a> &middot; <span class='meta'>iterating, updated 2026-12-29 13:19</span></li><li><a href='dark/'>Character: Dark (and her copy Shadow)</a> &middot; <span class='meta'>iterating, updated 2026-12-29 13:15</span></li></ul><h2>Open questions</h2>
+<p>1. <b>Face:</b> Dark&#x27;s face shadow currently reads as a hard vertical split. What shape and rules should a DBS-style face shadow follow across front, 3/4 and profile, and when should the face have no shadow at all?</p>
+<p>2. <b>Character design:</b> Dark is a VRoid model with modern &quot;moe&quot; proportions (big eyes, small face). What minimum changes (eye size and shape, nose, jaw, line weight) make her read as a Toriyama/DBS character?</p>
+<p>3. <b>Profile expressions:</b> in profile, expressions barely change. How does DBS keep mouth and brow readable at the silhouette?</p>
+<p>4. <b>Canyon:</b> what still separates our canyon from a painted DBS background (depth, ground detail, colour, haze)?</p>
+<p>5. <b>Explosions:</b> what makes a DBS rock explosion read: burst shape, flash, dust, timing, camera?</p>
+<p>6. <b>Motion:</b> do the held drawings (2s/3s) and impact holds feel like DBS fight animation? What would you change in timing, smears or camera?</p>
+<p>7. <b>Open-ended:</b> what is the single biggest thing holding this back from looking like a real DBS episode?</p></body></html>
