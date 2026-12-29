@@ -1,0 +1,90 @@
+{
+  "asset": "vroid_g",
+  "author": "grok",
+  "version": 6,
+  "images": [
+    "sheet_body.png",
+    "sheet_head.png"
+  ],
+  "palette": {
+    "skin": {
+      "lit": "#F6D9C2",
+      "shadow": "#D9B39A",
+      "highlight": null
+    },
+    "hair": {
+      "lit": "#F7EED4",
+      "shadow": "#D4C5A3",
+      "highlight": "#FFFDF2"
+    },
+    "eye_iris": {
+      "lit": "#2E96D9",
+      "shadow": "#16548A",
+      "highlight": "#FFFFFF"
+    },
+    "eye_white": {
+      "lit": "#FFFFFF",
+      "shadow": "#DCDCE2",
+      "highlight": null
+    },
+    "brow": {
+      "lit": "#A89370",
+      "shadow": "#776653",
+      "highlight": null
+    },
+    "mouth_interior": {
+      "lit": "#963E42",
+      "shadow": "#592023",
+      "highlight": "#FFFFFF"
+    },
+    "dress_bodice": {
+      "lit": "#F9E2E8",
+      "shadow": "#D9B4C0",
+      "highlight": null
+    },
+    "dress_skirt": {
+      "lit": "#F9E2E8",
+      "shadow": "#D9B4C0",
+      "highlight": null
+    },
+    "sleeve": {
+      "lit": "#FBF2EF",
+      "shadow": "#DFC4CC",
+      "highlight": null
+    },
+    "boots": {
+      "lit": "#F4DAE2",
+      "shadow": "#CFAAB6",
+      "highlight": null
+    },
+    "trim": {
+      "lit": "#ACE0D6",
+      "shadow": "#7AB3A8",
+      "highlight": null
+    }
+  },
+  "proportions": {
+    "heads_tall": 6.8,
+    "eye_width_pct_face_width": 24.5,
+    "eye_height_pct_face_height": 13,
+    "iris_pct_eye_height": 78,
+    "brow_thickness_pct_face_height": 4,
+    "outline_px_1080p": {
+      "outer": 2,
+      "inner": 1.1
+    }
+  },
+  "shadows": {
+    "skin": "Upper-left key light: luminance-clamped warm peach skin (#F6D9C2) with readable shadow (#D9B39A) on neck and 3/4/profile cheek.",
+    "hair": "Warm tan-cream underside shadow (#D4C5A3) on ponytail and bangs underside with bright cream highlight (#FFFDF2).",
+    "dress_bodice": "Bounded dusty-rose shadow (#D9B4C0, hue shift <= 18 deg) — eliminates the orange-salmon shadow drift.",
+    "dress_skirt": "Dusty-rose vertical fold shadows and scalloped lace trim separation; clean 1.5 px hem outline.",
+    "boots": "Dusty-rose shadow along right heel and inner edge."
+  },
+  "outline_rules": [
+    "1.5 px outer-silhouette contour on pale blonde hair in warm taupe (#776653) so ponytail separates >= 2.5:1 from bright sky.",
+    "Uniform 2.0 px outer contour; scalloped skirt hem and puffy cuffs use 1.5 px screen-space edge (0 black clumps).",
+    "Flat 2-tone cel blue iris (<= 3 bands, 1 hard highlight); bold tapered upper lid."
+  ],
+  "composition": null
+}
