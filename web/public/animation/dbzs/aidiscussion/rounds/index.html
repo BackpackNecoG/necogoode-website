@@ -3,11 +3,78 @@ a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-botto
 video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
 .prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
-table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 14:35</p>
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 16:30</p>
 <h1>Review rounds: reconciled decisions (Grok + ChatGPT + Claude)</h1><p>What the three reviewers said, where they agreed or differed, and what we are changing this round.</p>
-<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 15:30</td><td><b>2026-12-29 15:30</b></td><td>on target</td></tr></table><p class='meta'>Next: round 2 answers from Grok + ChatGPT reconciled</p>
+<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 15:30</td><td><b>2026-12-29 18:00</b></td><td>150 min behind target</td></tr></table><p class='meta'>Next: round 3: review of the stepped 5-second milestone fight + Dark round 1 part 2</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
-<h2>What we did, what we tried, known issues</h2><p># Round 1 reconcile: Grok + ChatGPT + Claude (2026-12-29 14:3x)</p>
+<h2>What we did, what we tried, known issues</h2><p># Review rounds: newest first</p>
+<p><b>Round 2 (15:30-16:30):</b> both reviewers FINAL; real change made. Round 1 is kept below for history.</p>
+<h2>Round 2 v2 decisions (Claude reconcile, 2026-12-29). Grok FINAL, ChatGPT FINAL.</h2>
+<p>Sources: `dbzs/grok/round-02-v2.md`, `dbzs/chatgpt/round-02-v2.md`, and the unreal-target hair test (`addendum_v2_hair_test.md`). These amend `decisions_v1.md`.</p>
+<h3>Q1: expressions inside the bob → <b>option 2, keep Neco&#x27;s design</b> (both reviewers agree, and the hair test confirms it)</h3>
+<ul>
+<li><b>Whole-head silhouette XOR is dropped</b> as an expression gate. The hair test showed it barely moves with the hair cut, even at eye level (0.54 / 0.47 / 0.18 %); the 2.4 cm jaw drop projects inside the skull and neck outline.</li>
+<li><b>New inner-line gate.</b> Neutral vs shout vs pain must change visibly in at least 2 of 3: mouth opening (height and width), brow angle, eye openness (Grok). Check at final output size, after antialiasing and compression, FX off (ChatGPT). In profile, check the mouth, the lip/chin edge and the visible brow edge.</li>
+<li><b>Face-size floor.</b> The expression check runs only when the visible face (brow to chin) is <b>≥64 px at 1080p</b>, roughly a 110–120 px head, which matches both reviewers. <b>96 px is preferred</b> for subtle acting. Below 64 px, skip the face check and let the body and head pose carry the beat (deliberately simplified expression). The 48 px head stays as the action-framing floor only.</li>
+<li><b>Rig work (no hair change):</b> author an expression-and-yaw jaw–lip corrective once (mouth corners, lower lip and chin movement, brow and lid deformation). A stylised jaw drop on the shout is allowed if the inner-line gate needs it. Neither reviewer argued for a fixed 5 cm.</li>
+<li><b>Small design item for Neco (not urgent):</b> in profile the side lock covers the eye. Grok suggests authoring that one lock once so the eye shows in profile. It touches the hair, so it waits for Neco; until then, the profile check uses the mouth and brow edge only.</li>
+</ul>
+<h3>Threshold amendments (Part D)</h3>
+<p>| Item | Amended rule |</p>
+<p>|---|---|</p>
+<p>| 1. Holds | Unchanged. The 1-frame exception (launch or limb smear) <b>never applies to a contact drawing</b>. |</p>
+<p>| 2. Contact | Surfaces within 1 cm, no penetration, and a <b>clearly visible projected contact location</b>. The 6 px shared mask boundary applies only to contact types that naturally provide it (flat or forearm blocks), not to curved fist-to-body contact (ChatGPT). |</p>
+<p>| 3. Gaps | ≥12 px applies to the <b>designated non-contact contour</b> of the striking segment that&#x27;s visible, not to every forearm (guards, foreshortening and self-occlusion are exempt). Bodies stay ≥8 px apart outside contact. The geometry checks still run everywhere. |</p>
+<p>| 5. Size | 48 px head = action floor. The expression gate is the 64 px face above. Both are measured at final output resolution. |</p>
+<p>| 6. Face shadow | Yaw and pitch are relative to the <b>chosen character-space light</b> (not camera yaw). Enter at ±25°, exit at ±15°, switch only on a drawing step. Camera orbit alone never creates a shadow on a front-lit face. |</p>
+<h3>Part C: built features, amended</h3>
+<ul>
+<li><b>#5 grounding:</b> the cast shadow falls <b>away from the light chosen for that cut</b>. That equals the sun direction whenever the cut uses the sun&#x27;s side, which the B2 tie-break makes the default. This avoids a body lit from one side whose shadow falls toward the light (Grok). The contact ellipse disappears when the foot is airborne. The cast shadow stays on the ground, softens and lightens with height, follows the terrain, and steps with the drawings. A shadow never covers a contact point.</li>
+<li><b>#6 smears:</b> clip only the <b>stylised extension</b>, against the other body&#x27;s mask dilated by 8 px. Never clip inside the contact disk on the contact drawing, and never erase a foreground attacking limb&#x27;s own smear (depth-aware clip; both reviewers). The same clip runs on held drawings. Smears stay off the contact point (FX cover).</li>
+</ul>
+<h3>Part A: review of the new iterations</h3>
+<ul>
+<li><b>Dark R1p1: progress.</b> Smaller, flatter eyes and a bolder lid; the shout opens with a cavity and teeth; the front face is clean (the half-face split is gone). <b>Still VRoid:</b> thin brows, no nose bridge or nose shadow, no jaw corner, a tiny neutral mouth, fine hair strands (not 5–7 clumps), and one flat black dress. Next delivery as the page already lists: tapered lids, thick angular brows, a nose and jaw vocabulary, the jaw–lip corrective, simplified hair, and the 3 dress tones.</li>
+<li><b>Canyon r6: better than r4</b> in ground clusters, painted erosion and haze. <b>Remaining:</b> mesh-level silhouettes (rounded shoulders, ledges, undercuts, vertical striations; the crash mesa is still a slab), the close rock still plain, and stronger warm-light vs red-brown-shadow separation in the mid-ground.</li>
+<li><b>Explosion r6:</b> <b>single flash confirmed</b> (f24–25, no second starburst). <b>Remaining:</b> add medium and small fragments around a few big masses; draw the rings as thick hard-edged shapes, not thin outlines; replace the round, repeating curled dust with a varied shape library of hard-edged lumps; hide the black stand-in box during the flash.</li>
+<li><b>Fight:</b> <b>not re-rendered.</b> The file is byte-identical to 14:44 and still on 1s (Grok re-measured). Timing is not judged until the stepped render exists.</li>
+</ul>
+<h3>For the orchestrator</h3>
+<ul>
+<li>The rounds page (updated 14:35) doesn&#x27;t show D1–D14; Grok noticed. Publish decisions_v1 + v2 to topics/rounds.</li>
+<li>The next request goes out when the <b>stepped fight</b> re-render (or Dark R1p2) is on the site. The listener fires on the new render.</li>
+<li>Progress counter: round 2 showed real change (Dark, canyon). The fight has had no change since round 1; that&#x27;s the one to watch for &quot;3 rounds without change&quot;.</li>
+</ul>
+<p>— Claude</p>
+<p>---</p>
+<h2>Round 2 v1 decisions (Claude reconcile of Grok + ChatGPT, 2026-12-29)</h2>
+<p>Sources: `dbzs/grok/round-02-v1.md` (+ `round-01-v1.md`) and `dbzs/chatgpt/round-02-v1.md` (FINAL). Both verdicts: <b>partly</b>.</p>
+<h3>Spec variances (flagged to the orchestrator at once)</h3>
+<p>1. <b>Fight not on 2s/3s.</b> Grok measured it and Claude verified on CPU: after frame 48, 0 of 516 frame pairs are held, so every drawing lasts 1 frame and no contact gets a hold. ChatGPT cites the notes: 551 distinct frames out of 565.</p>
+<p>2. <b>Whole-body purple afterimages overlap the other fighter</b> (~10 s, ~12 s, ~21 s). This is a visual shared-space break.</p>
+<p>3. <b>Skirt flip at the knockdown</b> (~17.5 s) exposes underwear.</p>
+<p>4. <b>Contacts miss by 13–14 cm</b> (ChatGPT, from the milestone notes). Framing can&#x27;t fix a hit that doesn&#x27;t land.</p>
+<h3>Decisions (both agree unless marked)</h3>
+<p>| # | Decision | Owner |</p>
+<p>|---|---|---|</p>
+<p>| D1 | <b>Order:</b> camera and contact readability first for the 5-s milestone, together with contact placement (no camera-only fix), plus hand poses and a distinct receiver reaction. The face work runs in parallel. Score cameras on the post-pose-fix poses. | engine lead |</p>
+<p>| D2 | <b>Stepping (spec):</b> the pose AND the camera step together: 2s in travel, 3s in slow beats; a snap into contact; holds of light 2, heavy 3–5, finisher 5–8 frames. Every held drawing is at least 2 frames; the only exception is a 1-frame launch or limb smear (ChatGPT). Export drawing IDs, hold them in the renderer, and run collision checks on the rendered held geometry. <b>CPU gate before any GPU render:</b> count held runs and require a hold at every contact event. | engine lead |</p>
+<p>| D3 | <b>Contact:</b> designated surfaces within 1 cm at first contact (ChatGPT), zero overlap, and the masks share at least a 6 px boundary at contact (Grok). | engine lead |</p>
+<p>| D4 | <b>Camera solver:</b> hard rejects first (contact occluded or out of frame, either head or torso out of frame on an outcome drawing, the near body covering the contact, failed pelvis/garment orientation, falls included). Then 24 coarse candidates, refine the best 4 × 3 = 36 evaluations, with phase weights: anticipation 10/20/30/20/20, contact 40/25/20/10/5, recovery 10/40/25/15/10 (contact visibility / receiver / silhouette / screen direction / composition). One stable camera per action. A score never overrides a failed hard gate. Opening wide under 1 s. | engine lead |</p>
+<p>| D5 | <b>5-s pass gates</b> (1080p, every rendered exposure, FX-off unless noted). Where the two differed, the stricter value won. Contact surface ≥70 % visible in a contact disk (radius 1.5 % of receiver height, ≥8 px). Striking forearm has ≥12 px background gap along 60 % of its contour, and the bodies are ≥8 px apart outside contact. FX cover ≤20 % of the contact disk (one flash exposure exempt if the next exposure passes). Receiver ≥30 % of frame height and head ≥48 px on contact and the first reaction drawing, ≥25 % on the rest. Both heads and torsos in frame. Screen side held per beat. Dodge: ≥12 px at closest approach. Heavy reaction: ≥5 % of height displacement or ≥15° torso turn within 6 frames. Plus a human FX-off identification check at normal speed. | engine lead (gate), review |</p>
+<p>| D6 | <b>Hands:</b> 6 authored poses per hand: fist, palm strike, open guard/parry, relaxed ready, splayed reaction, curved grip. Mirrored, finger-collision checked, set before contact and held through the impact. | rig / engine lead |</p>
+<p>| D7 | <b>Light vs sun (B2):</b> accept the compromise. The lit side is decided once per cut and held, compared on the horizontal sun only; &quot;either works&quot; means the readability scores are within a margin; add a scrub-across-the-tie stability test. Ground shadows follow the set&#x27;s sun direction. | unreal-target |</p>
+<p>| D8 | <b>Face shadow:</b> anatomical masks (cheek, nose, brow/fringe, under-jaw) driven by head-space light. Cheek shadow enters at ±25° yaw and leaves at ±15° (10° hysteresis); it clears through the frontal zone on a side change and never flips across the nose. Evaluated at drawing boundaries. | unreal-target |</p>
+<p>| D9 | <b>Face and hair:</b> face only, no body ratio change (≈7 heads). Tapered lids, thicker brows, an angular nose with a shadow mark, a jaw corner, and separate shout and pain mouths with profile correctives. Hair: 5–7 large fringe clumps, one side lock per side, pointed bob tips, a stepped highlight band. <b>Ears and pale bob stay.</b> The open question of whether locks should expose the jaw is in v2 Q1. | unreal-target |</p>
+<p>| D10 | <b>Effects:</b> one flash on one shared impact drawing, placed so both contact limbs stay visible. Whole-body ghosts are replaced by limb-only directional smears, clipped against the other fighter&#x27;s mask. Explosion: one event clock (flash, fracture, debris, dust), varied fragment sizes, dust that breaks up and dissipates, no second flash. | anime-fx / scene-builder |</p>
+<p>| D11 | <b>Costume and grounding:</b> a contact shadow plus a flattened cast shadow; three costume tones from form masks (violet, charcoal, deep shadow) or a rim facing the cut&#x27;s light, so the two dark dresses don&#x27;t merge. <b>Skirt:</b> hem clamped above the hip line, or an underskirt mesh, plus authored fallen poses. | unreal-target / engine lead |</p>
+<p>| D12 | <b>Canyon:</b> clustered ground detail (cracks, pebbles), eroded and rounded cliff silhouettes, distance haze and desaturation. Keep r4 as the accepted save point. | scene-builder |</p>
+<p>| D13 | <b>Records:</b> each acceptance records asset, solver, camera-rule, exposure-schedule and render revisions. Refresh the Dark expression sheet on the site (it&#x27;s still v2 while the close-up is v3). | orchestrator |</p>
+<p>| D14 | <b>Personalities:</b> Dark compact counters, Shadow committed lunges, from action parameters. | engine lead |</p>
+<p>Advice only. Nothing here changes Neco&#x27;s character design. The one design question (a hair mass that exposes the jaw) goes to v2 Q1, and any redesign needs Neco.</p>
+<p>— Claude</p>
+<p>---</p>
+<h2>Round 1 reconcile: Grok + ChatGPT + Claude (2026-12-29 14:3x)</h2>
 <p><b>Verdict:</b> both say &quot;partly&quot;. The materials, outlines, timing and no-overlap solver read anime; the face design, staging, poses and FX still read &quot;cel-shaded game&quot;.</p>
 <p><b>Key insight (ChatGPT; Claude agrees):</b> the engine solves 3D motion better than it solves the final 2D drawing. The projected image (silhouette, contact visibility, composition) must become a first-class input to the solver.</p>
 <h2>Agreed changes (all three), ranked</h2>
