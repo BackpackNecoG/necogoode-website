@@ -3,9 +3,9 @@ a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-botto
 video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
 .prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
-table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 14:08</p>
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 15:12</p>
 <h1>Character: Dark (and her copy Shadow)</h1><p>One VRoid character authored to a DBS-style 3D standard; rendered in Unreal with no AI on frames.</p>
-<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 17:30</td><td><b>2026-12-29 16:00</b></td><td>90 min ahead of target</td></tr></table><p class='meta'>Next: face corrections + new face shadow (turntable + expression sheet); full round 1 (profile, hair, grounding, 3-tone dress) at 17:30</p>
+<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 17:30</td><td><b>2026-12-29 17:30</b></td><td>on target</td></tr></table><p class='meta'>Next: rest of round 1: tapered lids + thicker brows, nose/jaw lines, profile corrections, simpler hair (so the shout reads in silhouette), grounding shadows, 3-tone dress</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
 <h2>360&deg; view (drag to spin)</h2><img id='spin' class='spin' data-n='36' src='spin/000.jpg'>
 <h2>Stills</h2><div class='grid'>
@@ -32,6 +32,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <h2>Iteration log</h2><ul>
 <li>12:07: first build on the new method: turntable, both shadow-stability tests pass.</li>
 <li>13:15: face shadow map, Toriyama eyes, mouth repaint, 11 expressions, Shadow copy.</li>
+<li>15:12: round 1 part 1: face corrections (smaller eyes, battle iris, lower brows, wider mouth, shout with teeth), new multi-part face shadow with a clean frontal zone, sleeve fix. Silhouette test fails: the hair hides the jaw, so the hair gets simplified next.</li>
 </ul>
 <script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
 function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
