@@ -1,0 +1,90 @@
+{
+  "asset": "shadow",
+  "author": "grok",
+  "version": 6,
+  "images": [
+    "sheet_body.png",
+    "sheet_head.png"
+  ],
+  "palette": {
+    "skin": {
+      "lit": "#F7DFD1",
+      "shadow": "#D9B9AA",
+      "highlight": null
+    },
+    "hair": {
+      "lit": "#817C94",
+      "shadow": "#524D63",
+      "highlight": "#A9A4BC"
+    },
+    "eye_iris": {
+      "lit": "#D6941E",
+      "shadow": "#8C580B",
+      "highlight": "#FFFFFF"
+    },
+    "eye_white": {
+      "lit": "#FFFFFF",
+      "shadow": "#DCDCE4",
+      "highlight": null
+    },
+    "brow": {
+      "lit": "#524D63",
+      "shadow": "#343042",
+      "highlight": null
+    },
+    "mouth_interior": {
+      "lit": "#8A353D",
+      "shadow": "#4F1B21",
+      "highlight": "#FFFFFF"
+    },
+    "dress_bodice": {
+      "lit": "#39334B",
+      "shadow": "#262233",
+      "highlight": null
+    },
+    "dress_skirt": {
+      "lit": "#39334B",
+      "shadow": "#262233",
+      "highlight": null
+    },
+    "sleeve": {
+      "lit": "#39334B",
+      "shadow": "#262233",
+      "highlight": null
+    },
+    "boots": {
+      "lit": "#322D42",
+      "shadow": "#1E1B2B",
+      "highlight": null
+    },
+    "trim": {
+      "lit": "#F0EEF3",
+      "shadow": "#C5C1D0",
+      "highlight": null
+    }
+  },
+  "proportions": {
+    "heads_tall": 7,
+    "eye_width_pct_face_width": 24,
+    "eye_height_pct_face_height": 12.5,
+    "iris_pct_eye_height": 78,
+    "brow_thickness_pct_face_height": 4.5,
+    "outline_px_1080p": {
+      "outer": 2.2,
+      "inner": 1.2
+    }
+  },
+  "shadows": {
+    "skin": "Identical to Dark (upper-left key light): clean frontal zone (0 cheek shadow), crisp under-chin shadow, and curved far-cheek wedge in 3/4 and profile.",
+    "hair": "Single-mass cool slate-violet shadow on underside and right crown with a crisp stepped highlight band.",
+    "dress_bodice": "Hard-edged 2-tone cel shadow along right flank and under-collar, identical rules to Dark.",
+    "dress_skirt": "Vertical pleated shadow wedges on right-facing folds, keeping lit base above L 0.12.",
+    "boots": "Hard shadow along right side of shafts and heels."
+  },
+  "outline_rules": [
+    "Identical shared outline rule to Dark: 2.2 px outer contour, 1.2 px inner cloth folds.",
+    "Outer silhouette contour on hair (1.5 px); minimal inner clump separation only.",
+    "Bold tapered upper eyelid; flat 2-tone amber iris with 1 tiny highlight."
+  ],
+  "composition": null
+}
