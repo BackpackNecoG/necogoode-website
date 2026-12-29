@@ -1,0 +1,99 @@
+{
+  "asset": "canyon",
+  "author": "grok",
+  "version": 6,
+  "images": [
+    "wide.png",
+    "mid.png",
+    "low.png",
+    "high.png",
+    "close_rock.png",
+    "crash_mesa.png"
+  ],
+  "palette": {
+    "rock_lit_near": {
+      "lit": "#E4833A",
+      "shadow": "#B85C2A",
+      "highlight": "#F5A855"
+    },
+    "rock_lit_far": {
+      "lit": "#E8A972",
+      "shadow": "#B87A56",
+      "highlight": null
+    },
+    "rock_shadow": {
+      "lit": "#713827",
+      "shadow": "#4D2218",
+      "highlight": null
+    },
+    "ground": {
+      "lit": "#ED9033",
+      "shadow": "#C97228",
+      "highlight": "#F7B454"
+    },
+    "ground_detail": {
+      "lit": "#A85527",
+      "shadow": "#7C3E28",
+      "highlight": null
+    },
+    "sky_top": {
+      "lit": "#73BFE3",
+      "shadow": "#58A5CC",
+      "highlight": null
+    },
+    "sky_horizon": {
+      "lit": "#FCF3C2",
+      "shadow": "#E8D99B",
+      "highlight": "#FFFFFF"
+    },
+    "haze": {
+      "lit": "#F2D5A7",
+      "shadow": "#D9B382",
+      "highlight": null
+    }
+  },
+  "proportions": null,
+  "shadows": {
+    "rock_lit_near": "Hard-edged painted cel shadows from upper-left sun (~42% shadow area on hero walls), following vertical buttress folds and deep vertical clefts.",
+    "rock_shadow": "Deep warm red-brown recesses (#713827) with darker crevice accents (#4D2218); zero black ink outlines on standing scenery.",
+    "ground": "Flat golden-ochre fight floor with crisp diagonal wall cast shadows and clustered perimeter pebbles.",
+    "sky_top": "Smooth 3-stop cyan-to-pale-yellow gradient with flat 2-tone painted cumulus clouds."
+  },
+  "outline_rules": [
+    "Zero black ink outlines on standing canyon walls, mesas, or ground (painted DBZ background style).",
+    "Ink outlines apply only to dynamic flying debris during rock fracture events.",
+    "Vertical buttresses/clefts: 3-8 per hero formation (smoothed radius dip/bump >= 10%, height >= 60%, spacing >= 25 deg); <= 2 horizontal ledge bands > 50% width."
+  ],
+  "composition": {
+    "wide.png": {
+      "wall_pct": 65.4,
+      "sky_pct": 18.5,
+      "notes": "Corridor framing matching goalpost (65.4% wall inside 57-77% target; blue sky+clouds ~14.5%, +4% pale horizon haze); tall sheer vertical walls flanking flat fight floor."
+    },
+    "mid.png": {
+      "wall_pct": 49.3,
+      "sky_pct": 34.6,
+      "notes": "Twin sheer tapering vertical buttes with deep central cleft, vertical striations, and single cumulus cloud behind crest."
+    },
+    "low.png": {
+      "wall_pct": 57.2,
+      "sky_pct": 26.7,
+      "notes": "Dramatic upward corridor view between towering sheer fluted walls into bright cyan sky."
+    },
+    "high.png": {
+      "wall_pct": 60.3,
+      "sky_pct": 14.7,
+      "notes": "Elevated corridor overview with hard-edged diagonal cast shadows across the fight floor and hazy distant canyon."
+    },
+    "close_rock.png": {
+      "wall_pct": 57.5,
+      "sky_pct": 17.4,
+      "notes": "Hero eroded boulder with 4-5 vertical clefts/buttresses, crisp lit/shadow split, painted stress cracks, and grounded cast shadow."
+    },
+    "crash_mesa.png": {
+      "wall_pct": 75.8,
+      "sky_pct": 8.2,
+      "notes": "Imposing sheer vertical crash wall with 5 bold vertical buttresses and deep shadow fissures."
+    }
+  }
+}
