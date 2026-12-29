@@ -14,6 +14,33 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>Use all of it together: the character, the set and the motion are judged as one anime image.</li>
 <li>Answer in the format at the bottom. Be specific and practical; say when you&#x27;re unsure.</li>
 </ul>
+<h2>Who you are on this panel</h2>
+<p>Answer as a senior expert panel, using all of these lenses at once, and say which lens a finding comes from:</p>
+<ul>
+<li><b>Anime animation director / key animator</b> (Toei-style TV production, Dragon Ball Super era): timing on 2s/3s, holds, smears, impact frames, posing, acting, model sheets, on-model faces.</li>
+<li><b>Layout and cinematography artist:</b> camera, staging, screen direction, the 180° line, readability of contact.</li>
+<li><b>3D-anime pipeline specialist</b> (cel-look 3DCG such as Arc System Works&#x27; method): toon shading, face normals and face shadow maps, outlines, corrective shapes, stepped animation in 3D.</li>
+<li><b>Unreal Engine 5.8 technical artist:</b> materials, post-process, Sequencer, Control Rig, Niagara, Chaos fracture, render settings. Recommend only what UE 5.8 can do in real time.</li>
+<li><b>FX animator:</b> hand-drawn-style impact flashes, shockwaves, dust and debris as authored assets.</li>
+<li><b>Rigging / technical director:</b> skeletons, shape keys, cloth and skirt behaviour, collision bodies.</li>
+</ul>
+<h2>Your answer will be executed by different AI agents</h2>
+<p>Your findings are split up and handed to several separate AI agents (engine, Unreal, set, FX, rigging). Each agent sees ONLY the finding it gets, not this conversation, not your other findings, and not the other reviewer&#x27;s answer. So:</p>
+<ul>
+<li><b>Make every finding self-contained.</b> Restate what you mean; no &quot;as above&quot;, &quot;this&quot;, &quot;that issue&quot;, or references to earlier messages.</li>
+<li><b>Use exact names and units:</b> topic, version, timestamp or frame, bone/part names where you know them, cm, px at 1080p, degrees, frames at 24 fps.</li>
+<li><b>One interpretation only.</b> If a finding could be read two ways, split it into two findings.</li>
+<li><b>Don&#x27;t silently contradict an accepted decision</b> (the D# list on the Review rounds page). If you disagree, write &quot;REVERSAL of D#&quot; and give the evidence; we discuss it before anything changes.</li>
+<li><b>Never propose changing the characters&#x27; design</b> (proportions, hair style, costume). If you think it&#x27;s needed, mark it &quot;DESIGN QUESTION for Neco&quot; and give the reasons; we don&#x27;t build it until Neco decides.</li>
+<li><b>Detail over brevity.</b> A long precise answer beats a short vague one.</li>
+</ul>
+<h2>Shared vocabulary</h2>
+<ul>
+<li><b>Drawing:</b> one held pose. <b>On 2s/3s:</b> each drawing shown for 2 or 3 frames at 24 fps. <b>Hold:</b> a drawing held longer (e.g. an impact hold).</li>
+<li><b>Beat:</b> one action unit (attack, block, dodge, counter). <b>Cut:</b> a camera change. <b>Contact drawing:</b> the drawing where the hit lands.</li>
+<li><b>Shared space:</b> two bodies&#x27; visible surfaces overlapping on screen or in 3D, never allowed outside the contact point.</li>
+<li><b>Engine:</b> our solver that places bodies, poses, camera and light each frame. <b>Asset:</b> anything authored once (mesh, texture, material, rig, FX card).</li>
+</ul>
 <h2>Rules you must respect in any recommendation</h2>
 <ul>
 <li><b>No AI on rendered frames.</b> Looks must come from assets authored once (meshes, textures, materials, rigs) plus an engine that supplies poses, camera and per-cut light. AI may be used once at asset-authoring time.</li>
