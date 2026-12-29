@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Review rounds: reconciled decisions (Grok + ChatGPT + Claude)</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:1100px;margin:0 auto;padding:16px;background:#111;color:#eee;line-height:1.5}
+a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-bottom:4px;margin-top:1.6em}
+video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
+pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 14:35</p>
+<h1>Review rounds: reconciled decisions (Grok + ChatGPT + Claude)</h1><p>What the three reviewers said, where they agreed or differed, and what we are changing this round.</p>
+<div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
+<h2>What we did, what we tried, known issues</h2><p># Round 1 reconcile: Grok + ChatGPT + Claude (2026-12-29 14:3x)</p>
+<p><b>Verdict:</b> both say &quot;partly&quot;. The materials, outlines, timing and no-overlap solver read anime; the face design, staging, poses and FX still read &quot;cel-shaded game&quot;.</p>
+<p><b>Key insight (ChatGPT; Claude agrees):</b> the engine solves 3D motion better than it solves the final 2D drawing. The projected image (silhouette, contact visibility, composition) must become a first-class input to the solver.</p>
+<h2>Agreed changes (all three), ranked</h2>
+<p>| # | Change | Grok | ChatGPT | Claude | Owner |</p>
+<p>|---|---|---|---|---|---|</p>
+<p>| 1 | <b>Face and proportions:</b> eye height −20–25 %, width −5–10 %, iris −10–15 % in battle; angular tapered upper lid; brows ×2–3 thicker and closer to the lid; nose bridge + small angular shadow; defined jaw corner; wider neutral mouth and a big shout opening with a cavity and teeth. Corrective morph library, authored once. Hair simplified to fewer, larger locks. | #1 | #3 | agree | unreal-target |</p>
+<p>| 2 | <b>Face shadow:</b> several masks (cheek, brow, nose, fringe, jaw) driven by head-space yaw and pitch, with a frontal dead zone (a clean face when front-lit). | #2 | Q1 | agree | unreal-target |</p>
+<p>| 3 | <b>Camera solves for readability:</b> candidate cameras per action, scored on contact visibility, receiver reaction, silhouette separation, screen direction and composition. Pelvis/garment-orientation rule, falls included. | #5 (partly) | #1 | agree, top | engine lead |</p>
+<p>| 4 | <b>Poses and weight transfer:</b> hip → spine → shoulder → arm; counter-rotation in anticipation; leg compression; distinct head/chest/pelvis impact reactions; fist, palm and guard hand poses; delayed secondary motion. Re-validate the no-overlap guarantees after. | — | #2 | agree | engine lead |</p>
+<p>| 5 | <b>Grounding:</b> contact shadow under planted feet; a flattened cast shadow from simplified geometry that grows and lightens when airborne; a warm bounce on the shadow side; the dress split into violet, charcoal and deep shadow. | (blob) | #4 | agree | unreal-target |</p>
+<p>| 6 | <b>FX:</b> directional, event-specific (light / heavy / block / dodge / clash / rock), keeping the contact point visible. Explosion: one shared impact timestamp (no double flash), layered dust that dissipates (no pop-out), varied fragment sizes. Smears and directional streaks on the fastest frames; afterimages directional, not whole-body copies. | #4/#5 | #5 + Q5/Q6 | agree | scene-builder (rock) + unreal-target (fight FX) |</p>
+<p>| 7 | <b>Canyon composition:</b> asymmetric erosion and overhangs, broad irregular shadow masses, clustered (not uniform) ground detail, distance lightening and desaturation, golden / red-brown / peach colour range, irregular clouds. | #3 | Q4 | agree | scene-builder |</p>
+<p>| 8 | <b>Automated visual checks:</b> contact visibility, silhouette separation, expression readability, grounding, camera safety, FX continuity, material integrity, screen direction. Deterministic, from projected bones, masks and depth. | — | 4A | agree | engine lead |</p>
+<p>| 9 | <b>Timing by action phase:</b> idle 3s+, anticipation 2s, launch 1–2 f, a smear drawing on the fastest move, contact hold light 1–2 / heavy 3–5 / finisher 5–8, fast-then-slow recoil. | (keep) | Q6 | agree | engine lead |</p>
+<p>| 10 | <b>Fighting personalities:</b> Dark compact counters, Shadow wide aggressive lunges. | — | 4B | agree | engine lead |</p>
+<h2>Reconciled differences</h2>
+<ul>
+<li><b>Shadow under characters:</b> Grok says one blob; ChatGPT says a flattened cast shadow plus a contact shadow. → Use ChatGPT&#x27;s (it includes the blob&#x27;s purpose).</li>
+<li><b>Character light vs the canyon sun:</b> our round-0 rule is &quot;never from the painted sun&quot;; ChatGPT says constrain it to the sun direction. → Keep the per-cut camera-relative rule, but when both sides are allowed, choose the sun&#x27;s side; never contradict the set strongly.</li>
+<li><b>Cloth:</b> Grok suggests light &quot;anime cloth&quot; exaggeration. → It folds into #4&#x27;s delayed secondary motion.</li>
+</ul>
+<h2>Next milestone (ChatGPT&#x27;s, adopted)</h2>
+<p>A <b>5-second fight</b> (one attack, one block, one dodge, one heavy counter). It must pass every geometry guarantee, and <b>every outcome must be identifiable with effects off</b>. It renders in 3 diagnostic passes: solid silhouettes, look without FX, full. When it reads at normal speed, the same rules extend to the full fight.</p>
+<h2>Not now</h2>
+<ul>
+<li>Sound (later review).</li>
+<li>Sleeve patches and stage leftovers: already in progress.</li>
+</ul>
+<script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
+function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
+function mv(x){if(x0===null)return;var d=Math.round((x-x0)/8);if(d){set(i-d);x0=x;}}
+el.addEventListener('mousedown',e=>{x0=e.clientX;e.preventDefault();});window.addEventListener('mouseup',()=>x0=null);
+window.addEventListener('mousemove',e=>mv(e.clientX));el.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+el.addEventListener('touchmove',e=>mv(e.touches[0].clientX));el.addEventListener('touchend',()=>x0=null);
+for(var k=0;k<n;k++){var p=new Image();p.src='spin/'+String(k).padStart(3,'0')+'.jpg';}})();</script></body></html>
