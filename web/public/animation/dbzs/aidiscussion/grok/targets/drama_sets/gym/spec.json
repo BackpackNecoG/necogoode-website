@@ -1,0 +1,200 @@
+{
+  "schema": "goode-set-target-spec/1",
+  "set": "gym",
+  "author": "grok",
+  "version": 28,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "time_of_day": "morning",
+  "camera": {
+    "eye_height_m": 1.5,
+    "shot": "wide_establishing",
+    "empty_set": true
+  },
+  "light": {
+    "key": "window",
+    "sun_dir_to_sun": [
+      0.3,
+      -0.6,
+      0.74
+    ],
+    "elevation_deg": 47.7,
+    "azimuth_deg": -63.4,
+    "rule": "DBS warm golden morning key, cool blue-lavender shadows; zero black ink outlines on standing scenery"
+  },
+  "regions": [
+    {
+      "id": 1,
+      "name": "gym_floor",
+      "coverage_pct": 27.26,
+      "sun": "#F8B44D",
+      "lit": "#EDA241",
+      "mid": "#8C572E",
+      "shadow": "#744025",
+      "deep": "#5F2A20"
+    },
+    {
+      "id": 2,
+      "name": "ceiling",
+      "coverage_pct": 19.08,
+      "sun": "#DDAB6F",
+      "lit": "#A37F5F",
+      "mid": "#8C6E58",
+      "shadow": "#625653",
+      "deep": "#4D484D"
+    },
+    {
+      "id": 3,
+      "name": "court_line",
+      "coverage_pct": 0.01,
+      "sun": "#FEFCE1",
+      "lit": "#FEFADE",
+      "mid": "#FCF9DE",
+      "shadow": "#FCF7DC",
+      "deep": "#FAF7DB"
+    },
+    {
+      "id": 4,
+      "name": "court_key",
+      "coverage_pct": 9.13,
+      "sun": "#E86C2F",
+      "lit": "#B66D30",
+      "mid": "#A7632C",
+      "shadow": "#9B5A27",
+      "deep": "#984B1D"
+    },
+    {
+      "id": 5,
+      "name": "wall_pad",
+      "coverage_pct": 7.48,
+      "sun": "#7087A8",
+      "lit": "#304F7B",
+      "mid": "#213F6D",
+      "shadow": "#16396B",
+      "deep": "#123667"
+    },
+    {
+      "id": 6,
+      "name": "wall",
+      "coverage_pct": 21.96,
+      "sun": "#F5CE8C",
+      "lit": "#DEAE74",
+      "mid": "#BB926A",
+      "shadow": "#9A7B64",
+      "deep": "#5D5456"
+    },
+    {
+      "id": 7,
+      "name": "door",
+      "coverage_pct": 0.0,
+      "sun": "#9FABB7",
+      "lit": "#8E99A3",
+      "mid": "#78828F",
+      "shadow": "#5E6676",
+      "deep": "#444955"
+    },
+    {
+      "id": 8,
+      "name": "window_frame",
+      "coverage_pct": 0.0,
+      "sun": "#FFFFFA",
+      "lit": "#E8E6DF",
+      "mid": "#CACACC",
+      "shadow": "#A5A8B5",
+      "deep": "#777982"
+    },
+    {
+      "id": 9,
+      "name": "bleacher",
+      "coverage_pct": 4.51,
+      "sun": "#A96930",
+      "lit": "#8F4D17",
+      "mid": "#844614",
+      "shadow": "#783F11",
+      "deep": "#68330A"
+    },
+    {
+      "id": 10,
+      "name": "bleacher_trim",
+      "coverage_pct": 0.0,
+      "sun": "#FFFAE1",
+      "lit": "#E9DFC9",
+      "mid": "#CBC2B3",
+      "shadow": "#A79F98",
+      "deep": "#78726D"
+    },
+    {
+      "id": 11,
+      "name": "sky",
+      "coverage_pct": 1.81,
+      "sun": "#FDFDF6",
+      "lit": "#FCFCF4",
+      "mid": "#FDF3C7",
+      "shadow": "#F9DEA1",
+      "deep": "#FAD68C"
+    },
+    {
+      "id": 12,
+      "name": "hoop_metal",
+      "coverage_pct": 0.04,
+      "sun": "#796C66",
+      "lit": "#72655F",
+      "mid": "#625958",
+      "shadow": "#544D52",
+      "deep": "#43404A"
+    },
+    {
+      "id": 13,
+      "name": "backboard",
+      "coverage_pct": 0.0,
+      "sun": "#BBAFAD",
+      "lit": "#B7ACAE",
+      "mid": "#B0A9AE",
+      "shadow": "#ACA3A5",
+      "deep": "#A49CA1"
+    },
+    {
+      "id": 14,
+      "name": "hoop_rim",
+      "coverage_pct": 0.01,
+      "sun": "#EC8742",
+      "lit": "#E67E41",
+      "mid": "#D17844",
+      "shadow": "#C56732",
+      "deep": "#BA5623"
+    },
+    {
+      "id": 15,
+      "name": "truss",
+      "coverage_pct": 3.05,
+      "sun": "#4A4C58",
+      "lit": "#454754",
+      "mid": "#3E4251",
+      "shadow": "#343C4D",
+      "deep": "#2E3444"
+    },
+    {
+      "id": 16,
+      "name": "light",
+      "coverage_pct": 0.16,
+      "sun": "#FFFFF4",
+      "lit": "#FEFEEE",
+      "mid": "#FEFBE5",
+      "shadow": "#FCF7D0",
+      "deep": "#FAEFCE"
+    },
+    {
+      "id": 17,
+      "name": "sunlit_floor",
+      "coverage_pct": 5.5,
+      "sun": "#FDE9AA",
+      "lit": "#FCD671",
+      "mid": "#FBCD65",
+      "shadow": "#FAC55C",
+      "deep": "#F8BF57"
+    }
+  ],
+  "region_notes": "Preserves scene-builder draft IDs (1..N) for direct 1:1 engine mapping; regions with 0% coverage in this wide establishing angle remain defined in the palette for reverse/close cameras (e.g., classroom back door/notice_board, courtyard soil/sky_lid, gym door/window_frame/bleacher_trim)."
+}

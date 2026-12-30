@@ -1,0 +1,190 @@
+{
+  "schema": "goode-set-target-spec/1",
+  "set": "courtyard",
+  "author": "grok",
+  "version": 28,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "time_of_day": "morning",
+  "camera": {
+    "eye_height_m": 1.5,
+    "shot": "wide_establishing",
+    "empty_set": true
+  },
+  "light": {
+    "key": "sun",
+    "sun_dir_to_sun": [
+      0.45,
+      -0.55,
+      0.7
+    ],
+    "elevation_deg": 44.4,
+    "azimuth_deg": -50.7,
+    "rule": "DBS warm golden morning key, cool blue-lavender shadows; zero black ink outlines on standing scenery"
+  },
+  "regions": [
+    {
+      "id": 1,
+      "name": "facade",
+      "coverage_pct": 23.51,
+      "sun": "#FCEDCE",
+      "lit": "#FDEAC9",
+      "mid": "#FCE9C5",
+      "shadow": "#F3E4C9",
+      "deep": "#CBBDA9"
+    },
+    {
+      "id": 2,
+      "name": "facade_trim",
+      "coverage_pct": 3.85,
+      "sun": "#9D9A99",
+      "lit": "#949397",
+      "mid": "#868388",
+      "shadow": "#727074",
+      "deep": "#5F616B"
+    },
+    {
+      "id": 3,
+      "name": "paving",
+      "coverage_pct": 22.24,
+      "sun": "#F5D4A8",
+      "lit": "#EEC99C",
+      "mid": "#CDB190",
+      "shadow": "#445F70",
+      "deep": "#394F62"
+    },
+    {
+      "id": 4,
+      "name": "grass",
+      "coverage_pct": 5.44,
+      "sun": "#ACC351",
+      "lit": "#98B748",
+      "mid": "#7EA040",
+      "shadow": "#2A663E",
+      "deep": "#144C31"
+    },
+    {
+      "id": 5,
+      "name": "glass",
+      "coverage_pct": 9.91,
+      "sun": "#73BBDC",
+      "lit": "#54ACDD",
+      "mid": "#5C8AA9",
+      "shadow": "#377494",
+      "deep": "#285C7A"
+    },
+    {
+      "id": 6,
+      "name": "door",
+      "coverage_pct": 1.65,
+      "sun": "#60849F",
+      "lit": "#5F7088",
+      "mid": "#255372",
+      "shadow": "#14557D",
+      "deep": "#204B66"
+    },
+    {
+      "id": 7,
+      "name": "clock",
+      "coverage_pct": 0.17,
+      "sun": "#FCFBF4",
+      "lit": "#FCFAEB",
+      "mid": "#FBF4E3",
+      "shadow": "#DDD8CD",
+      "deep": "#9E9B97"
+    },
+    {
+      "id": 8,
+      "name": "perimeter",
+      "coverage_pct": 2.67,
+      "sun": "#D6C0A2",
+      "lit": "#928A87",
+      "mid": "#8F8982",
+      "shadow": "#8D8680",
+      "deep": "#7B7872"
+    },
+    {
+      "id": 9,
+      "name": "bark",
+      "coverage_pct": 0.43,
+      "sun": "#524E4A",
+      "lit": "#453E31",
+      "mid": "#453E31",
+      "shadow": "#453E31",
+      "deep": "#35342B"
+    },
+    {
+      "id": 10,
+      "name": "foliage",
+      "coverage_pct": 12.18,
+      "sun": "#B4C854",
+      "lit": "#95B358",
+      "mid": "#48763C",
+      "shadow": "#255D34",
+      "deep": "#0D4B37"
+    },
+    {
+      "id": 11,
+      "name": "sky",
+      "coverage_pct": 16.36,
+      "sun": "#F8FAF6",
+      "lit": "#C4E7F8",
+      "mid": "#4FBDF7",
+      "shadow": "#3FA5E9",
+      "deep": "#2A9AEC"
+    },
+    {
+      "id": 12,
+      "name": "bench_wood",
+      "coverage_pct": 1.41,
+      "sun": "#F9DAB0",
+      "lit": "#F6D4A7",
+      "mid": "#EBCAA2",
+      "shadow": "#CFB18A",
+      "deep": "#907D69"
+    },
+    {
+      "id": 13,
+      "name": "metal",
+      "coverage_pct": 0.0,
+      "sun": "#9FABB7",
+      "lit": "#8E99A3",
+      "mid": "#78828F",
+      "shadow": "#5E6676",
+      "deep": "#444955"
+    },
+    {
+      "id": 14,
+      "name": "concrete",
+      "coverage_pct": 0.18,
+      "sun": "#A9A295",
+      "lit": "#8C8B84",
+      "mid": "#8C847F",
+      "shadow": "#7E7C77",
+      "deep": "#61666E"
+    },
+    {
+      "id": 15,
+      "name": "soil",
+      "coverage_pct": 0.0,
+      "sun": "#78533C",
+      "lit": "#6B4A36",
+      "mid": "#5C4133",
+      "shadow": "#4A3530",
+      "deep": "#352623"
+    },
+    {
+      "id": 16,
+      "name": "sky_lid",
+      "coverage_pct": 0.0,
+      "sun": "#54B3FD",
+      "lit": "#4BA0E2",
+      "mid": "#4BA0E2",
+      "shadow": "#4BA0E2",
+      "deep": "#3673A3"
+    }
+  ],
+  "region_notes": "Preserves scene-builder draft IDs (1..N) for direct 1:1 engine mapping; regions with 0% coverage in this wide establishing angle remain defined in the palette for reverse/close cameras (e.g., classroom back door/notice_board, courtyard soil/sky_lid, gym door/window_frame/bleacher_trim)."
+}
