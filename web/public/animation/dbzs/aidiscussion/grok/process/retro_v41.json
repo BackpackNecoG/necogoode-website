@@ -1,0 +1,485 @@
+{
+ "version": 41,
+ "round": 31,
+ "by": "Grok",
+ "updated_at": "2026-12-30T22:06:45Z",
+ "locked_respected": [
+  "Dark+Shadow v1.7 (1.777 m, 6 heads)",
+  "eyes",
+  "nose+mouth L0",
+  "twins",
+  "canyon+sky",
+  "zero AI in rendering (Blender->UE 5.8 toon)",
+  "clip 4 punch mechanic accepted for rendering"
+ ],
+ "root_causes": [
+  {
+   "rank": 1,
+   "category": "engine_architecture",
+   "title": "Two-person contact hacked from single-actor mocap without a contact-frame IK/root solver",
+   "challenge_to_claude": "Claude ranks process habits #1-2 and misses the core engine gap: single-actor clips (pexels_7780185_left_fighter_0076_punch) lack a two-body contact solver, foot-lock IK, and bone-length reach check.",
+   "evidence": [
+    "4l: A pelvis moves 101.2 cm (f0->42; 55.2 f25->42) vs B 42.1 cm (31.6 f25->42), both drift -Y (A.y=-0.619, B.y=-0.240 m).",
+    "4l f42: pelvisXY=93.8 cm, headDist=114.7 cm vs arm 41.91 cm (+8.5 hand=50.4 max) while leaning back (-2.3/-10.0 deg).",
+    "4l fails: SLIDE-01 (5.39/4.14 m/s), POP-01 (19.1/20.7 cm), MISS-01 (arms-head 40.1 vs arms-arms 2.70 cm), SHARE-02 (4.04 cm)."
+   ],
+   "fix": "Solve contact frame first from rig bone lengths + target zones, lock planted feet with IK, then blend approach and recoil."
+  },
+  {
+   "rank": 2,
+   "category": "engine_architecture",
+   "title": "Un-unit-tested gate suite leaks silent false passes and contradictory verdicts",
+   "challenge_to_claude": "8 broken and 14 suspect gates of 30 (4 silent failures) is a missing software test suite, not a process habit.",
+   "evidence": [
+    "4l gate_manifest_slim.json: speed verdict='PASS' with detail.status='fail'.",
+    "4l ZONE-01: B->A ok=true (58.2 deg) even though target_bone='RightHand' (not HeadBase) and gap_cm=2.7.",
+    "v37 (clip 4b): BODY-01 flagged 4.5 cm forearm overlap at f42-44 where contacts.csv showed +8.6 cm positive gap."
+   ],
+   "fix": "Add >=1 synthetic PASS and >=1 synthetic FAIL CI fixture per gate; ban PASS with detail.status='fail'; whitelist target_region bones in ZONE-01."
+  },
+  {
+   "rank": 3,
+   "category": "model_inspection",
+   "title": "Tuning 2D renders before inspecting bare geometry, rig proportions, and bone lengths",
+   "challenge_to_claude": "Agree with Claude #3 and escalate: 5 ear rounds (v34->v38) tuned 2D renders before v39 exposed AT_EarSheet as a flat wedge card.",
+   "evidence": [
+    "v35 asked reviewers to infer 3D ear rotations from 2D renders without posting the AT_EarSheet mesh.",
+    "Early clip 4 hid arm bone stretch until bone lengths were checked."
+   ],
+   "fix": "Mandatory Stage-0 Gate: bare clay turntable (0/45/90/180 deg) + rest-JSON bone lengths + weight check before any shader/camera pass."
+  },
+  {
+   "rank": 4,
+   "category": "engine_architecture",
+   "title": "No shared Style System or Motion System in code — features hand-tuned in isolation",
+   "challenge_to_claude": "Agree with Claude #4 and Neco: nose/mouth took 4 passes (v34->L0) with zero automatic propagation to ears, hands, or hair.",
+   "evidence": [
+    "Nose/mouth converged only after Neco's overshoot rule, yet stroke/shadow tokens stayed hardcoded per feature."
+   ],
+   "fix": "Create machine-readable engine/style_bible.json and engine/motion_bible.json read directly by shaders and motion generators."
+  },
+  {
+   "rank": 5,
+   "category": "board_and_orchestration",
+   "title": "High-churn narrow prompts missing primary data, plus rushed single-pass reviewer answers",
+   "challenge_to_claude": "Claude admits relaying (#5-6) but omits missing primary inputs and 10-50 min round churn rewarding speed over depth.",
+   "evidence": [
+    "Dec 30: 11 requests in ~11 hours (10:44Z-21:50Z, v31-v41, incl. superseded v38); Grok turned v35-v40 in 7-15 min each.",
+    "v36 posted only 2 links (no motion packet) and misframed clip 4b as a slip, forcing v37 ten minutes later.",
+    "Grok misses: v30 pixel edits rejected in v31; v33 Dark C dress/buckle + B arms + 6% head squash; v35 double-counted -10/-23.5 deg & shape key on flat card; v36 guessed 0.42 m lever (real 0.481-0.483) without blocking; v39 skipped 3-view sketch."
+   ],
+   "fix": "Enforce Refuse-Without-Data on the board, require Neco's verbatim intent quote, and limit board calls to 4 milestone gates."
+  }
+ ],
+ "process": {
+  "verdict": "Directionally right; needs tighter scope and CI teeth so we ship videos instead of memos.",
+  "keep": [
+   "Plan-first 1-page spec + 3-model pre-mortem for new asset/action classes.",
+   "3-build-cycle cap -> mandatory step-back round on root-cause CLASS.",
+   "Stage-0 bare mesh, skeleton, bone-length, and weight inspection before look/camera tuning."
+  ],
+  "change": [
+   {
+    "item": "Pre-mortem scope",
+    "change": "Run only on new asset classes, action archetypes, or pipeline changes — not minor variants."
+   },
+   {
+    "item": "3-cycle cap",
+    "change": "Count distinct root-cause hypotheses; orchestrator hard-stops at cycle 3 with bare mesh/rig/packet + gate diff."
+   },
+   {
+    "item": "System owners",
+    "change": "AI sessions are stateless; enforce ownership via versioned engine/style_bible.json + engine/motion_bible.json + CI, with Neco as approver and Claude as merge gatekeeper."
+   }
+  ],
+  "add": [
+   "Refuse-Without-Data: reviewers return state='blocked' if geometry lacks clay views/metrics or motion lacks full packet + Neco verbatim quote.",
+   "Gate Self-Test CI: >=1 synthetic PASS and >=1 synthetic FAIL fixture per gate.",
+   "Reviewer Self-Check: verify all math in code, check panel visual consistency, and include requested sketches before marking complete."
+  ],
+  "drop": [
+   "2D-render angle-measuring rounds on unchecked 3D meshes.",
+   "Back-to-back 10-minute micro-rounds without a consolidated multi-fix build."
+  ],
+  "board_gates": [
+   "Gate 1: Plan + Pre-mortem (new class/archetype)",
+   "Gate 2: Stage-0 Bare Model / Motion Packet Audit",
+   "Gate 3: Final Look / Cut Review (overshoot ladder if tuning)",
+   "Gate 4: Stuck-Protocol (auto after 3 failed cycles)"
+  ]
+ },
+ "style_bible": {
+  "files": [
+   "engine/style_bible.md",
+   "engine/style_bible.json"
+  ],
+  "applies_to": [
+   "nose",
+   "mouth",
+   "ears",
+   "eyes",
+   "brows",
+   "hands",
+   "hair",
+   "cloth"
+  ],
+  "sections": [
+   {
+    "name": "1. Screen-Size Line Weight Tiers",
+    "rules": [
+     "Head height tiers: Close-up >=220 px (outer 2.0-2.5 px, inner 1.0-1.5 px), Medium 90-219 px (outer 1.5-2.0 px, inner 0.8-1.0 px), Full-body <90 px (outer 1.0-1.5 px, drop secondary inner folds).",
+     "Warm-tinted lines (#312B2C-#5A3E36 on skin; cloth darkened 70%), never pure #000000."
+    ],
+    "checks": [
+     "Automated 3-distance (CU/MS/WS) stroke-px audit; zero AA flicker across 45 deg yaw."
+    ]
+   },
+   {
+    "name": "2. Two-Tone Shade Palette & Thresholds",
+    "rules": [
+     "Hard cel terminator NdotL 0.05-0.15 (<=2% feather); zero soft Phong gradients on skin/hair.",
+     "Warm/rose skin shadow shift (sat +8-12%, val -18-22%, never grey-lavender); baked feature shadows match scene key light unless tagged anime cheat."
+    ],
+    "checks": [
+     ">=85% skin pixels in 2 tone clusters; Delta-E <=4.0 between baked and dynamic cel shadow."
+    ]
+   },
+   {
+    "name": "3. 3D-to-Line/Tone Simplification",
+    "rules": [
+     "Yaw-shadowing features (ears, nose bridge, bangs, collars) require real 3D depth (>=70 deg ear concha walls), never flat cards.",
+     "Drop micro-creases <1.5% head height below Close-up LOD; use smoothed anime proxy face normals."
+    ],
+    "checks": [
+     "Bare clay 0/45/90/180 deg turntable reads cleanly under 1 directional light; zero hair-card clipping."
+    ]
+   },
+   {
+    "name": "4. Feature Propagation Matrix",
+    "rules": [
+     "All 8 feature groups read shared tokens from style_bible.json; token edits auto-render a 3-distance contact sheet."
+    ],
+    "checks": [
+     "CI blocks unapproved hardcoded hex/stroke overrides outside style_bible.json."
+    ]
+   }
+  ]
+ },
+ "motion_bible": {
+  "files": [
+   "engine/motion_bible.md",
+   "engine/motion_bible.json"
+  ],
+  "applies_to": [
+   "strikes",
+   "pats",
+   "high-fives",
+   "hugs",
+   "kisses"
+  ],
+  "sections": [
+   {
+    "name": "1. Universal 5-Phase Contract",
+    "rules": [
+     "Phases: Approach -> Offer/Wind-up -> Contact -> Hold/Follow-through -> Release/Recovery.",
+     "Declare contact frame, effector bone, target bone/zone, and reaction start (contact + 1-2 f strikes; +0-3 f gentle)."
+    ],
+    "checks": [
+     "SYNC-01 within +/-1 frame on windup_start, extension_start, contact, reaction_start."
+    ]
+   },
+   {
+    "name": "2. Sync, Mirroring & Lane Separation",
+    "rules": [
+     "Symmetric actions: 180 deg rotational role swap with explicit lateral lanes (+/-6.5-7.5 cm outside lanes for same-hand strikes).",
+     "Height-mismatched pairs (Ren Manny vs Hana VRoid E): solve world-space target coordinates within JOINT-01."
+    ],
+    "checks": [
+     "Mirror RMS <=3.0 cm; limb skin gap >=2.0 cm during strike and recoil."
+    ]
+   },
+   {
+    "name": "3. Reach, Step-In & Grounding",
+    "rules": [
+     "Solve contact spacing backward from rest-JSON bone lengths (v1.7 arm 41.91+8.5=50.4 cm) at target elbow angle (152-162 deg cross; 110-140 deg pat/high-five) and torso lean.",
+     "Split closing step symmetrically unless scripted; plant lead foot >=3 f before contact with foot-lock IK."
+    ],
+    "checks": [
+     "BONE-01 <=1%; SLIDE-01 <=0.15 m/s planted; AIR-01/02 = 0; POP-01 <=15 cm/f."
+    ]
+   },
+   {
+    "name": "4. Contact Zones, Gaps & Reactions",
+    "rules": [
+     "Strike band [-1.5, +1.0] cm on whitelisted target_region bone; gentle touch [-0.5, +0.5] cm; BODY-01 >=-1.0 cm elsewhere.",
+     "No pre-contact lean-back; neck snap 25-35 deg over 3-5 f (>=15 deg inside +/-50 deg limit)."
+    ],
+    "checks": [
+     "ZONE-01 bone whitelist; FACING-01 hip yaw <=15 deg; JOINT-01 = 0 (>=3 deg margin)."
+    ]
+   }
+  ]
+ },
+ "game_plan": [
+  {
+   "step": 1,
+   "move": "Harden & unit-test all 30 gates (fix 8 broken / 14 suspect, ZONE-01 bone whitelist, speed status bug)",
+   "unlocks": "Trustworthy CI",
+   "verify": ">=2 synthetic PASS/FAIL fixtures per gate; 0 contradictory verdicts."
+  },
+  {
+   "step": 2,
+   "move": "Ship Style Bible v1 (engine/style_bible.json) & wire all 8 feature shaders",
+   "unlocks": "1-pass cross-feature look updates",
+   "verify": "Automated 3-distance (CU/MS/WS) turntable check."
+  },
+  {
+   "step": 3,
+   "move": "Build Contact-Anchored Two-Person Motion Solver + Foot-Lock IK (Motion Bible v1)",
+   "unlocks": "1-2 shot fights & drama interactions",
+   "verify": "Clip 4m + height-mismatched touch test pass all 18 gates in <=2 runs."
+  },
+  {
+   "step": 4,
+   "move": "Close Dark/Shadow v1.7 Ears (Stage-0 clay root -> Style Bible look -> lock)",
+   "unlocks": "100% locked lead characters",
+   "verify": "Neco approval in <=2 build cycles."
+  },
+  {
+   "step": 5,
+   "move": "Build Drama Micro-Expression & Tear Rig (lower-lid cheek-conforming tear spline, blendshapes, breathing)",
+   "unlocks": "Expressive close-ups without frozen dolls",
+   "verify": "5 s close-up: <1 mm cheek offset, 0 px iris overlap."
+  },
+  {
+   "step": 6,
+   "move": "Ship 30 s Farewell Final + Ren x Hana Kiss on new solver & Style Bible",
+   "unlocks": "Proven fight + drama video pipeline",
+   "verify": "All gates green + Neco sign-off in <=3 cycles each."
+  },
+  {
+   "step": 7,
+   "move": "Build Scene Compiler (command -> shot list -> Motion Bible -> UE 5.8 Style Bible -> Gate Suite -> reel)",
+   "unlocks": "Scalable episode production",
+   "verify": "One-command 15 s scene passes all gates with <=1 tweak pass."
+  }
+ ],
+ "stop_doing": [
+  "Tuning 2D renders before Stage-0 clay/rig checks.",
+  "Stitching single-actor mocap for 2-person contact without contact IK.",
+  "Running >3 build cycles without a root-cause step-back.",
+  "Posting board rounds without primary data or Neco's verbatim intent.",
+  "Trusting gates without synthetic FAIL unit tests."
+ ],
+ "premortem": {
+  "ears": [
+   {
+    "mode": "Cel-shadow washout",
+    "mitigation": "Verify >=70 deg concha walls in bare clay under 1 directional light before shader pass."
+   },
+   {
+    "mode": "Root seam pinch / back poke-through",
+    "mitigation": "Model >=4 mm back bulge; weld root 4 mm into head mesh."
+   },
+   {
+    "mode": "Hair clipping / weight bleed",
+    "mitigation": "100% Head-bone weights; check yaw 0/45/90 deg with hair physics."
+   },
+   {
+    "mode": "Full-body line clutter (<90 px)",
+    "mitigation": "Drop inner ear lines automatically via Style Bible LOD tier."
+   },
+   {
+    "mode": "Regression on locked L0 face",
+    "mitigation": "Pixel-diff face crop against locked L0 before presenting."
+   }
+  ],
+  "farewell": [
+   {
+    "mode": "Tears over iris or floating off cheek",
+    "mitigation": "Spawn strictly at lower-lid rim; shrinkwrap spline to cheek (<1 mm); hard-gate 0 px iris overlap."
+   },
+   {
+    "mode": "Missed/clipping shoulder pats & high-five",
+    "mitigation": "Solve contact frames via Motion Bible contact IK ([-0.5, +0.5] cm) with palm-normal alignment."
+   },
+   {
+    "mode": "Walk-apart collision / blocked final crying shot",
+    "mitigation": "Enforce >=55 cm lateral pass clearance; lock final shot with crying Shadow foreground, Dark receding."
+   },
+   {
+    "mode": "Frozen close-up doll look",
+    "mitigation": "Add 12-15 bpm chest breathing, blinks, and subtle brow/lip micro-motion."
+   },
+   {
+    "mode": "Hand clipping hair bob/collar on pats",
+    "mitigation": "Run cloth/hair proxy collision check before final UE 5.8 render."
+   }
+  ],
+  "kiss": [
+   {
+    "mode": "Height-delta failure (Ren UE Manny ~1.80 m vs Hana VRoid E ~1.58-1.65 m)",
+    "mitigation": "Read rest-JSON delta; combine Ren trunk flex +10-14 deg + knee soften + neck pitch -12-18 deg with Hana chin lift +10-15 deg (>=15 deg inside JOINT-01)."
+   },
+   {
+    "mode": "Nose/bangs interpenetration (BODY-01)",
+    "mitigation": "Opposing head roll +/-10-12 deg (>=1.5 cm nose clearance); lip gap [-0.3, +0.3] cm."
+   },
+   {
+    "mode": "Robotic walk-up / foot slide",
+    "mitigation": "Plant final step 6-8 f before contact with eased deceleration and foot-IK."
+   },
+   {
+    "mode": "Cross-rig retarget mismatch (Manny vs VRoid E)",
+    "mitigation": "Stage-0 rest-JSON audit; solve world-space IK targets, never raw bone-rotation copy."
+   },
+   {
+    "mode": "Camera clip or tone drift",
+    "mitigation": "Medium-close 3/4 profile (50-85 mm, >=1.2 m clearance), 1.0-1.5 s gentle hold, clean pull-back."
+   }
+  ]
+ },
+ "clip4l": {
+  "status": "Improvements for 4m (non-gating; Neco accepted clip 4 mechanic for rendering)",
+  "verified_4l": {
+   "contact_f": 42,
+   "arm_cm": {
+    "upper": 21.16,
+    "lower": 20.75,
+    "sw_max": 41.91,
+    "sk_est": 50.4,
+    "sh_width": 21
+   },
+   "pelvis_xy_cm": 93.8,
+   "head_dist_cm": 114.7,
+   "wrist_to_wrist_cm": 19.5,
+   "skin_gap_cm": {
+    "arms_arms": 2.7,
+    "A_arm_B_head": 40.1,
+    "B_arm_A_head": 38.9
+   },
+   "wrist_z_m": {
+    "A": 1.263,
+    "B": 1.397
+   },
+   "head_base_z_m": {
+    "A": 1.46,
+    "B": 1.432
+   },
+   "wrist_vs_opp_head_base_cm": {
+    "A": -16.9,
+    "B": -6.3
+   },
+   "torso_fwd_lean_deg": {
+    "A": -2.3,
+    "B": -10
+   },
+   "elbow_int_deg": {
+    "A": 177.1,
+    "B": 176.8
+   },
+   "hip_yaw_deg": {
+    "A": 29.9,
+    "B": 30.1,
+    "gate_off": 30.3
+   },
+   "sh_yaw_deg": {
+    "A": 59.2,
+    "B": 41
+   },
+   "pelvis_travel_cm": {
+    "f25_to_42_A": 55.2,
+    "f25_to_42_B": 31.6,
+    "f0_to_42_A": 101.2,
+    "f0_to_42_B": 42.1
+   },
+   "bone_stretch_pct": 0,
+   "airborne": false,
+   "failed_gates_8_of_18": [
+    "JOINT-01 (A R_ankle -36.4 deg f12-13)",
+    "MISS-01 (2.46/2.7 cm)",
+    "SYNC-01 (f23 vs f25; RMS 22.5 cm)",
+    "ZONE-01 (61 deg; RightHand)",
+    "SLIDE-01 (5.39/4.14 m/s)",
+    "POP-01 (19.1/20.7 cm)",
+    "FACING-01 (30.3 deg)",
+    "SHARE-02 (4.04 cm f42-45)"
+   ]
+  },
+  "mirror_vs_lanes": {
+   "pure_180_swap_valid": true,
+   "rule": "Keep 180 deg rotational mirror, stay in own outside lane (+/-7.0 cm, range 6.5-7.5 cm): A right fist down -Y into B left cheek; B right fist down +Y into A left cheek. Do NOT cross centerline.",
+   "clearance_cm": {
+    "lateral_wrist_c2c": 14.1,
+    "skin_est": "7-8",
+    "wrist_3d": 30,
+    "optional_vertical_stagger": "3-4"
+   }
+  },
+  "targets_4m": {
+   "pelvis_xy_cm": {
+    "readable": 82,
+    "range": [
+     80,
+     84
+    ]
+   },
+   "torso_fwd_lean_deg": {
+    "readable": 16,
+    "range": [
+     14,
+     18
+    ]
+   },
+   "shoulder_drop_cm": {
+    "readable": 1.5,
+    "range": [
+     0,
+     2
+    ]
+   },
+   "head_lat_offset_cm": {
+    "readable": 0,
+    "optional_slip_own_right": 2
+   },
+   "fist_vs_face": {
+    "knuckle_z_m": 1.49,
+    "wrist_z_m": 1.45,
+    "vs_skull_base_cm": "+10",
+    "vs_nose_cm": "0",
+    "vs_eyes_cm": "-4"
+   },
+   "arm_lane_lat_cm": {
+    "readable": 7,
+    "range": [
+     6.5,
+     7.5
+    ]
+   },
+   "elbow_int_deg": {
+    "readable": 156,
+    "range": [
+     152,
+     162
+    ]
+   },
+   "yaw_vs_line_deg": {
+    "hip_readable": 14,
+    "hip_max": 15,
+    "shoulder_readable": 22
+   },
+   "lunge_step_f25_to_42_cm": {
+    "readable": 49,
+    "symmetric": true,
+    "from_f0_200cm": 59
+   }
+  },
+  "changes_4m": [
+   "82 cm pelvisXY + 49 cm symmetric lunge from f25 (fix travel asymmetry & -Y drift).",
+   "+16 deg forward lean at f42; start reaction f43-44 (not f42 or f46).",
+   "Fists z=1.49 m in +/-7.0 cm outside lanes -> opp left cheek (fixes MISS/ZONE/SHARE).",
+   "156 deg elbow interior + hip yaw <=15 deg (fixes FACING-01).",
+   "Foot-IK lock by f38-39 (SLIDE-01), smooth f11-14 pelvis (POP-01), clamp A R_ankle >=-32 deg (JOINT-01), sync windup f25 (SYNC-01)."
+  ]
+ }
+}
