@@ -1,0 +1,1 @@
+ACCEPTED by Neco 2026-12-29 17:58 CST: Grok's round-6 target sheets 'as drawn' are the design goalpost (renders measured against grok/targets/{vroid_e, vroid_f, vroid_g}/spec.json, decision D18). Full-resolution PNGs + spec.json: /animation/dbzs/aidiscussion/grok/targets/{vroid_e, vroid_f, vroid_g}/. Approved design changes: see the targets page.
