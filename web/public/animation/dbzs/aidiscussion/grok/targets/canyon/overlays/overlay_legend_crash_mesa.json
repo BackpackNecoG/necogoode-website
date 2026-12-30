@@ -1,0 +1,225 @@
+{
+  "view": "crash_mesa",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "seam",
+      "colour": "#FA5825",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left flanking shadow wall vertical flute 1"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#1F29D1",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left flanking shadow wall vertical cleft 2"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#8FFA57",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Central hero impact face broad vertical flute 1"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#D11F90",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 10
+      },
+      "notes": "Central hero impact face broad vertical cleft 2"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#25EAFA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 10
+      },
+      "notes": "Central hero impact face primary center vertical cleft 3"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D1B349",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 10
+      },
+      "notes": "Central hero impact face broad vertical cleft 4"
+    },
+    {
+      "id": 7,
+      "kind": "seam",
+      "colour": "#8D25FA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Central hero impact face right-edge vertical flute 5"
+    },
+    {
+      "id": 8,
+      "kind": "seam",
+      "colour": "#1FD142",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Right flanking shadow wall vertical cleft 1"
+    },
+    {
+      "id": 9,
+      "kind": "seam",
+      "colour": "#FA5767",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right flanking shadow wall vertical flute 2"
+    },
+    {
+      "id": 10,
+      "kind": "split",
+      "colour": "#1F64D1",
+      "region": 2,
+      "rules": {
+        "depth": "cleft"
+      },
+      "notes": "Central hero face left boundary deep cleft"
+    },
+    {
+      "id": 11,
+      "kind": "split",
+      "colour": "#B5FA25",
+      "region": 2,
+      "rules": {
+        "depth": "cleft"
+      },
+      "notes": "Central hero face right boundary deep cleft"
+    },
+    {
+      "id": 12,
+      "kind": "shadow",
+      "colour": "#D149CD",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Central face overhang shadow beneath lower ledge"
+    },
+    {
+      "id": 13,
+      "kind": "shadow",
+      "colour": "#25FAC2",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Central face right bevel & flanking wall form shadow"
+    },
+    {
+      "id": 14,
+      "kind": "shadow",
+      "colour": "#D16F1F",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left flanking wall continuous vertical cleft shadow"
+    },
+    {
+      "id": 15,
+      "kind": "plate",
+      "colour": "#7157FA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 6
+      },
+      "notes": "Upper-left overhang shelf plate break"
+    },
+    {
+      "id": 16,
+      "kind": "plate",
+      "colour": "#38D11F",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Central hero face mid-height stratum plate break"
+    },
+    {
+      "id": 17,
+      "kind": "plate",
+      "colour": "#FA2581",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 6
+      },
+      "notes": "Lower protruding bench horizontal plate break"
+    },
+    {
+      "id": 18,
+      "kind": "crack",
+      "colour": "#49ABD1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 4
+      },
+      "notes": "Central hero face primary diagonal impact crack 1"
+    },
+    {
+      "id": 19,
+      "kind": "crack",
+      "colour": "#FAF725",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 4
+      },
+      "notes": "Central hero face primary diagonal impact crack 2"
+    },
+    {
+      "id": 20,
+      "kind": "crack",
+      "colour": "#9B1FD1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Central hero face lower fracture"
+    },
+    {
+      "id": 21,
+      "kind": "seam",
+      "colour": "#57FA99",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Foreground bottom-right boulder lobe cleft 1"
+    },
+    {
+      "id": 22,
+      "kind": "seam",
+      "colour": "#D1331F",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Foreground bottom-right boulder lobe cleft 2"
+    }
+  ]
+}
