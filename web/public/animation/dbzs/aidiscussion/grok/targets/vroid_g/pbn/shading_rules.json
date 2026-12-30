@@ -1,0 +1,203 @@
+{
+  "1": {
+    "threshold": 0.25,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "under_chin",
+      "under_fringe",
+      "nose_side",
+      "ear_crevice"
+    ],
+    "hard_edge": true,
+    "notes": "DBS clean 2-tone cel skin; fixed under-chin & fringe cast shadows always present"
+  },
+  "2": {
+    "threshold": 0.28,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "bang_roots",
+      "nape_under_hair"
+    ],
+    "hard_edge": true,
+    "notes": "Crisp stepped hair cel shadow; crown highlight band sits near top normal"
+  },
+  "3": {
+    "threshold": 0.55,
+    "shade_2_threshold": 0.12,
+    "fixed_shapes": [
+      "back_hair_under_neck"
+    ],
+    "hard_edge": true,
+    "notes": "Interior/under-layer hair stays shaded in most front lights"
+  },
+  "4": {
+    "threshold": 0.1,
+    "shade_2_threshold": null,
+    "fixed_shapes": [],
+    "hard_edge": true,
+    "notes": "Specular crown ribbon shifts slightly with light elevation"
+  },
+  "5": {
+    "threshold": 0.05,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "upper_lid_cast_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Upper eyelid casts a fixed horizontal shadow strip across top of sclera/iris"
+  },
+  "6": {
+    "threshold": 0.05,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "upper_lid_cast_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Upper eyelid casts a fixed horizontal shadow strip across top of sclera/iris"
+  },
+  "7": {
+    "threshold": 0.0,
+    "shade_2_threshold": null,
+    "fixed_shapes": [],
+    "hard_edge": true,
+    "notes": "Flat unshaded graphic anime facial feature"
+  },
+  "8": {
+    "threshold": 0.0,
+    "shade_2_threshold": null,
+    "fixed_shapes": [],
+    "hard_edge": true,
+    "notes": "Flat unshaded graphic anime facial feature"
+  },
+  "9": {
+    "threshold": 0.0,
+    "shade_2_threshold": null,
+    "fixed_shapes": [],
+    "hard_edge": true,
+    "notes": "Flat unshaded graphic anime facial feature"
+  },
+  "10": {
+    "threshold": 0.0,
+    "shade_2_threshold": null,
+    "fixed_shapes": [],
+    "hard_edge": true,
+    "notes": "Flat unshaded graphic anime facial feature"
+  },
+  "11": {
+    "threshold": 0.0,
+    "shade_2_threshold": null,
+    "fixed_shapes": [],
+    "hard_edge": true,
+    "notes": "Flat unshaded graphic anime facial feature"
+  },
+  "12": {
+    "threshold": 0.65,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "cavity_ambient_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Recessed cavity remains primarily shaded"
+  },
+  "13": {
+    "threshold": 0.0,
+    "shade_2_threshold": null,
+    "fixed_shapes": [],
+    "hard_edge": true,
+    "notes": "Flat unshaded graphic anime facial feature"
+  },
+  "14": {
+    "threshold": 0.65,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "cavity_ambient_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Recessed cavity remains primarily shaded"
+  },
+  "15": {
+    "threshold": 0.65,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "cavity_ambient_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Recessed cavity remains primarily shaded"
+  },
+  "20": {
+    "threshold": 0.28,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "seam_occlusion"
+    ],
+    "hard_edge": true,
+    "notes": "Standard 2-tone DBS cel shading for collar"
+  },
+  "21": {
+    "threshold": 0.28,
+    "shade_2_threshold": -0.08,
+    "fixed_shapes": [
+      "seam_occlusion"
+    ],
+    "hard_edge": true,
+    "notes": "Standard 2-tone DBS cel shading for dress_bodice"
+  },
+  "22": {
+    "threshold": 0.3,
+    "shade_2_threshold": -0.05,
+    "fixed_shapes": [
+      "waist_gather_creases",
+      "inner_hem_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Conical skirt pleats carry crisp vertical shadow wedges"
+  },
+  "23": {
+    "threshold": 0.28,
+    "shade_2_threshold": -0.08,
+    "fixed_shapes": [
+      "underarm_crease",
+      "cuff_interior"
+    ],
+    "hard_edge": true,
+    "notes": "Cylindrical arm shading with dark underarm/cuff-opening shadow"
+  },
+  "24": {
+    "threshold": 0.28,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "seam_occlusion"
+    ],
+    "hard_edge": true,
+    "notes": "Standard 2-tone DBS cel shading for lace_trim"
+  },
+  "25": {
+    "threshold": 0.28,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "seam_occlusion"
+    ],
+    "hard_edge": true,
+    "notes": "Standard 2-tone DBS cel shading for ribbon"
+  },
+  "27": {
+    "threshold": 0.25,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "inner_ankle_shadow",
+      "sole_contact_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Block-heel footwear with crisp vertical shaft terminator"
+  },
+  "28": {
+    "threshold": 0.25,
+    "shade_2_threshold": null,
+    "fixed_shapes": [
+      "inner_ankle_shadow",
+      "sole_contact_shadow"
+    ],
+    "hard_edge": true,
+    "notes": "Block-heel footwear with crisp vertical shaft terminator"
+  }
+}
