@@ -1,0 +1,194 @@
+{
+  "schema": "goode-set-target-spec/1",
+  "set": "courtyard",
+  "author": "grok",
+  "version": 31,
+  "target_file": "target_v3.png",
+  "region_ids_file": "region_ids_v3.png",
+  "generation_method": "image-model redraw, not edited",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "time_of_day": "morning",
+  "camera": {
+    "eye_height_m": 1.5,
+    "shot": "wide_establishing",
+    "empty_set": true
+  },
+  "light": {
+    "key": "sun",
+    "sun_dir_to_sun": [
+      -0.821,
+      0.238,
+      0.52
+    ],
+    "elevation_deg": 31.3,
+    "azimuth_deg": 163.8,
+    "measured_from": "6 attached ground cast shadows in target_v3.png (right bench front/back legs, left bench leg, tree trunk-to-canopy tip, front-left and front-right planters) using paving-tile ground foreshortening (2.26x); range 29.3-33.2 deg, mean 31.3 deg, median 31.4 deg",
+    "rule": "DBS warm golden morning key from frame-left at 30-35 deg elevation, cool blue-lavender shadows attached to their casters; zero black ink outlines on standing scenery"
+  },
+  "regions": [
+    {
+      "id": 1,
+      "name": "facade",
+      "coverage_pct": 16.36,
+      "sun": "#FBE6CF",
+      "lit": "#FCE2C3",
+      "mid": "#F5DABC",
+      "shadow": "#807B77",
+      "deep": "#645D50"
+    },
+    {
+      "id": 2,
+      "name": "facade_trim",
+      "coverage_pct": 1.88,
+      "sun": "#FBDEBC",
+      "lit": "#E7D2B6",
+      "mid": "#C2A48A",
+      "shadow": "#6F7075",
+      "deep": "#334E44"
+    },
+    {
+      "id": 3,
+      "name": "paving",
+      "coverage_pct": 22.25,
+      "sun": "#F8D2AA",
+      "lit": "#F1CA9F",
+      "mid": "#E2B794",
+      "shadow": "#69758F",
+      "deep": "#43536C"
+    },
+    {
+      "id": 4,
+      "name": "grass",
+      "coverage_pct": 5.89,
+      "sun": "#D3CA6B",
+      "lit": "#BFB959",
+      "mid": "#949A4A",
+      "shadow": "#496344",
+      "deep": "#244032"
+    },
+    {
+      "id": 5,
+      "name": "glass",
+      "coverage_pct": 7.41,
+      "sun": "#96A6B3",
+      "lit": "#5985A9",
+      "mid": "#41769F",
+      "shadow": "#45595A",
+      "deep": "#274255"
+    },
+    {
+      "id": 6,
+      "name": "door",
+      "coverage_pct": 1.64,
+      "sun": "#C4B8AE",
+      "lit": "#5D646A",
+      "mid": "#2C4C5A",
+      "shadow": "#273D4A",
+      "deep": "#1F3841"
+    },
+    {
+      "id": 7,
+      "name": "clock",
+      "coverage_pct": 0.12,
+      "sun": "#FFF8EE",
+      "lit": "#FAF4E5",
+      "mid": "#EDE6D4",
+      "shadow": "#8D8E89",
+      "deep": "#6A6056"
+    },
+    {
+      "id": 8,
+      "name": "perimeter",
+      "coverage_pct": 3.13,
+      "sun": "#C4BB58",
+      "lit": "#676C72",
+      "mid": "#63666B",
+      "shadow": "#456849",
+      "deep": "#40524D"
+    },
+    {
+      "id": 9,
+      "name": "bark",
+      "coverage_pct": 0.61,
+      "sun": "#6C6D6F",
+      "lit": "#5C5E3A",
+      "mid": "#47443B",
+      "shadow": "#3B3D28",
+      "deep": "#323331"
+    },
+    {
+      "id": 10,
+      "name": "foliage",
+      "coverage_pct": 16.94,
+      "sun": "#E2D574",
+      "lit": "#B7AF5B",
+      "mid": "#5E7660",
+      "shadow": "#39513C",
+      "deep": "#2D3F11"
+    },
+    {
+      "id": 11,
+      "name": "sky",
+      "coverage_pct": 18.32,
+      "sun": "#FEFAEF",
+      "lit": "#E6EDF7",
+      "mid": "#A5C8F0",
+      "shadow": "#66B0ED",
+      "deep": "#469CE7"
+    },
+    {
+      "id": 12,
+      "name": "bench_wood",
+      "coverage_pct": 0.74,
+      "sun": "#D6A57E",
+      "lit": "#CF915A",
+      "mid": "#AB895B",
+      "shadow": "#4C4545",
+      "deep": "#51341B"
+    },
+    {
+      "id": 13,
+      "name": "metal",
+      "coverage_pct": 0.0,
+      "sun": "#9FABB7",
+      "lit": "#8E99A3",
+      "mid": "#78828F",
+      "shadow": "#5E6676",
+      "deep": "#444955"
+    },
+    {
+      "id": 14,
+      "name": "concrete",
+      "coverage_pct": 4.71,
+      "sun": "#BEA994",
+      "lit": "#A69182",
+      "mid": "#77793C",
+      "shadow": "#3F4C54",
+      "deep": "#383A42"
+    },
+    {
+      "id": 15,
+      "name": "soil",
+      "coverage_pct": 0.0,
+      "sun": "#78533C",
+      "lit": "#6B4A36",
+      "mid": "#5C4133",
+      "shadow": "#4A3530",
+      "deep": "#352623"
+    },
+    {
+      "id": 16,
+      "name": "sky_lid",
+      "coverage_pct": 0.0,
+      "sun": "#54B3FD",
+      "lit": "#4BA0E2",
+      "mid": "#4BA0E2",
+      "shadow": "#4BA0E2",
+      "deep": "#3673A3"
+    }
+  ],
+  "region_notes": "Preserves scene-builder draft IDs (1..N) for direct 1:1 engine mapping; regions with 0% coverage in this wide establishing angle remain defined in the palette for reverse/close cameras (e.g., classroom back door/notice_board, courtyard soil/sky_lid, gym door/window_frame/bleacher_trim)."
+}
