@@ -1,0 +1,624 @@
+{
+  "schema": "goode-drama-gap-audit/1",
+  "round": 22,
+  "version": 32,
+  "author": "Grok",
+  "updated_at": "2026-12-30T12:03:52Z",
+  "standing_rules_respected": [
+    "Canyon and sky locked: only characters and their actions graded",
+    "Approved character sheets (dark/shadow sheet_body + sheet_head) used as design source of truth",
+    "S6 ending staging (facing crying Shadow with Dark walking away behind) accepted as Neco's design; only character quality graded",
+    "Tears start at lower-lid rim with 0% iris cover",
+    "PREVIEW, NOT PASSED render stamp ignored"
+  ],
+  "scenes": {
+    "S1": {
+      "beat": "converse",
+      "timestamp_s": 2,
+      "visual": [
+        {
+          "id": "S1-V1",
+          "what": "Shadow's face lacks cel shadow planes, nose line, and visible brows, with nearly shut slit-like eyes instead of open expressive amber eyes.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 34
+          },
+          "severity": "high",
+          "acceptance_test": "eye aperture height >= 0.30 * eye_width in converse; >= 2 skin cel luminance tiers (delta_L >= 12) with visible nose shadow and brow strokes"
+        },
+        {
+          "id": "S1-V2",
+          "what": "Shadow's chest trim renders as a single flat white diamond with stray white pixel flecks on shoulders/sleeves instead of the approved sheet's double collar buttons and 4-segment white ribbon.",
+          "where": {
+            "x_pct": 59,
+            "y_pct": 42
+          },
+          "severity": "high",
+          "acceptance_test": "chest trim silhouette matches shadow/sheet_body.png (IoU >= 0.80) with double collar buttons visible; 0 stray white UV/specular specks outside trim mask"
+        },
+        {
+          "id": "S1-V3",
+          "what": "Both characters' elf ears are overlong, razor-thin horizontal spikes (~2.4x head width, 0 deg pitch) with no inner-ear concha/fold linework.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 34
+          },
+          "severity": "high",
+          "acceptance_test": "ear-tip to ear-tip span 1.75-1.95 * head_width; upward pitch 12-22 deg; inner-ear fold ink line rendered"
+        },
+        {
+          "id": "S1-V4",
+          "what": "Both dresses read as flat unshaded dark navy cones with jagged sawtooth hems, missing waist belts and skirt pleat folds; Shadow's left cuff shows a dark backface/clipping hole.",
+          "where": {
+            "x_pct": 49,
+            "y_pct": 65
+          },
+          "severity": "med",
+          "acceptance_test": ">= 2 cel luminance bands (delta_L >= 10) on dress with >= 3 readable pleat shadow edges; waist belt visible; 0 cuff backface clipping holes"
+        },
+        {
+          "id": "S1-V5",
+          "what": "Hair lacks crisp clump ink lines and a clean DBS highlight band; Shadow's bangs read as flat semi-transparent grey bars over the forehead.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 30
+          },
+          "severity": "med",
+          "acceptance_test": "opaque tapered hair clumps (5-7 fringe clumps) with 1.5-2.5 px outer and internal ink lines at 1080p and one clean highlight band"
+        },
+        {
+          "id": "S1-V6",
+          "what": "Neither character casts a grounded contact shadow on the canyon floor and boots are clipped at the bottom frame edge.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 91
+          },
+          "severity": "med",
+          "acceptance_test": "projected ground contact shadow (opacity 0.25-0.55) anchored within <= 2 cm of boot soles"
+        }
+      ],
+      "physical": [
+        {
+          "id": "S1-P1",
+          "what": "Dark stands turned 180 deg completely away from the camera (full back view) instead of an open 3/4 profile facing Shadow, hiding her face and eye-line during conversation.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 34
+          },
+          "severity": "high",
+          "acceptance_test": "in two-shot converse, both actors' yaw 35-75 deg toward each other and <= 110 deg from camera forward so >= 60% of each face is visible"
+        },
+        {
+          "id": "S1-P2",
+          "what": "Shadow's left forearm/wrist twists awkwardly inward at the cuff with a stiff, flat splayed hand.",
+          "where": {
+            "x_pct": 63,
+            "y_pct": 62
+          },
+          "severity": "high",
+          "acceptance_test": "wrist flexion/extension within [-45, +45] deg, ulnar/radial deviation within [-20, +25] deg; relaxed hand has 10-25 deg progressive finger curl"
+        },
+        {
+          "id": "S1-P3",
+          "what": "Both actors stand in rigid symmetrical A-poses with no conversational weight shift, torso twist, or eye-line lock (Shadow looks down-left away from Dark).",
+          "where": {
+            "x_pct": 50,
+            "y_pct": 55
+          },
+          "severity": "med",
+          "acceptance_test": "each actor's eye-line ray intersects partner's 15 cm head sphere within <= 10 deg; spine/pelvis yaw offset >= 8 deg from neutral A-pose"
+        }
+      ],
+      "fix": [
+        "Apply general two-actor dialogue staging rule: orient both actors in open 3/4 profiles (yaw 35-75 deg toward partner, <= 110 deg from camera) with head/eye-line look-at targeting partner's head sphere.",
+        "Enforce UE 5.8 Control Rig wrist/arm joint limits and replace flat A-pose hands with a relaxed curled-finger default pose library.",
+        "Author approved-sheet character mesh fixes once: rescale elf ears to 1.75-1.95x head width pitched +15 deg with inner-ear linework, rebuild Shadow's collar double-button + white ribbon trim, and fix UV specks.",
+        "Upgrade the toon character shader to 2-tone stepped cel shading on skin (delta_L >= 12) and cloth (delta_L >= 10) with nose/pleat ink lines, over-bangs brows, and grounded contact shadows."
+      ]
+    },
+    "S2": {
+      "beat": "shoulder_pat",
+      "timestamp_s": 14.5,
+      "visual": [
+        {
+          "id": "S2-V1",
+          "what": "Shadow's face has flat pale skin with no cel shadow planes or nose line, a tiny dot mouth, and a blank stare instead of a warm subtle smile and angled brows.",
+          "where": {
+            "x_pct": 59,
+            "y_pct": 32
+          },
+          "severity": "high",
+          "acceptance_test": "gentle smile mouth width >= 0.22 * face_width; nose cel-shadow line and brows clearly rendered; >= 2 skin luminance tiers (delta_L >= 12)"
+        },
+        {
+          "id": "S2-V2",
+          "what": "Dark's raised right sleeve inflates into a blocky polygonal tube with zero inner-elbow crease folds and a severe pinch at the shoulder.",
+          "where": {
+            "x_pct": 48,
+            "y_pct": 35
+          },
+          "severity": "high",
+          "acceptance_test": "sleeve radius stays within 1.15-1.45 * arm radius; >= 2 inner-elbow crease fold lines rendered when elbow flexion >= 60 deg"
+        },
+        {
+          "id": "S2-V3",
+          "what": "Shadow's chest trim is still a flat white diamond with stray white specks on shoulders/sleeve, and both dresses remain unshaded dark cones.",
+          "where": {
+            "x_pct": 59,
+            "y_pct": 41
+          },
+          "severity": "high",
+          "acceptance_test": "chest trim IoU >= 0.80 vs shadow/sheet_body.png; 0 stray white specks; >= 2 cel shadow tones on dress"
+        },
+        {
+          "id": "S2-V4",
+          "what": "Overlong flat horizontal elf ears lack inner-ear linework, and Dark's right ear clips behind/into her own raised upper arm.",
+          "where": {
+            "x_pct": 45,
+            "y_pct": 31
+          },
+          "severity": "med",
+          "acceptance_test": "ear span 1.75-1.95 * head_width at 12-22 deg pitch with inner-ear line; 0 cm ear-to-arm mesh penetration"
+        }
+      ],
+      "physical": [
+        {
+          "id": "S2-P1",
+          "what": "Catastrophic arm IK / joint-limit failure on Dark's right arm: shoulder abducts past 115 deg and elbow hooks high above shoulder level in an unnatural crane arc.",
+          "where": {
+            "x_pct": 50,
+            "y_pct": 33
+          },
+          "severity": "high",
+          "acceptance_test": "shoulder abduction <= 85 deg and elbow world Z <= shoulder world Z + 5 cm during shoulder-pat; elbow flexion 25-115 deg with downward-back pole vector"
+        },
+        {
+          "id": "S2-P2",
+          "what": "Contact placement error and mesh penetration: Dark's right hand misses Shadow's shoulder top and jams directly into Shadow's jaw/neck/collar.",
+          "where": {
+            "x_pct": 57,
+            "y_pct": 37
+          },
+          "severity": "high",
+          "acceptance_test": "Dark palm center contacts Shadow clavicle/deltoid top socket within <= 1.5 cm surface tolerance, <= 1.0 cm press, 0 cm penetration into head/neck/jaw capsule"
+        },
+        {
+          "id": "S2-P3",
+          "what": "Body staging/framing failure: Dark's back is 180 deg to the camera hiding her face, and framing stays too wide instead of a medium two-shot.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 30
+          },
+          "severity": "high",
+          "acceptance_test": "both actors in open 3/4 profile (>= 60% of each face visible) framed as medium two-shot (head-to-waist, character height >= 85% frame height)"
+        },
+        {
+          "id": "S2-P4",
+          "what": "Shadow's arms hang rigidly in an A-pose with stiff, awkwardly forked fingers on her left hand.",
+          "where": {
+            "x_pct": 65,
+            "y_pct": 73
+          },
+          "severity": "med",
+          "acceptance_test": "relaxed idle hand has 15-30 deg progressive finger curl and inter-finger splay <= 12 deg; torso shows >= 5 deg responsive turn toward partner"
+        }
+      ],
+      "fix": [
+        "Add UE 5.8 Control Rig arm IK constraints (shoulder abduction <= 85 deg, downward-back elbow pole vector, elbow Z <= shoulder Z + 5 cm) and target the shoulder-pat hand to a dedicated clavicle/deltoid socket with head/neck capsule collision avoidance.",
+        "Apply two-actor contact-beat staging: open 3/4 profiles for both characters with medium two-shot framing (head-to-waist) and mutual eye-line tracking.",
+        "Fix shared character mesh/shader assets: correct sleeve skinning/weights with elbow fold lines, approved-sheet chest trim, properly scaled elf ears, and warm facial cel shading + smile blendshape."
+      ]
+    },
+    "S3": {
+      "beat": "high_five",
+      "timestamp_s": 16.42,
+      "visual": [
+        {
+          "id": "S3-V1",
+          "what": "Shadow's face is flatly lit with no nose line, tiny dot mouth, and blank expression; bangs read as flat translucent blocks.",
+          "where": {
+            "x_pct": 55,
+            "y_pct": 33
+          },
+          "severity": "high",
+          "acceptance_test": ">= 2 skin cel tones (delta_L >= 12), visible nose shadow and brows, opaque tapered bangs"
+        },
+        {
+          "id": "S3-V2",
+          "what": "Shadow's chest trim is still the flat white diamond with stray white sleeve flecks; both dresses lack cel shading, waist belts, and motion folds.",
+          "where": {
+            "x_pct": 56,
+            "y_pct": 42
+          },
+          "severity": "high",
+          "acceptance_test": "chest trim IoU >= 0.80 vs shadow/sheet_body.png; 0 stray white specks; >= 2 cel bands on dresses"
+        },
+        {
+          "id": "S3-V3",
+          "what": "High-five hands read as thin, flat paddle silhouettes with jagged outlines, and the two dark sleeves merge into one unseparated blob where they cross.",
+          "where": {
+            "x_pct": 49,
+            "y_pct": 40
+          },
+          "severity": "med",
+          "acceptance_test": "5 articulated digits with clean 1-2 px ink outlines; rim-light or luminance separation (delta_L >= 8) between overlapping dark sleeves"
+        },
+        {
+          "id": "S3-V4",
+          "what": "Elf ears remain overlong flat horizontal spikes without inner-ear linework.",
+          "where": {
+            "x_pct": 61,
+            "y_pct": 32
+          },
+          "severity": "med",
+          "acceptance_test": "ear span 1.75-1.95 * head_width at 12-22 deg pitch with inner-ear ink line"
+        }
+      ],
+      "physical": [
+        {
+          "id": "S3-P1",
+          "what": "High-five palms fail to meet flush: hands form an open V-gap touching only near the wrists/heels with splayed fingertips (~8-10 cm apart) and awkward backward wrist bend.",
+          "where": {
+            "x_pct": 50,
+            "y_pct": 39
+          },
+          "severity": "high",
+          "acceptance_test": "palm-to-palm distance <= 1.0 cm across >= 70% of palm/finger surface at contact frame; palm normals anti-parallel within <= 15 deg (dot <= -0.96); 0 cm penetration"
+        },
+        {
+          "id": "S3-P2",
+          "what": "Body/skirt overlap and cramped lane spacing: actors are stacked along camera depth so their skirts visually collide/overlap instead of passing in clear opposing lanes.",
+          "where": {
+            "x_pct": 49,
+            "y_pct": 75
+          },
+          "severity": "high",
+          "acceptance_test": "lateral lane clearance between torso capsules >= 0.45 m; 0 cm skirt/limb mesh interpenetration"
+        },
+        {
+          "id": "S3-P3",
+          "what": "Missing passing walk gait: both actors appear statically planted with legs cropped off and Shadow's free left arm hanging straight down in an A-pose with splayed fingers.",
+          "where": {
+            "x_pct": 61,
+            "y_pct": 79
+          },
+          "severity": "high",
+          "acceptance_test": "active gait during pass (opposing foot stride >= 0.35 m, pelvis speed >= 0.8 m/s, free-arm counter-swing >= 15 deg) with knee-to-boot stride visible in frame"
+        },
+        {
+          "id": "S3-P4",
+          "what": "Dark's face is turned almost completely away from camera, hiding her eye-line during the high five.",
+          "where": {
+            "x_pct": 44,
+            "y_pct": 33
+          },
+          "severity": "med",
+          "acceptance_test": "camera placed on perpendicular axis so both actors' 3/4 profiles and eye-lines toward the contact point are readable"
+        }
+      ],
+      "fix": [
+        "Implement a shared palm-to-palm contact IK constraint for two-actor hand strikes (anti-parallel palm normals dot <= -0.96, <= 1.0 cm palm gap, zero interpenetration, fingers aligned).",
+        "Enforce passing-beat lane separation (>= 0.45 m lateral torso clearance) and full-body gait cycle (stride >= 0.35 m, counter-swinging free arm) with perpendicular two-shot camera framing.",
+        "Apply shared character asset/shader upgrades (approved-sheet trim, 2-tone cel shading with rim separation on overlapping dark sleeves, ear scale, and clean hand pose)."
+      ]
+    },
+    "S4": {
+      "beat": "passing_each_other",
+      "timestamp_s": 17.2,
+      "visual": [
+        {
+          "id": "S4-V1",
+          "what": "Shadow's forehead shows a harsh horizontal normal/UV shadow seam across the brow line, with no nose line/cel shadow and a tiny black dot mouth.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 28
+          },
+          "severity": "high",
+          "acceptance_test": "0 hard horizontal seam bands on forehead; clean cel nose line + cheek shadow; mouth matches downcast farewell expression"
+        },
+        {
+          "id": "S4-V2",
+          "what": "Shadow's chest trim is still the flat white diamond with stray white pixel flecks on her left sleeve/shoulder; dresses lack cel shading and waist belts.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 43
+          },
+          "severity": "high",
+          "acceptance_test": "chest trim IoU >= 0.80 vs shadow/sheet_body.png; 0 stray white flecks; >= 2 cel bands on dresses"
+        },
+        {
+          "id": "S4-V3",
+          "what": "Shadow's foreground hands look like oversized, flat, stiffly splayed mannequin paddles with jagged black outlines.",
+          "where": {
+            "x_pct": 30,
+            "y_pct": 82
+          },
+          "severity": "high",
+          "acceptance_test": "hand length 0.42-0.48 * head_height; walking hand pose has 15-30 deg progressive finger curl and smooth 1.5-2 px ink outline"
+        },
+        {
+          "id": "S4-V4",
+          "what": "Elf ears remain overlong flat horizontal spikes (~2.5x head width) with no inner-ear fold linework.",
+          "where": {
+            "x_pct": 46,
+            "y_pct": 28
+          },
+          "severity": "med",
+          "acceptance_test": "ear span 1.75-1.95 * head_width at 12-22 deg pitch with inner-ear linework"
+        }
+      ],
+      "physical": [
+        {
+          "id": "S4-P1",
+          "what": "Actors remain tightly stacked in the same horizontal screen column so Shadow's sleeve and skirt cut across Dark's left side with zero widening negative space.",
+          "where": {
+            "x_pct": 49,
+            "y_pct": 68
+          },
+          "severity": "high",
+          "acceptance_test": "world-space lateral lane separation >= 0.60 m and screen-space silhouette gap >= 12% of frame width between actors"
+        },
+        {
+          "id": "S4-P2",
+          "what": "Stiff non-walking posture and cropped feet: Shadow holds both arms out symmetrically like an A-pose instead of alternating arm swing, and both characters' legs/boots are cropped out.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 75
+          },
+          "severity": "high",
+          "acceptance_test": "full-body framing showing boots on ground (character height 75-85% of frame); opposing arm/leg swing phase 180 +/- 15 deg, stride >= 0.45 m, torso forward lean 3-7 deg"
+        },
+        {
+          "id": "S4-P3",
+          "what": "Shadow's head is pitched level staring blankly screen-left instead of a downcast walk-away gaze.",
+          "where": {
+            "x_pct": 39,
+            "y_pct": 29
+          },
+          "severity": "med",
+          "acceptance_test": "head pitch -8 to -18 deg (downcast) and gaze aligned within +/- 10 deg of walking direction"
+        }
+      ],
+      "fix": [
+        "Drive walking-apart beats with a proper UE 5.8 gait state machine (stride >= 0.45 m, 180 deg opposing arm-leg swing, relaxed curled hands, subtle forward lean) and enforce >= 0.60 m lateral lane separation.",
+        "Frame passing/walking-apart beats as medium-wide full-body shots (75-85% actor height) so boots, ground contact, and widening negative space between actors read clearly.",
+        "Fix the forehead normal/UV seam on the shared head mesh and apply the shared character asset/cel-shader upgrades."
+      ]
+    },
+    "S5": {
+      "beat": "cry_closeup",
+      "timestamp_s": 22.5,
+      "visual": [
+        {
+          "id": "S5-V1",
+          "what": "Shadow's eyebrows are completely hidden behind flat grey rectangular bangs, replaced by a hard horizontal forehead seam, with jagged alpha/outline chunks on the upper-right hair.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 25
+          },
+          "severity": "high",
+          "acceptance_test": "sad upward-slanted inner brows (+10 to +22 deg) rendered clearly via over-bangs pass; 0 forehead seam bands; smooth tapered hair clump tips"
+        },
+        {
+          "id": "S5-V2",
+          "what": "Expression reads as an angry glare rather than heartbreak: upper lids angle sharply downward inward, irises are flat yellow boxes lacking layered amber depth/catchlights, nose is a speck, and mouth is a tiny O-dot.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 33
+          },
+          "severity": "high",
+          "acceptance_test": "sad upper-lid inner slope <= +5 deg; pupil 0.35-0.45 * iris with >= 1 crisp catchlight; downturned sad mouth width >= 0.16 * face_width; visible anime nose shadow"
+        },
+        {
+          "id": "S5-V3",
+          "what": "Tears start below the iris (0% iris cover) but render as straight angular V-shaped polygon ribbons cutting across the cheeks without smooth cheek-curve contour, thin dark-blue cel outlines, or clean chin teardrop beads.",
+          "where": {
+            "x_pct": 61,
+            "y_pct": 38
+          },
+          "severity": "high",
+          "acceptance_test": "0% iris cover; tear lid width 0.80-0.95 * eye_width curving smoothly along cheek normal (0 angular kinks); 3-tone cel tear shader + 1-2 px dark-blue outline; 1-2 teardrop beads >= 12 px tall at chin"
+        },
+        {
+          "id": "S5-V4",
+          "what": "Shadow's collar/chest shows a huge flat white diamond plus two floating white shoulder triangles, missing the approved sheet's double collar buttons, white ribbon, and collar ink seams.",
+          "where": {
+            "x_pct": 61,
+            "y_pct": 55
+          },
+          "severity": "high",
+          "acceptance_test": "chest trim IoU >= 0.80 vs shadow/sheet_body.png with double collar buttons and ribbon; 0 stray white shoulder specks; >= 2 cel shadow tones on torso"
+        },
+        {
+          "id": "S5-V5",
+          "what": "Extreme elf-ear oversize in close-up: ears span x=34% to x=89% (55% of frame width, ~2.7x head width) as flat white spikes with zero inner-ear fold lines.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 22
+          },
+          "severity": "high",
+          "acceptance_test": "ear-tip span 1.75-1.95 * head_width (<= 38% of frame width at close-up scale); upward pitch 12-22 deg; inner-ear fold ink lines rendered"
+        },
+        {
+          "id": "S5-V6",
+          "what": "Hair lacks internal clump linework and DBS highlight band, and top of head is tightly clipped at y=0.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 12
+          },
+          "severity": "med",
+          "acceptance_test": ">= 6 internal hair clump ink lines + clean highlight band; face height 38-50% of frame with eyes near upper-third (y=35-42%)"
+        }
+      ],
+      "physical": [
+        {
+          "id": "S5-P1",
+          "what": "Dark's background walk away is a stiff sliding stance with straight parallel legs, zero knee flexion or stride, no arm swing, and no ground contact shadow under her boots.",
+          "where": {
+            "x_pct": 35,
+            "y_pct": 85
+          },
+          "severity": "high",
+          "acceptance_test": "background walk has active gait cycle (stride >= 0.40 m, knee flexion 10-45 deg, arm swing >= 12 deg), boot-to-ground contact <= 1 cm, and visible contact shadow"
+        },
+        {
+          "id": "S5-P2",
+          "what": "Shadow's head and shoulders are locked dead-straight front-on with zero expressive sad head tilt/pitch or breathing posture.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 45
+          },
+          "severity": "med",
+          "acceptance_test": "expressive sad head pitch -5 to -12 deg and roll 2-5 deg with gentle breathing shoulder motion (3-6 mm at 0.25-0.35 Hz)"
+        }
+      ],
+      "fix": [
+        "Replace the flat V-ribbon tear mesh with a cheek-surface-conforming spline mesh anchored strictly below the lower-lid rim (0% iris cover), shaded with a 3-tone cel tear material (pale blue fill, white highlight strip, darker-blue edge, 1-2 px dark-blue outline) and chin teardrop bead emitters.",
+        "Add an anime over-bangs brow render pass, fix the forehead seam, and upgrade the cry facial blendshapes (soft sad upper lids, layered amber iris with 0.35-0.45x pupil + catchlight, downturned mouth, nose shadow).",
+        "Fix shared character assets (rescale elf ears to 1.75-1.95x head width with inner concha lines, rebuild Shadow's collar double-button + ribbon trim, add tapered hair clumps).",
+        "Ensure background actors retain full gait cycles, foot-IK ground contact <= 1 cm, and projected contact shadows at distance."
+      ]
+    },
+    "S6": {
+      "beat": "final_walk_away_ending",
+      "timestamp_s": 29.5,
+      "note": "Staging (facing crying Shadow with Dark small walking away behind) is Neco's approved ending by design; graded strictly on character quality, not staging.",
+      "visual": [
+        {
+          "id": "S6-V1",
+          "what": "Shadow retains the same angry-glare upper lids, hidden eyebrows behind flat bangs, horizontal forehead seam, flat yellow irises, and tiny dot mouth.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 31
+          },
+          "severity": "high",
+          "acceptance_test": "visible sad slanted brows via over-bangs pass; soft sad upper-lid curve; layered amber iris with pupil 0.35-0.45 * iris + catchlight; downturned sad mouth width >= 0.16 * face_width"
+        },
+        {
+          "id": "S6-V2",
+          "what": "Tear ribbons remain angular V-shaped polygons with weak cel outlines, and two tiny flat blue dots float over the white chest diamond instead of vertical teardrops falling from the chin.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 55
+          },
+          "severity": "high",
+          "acceptance_test": "smooth cheek-hugging cel tear ribbons (0% iris cover, 3-tone cel shading + dark-blue outline); falling teardrops rendered as vertical teardrop silhouettes (>= 10 px tall) along gravity vector from chin"
+        },
+        {
+          "id": "S6-V3",
+          "what": "Shadow's dress still shows the wrong flat white diamond, stray white shoulder flecks, and flat unshaded dark cloth with no collar seam or folds.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 55
+          },
+          "severity": "high",
+          "acceptance_test": "chest trim IoU >= 0.80 vs shadow/sheet_body.png; 0 stray white specks; >= 2 cel shadow bands + collar/fold ink lines"
+        },
+        {
+          "id": "S6-V4",
+          "what": "Oversized flat horizontal elf ears span 55% of frame width (~2.7x head width) with no inner-ear fold linework.",
+          "where": {
+            "x_pct": 59,
+            "y_pct": 21
+          },
+          "severity": "high",
+          "acceptance_test": "ear span 1.75-1.95 * head_width at 12-22 deg pitch with inner-ear ink lines"
+        }
+      ],
+      "physical": [
+        {
+          "id": "S6-P1",
+          "what": "Dark's distant walk away remains a stiff sliding stance with straight parallel legs, no stride or arm swing, and ungrounded boots lacking a contact shadow.",
+          "where": {
+            "x_pct": 38,
+            "y_pct": 62
+          },
+          "severity": "high",
+          "acceptance_test": "distant walk preserves full gait cycle (stride >= 0.40 m, knee flexion 10-45 deg, arm swing >= 12 deg) down to 5% frame height; boot-sole ground contact <= 1 cm with visible contact shadow"
+        },
+        {
+          "id": "S6-P2",
+          "what": "Shadow's pose is visually frozen from S5 (t=22.5 s) to S6 (t=29.5 s) with no blink, breathing excursion, or subtle head/gaze drift over the 7-second hold.",
+          "where": {
+            "x_pct": 60,
+            "y_pct": 45
+          },
+          "severity": "med",
+          "acceptance_test": "sustained close-up (> 3 s) exhibits blink cycle every 2.5-4.5 s, breathing shoulder motion 3-6 mm, and gradual head/gaze drop >= 4 deg over 5 s"
+        }
+      ],
+      "fix": [
+        "Apply the cheek-conforming cel tear spline + gravity-aligned chin teardrop bead system (fixing the floating chest-dot drops).",
+        "Add a procedural micro-acting layer for sustained close-ups (periodic blinks, breathing shoulder excursion, gradual sad head/gaze drop).",
+        "Keep full locomotion gait, foot-IK grounding, and contact shadows active at distant LODs for Dark's walk away.",
+        "Inherit the shared character mesh/shader fixes (over-bangs sad brows, cry blendshapes, approved-sheet collar/ribbon trim, scaled elf ears)."
+      ]
+    }
+  },
+  "shared": [
+    {
+      "rank": 1,
+      "root_cause": "Unconstrained limb IK, missing two-actor contact solvers, stiff A-pose hands, and missing ground-locked locomotion gait.",
+      "scenes": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "fix": "Enforce anatomical UE 5.8 Control Rig joint limits (shoulder abduction <= 85 deg on neutral/pat beats, elbow flexion 0-140 deg with downward-back pole vector, wrist flexion +/- 45 deg), add socket-based two-actor contact IK with capsule anti-penetration (clavicle pat socket, shared anti-parallel palm-to-palm high-five plane), replace flat A-pose hands with a curled relaxed-hand default pose library, and run a full ground-locked gait cycle + foot-IK + contact shadow projector at all camera distances.",
+      "acceptance_test": "0 cm body/limb interpenetration; shoulder-pat and high-five contact error <= 1.5 cm (palm dot <= -0.96); elbow flexion 0-140 deg (zero hyperextension > 5 deg); active walk stride >= 0.40 m with foot contact <= 1 cm and ground shadow visible"
+    },
+    {
+      "rank": 2,
+      "root_cause": "Shared Dark/Shadow 3D character meshes diverge from the approved model sheets (oversized flat elf ears, flat white diamond chest trim with stray UV flecks, blocky flat-cut hair bangs).",
+      "scenes": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "fix": "Author once on the shared UE 5.8 character assets: rescale elf ears to 1.75-1.95x head width pitched +12 to +22 deg with sculpted/inked inner-ear concha ridges; rebuild Shadow's high-collar double-button + 4-segment white ribbon chest trim and clean UV islands to eliminate stray white shoulder/sleeve specks; re-sculpt hair bangs into 5-7 opaque tapered clumps with crisp outer and internal ink lines.",
+      "acceptance_test": "ear-tip span 1.75-1.95 * head_width at 12-22 deg pitch with inner-ear linework; chest trim IoU >= 0.80 vs approved sheet with 0 stray white specks; 5-7 opaque tapered fringe clumps with 1.5-2.5 px ink lines at 1080p"
+    },
+    {
+      "rank": 3,
+      "root_cause": "Flat unshaded cel character material, forehead normal/UV seam, brows occluded behind bangs, angry-glare default lids, and flat iris/mouth rendering.",
+      "scenes": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "fix": "Upgrade the UE 5.8 toon character material to 2-tone stepped cel shading (skin delta_L >= 12, dark cloth delta_L >= 10) with stylized face/nose shadow planes, waist-belt and skirt-pleat fold lines, and rim separation on overlapping dark sleeves; remove the forehead normal/UV seam; add an anime over-bangs brow render pass (stencil/depth offset); expand facial blendshapes (soft smile, heartbroken grief, sad upper-lid curve) and layered iris shading (0.35-0.45x pupil + catchlight).",
+      "acceptance_test": ">= 2 cel luminance tiers on skin (delta_L >= 12) and cloth (delta_L >= 10); 0 forehead seam artifacts; brows visible in 100% of front/3-4 shots; pupil 0.35-0.45 * iris with >= 1 catchlight; beat-accurate mouth width >= 0.16 * face_width"
+    },
+    {
+      "rank": 4,
+      "root_cause": "Two-actor dramatic blocking and camera rules hide Dark's face 180 deg away from camera, stack actors into overlapping depth lanes, and mismatch framing to beat intent.",
+      "scenes": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "fix": "Implement general UE 5.8 dramatic staging and camera rules: orient conversing/contacting actors in open 3/4 profiles (yaw 35-75 deg toward partner, <= 110 deg from camera) with eye-line tracking to partner's head sphere; enforce minimum lateral passing lane clearance (>= 0.45 m at pass, >= 0.60 m walking apart); bind shot size to beat intent (medium two-shot head-to-waist for intimate pat, full-body boot-visible for passing walk).",
+      "acceptance_test": "both faces >= 60% unoccluded in S1-S3; eye-line error <= 10 deg; lateral lane clearance >= 0.45 m at pass and >= 0.60 m walking apart (>= 12% screen gap); boots visible in full-body walk shots"
+    },
+    {
+      "rank": 5,
+      "root_cause": "Angular V-shaped tear polygons with floating dot drops and frozen zero-motion acting during sustained emotional close-ups.",
+      "scenes": [
+        "S5",
+        "S6"
+      ],
+      "fix": "Replace flat tear ribbons with a cheek-surface-conforming spline mesh anchored strictly at/below the lower-lid rim (0% iris cover), shaded with a 3-tone cel tear material (pale blue fill, white highlight strip, darker-blue edge, 1-2 px dark-blue outline) and gravity-aligned vertical teardrop bead emitters at the chin; add a procedural close-up micro-acting layer (blinks every 2.5-4.5 s, 3-6 mm shoulder breathing, gradual sad head/gaze drift).",
+      "acceptance_test": "0% iris cover; tear lid width 0.80-0.95 * eye_width tapering smoothly along cheek normal (0 angular kinks); chin drops >= 10 px vertical teardrop silhouettes along gravity vector; blink interval 2.5-4.5 s and breathing excursion 3-6 mm on holds > 3 s"
+    }
+  ]
+}
