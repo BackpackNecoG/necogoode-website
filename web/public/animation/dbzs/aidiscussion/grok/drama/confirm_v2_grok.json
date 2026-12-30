@@ -1,0 +1,14 @@
+{
+  "verdict": "CONFIRM",
+  "fixes": [],
+  "hard_rules": {
+    "required_actions_present_and_staged": true,
+    "adults_only_in_romance": true,
+    "original": true,
+    "runtime_15_contiguous": true,
+    "word_count_3000_to_5000": true,
+    "only_brief_tags": true
+  },
+  "overall": 9,
+  "vs_original": "Yes. v2 beats the original Script C: the tow-crew backstory replaces the prison framing, the truck test pays off Ilse's \"Done Tuesday\", the five timed SC06 beats make the danger real, and the voices, tags and time codes are consistent."
+}
