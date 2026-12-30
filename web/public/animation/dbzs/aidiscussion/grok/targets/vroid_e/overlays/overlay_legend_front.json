@@ -1,0 +1,168 @@
+{
+  "asset": "vroid_e",
+  "view": "front",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left straight flat bob silhouette (remove outward triangular side flare)"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right straight flat bob silhouette (remove outward triangular side flare)"
+    },
+    {
+      "id": 3,
+      "kind": "move",
+      "colour": "#FFD600",
+      "region": 14,
+      "rules": {
+        "dx_px": 24,
+        "dy_px": 0
+      },
+      "notes": "Pull left bob side-flare tuft inward onto flat bob silhouette"
+    },
+    {
+      "id": 4,
+      "kind": "move",
+      "colour": "#00E676",
+      "region": 14,
+      "rules": {
+        "dx_px": -24,
+        "dy_px": 0
+      },
+      "notes": "Pull right bob side-flare tuft inward onto flat bob silhouette"
+    },
+    {
+      "id": 5,
+      "kind": "boundary",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Clear green apron decal print (D18: plain cream apron, no apron prints)"
+    },
+    {
+      "id": 6,
+      "kind": "boundary",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Clear white bow prints and scalloped lace hem band (D18: plain green skirt hem)"
+    },
+    {
+      "id": 7,
+      "kind": "seam",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Clean horizontal waist/apron seam"
+    },
+    {
+      "id": 8,
+      "kind": "boundary",
+      "colour": "#FF4081",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Left olive boot cuff top (D18: 30.5 cm = y=1233)"
+    },
+    {
+      "id": 9,
+      "kind": "boundary",
+      "colour": "#76FF03",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Right olive boot cuff top (D18: 30.5 cm = y=1233)"
+    },
+    {
+      "id": 10,
+      "kind": "seam",
+      "colour": "#FFAB00",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Left brown boot-to-olive-cuff seam (D18: 26 cm = y=1267)"
+    },
+    {
+      "id": 11,
+      "kind": "seam",
+      "colour": "#18FFFF",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Right brown boot-to-olive-cuff seam (D18: 26 cm = y=1267)"
+    },
+    {
+      "id": 12,
+      "kind": "fold",
+      "colour": "#E040FB",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left A-line skirt fold"
+    },
+    {
+      "id": 13,
+      "kind": "fold",
+      "colour": "#FF5252",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right A-line skirt fold"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: interior shadow under skirt hem"
+    },
+    {
+      "id": 15,
+      "kind": "fixed_shadow",
+      "colour": "#FFFF00",
+      "region": 3,
+      "rules": {
+        "name": "boot_shaft_top"
+      },
+      "notes": "D18 fixed shadow: shadow band below left olive cuff top"
+    },
+    {
+      "id": 16,
+      "kind": "fixed_shadow",
+      "colour": "#40C4FF",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow on neck"
+    }
+  ]
+}

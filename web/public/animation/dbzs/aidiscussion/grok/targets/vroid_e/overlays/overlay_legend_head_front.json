@@ -1,0 +1,158 @@
+{
+  "asset": "vroid_e",
+  "view": "head_front",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left straight flat bob contour (remove side flare)"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right straight flat bob contour (remove side flare)"
+    },
+    {
+      "id": 3,
+      "kind": "move",
+      "colour": "#FFD600",
+      "region": 14,
+      "rules": {
+        "dx_px": 55,
+        "dy_px": 0
+      },
+      "notes": "Pull left bob side flare inward"
+    },
+    {
+      "id": 4,
+      "kind": "move",
+      "colour": "#00E676",
+      "region": 14,
+      "rules": {
+        "dx_px": -55,
+        "dy_px": 0
+      },
+      "notes": "Pull right bob side flare inward"
+    },
+    {
+      "id": 5,
+      "kind": "face_line",
+      "colour": "#FF6D00",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Left DBS brow: slightly bolder, crisper arc replacing faint line"
+    },
+    {
+      "id": 6,
+      "kind": "face_line",
+      "colour": "#D500F9",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Right DBS brow: slightly bolder, crisper arc"
+    },
+    {
+      "id": 7,
+      "kind": "face_line",
+      "colour": "#2979FF",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 2.8
+      },
+      "notes": "Left DBS upper lash lid wedge"
+    },
+    {
+      "id": 8,
+      "kind": "face_line",
+      "colour": "#FF4081",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 2.8
+      },
+      "notes": "Right DBS upper lash lid wedge"
+    },
+    {
+      "id": 9,
+      "kind": "face_line",
+      "colour": "#76FF03",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "DBS nose tip & short bridge"
+    },
+    {
+      "id": 10,
+      "kind": "face_line",
+      "colour": "#FFAB00",
+      "region": 5,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Crisp DBS neutral mouth line"
+    },
+    {
+      "id": 11,
+      "kind": "face_line",
+      "colour": "#18FFFF",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.4
+      },
+      "notes": "Sharper DBS jaw corners and chin"
+    },
+    {
+      "id": 12,
+      "kind": "boundary",
+      "colour": "#E040FB",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Clear green scalloped collar lace (D18: plain clean cream bib neckline)"
+    },
+    {
+      "id": 13,
+      "kind": "fixed_shadow",
+      "colour": "#FF5252",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow on neck"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 12,
+      "rules": {
+        "name": "under_fringe"
+      },
+      "notes": "D18 fixed shadow: forehead shadow strip under bangs"
+    },
+    {
+      "id": 15,
+      "kind": "fixed_shadow",
+      "colour": "#FFFF00",
+      "region": 12,
+      "rules": {
+        "name": "nose_side"
+      },
+      "notes": "D18 fixed shadow: compact triangular nose-side shadow"
+    }
+  ]
+}

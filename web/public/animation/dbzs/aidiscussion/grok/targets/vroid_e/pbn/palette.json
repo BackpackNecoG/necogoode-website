@@ -250,8 +250,8 @@
     }
   },
   "30": {
-    "base": "#F3EEE8",
-    "shade_1": "#8E8883",
+    "base": "#554D40",
+    "shade_1": "#3A3327",
     "shade_2": null,
     "highlight": null,
     "outline": {

@@ -1,0 +1,86 @@
+{
+  "asset": "vroid_e",
+  "view": "profile",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Clean flat back-of-bob contour in profile"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Clear skirt hem bow prints and lace band in profile"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Profile waist seam"
+    },
+    {
+      "id": 4,
+      "kind": "boundary",
+      "colour": "#00E676",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Profile olive cuff top (D18: 30.5 cm = y=1233)"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#FF6D00",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Profile boot-to-cuff seam (D18: 26 cm = y=1267)"
+    },
+    {
+      "id": 6,
+      "kind": "fold",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Central side skirt fold"
+    },
+    {
+      "id": 7,
+      "kind": "fixed_shadow",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: skirt underside"
+    },
+    {
+      "id": 8,
+      "kind": "fixed_shadow",
+      "colour": "#FF4081",
+      "region": 3,
+      "rules": {
+        "name": "boot_shaft_top"
+      },
+      "notes": "D18 fixed shadow: olive cuff shadow rim"
+    }
+  ]
+}

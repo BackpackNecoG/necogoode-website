@@ -1,0 +1,106 @@
+{
+  "asset": "vroid_e",
+  "view": "back",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left back straight bob contour (no flare)"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right back straight bob contour (no flare)"
+    },
+    {
+      "id": 3,
+      "kind": "boundary",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Clear back skirt hem prints and lace band"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Back waist seam below crossed pinafore straps"
+    },
+    {
+      "id": 5,
+      "kind": "boundary",
+      "colour": "#FF6D00",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Back olive cuff top (D18: 30.5 cm = y=1233)"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D500F9",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Back brown boot-to-cuff seam (D18: 26 cm = y=1267)"
+    },
+    {
+      "id": 7,
+      "kind": "fold",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left back skirt fold"
+    },
+    {
+      "id": 8,
+      "kind": "fold",
+      "colour": "#FF4081",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right back skirt fold"
+    },
+    {
+      "id": 9,
+      "kind": "fixed_shadow",
+      "colour": "#76FF03",
+      "region": 14,
+      "rules": {
+        "name": "hair_underside"
+      },
+      "notes": "D18 fixed shadow: rear bob underside above nape"
+    },
+    {
+      "id": 10,
+      "kind": "fixed_shadow",
+      "colour": "#FFAB00",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: back skirt underside"
+    }
+  ]
+}

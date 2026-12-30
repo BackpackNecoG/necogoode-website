@@ -1,0 +1,127 @@
+{
+  "asset": "vroid_e",
+  "view": "head_three_quarter",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Rear straight bob contour (flatten side puff)"
+    },
+    {
+      "id": 2,
+      "kind": "move",
+      "colour": "#00E5FF",
+      "region": 14,
+      "rules": {
+        "dx_px": 38,
+        "dy_px": 0
+      },
+      "notes": "Pull rear bob side flare inward"
+    },
+    {
+      "id": 3,
+      "kind": "face_line",
+      "colour": "#FFD600",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Near DBS brow: crisper, darker brow arc"
+    },
+    {
+      "id": 4,
+      "kind": "face_line",
+      "colour": "#00E676",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Far DBS brow arc"
+    },
+    {
+      "id": 5,
+      "kind": "face_line",
+      "colour": "#FF6D00",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 2.8
+      },
+      "notes": "Near DBS upper lash lid wedge"
+    },
+    {
+      "id": 6,
+      "kind": "face_line",
+      "colour": "#D500F9",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "DBS 3/4 nose bridge & tip replacing floating black nose comma"
+    },
+    {
+      "id": 7,
+      "kind": "face_line",
+      "colour": "#2979FF",
+      "region": 5,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Crisp DBS neutral mouth line"
+    },
+    {
+      "id": 8,
+      "kind": "face_line",
+      "colour": "#FF4081",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.4
+      },
+      "notes": "Defined DBS jaw corner & chin"
+    },
+    {
+      "id": 9,
+      "kind": "boundary",
+      "colour": "#76FF03",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Clear green scalloped lace on neckline (D18: plain clean bib)"
+    },
+    {
+      "id": 10,
+      "kind": "fixed_shadow",
+      "colour": "#FFAB00",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow onto neck"
+    },
+    {
+      "id": 11,
+      "kind": "fixed_shadow",
+      "colour": "#18FFFF",
+      "region": 12,
+      "rules": {
+        "name": "under_fringe"
+      },
+      "notes": "D18 fixed shadow: forehead shadow under bangs"
+    },
+    {
+      "id": 12,
+      "kind": "fixed_shadow",
+      "colour": "#E040FB",
+      "region": 12,
+      "rules": {
+        "name": "nose_side"
+      },
+      "notes": "D18 fixed shadow: triangular nose-side shadow"
+    }
+  ]
+}
