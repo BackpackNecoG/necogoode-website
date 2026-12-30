@@ -1,0 +1,1803 @@
+{
+ "round": 12,
+ "request": "v22",
+ "note": "Dark/Shadow v4 captures (scene colour before tonemapper; cloth slot medians within dE00 ~1 of palette). render.png 1536x1536 rest T-pose; region_ids.png grey value = our slot id.",
+ "assets": {
+  "dark": {
+   "front": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/front/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/front/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1995613,
+     "1": 57220,
+     "2": 265806,
+     "3": 9702,
+     "4": 2,
+     "5": 204,
+     "6": 307,
+     "7": 583,
+     "8": 0,
+     "9": 312,
+     "10": 472,
+     "11": 19,
+     "12": 12724,
+     "13": 0,
+     "14": 9,
+     "15": 2,
+     "16": 284,
+     "17": 7699,
+     "18": 8338
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.0,
+       1.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       1.0,
+       -0.0,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       0.0,
+       376.19072140294287,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -90.0,
+       0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "three_quarter": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/three_quarter/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/three_quarter/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 2029461,
+     "1": 50757,
+     "2": 235457,
+     "3": 14708,
+     "4": 95,
+     "5": 0,
+     "6": 208,
+     "7": 357,
+     "8": 0,
+     "9": 151,
+     "10": 329,
+     "11": 16,
+     "12": 7193,
+     "13": 0,
+     "14": 3,
+     "15": 0,
+     "16": 229,
+     "17": 13014,
+     "18": 7318
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.707107,
+       0.707107,
+       -0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       0.707107,
+       -0.707107,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -266.0070101234802,
+       266.0070101234802,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -45.0,
+       0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "profile": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/profile/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/profile/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 2101594,
+     "1": 35542,
+     "2": 181532,
+     "3": 12612,
+     "4": 388,
+     "5": 0,
+     "6": 7,
+     "7": 76,
+     "8": 0,
+     "9": 18,
+     "10": 47,
+     "11": 0,
+     "12": 2290,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 22030,
+     "18": 3160
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       1.0,
+       0.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       0.0,
+       -1.0,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -376.19072140294287,
+       2.3035038141752384e-14,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -3.508354649267438e-15,
+       0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "back": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/back/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/back/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 2003744,
+     "1": 49085,
+     "2": 263828,
+     "3": 11122,
+     "4": 2104,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 4215,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 25198,
+     "18": 0
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.0,
+       -1.0,
+       0.0,
+       -0.0
+      ],
+      [
+       -0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       -1.0,
+       -0.0,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -4.607007628350477e-14,
+       -376.19072140294287,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       90.0,
+       -0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "head_front": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/head_front/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/head_front/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1000185,
+     "1": 16056,
+     "2": 794657,
+     "3": 0,
+     "4": 0,
+     "5": 4240,
+     "6": 6291,
+     "7": 12769,
+     "8": 1,
+     "9": 6971,
+     "10": 9890,
+     "11": 452,
+     "12": 243500,
+     "13": 0,
+     "14": 32,
+     "15": 59,
+     "16": 6081,
+     "17": 92171,
+     "18": 165941
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.0,
+       1.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -1.518096
+      ],
+      [
+       1.0,
+       -0.0,
+       -0.0,
+       -0.866467
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -3.3941238063943067e-12,
+       86.64666308485607,
+       151.80957055800638
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -90.0,
+       0.0
+      ],
+      "target_cm": [
+       -3.3941238063943067e-12,
+       4.541545318340772,
+       151.80957055800638
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "head_three_quarter": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/head_three_quarter/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/head_three_quarter/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1018555,
+     "1": 17429,
+     "2": 785871,
+     "3": 0,
+     "4": 1215,
+     "5": 0,
+     "6": 4526,
+     "7": 7581,
+     "8": 0,
+     "9": 3012,
+     "10": 6954,
+     "11": 400,
+     "12": 145795,
+     "13": 0,
+     "14": 44,
+     "15": 7,
+     "16": 4265,
+     "17": 212644,
+     "18": 150998
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.707107,
+       0.707107,
+       -0.0,
+       -0.032114
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -1.518096
+      ],
+      [
+       0.707107,
+       -0.707107,
+       -0.0,
+       -0.853165
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -58.05708554282646,
+       62.598630861163834,
+       151.80957055800638
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -45.0,
+       0.0
+      ],
+      "target_cm": [
+       -3.3941238063943067e-12,
+       4.541545318340772,
+       151.80957055800638
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "head_profile": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/head_profile/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/dark/head_profile/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1303502,
+     "1": 78993,
+     "2": 448317,
+     "3": 0,
+     "4": 2369,
+     "5": 0,
+     "6": 145,
+     "7": 1576,
+     "8": 0,
+     "9": 248,
+     "10": 872,
+     "11": 0,
+     "12": 53364,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 403594,
+     "18": 66316
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       1.0,
+       0.0,
+       -0.0,
+       -0.045415
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -1.518096
+      ],
+      [
+       0.0,
+       -1.0,
+       -0.0,
+       -0.821051
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -82.1051177665187,
+       4.541545318340777,
+       151.80957055800638
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -3.71880898202695e-15,
+       0.0
+      ],
+      "target_cm": [
+       -3.3941238063943067e-12,
+       4.541545318340772,
+       151.80957055800638
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   }
+  },
+  "shadow": {
+   "front": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/front/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/front/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1995613,
+     "1": 57220,
+     "2": 265806,
+     "3": 9702,
+     "4": 2,
+     "5": 204,
+     "6": 307,
+     "7": 583,
+     "8": 0,
+     "9": 312,
+     "10": 472,
+     "11": 19,
+     "12": 12724,
+     "13": 0,
+     "14": 9,
+     "15": 2,
+     "16": 284,
+     "17": 7699,
+     "18": 8338
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.0,
+       1.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       1.0,
+       -0.0,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       0.0,
+       376.19072140294287,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -90.0,
+       0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "three_quarter": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/three_quarter/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/three_quarter/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 2029461,
+     "1": 50757,
+     "2": 235457,
+     "3": 14708,
+     "4": 95,
+     "5": 0,
+     "6": 208,
+     "7": 357,
+     "8": 0,
+     "9": 151,
+     "10": 329,
+     "11": 16,
+     "12": 7193,
+     "13": 0,
+     "14": 3,
+     "15": 0,
+     "16": 229,
+     "17": 13014,
+     "18": 7318
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.707107,
+       0.707107,
+       -0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       0.707107,
+       -0.707107,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -266.0070101234802,
+       266.0070101234802,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -45.0,
+       0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "profile": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/profile/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/profile/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 2101594,
+     "1": 35542,
+     "2": 181532,
+     "3": 12612,
+     "4": 388,
+     "5": 0,
+     "6": 7,
+     "7": 76,
+     "8": 0,
+     "9": 18,
+     "10": 47,
+     "11": 0,
+     "12": 2290,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 22030,
+     "18": 3160
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       1.0,
+       0.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       0.0,
+       -1.0,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -376.19072140294287,
+       2.3035038141752384e-14,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -3.508354649267438e-15,
+       0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "back": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/back/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/back/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 2003744,
+     "1": 49085,
+     "2": 263828,
+     "3": 11122,
+     "4": 2104,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 4215,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 25198,
+     "18": 0
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.0,
+       -1.0,
+       0.0,
+       -0.0
+      ],
+      [
+       -0.0,
+       0.0,
+       1.0,
+       -0.9
+      ],
+      [
+       -1.0,
+       -0.0,
+       -0.0,
+       -3.761907
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -4.607007628350477e-14,
+       -376.19072140294287,
+       90.0
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       90.0,
+       -0.0
+      ],
+      "target_cm": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "head_front": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/head_front/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/head_front/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1000185,
+     "1": 16056,
+     "2": 794657,
+     "3": 0,
+     "4": 0,
+     "5": 4240,
+     "6": 6291,
+     "7": 12769,
+     "8": 1,
+     "9": 6971,
+     "10": 9890,
+     "11": 452,
+     "12": 243500,
+     "13": 0,
+     "14": 32,
+     "15": 59,
+     "16": 6081,
+     "17": 92171,
+     "18": 165941
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.0,
+       1.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -1.518096
+      ],
+      [
+       1.0,
+       -0.0,
+       -0.0,
+       -0.866467
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -3.3941238063943067e-12,
+       86.64666308485607,
+       151.80957055800638
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -90.0,
+       0.0
+      ],
+      "target_cm": [
+       -3.3941238063943067e-12,
+       4.541545318340772,
+       151.80957055800638
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "head_three_quarter": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/head_three_quarter/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/head_three_quarter/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1018555,
+     "1": 17429,
+     "2": 785871,
+     "3": 0,
+     "4": 1215,
+     "5": 0,
+     "6": 4526,
+     "7": 7581,
+     "8": 0,
+     "9": 3012,
+     "10": 6954,
+     "11": 400,
+     "12": 145795,
+     "13": 0,
+     "14": 44,
+     "15": 7,
+     "16": 4265,
+     "17": 212644,
+     "18": 150998
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       0.707107,
+       0.707107,
+       -0.0,
+       -0.032114
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -1.518096
+      ],
+      [
+       0.707107,
+       -0.707107,
+       -0.0,
+       -0.853165
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -58.05708554282646,
+       62.598630861163834,
+       151.80957055800638
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -45.0,
+       0.0
+      ],
+      "target_cm": [
+       -3.3941238063943067e-12,
+       4.541545318340772,
+       151.80957055800638
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   },
+   "head_profile": {
+    "render": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/head_profile/render.png",
+    "region_ids": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/request/inputs/pbn/shadow/head_profile/region_ids.png",
+    "ids": {
+     "1": "F00_002_02_Body_00_SKIN",
+     "2": "F00_002_01_Tops_01_CLOTH",
+     "3": "F00_002_01_Shoes_01_CLOTH",
+     "4": "F00_000_HairBack_00_HAIR__hair",
+     "5": "F00_000_HairBack_00_HAIR__hair_front",
+     "6": "F00_000_00_EyeWhite_00_EYE",
+     "7": "F00_000_00_FaceEyeline_00_FACE",
+     "8": "F00_000_00_FaceEyelash_00_FACE",
+     "9": "F00_000_00_FaceBrow_00_FACE",
+     "10": "F00_000_00_EyeIris_00_EYE",
+     "11": "F00_000_00_EyeHighlight_00_EYE",
+     "12": "F00_000_00_Face_00_SKIN",
+     "13": "F00_000_00_EyeExtra_01_EYE",
+     "14": "F00_000_00_FaceMouth_00_FACE__mouth_3d",
+     "15": "F00_000_00_FaceMouth_00_FACE__tongue",
+     "16": "F00_000_Hair_00_HAIR_02",
+     "17": "F00_000_Hair_00_HAIR_01__hair",
+     "18": "F00_000_Hair_00_HAIR_01__hair_front"
+    },
+    "pixels_per_id": {
+     "0": 1303502,
+     "1": 78993,
+     "2": 448317,
+     "3": 0,
+     "4": 2369,
+     "5": 0,
+     "6": 145,
+     "7": 1576,
+     "8": 0,
+     "9": 248,
+     "10": 872,
+     "11": 0,
+     "12": 53364,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 403594,
+     "18": 66316
+    },
+    "camera": {
+     "resolution": [
+      1536,
+      1536
+     ],
+     "view_matrix": [
+      [
+       1.0,
+       0.0,
+       -0.0,
+       -0.045415
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       -1.518096
+      ],
+      [
+       0.0,
+       -1.0,
+       -0.0,
+       -0.821051
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "projection_matrix": [
+      [
+       3.732051,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       3.732051,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.001001,
+       -0.10005
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0,
+       0.0
+      ]
+     ],
+     "key_light_dir": [
+      0.79349,
+      -0.32673,
+      0.51344
+     ],
+     "conventions": "right-handed, metres, z up, x = UE Y (right), y = UE X; view_matrix = world->camera (camera looks down -z, OpenGL); projection near 0.05 far 100; key_light_dir points TOWARD the light; fov_h 30.0 deg",
+     "ue_native": {
+      "location_cm": [
+       -82.1051177665187,
+       4.541545318340777,
+       151.80957055800638
+      ],
+      "rotation_pyr_deg": [
+       0.0,
+       -3.71880898202695e-15,
+       0.0
+      ],
+      "target_cm": [
+       -3.3941238063943067e-12,
+       4.541545318340772,
+       151.80957055800638
+      ],
+      "fov_h_deg": 30.0,
+      "ue_axes": "X fwd, Y right, Z up, cm (left-handed)"
+     }
+    }
+   }
+  }
+ }
+}
