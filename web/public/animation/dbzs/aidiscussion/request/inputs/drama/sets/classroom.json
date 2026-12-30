@@ -1,0 +1,371 @@
+{
+ "format": "school_dbzs_v1 set config",
+ "set": "classroom",
+ "about": "Persistent DBZS-style classroom (drama sets, preflight review/preflight/drama_sets.md). Frame: metres, z up, students face -Y (= everyday.py yaw 0), board on the -Y wall, windows on the +X wall (students' left), door on the -X wall at the back. Origin = room centre on the floor.",
+ "content_root": "/Game/Sets/SchoolDBZS_v1/Classroom",
+ "room": {
+  "x": [
+   -4.0,
+   4.0
+  ],
+  "y": [
+   -5.0,
+   5.0
+  ],
+  "height": 3.0,
+  "wall_t": 0.15
+ },
+ "desks": {
+  "cols": 4,
+  "rows": 5,
+  "col_pitch": 1.25,
+  "first_row_front_y": -2.6,
+  "row_pitch": 1.45,
+  "desk_w": 0.65,
+  "desk_d": 0.45,
+  "top_z": 0.73,
+  "top_t": 0.03,
+  "tray": {
+   "z": [
+    0.6,
+    0.68
+   ],
+   "d": 0.3
+  },
+  "leg": 0.035,
+  "gap_desk_chair": 0.34,
+  "chair": {
+   "w": 0.42,
+   "d": 0.42,
+   "seat_z": 0.45,
+   "seat_t": 0.03,
+   "back_top_z": 0.85,
+   "back_t": 0.03,
+   "leg": 0.03
+  }
+ },
+ "teacher_desk": {
+  "cx": 0.0,
+  "cy": -3.7,
+  "w": 1.2,
+  "d": 0.6,
+  "top_z": 0.74,
+  "top_t": 0.04,
+  "chair": {
+   "w": 0.46,
+   "d": 0.46,
+   "seat_z": 0.46,
+   "back_top_z": 0.95,
+   "gap": 0.34
+  }
+ },
+ "blackboard": {
+  "x": [
+   -2.0,
+   2.0
+  ],
+  "z": [
+   0.85,
+   2.05
+  ],
+  "t": 0.03,
+  "frame": 0.05,
+  "tray_d": 0.07
+ },
+ "windows": {
+  "wall": "+x",
+  "centers_y": [
+   -2.8,
+   0.0,
+   2.8
+  ],
+  "w": 1.8,
+  "sill_z": 0.9,
+  "h": 1.5,
+  "sill_d": 0.12,
+  "mullion": 0.05
+ },
+ "door": {
+  "wall": "-x",
+  "y": [
+   3.55,
+   4.45
+  ],
+  "h": 2.0
+ },
+ "wainscot_z": 0.9,
+ "outside": {
+  "sky_plane_x": 9.0,
+  "sky_w": 40.0,
+  "sky_h": 12.0,
+  "sky_bottom_z": -1.0,
+  "ground_z": -0.3,
+  "far_trees_x": 8.0
+ },
+ "light": {
+  "sun_dir_to_sun": [
+   0.62,
+   0.28,
+   0.73
+  ],
+  "_note": "morning key through the +X windows: elevation ~47 deg, ~24 deg off the window normal (toward +Y). ambient = window-side bounce, unshadowed",
+  "amb_dir": [
+   0.85,
+   0.15,
+   0.5
+  ],
+  "lit_dot": 0.15,
+  "mid_dot": 0.35,
+  "shadow_dot": -0.25,
+  "height_value_gain": 0.06
+ },
+ "regions": {
+  "1": {
+   "name": "wall",
+   "lit": "#EFE3C8",
+   "shadow": "#A9A6B8"
+  },
+  "2": {
+   "name": "wainscot",
+   "lit": "#B98A5E",
+   "shadow": "#7A5A4E"
+  },
+  "3": {
+   "name": "floor",
+   "lit": "#C99A62",
+   "shadow": "#8A6650"
+  },
+  "4": {
+   "name": "ceiling",
+   "lit": "#F4EEDD",
+   "shadow": "#B7B4C2",
+   "min_tone": "mid"
+  },
+  "5": {
+   "name": "blackboard",
+   "lit": "#2F4A3A",
+   "shadow": "#22342C"
+  },
+  "6": {
+   "name": "board_frame",
+   "lit": "#9C7448",
+   "shadow": "#64493A"
+  },
+  "7": {
+   "name": "desk_top",
+   "lit": "#C8955A",
+   "shadow": "#86624C"
+  },
+  "8": {
+   "name": "metal",
+   "lit": "#8E99A3",
+   "shadow": "#5E6676"
+  },
+  "9": {
+   "name": "chair_wood",
+   "lit": "#B5804C",
+   "shadow": "#7A5844"
+  },
+  "10": {
+   "name": "window_frame",
+   "lit": "#E8E6DF",
+   "shadow": "#A5A8B5"
+  },
+  "11": {
+   "name": "sky",
+   "lit": "#89D2F0",
+   "shadow": "#89D2F0"
+  },
+  "12": {
+   "name": "door",
+   "lit": "#A87A4E",
+   "shadow": "#6E5246"
+  },
+  "13": {
+   "name": "teacher_desk",
+   "lit": "#8F6A45",
+   "shadow": "#5E4638"
+  },
+  "14": {
+   "name": "sunlit_floor",
+   "lit": "#F6D9A0",
+   "shadow": "#F6D9A0"
+  },
+  "15": {
+   "name": "light_fixture",
+   "lit": "#F7F6EE",
+   "shadow": "#DCDBD6"
+  },
+  "16": {
+   "name": "notice_board",
+   "lit": "#C99B6A",
+   "shadow": "#8E6A50"
+  },
+  "17": {
+   "name": "curtain",
+   "lit": "#EDE6CF",
+   "shadow": "#BDB7AA"
+  }
+ },
+ "tone_mix": {
+  "mid": 0.5,
+  "deep_mul": 0.82
+ },
+ "sky": {
+  "zenith": "#3f9ae0",
+  "mid": "#89d2f0",
+  "horizon": "#dff2f8",
+  "clouds": 6,
+  "seed": 7,
+  "tree_line": "#6f9a5a",
+  "tree_shadow": "#4d7350",
+  "roof_line": "#c9b7a0"
+ },
+ "cameras": {
+  "back_wide": {
+   "pos": [
+    -3.3,
+    4.6,
+    1.75
+   ],
+   "look": [
+    0.6,
+    -3.5,
+    1.1
+   ],
+   "lens": 18
+  },
+  "teacher_pov": {
+   "pos": [
+    1.7,
+    -4.6,
+    1.65
+   ],
+   "look": [
+    -0.6,
+    2.5,
+    0.8
+   ],
+   "lens": 20
+  },
+  "student_pov": {
+   "pos": [
+    -0.6,
+    1.8,
+    1.15
+   ],
+   "look": [
+    0.0,
+    -5.0,
+    1.35
+   ],
+   "lens": 24
+  },
+  "window_mid": {
+   "pos": [
+    3.3,
+    3.8,
+    1.5
+   ],
+   "look": [
+    1.5,
+    -2.0,
+    0.9
+   ],
+   "lens": 22
+  },
+  "desk_close": {
+   "pos": [
+    1.4,
+    1.1,
+    1.2
+   ],
+   "look": [
+    0.3,
+    -0.7,
+    0.65
+   ],
+   "lens": 28
+  },
+  "door_view": {
+   "pos": [
+    -3.6,
+    4.4,
+    1.6
+   ],
+   "look": [
+    3.5,
+    -1.0,
+    1.2
+   ],
+   "lens": 20
+  }
+ },
+ "cell_m": {
+  "default": 0.08,
+  "floor": 0.025,
+  "desk_tops": 0.04
+ },
+ "extras": {
+  "lights": {
+   "cols": [
+    -1.6,
+    1.6
+   ],
+   "rows": [
+    -3.0,
+    0.0,
+    3.0
+   ],
+   "size": [
+    0.25,
+    1.3,
+    0.06
+   ]
+  },
+  "curtain": {
+   "w": 0.28,
+   "d": 0.12
+  },
+  "notice_board": {
+   "x": [
+    -2.6,
+    1.0
+   ],
+   "z": [
+    1.15,
+    2.1
+   ]
+  }
+ },
+ "render": {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 4,
+  "threads": 6
+ },
+ "gates": {
+  "aisle_min_m": 0.55,
+  "body_r_m": 0.25,
+  "side_r_m": 0.15,
+  "grid_m": 0.05,
+  "seat_z": [
+   0.42,
+   0.46
+  ],
+  "desk_top_z": [
+   0.7,
+   0.76
+  ],
+  "tag_mesh_tol_m": 0.01,
+  "start_mark": "door_inside"
+ },
+ "sheet_labels": [
+  "chair_r3c2",
+  "chair_r5c4",
+  "teacher_chair",
+  "chair_r1c1"
+ ]
+}

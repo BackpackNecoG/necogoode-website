@@ -1,0 +1,375 @@
+{
+ "format": "school_dbzs_v1 set config",
+ "set": "gym",
+ "about": "Persistent DBZS school gym (drama sets). Frame: metres, z up, everyday yaw (yaw 0 faces -Y). Bleachers on +Y (sitters face -Y), high windows on -Y, door on -X, hoops at both ends.",
+ "content_root": "/Game/Sets/SchoolDBZS_v1/Gym",
+ "room": {
+  "x": [
+   -15.0,
+   15.0
+  ],
+  "y": [
+   -10.0,
+   10.0
+  ],
+  "height": 8.0,
+  "wall_t": 0.25
+ },
+ "court": {
+  "x": [
+   -14.0,
+   14.0
+  ],
+  "y": [
+   -6.5,
+   6.5
+  ],
+  "centre_r": 1.8,
+  "key": {
+   "d": 5.8,
+   "w": 4.9
+  }
+ },
+ "pad_z": 2.0,
+ "windows": {
+  "z": [
+   5.2,
+   7.2
+  ],
+  "w": 3.0,
+  "centers_x": [
+   -10.0,
+   -5.0,
+   0.0,
+   5.0,
+   10.0
+  ]
+ },
+ "door": {
+  "y": [
+   -8.2,
+   -6.2
+  ],
+  "h": 2.6
+ },
+ "bleachers": {
+  "x": [
+   -8.0,
+   8.0
+  ],
+  "rows": 4,
+  "rise": 0.4,
+  "depth": 0.8,
+  "slot_pitch": 0.6
+ },
+ "hoop": {
+  "pole_x": 14.6,
+  "board_x": 12.8,
+  "board_w": 1.8,
+  "board_z": [
+   2.9,
+   3.95
+  ],
+  "rim_z": 3.05,
+  "rim_r": 0.225,
+  "arm_z": 3.3
+ },
+ "trusses_x": [
+  -12.0,
+  -6.0,
+  0.0,
+  6.0,
+  12.0
+ ],
+ "region_ids": {
+  "floor": 1,
+  "ceiling": 2,
+  "court_line": 3,
+  "court_key": 4,
+  "pad": 5,
+  "wall": 6,
+  "door": 7,
+  "window_frame": 8,
+  "bleacher": 9,
+  "bleacher_trim": 10,
+  "hoop_metal": 12,
+  "backboard": 13,
+  "hoop_rim": 14,
+  "truss": 15,
+  "light": 16
+ },
+ "regions": {
+  "1": {
+   "lit": "#D9A866",
+   "shadow": "#9C7350",
+   "name": "gym_floor"
+  },
+  "2": {
+   "lit": "#CFD1D8",
+   "shadow": "#8D90A0",
+   "name": "ceiling",
+   "min_tone": "mid"
+  },
+  "3": {
+   "lit": "#F5F2EA",
+   "shadow": "#C9C6C0",
+   "name": "court_line"
+  },
+  "4": {
+   "lit": "#C96A4A",
+   "shadow": "#8E4A3E",
+   "name": "court_key"
+  },
+  "5": {
+   "lit": "#3E7FB6",
+   "shadow": "#2C5A86",
+   "name": "wall_pad"
+  },
+  "6": {
+   "lit": "#EFE8D8",
+   "shadow": "#AEAAB8",
+   "name": "wall"
+  },
+  "7": {
+   "lit": "#8E99A3",
+   "shadow": "#5E6676",
+   "name": "door"
+  },
+  "8": {
+   "lit": "#E8E6DF",
+   "shadow": "#A5A8B5",
+   "name": "window_frame"
+  },
+  "9": {
+   "lit": "#C89A5E",
+   "shadow": "#8A6A4E",
+   "name": "bleacher"
+  },
+  "10": {
+   "lit": "#E9DFC9",
+   "shadow": "#A79F98",
+   "name": "bleacher_trim"
+  },
+  "11": {
+   "lit": "#89D2F0",
+   "shadow": "#89D2F0",
+   "name": "sky"
+  },
+  "12": {
+   "lit": "#8E99A3",
+   "shadow": "#5E6676",
+   "name": "hoop_metal"
+  },
+  "13": {
+   "lit": "#F2F4F6",
+   "shadow": "#B8BCC8",
+   "name": "backboard"
+  },
+  "14": {
+   "lit": "#E2632E",
+   "shadow": "#A0442A",
+   "name": "hoop_rim"
+  },
+  "15": {
+   "lit": "#9AA0AC",
+   "shadow": "#666C7A",
+   "name": "truss"
+  },
+  "16": {
+   "lit": "#FBFAF2",
+   "shadow": "#E0DED6",
+   "name": "light"
+  },
+  "17": {
+   "lit": "#F7D9A4",
+   "shadow": "#F7D9A4",
+   "name": "sunlit_floor"
+  }
+ },
+ "sun_patch": {
+  "1": "17",
+  "3": "17"
+ },
+ "height_gradient_regions": [
+  6
+ ],
+ "sky_region": 11,
+ "tone_mix": {
+  "mid": 0.5,
+  "deep_mul": 0.82
+ },
+ "light": {
+  "sun_dir_to_sun": [
+   0.3,
+   -0.6,
+   0.74
+  ],
+  "_note": "morning sun through the high -Y windows: long patches on the floor",
+  "amb_dir": [
+   0.2,
+   -0.5,
+   0.85
+  ],
+  "lit_dot": 0.15,
+  "mid_dot": 0.35,
+  "shadow_dot": -0.25,
+  "height_value_gain": 0.06
+ },
+ "sky": {
+  "zenith": "#3f9ae0",
+  "mid": "#89d2f0",
+  "horizon": "#dff2f8",
+  "clouds": 7,
+  "seed": 11,
+  "tree_line": "#6f9a5a",
+  "tree_shadow": "#4d7350",
+  "roof_line": "#c9b7a0"
+ },
+ "outside": {
+  "cards": [
+   {
+    "pos": [
+     0,
+     -22,
+     10.5
+    ],
+    "face": "+y",
+    "w": 70,
+    "h": 25
+   }
+  ]
+ },
+ "cameras": {
+  "court_wide": {
+   "pos": [
+    -13.5,
+    -8.5,
+    2.2
+   ],
+   "look": [
+    6.0,
+    4.0,
+    1.5
+   ],
+   "lens": 16
+  },
+  "bleachers_view": {
+   "pos": [
+    3.0,
+    -3.0,
+    1.6
+   ],
+   "look": [
+    -1.0,
+    9.0,
+    1.2
+   ],
+   "lens": 20
+  },
+  "hoop_low": {
+   "pos": [
+    8.0,
+    -2.5,
+    0.9
+   ],
+   "look": [
+    13.0,
+    0.0,
+    3.2
+   ],
+   "lens": 20
+  },
+  "from_bleachers": {
+   "pos": [
+    2.0,
+    9.6,
+    2.6
+   ],
+   "look": [
+    -4.0,
+    -6.0,
+    1.0
+   ],
+   "lens": 18
+  },
+  "door_view": {
+   "pos": [
+    -14.3,
+    -6.8,
+    1.6
+   ],
+   "look": [
+    8.0,
+    3.0,
+    2.0
+   ],
+   "lens": 18
+  },
+  "side_mid": {
+   "pos": [
+    12.0,
+    -8.0,
+    1.6
+   ],
+   "look": [
+    -6.0,
+    5.0,
+    1.5
+   ],
+   "lens": 22
+  }
+ },
+ "cell_m": {
+  "default": 0.1,
+  "floor": 0.05,
+  "ceiling": 0.5
+ },
+ "export_groups": {
+  "Court": [
+   "court"
+  ],
+  "Bleachers": [
+   "bleachers"
+  ],
+  "Hoops": [
+   "hoop_"
+  ],
+  "Extras": [
+   "trusses",
+   "lights",
+   "windows"
+  ],
+  "Shell": [
+   "shell",
+   "door"
+  ]
+ },
+ "render": {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 4,
+  "threads": 6
+ },
+ "sheet_labels": [
+  "bleacher_row1",
+  "bleacher_row4",
+  "hoop_e_rim"
+ ],
+ "gates": {
+  "start_mark": "door_inside",
+  "body_r_m": 0.25,
+  "side_r_m": 0.15,
+  "grid_m": 0.05,
+  "seat_z": [
+   0.38,
+   0.46
+  ],
+  "desk_top_z": [
+   0.7,
+   0.76
+  ],
+  "tag_mesh_tol_m": 0.01
+ }
+}

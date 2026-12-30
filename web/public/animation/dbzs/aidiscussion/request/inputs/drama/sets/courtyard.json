@@ -1,0 +1,458 @@
+{
+ "format": "school_dbzs_v1 set config",
+ "set": "courtyard",
+ "about": "Persistent DBZS school courtyard (drama sets). Frame: metres, z up, everyday yaw (yaw 0 faces -Y). School facade on +Y; low perimeter wall with a gate on -Y; benches face -Y (backs to the school).",
+ "content_root": "/Game/Sets/SchoolDBZS_v1/Courtyard",
+ "room": {
+  "x": [
+   -11.0,
+   11.0
+  ],
+  "y": [
+   -8.0,
+   8.0
+  ],
+  "height": 12.0
+ },
+ "facade": {
+  "t": 0.4,
+  "height": 12.0,
+  "band_z": [
+   3.3,
+   6.9
+  ],
+  "window_rows_z": [
+   [
+    1.0,
+    2.5
+   ],
+   [
+    4.4,
+    5.9
+   ],
+   [
+    8.0,
+    9.5
+   ]
+  ],
+  "window_w": 1.6,
+  "window_pitch": 2.6,
+  "entrance_x": [
+   -1.2,
+   1.2
+  ],
+  "entrance_h": 2.6,
+  "clock": {
+   "x": 0.0,
+   "z": 10.6,
+   "r": 0.7
+  }
+ },
+ "perimeter": {
+  "t": 0.3,
+  "h": 1.2,
+  "gate_x": [
+   -1.5,
+   1.5
+  ]
+ },
+ "tree": {
+  "pos": [
+   -4.5,
+   -2.5
+  ],
+  "trunk": 0.45,
+  "trunk_h": 3.2,
+  "canopy": [
+   [
+    0,
+    0,
+    4.6,
+    2.0
+   ],
+   [
+    1.3,
+    0.5,
+    4.0,
+    1.4
+   ],
+   [
+    -1.2,
+    -0.4,
+    4.1,
+    1.5
+   ],
+   [
+    0.3,
+    -1.1,
+    4.3,
+    1.3
+   ],
+   [
+    -0.2,
+    0.9,
+    5.4,
+    1.3
+   ]
+  ]
+ },
+ "bench": {
+  "w": 1.8,
+  "d": 0.4,
+  "seat_z": 0.45
+ },
+ "benches": [
+  [
+   -7.5,
+   3.0
+  ],
+  [
+   3.8,
+   3.0
+  ],
+  [
+   -4.5,
+   -0.8
+  ]
+ ],
+ "planter": {
+  "w": 1.6,
+  "d": 0.8,
+  "h": 0.5,
+  "rim": 0.18
+ },
+ "planters": [
+  [
+   8.0,
+   -4.5
+  ],
+  [
+   8.0,
+   -0.5
+  ],
+  [
+   -8.5,
+   -5.2
+  ],
+  [
+   1.8,
+   -5.6
+  ]
+ ],
+ "grass": [
+  [
+   -10.7,
+   -7.7,
+   -1.2,
+   0.8
+  ],
+  [
+   5.6,
+   -7.7,
+   10.7,
+   1.3
+  ]
+ ],
+ "region_ids": {
+  "facade": 1,
+  "facade_trim": 2,
+  "paving": 3,
+  "grass": 4,
+  "glass": 5,
+  "door": 6,
+  "clock": 7,
+  "perimeter": 8,
+  "bark": 9,
+  "foliage": 10,
+  "bench_wood": 12,
+  "metal": 13,
+  "concrete": 14,
+  "soil": 15,
+  "sky_lid": 16
+ },
+ "regions": {
+  "1": {
+   "lit": "#EFE4CC",
+   "shadow": "#A9A3B6",
+   "name": "facade"
+  },
+  "2": {
+   "lit": "#D2C8B5",
+   "shadow": "#8E8A9A",
+   "name": "facade_trim"
+  },
+  "3": {
+   "lit": "#D1BC9C",
+   "shadow": "#8F8079",
+   "name": "paving"
+  },
+  "4": {
+   "lit": "#8DBA5A",
+   "shadow": "#5B8650",
+   "name": "grass"
+  },
+  "5": {
+   "lit": "#A7D3EA",
+   "shadow": "#6F8FB0",
+   "name": "glass"
+  },
+  "6": {
+   "lit": "#9CC2D6",
+   "shadow": "#5E7A93",
+   "name": "door"
+  },
+  "7": {
+   "lit": "#F6F3E8",
+   "shadow": "#B9B6C2",
+   "name": "clock"
+  },
+  "8": {
+   "lit": "#DAD1C2",
+   "shadow": "#9A95A2",
+   "name": "perimeter"
+  },
+  "9": {
+   "lit": "#8A5E3E",
+   "shadow": "#5A3E36",
+   "name": "bark"
+  },
+  "10": {
+   "lit": "#74AE55",
+   "shadow": "#3F6E4A",
+   "name": "foliage"
+  },
+  "11": {
+   "lit": "#89D2F0",
+   "shadow": "#89D2F0",
+   "name": "sky"
+  },
+  "12": {
+   "lit": "#B88450",
+   "shadow": "#7C5A46",
+   "name": "bench_wood"
+  },
+  "13": {
+   "lit": "#8E99A3",
+   "shadow": "#5E6676",
+   "name": "metal"
+  },
+  "14": {
+   "lit": "#C8C3B8",
+   "shadow": "#8F8C96",
+   "name": "concrete"
+  },
+  "15": {
+   "lit": "#6B4A36",
+   "shadow": "#4A3530",
+   "name": "soil"
+  },
+  "16": {
+   "lit": "#4BA0E2",
+   "shadow": "#4BA0E2",
+   "name": "sky_lid"
+  }
+ },
+ "sun_patch": {},
+ "height_gradient_regions": [],
+ "sky_region": 11,
+ "tone_mix": {
+  "mid": 0.5,
+  "deep_mul": 0.82
+ },
+ "light": {
+  "sun_dir_to_sun": [
+   0.45,
+   -0.55,
+   0.7
+  ],
+  "_note": "morning sun from the south-east: lights the facade (faces -Y) and casts tree / bench shadows on the paving",
+  "amb_dir": [
+   0.3,
+   -0.3,
+   0.9
+  ],
+  "lit_dot": 0.15,
+  "mid_dot": 0.35,
+  "shadow_dot": -0.25,
+  "height_value_gain": 0.0
+ },
+ "sky": {
+  "zenith": "#3f9ae0",
+  "mid": "#89d2f0",
+  "horizon": "#dff2f8",
+  "clouds": 7,
+  "seed": 11,
+  "tree_line": "#6f9a5a",
+  "tree_shadow": "#4d7350",
+  "roof_line": "#c9b7a0"
+ },
+ "outside": {
+  "cards": [
+   {
+    "pos": [
+     0,
+     -40,
+     20.5
+    ],
+    "face": "+y",
+    "w": 140,
+    "h": 45
+   },
+   {
+    "pos": [
+     45,
+     0,
+     20.5
+    ],
+    "face": "-x",
+    "w": 140,
+    "h": 45
+   },
+   {
+    "pos": [
+     -45,
+     0,
+     20.5
+    ],
+    "face": "+x",
+    "w": 140,
+    "h": 45
+   }
+  ]
+ },
+ "cameras": {
+  "yard_wide": {
+   "pos": [
+    9.5,
+    -7.0,
+    1.7
+   ],
+   "look": [
+    -3.0,
+    6.0,
+    3.0
+   ],
+   "lens": 18
+  },
+  "facade_up": {
+   "pos": [
+    2.0,
+    -4.0,
+    1.4
+   ],
+   "look": [
+    0.0,
+    8.0,
+    7.0
+   ],
+   "lens": 18
+  },
+  "bench_close": {
+   "pos": [
+    5.6,
+    0.6,
+    1.2
+   ],
+   "look": [
+    3.0,
+    3.2,
+    0.6
+   ],
+   "lens": 26
+  },
+  "under_tree": {
+   "pos": [
+    -1.6,
+    -5.4,
+    1.1
+   ],
+   "look": [
+    -4.5,
+    -2.5,
+    3.6
+   ],
+   "lens": 20
+  },
+  "gate_view": {
+   "pos": [
+    0.0,
+    -7.6,
+    1.6
+   ],
+   "look": [
+    0.0,
+    8.0,
+    3.2
+   ],
+   "lens": 22
+  },
+  "high_window": {
+   "pos": [
+    6.0,
+    7.6,
+    8.6
+   ],
+   "look": [
+    -2.0,
+    -4.0,
+    0.0
+   ],
+   "lens": 20
+  }
+ },
+ "cell_m": {
+  "default": 0.1,
+  "ground": 0.12,
+  "grass_0": 0.1,
+  "grass_1": 0.1,
+  "facade_wall": 0.15,
+  "sky_lid": 50.0
+ },
+ "export_groups": {
+  "Facade": [
+   "facade",
+   "entrance",
+   "clock"
+  ],
+  "Yard": [
+   "perimeter",
+   "tree",
+   "bench_",
+   "planter_",
+   "grass"
+  ],
+  "Shell": [
+   "shell",
+   "sky"
+  ]
+ },
+ "render": {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 4,
+  "threads": 6
+ },
+ "sheet_labels": [
+  "bench_1",
+  "bench_3",
+  "planter_1",
+  "tree_trunk"
+ ],
+ "gates": {
+  "start_mark": "gate",
+  "body_r_m": 0.25,
+  "side_r_m": 0.15,
+  "grid_m": 0.05,
+  "seat_z": [
+   0.42,
+   0.52
+  ],
+  "desk_top_z": [
+   0.7,
+   0.76
+  ],
+  "tag_mesh_tol_m": 0.01
+ }
+}

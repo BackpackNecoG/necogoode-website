@@ -1,0 +1,288 @@
+{
+ "format": "goode-everyday-script/1",
+ "name": "farewell_v1",
+ "title": "Farewell: Dark + Shadow, canyon r7 (talk, shoulder pat, high five, walk apart, Shadow cries)",
+ "set": "canyon_r7",
+ "fps": 24,
+ "res": [
+  1920,
+  1080
+ ],
+ "duration_s": 25.0,
+ "cast": {
+  "A": {
+   "profile": "darkness_v1.6",
+   "unreal_profile": "dark_v16",
+   "label": "Dark"
+  },
+  "B": {
+   "profile": "shadow_v1.6",
+   "unreal_profile": "shadow_v16",
+   "label": "Shadow"
+  }
+ },
+ "marks": {
+  "A": [
+   -0.26,
+   0.24,
+   90
+  ],
+  "B": [
+   0.26,
+   -0.24,
+   -90
+  ]
+ },
+ "_marks_note": "[x, y, yaw]; facing each other along the walk axis, offset 0.48 m sideways (right shoulders near) so they can walk past",
+ "dialogue": [
+  {
+   "speaker": "B",
+   "text": "So this is really it, huh.",
+   "t0": 0.6,
+   "t1": 2.2,
+   "tone": "warm, small smile"
+  },
+  {
+   "speaker": "A",
+   "text": "Yeah. The bus leaves at dawn.",
+   "t0": 2.9,
+   "t1": 4.4,
+   "tone": "flat, quiet"
+  },
+  {
+   "speaker": "B",
+   "text": "You'll write? Even just one line?",
+   "t0": 5.0,
+   "t1": 6.8,
+   "tone": "hopeful"
+  },
+  {
+   "speaker": "A",
+   "text": "One line. I can do one line.",
+   "t0": 7.4,
+   "t1": 8.9,
+   "tone": "flat, the hint of a smile"
+  },
+  {
+   "speaker": "B",
+   "text": "Then I'll read it a hundred times.",
+   "t0": 9.4,
+   "t1": 11.0,
+   "tone": "bright, holding it together"
+  },
+  {
+   "speaker": "A",
+   "text": "Take care of yourself, Shadow.",
+   "t0": 11.6,
+   "t1": 13.0,
+   "tone": "low"
+  }
+ ],
+ "beats": [
+  {
+   "component": "converse",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 0.0,
+   "t1": 13.4,
+   "params": {}
+  },
+  {
+   "component": "shoulder_pat",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 12.0,
+   "t1": 13.6,
+   "params": {
+    "pats": 3,
+    "hand": "R"
+   }
+  },
+  {
+   "component": "slow_walk",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 14.0,
+   "t1": 25.0,
+   "params": {
+    "speed": 0.72,
+    "lanes": {
+     "A": [
+      [
+       -0.26,
+       0.24
+      ],
+      [
+       0.4,
+       0.3
+      ],
+      [
+       2.0,
+       0.32
+      ],
+      [
+       7.2,
+       0.32
+      ]
+     ],
+     "B": [
+      [
+       0.26,
+       -0.24
+      ],
+      [
+       -0.4,
+       -0.3
+      ],
+      [
+       -2.0,
+       -0.32
+      ],
+      [
+       -7.2,
+       -0.32
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "component": "high_five",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 14.62,
+   "t1": 14.9,
+   "params": {
+    "hand": "near side (right for both)"
+   }
+  },
+  {
+   "component": "cry_walk",
+   "actors": [
+    "B"
+   ],
+   "t0": 16.0,
+   "t1": 25.0,
+   "params": {
+    "from_m": 1.6,
+    "factor": 0.55,
+    "over_m": 1.2
+   }
+  }
+ ],
+ "expressions": [
+  {
+   "actor": "B",
+   "t0": 0.0,
+   "t1": 11.2,
+   "keys": {
+    "Fcl_EYE_Joy": 0.25
+   },
+   "ramp_s": 0.8
+  },
+  {
+   "actor": "A",
+   "t0": 12.0,
+   "t1": 25.0,
+   "keys": {
+    "Fcl_BRW_Sorrow": 0.35
+   },
+   "ramp_s": 1.5
+  },
+  {
+   "actor": "B",
+   "t0": 15.4,
+   "t1": 25.0,
+   "keys": {
+    "Fcl_ALL_Sorrow": 0.6,
+    "Fcl_EYE_Sorrow": 0.8,
+    "Fcl_MTH_Sorrow": 0.5,
+    "Fcl_BRW_Sorrow": 0.7
+   },
+   "ramp_s": 2.0
+  }
+ ],
+ "fx": [
+  {
+   "component": "tears_v2",
+   "owner": "anime-fx",
+   "actor": "B",
+   "t0": 16.2,
+   "t1": 25.0,
+   "ramp_s": 2.5,
+   "intensity": 1.0,
+   "driver": "face curve Fcl_EYE_Sorrow (B)",
+   "note": "tears run down the face; strongest from ~18.5 s"
+  }
+ ],
+ "camera_pair": [
+  "A",
+  "B"
+ ],
+ "camera": [
+  {
+   "t0": 0.0,
+   "kind": "two_shot",
+   "lens": 35,
+   "dist_m": 3.4,
+   "aim_z": 1.25,
+   "rise_m": 0.2,
+   "purpose": "establish the pair, conversation"
+  },
+  {
+   "t0": 4.6,
+   "kind": "favor",
+   "actor": "B",
+   "lens": 50,
+   "behind_m": 0.9,
+   "side_m": 0.5,
+   "purpose": "Shadow's lines, over Dark's shoulder"
+  },
+  {
+   "t0": 7.2,
+   "kind": "favor",
+   "actor": "A",
+   "lens": 50,
+   "behind_m": 0.9,
+   "side_m": 0.5,
+   "purpose": "Dark's answer, over Shadow's shoulder"
+  },
+  {
+   "t0": 9.2,
+   "kind": "favor",
+   "actor": "B",
+   "lens": 50,
+   "behind_m": 0.9,
+   "side_m": 0.5,
+   "purpose": "Shadow: 'a hundred times'"
+  },
+  {
+   "t0": 11.4,
+   "kind": "two_shot",
+   "lens": 35,
+   "dist_m": 2.7,
+   "aim_z": 1.25,
+   "rise_m": 0.1,
+   "purpose": "last line, shoulder pat, high five, they start past each other"
+  },
+  {
+   "t0": 16.0,
+   "kind": "track_front",
+   "actor": "B",
+   "lens": 50,
+   "dist_m": 1.8,
+   "side_m": 0.25,
+   "rise_m": 0.0,
+   "purpose": "medium close-up facing crying Shadow, tracking her walk; Dark small in the background walking away"
+  }
+ ],
+ "_camera_rules": "one side of the A-B line for every conversation shot (180-degree rule); both bodies in frame in two_shots; final shot is a new setup after they part"
+}
