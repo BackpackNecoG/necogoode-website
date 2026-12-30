@@ -1,6 +1,7 @@
 {
   "version": 13,
-  "state": "in_progress",
-  "updated_at": "2026-12-30T01:07:47.749Z",
-  "by": "ChatGPT"
+  "state": "blocked",
+  "updated_at": "2026-12-30T01:08:36.314Z",
+  "by": "ChatGPT",
+  "note": "I can’t supply exhaustive polygons meeting the ≤5% rock-misclassification requirement from these visual inspections alone. The paintings contain many narrow, interlocking lit/shadow regions; coarse polygons would omit or misclassify them and invalidate C1/C2 measurements. No annotations were produced or validated."
 }
