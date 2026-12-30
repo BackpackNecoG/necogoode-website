@@ -1,0 +1,183 @@
+{
+  "scope": "Clip 4 only. Correction: both right crosses hit the face on the same frame, and the lean-back is the hit reaction, not a slip.",
+  "conventions": {
+    "height_m": 1.777,
+    "world": "metres, Z up, floor z = 0",
+    "elbow": "Packet elbow flex is flexion, 0 = straight. Interior angle = 180 deg minus flexion, approximately. Reported flexion is the packet value.",
+    "neck_flex": "Packet neck flex. Negative is extension, the snap-back direction. Limit -50 deg.",
+    "trunk_flex": "Packet chest flex, chest vs pelvis. Negative is backward extension. Limit -30 deg.",
+    "sampling": "Joint rows are every 4th frame, plus event frames 12, 13, 25, 42, 61, 65. Frames 41, 43, 45, 46, 47 are not in the joint files. contacts.csv repeats values across short holds."
+  },
+  "double_hit": {
+    "contact": {
+      "frame": 42,
+      "both_same_frame": true,
+      "touched_bone": "HeadBase",
+      "A_to_B_event_gap_cm": 0.94,
+      "A_to_B_gate_gap_cm": 0.68,
+      "B_to_A_event_gap_cm": 0.22,
+      "B_to_A_gate_gap_cm": -0.47,
+      "contacts_csv_A_arms_B_head_cm": 0.9,
+      "contacts_csv_A_head_B_arms_cm": 0.2,
+      "face_zone": "Not identified. The packet names HeadBase only, not cheekbone, jaw or mouth."
+    },
+    "gap_source_verdict": {
+      "trust": "events.csv gap_at_contact_cm, which matches contacts.csv region gaps",
+      "why": "A to B event gap 0.94 cm matches contacts A.arms-B.head 0.9 cm at f42. B to A event gap 0.22 cm matches contacts A.head-B.arms 0.2 cm at f42. The gate gap is a second number with no definition in the packet, and it disagrees by 0.26 cm and 0.69 cm. Use the event/contacts skin gap unless the gate definition is published.",
+      "implication": "Both event gaps are inside the strike contact band [-1.5, 1.0] cm and are not penetrations. B's gate gap -0.47 cm would be slightly inside, but it is not the skin gap recorded in contacts.csv."
+    },
+    "fist_speed_at_contact": {
+      "note": "The packet has wrists, not fists. Wrist speed is the proxy. speed_mps is a central difference.",
+      "A_R_wrist_mps_f42": 2.37,
+      "B_R_wrist_mps_f42": 3.81,
+      "A_R_wrist_mps_f40": 10.27,
+      "B_R_wrist_mps_f40": 3.73,
+      "missing": "Fist or hand joint position and speed. Wrist speed is not fist speed."
+    },
+    "elbow_at_contact_f42": {
+      "A_flex_deg": 36.6,
+      "A_interior_deg_approx": 143.4,
+      "B_flex_deg": 11,
+      "B_interior_deg_approx": 169,
+      "A_shoulder_to_wrist_m": 0.442,
+      "B_shoulder_to_wrist_m": 0.466,
+      "arm_segment_sum_m": 0.47,
+      "note": "events ext_at_contact_m is 0.442 for A and 0.466 for B, matching shoulder-to-wrist distance. B is nearly straight. A is still flexed 36.6 deg, and A elbow twist is 89.8 deg, margin 0.2 deg to the twist limit."
+    },
+    "stance": {
+      "pelvis_to_pelvis_f42_m": 0.598,
+      "pelvis_to_pelvis_f36_m": 0.723,
+      "start_pelvis_to_pelvis_f0_m": 2.005
+    },
+    "lunge": {
+      "A_pelvis_horizontal_f40_to_f42_m": 0.311,
+      "B_pelvis_horizontal_f40_to_f42_m": 0.102,
+      "A_pelvis_horizontal_windup_f25_to_f42_m": 1.551,
+      "B_pelvis_horizontal_windup_f25_to_f42_m": 0.679,
+      "note": "f40 and f36 are the same pose, a hold. The last sampled step into contact is f40 to f42."
+    },
+    "rotation_f40_to_f42": {
+      "A_shoulder_line_yaw_change_deg": -16.5,
+      "B_shoulder_line_yaw_change_deg": -24.8,
+      "A_hip_line_yaw_change_deg": -5.4,
+      "B_hip_line_yaw_change_deg": -23.7,
+      "note": "World yaw of the left-minus-right shoulder line and hip line. Not a clinical shoulder internal-rotation angle."
+    },
+    "levers_from_packet": {
+      "A_pelvis_to_head_f0_m": 0.481,
+      "B_pelvis_to_head_f0_m": 0.483,
+      "A_pelvis_to_head_f42_m": 0.446,
+      "B_pelvis_to_head_f42_m": 0.487,
+      "shoulder_to_wrist_segment_sum_m": 0.47,
+      "note": "v36 used 0.42 m for pelvis to head. The packet gives about 0.48 m upright."
+    },
+    "lanes": {
+      "crossing_in_plan_view": false,
+      "evidence": "At sampled frames 40, 42, 44, 48 and 52, the right-forearm centre lines, elbow to wrist, do not cross in the horizontal plane.",
+      "height_at_contact_f42": "A's right forearm is above B's right forearm. Closest centre-line points: A z 1.612 m, B z 1.446 m, A higher by 0.166 m. Centre-line distance 0.218 m.",
+      "height_at_f48": "The order reverses. Closest points: A z 1.809 m, B z 1.917 m, B higher by 0.108 m. Centre-line distance 0.132 m.",
+      "world_statement": "At contact, A's right forearm is the upper lane and B's right forearm is the lower lane. They pass at different heights rather than crossing in plan view.",
+      "why_overlap_later": "contacts.csv arms-arms gap is +8.6 cm at f42-45, then -0.69 cm at f46-50, after the hits. The overlap is in the retraction, not at contact. f46 is not a joint sample, so the joint lanes at f46 are not directly measured.",
+      "brush": "A light forearm brush can be natural. A skin overlap of 0.69 cm is not a clean brush. Recommended: keep forearm skin gap >= 1 cm, or allow a declared brush with gap 0 to 1 cm and zero penetration."
+    },
+    "code_reconciliation": {
+      "AIM_01": "AIM-01 says the planned clean head hit landed on the guard, RightUpperArm. events.csv says both strikes touched HeadBase at f42, and contacts.csv puts arm-to-head gaps at 0.9 and 0.2 cm, while arms-arms is 8.6 cm at f42-45. The packet contact data supports a head contact, not a guard contact. AIM-01 disagrees with the packet.",
+      "AIR_01": "AIR-01 says both bodies are airborne through the strike window, with skin 0.5-29.6 cm (A) and 0.3-27.5 cm (B) above the floor, and arcs at 0.06 and 0.08 x gravity. Ankle joint z supports elevated feet: standing ankle z is about 0.18-0.20 m; at f42 A right ankle z is 0.529 m and B right ankle z is 0.387 m. Skin height is not in the packet, so the AIR-01 centimetres cannot be recomputed. The move name is kimodo_leap_in_punch.",
+      "BODY_01": "BODY-01 says right forearms 4.5 cm deep at f42-44 and f59. contacts.csv arms-arms is +8.6 cm at f42-45 and +7.1 cm at f57-60. The skin minimum is -0.69 cm at f46-50, which is penetration but shallower than the BODY-01 threshold of -1.0 cm, and summary pen_frames is empty. BODY-01 does not match the skin gaps. It may be a capsule measure, but that is not shown in the packet."
+    }
+  },
+  "reaction": {
+    "timing": {
+      "A": "Already at the contact frame f42. Neck flex goes from -3.6 deg at f40 to -50.0 deg at f42, the extension limit.",
+      "B": "Small at contact: neck flex -2.2 deg at f40 to -8.2 deg at f42. Larger by f48, neck flex -10.8 deg, and about -10.9 deg at f56.",
+      "sampling_limit": "f43, f45, f46 and f47 are not sampled. f42 and f44 are identical holds. A 1-2 frame delay cannot be resolved beyond these samples."
+    },
+    "head": {
+      "A_neck_flex_f40": -3.6,
+      "A_neck_flex_f42": -50,
+      "A_neck_flex_change_deg": -46.4,
+      "A_change_window": "f40 to f42, 2 frames, 0.083 s",
+      "A_average_rate_deg_per_s": 557,
+      "B_neck_flex_f42": -8.2,
+      "B_neck_flex_f56": -10.9,
+      "geometric_neck_to_head_backward_pitch_A_f42_deg": 79.4,
+      "note": "The geometric neck-to-head pitch of 79 deg is larger than the neck flex limit of 50 deg, so it is not the same quantity as neck extension. Use packet neck flex for the joint angle. Peak angular speed between samples is limited by the 2-4 frame spacing."
+    },
+    "torso": {
+      "A_chest_flex_f40": 8.6,
+      "A_chest_flex_f42": -26.3,
+      "A_chest_flex_f52": -30,
+      "B_chest_flex_f42": -1.4,
+      "B_chest_flex_f52": -14.2,
+      "note": "A's trunk is already extended back at contact and reaches the -30 deg limit at f52. B's trunk extension is smaller and later."
+    },
+    "knees_flex_deg": {
+      "A_f42": {
+        "R": 72.7,
+        "L": 16.4
+      },
+      "B_f42": {
+        "R": 43.5,
+        "L": 48.5
+      },
+      "A_f52": {
+        "R": 6,
+        "L": 16
+      },
+      "B_f52": {
+        "R": 2.5,
+        "L": 11.2
+      }
+    },
+    "follow_through": {
+      "contact_hold": "Arm-to-head gaps stay at the contact values through f45, then separate at f46.",
+      "wrist_travel_f42_to_f48_m": {
+        "A": 0.438,
+        "B": 0.542
+      },
+      "B_wrist_rise_f42_to_f48_m": 0.492,
+      "note": "The wrists are unchanged from f42 to f44. By f48 they have moved a long way, and B's wrist has risen 0.492 m. That is retraction or an upward recoil, not a small forward follow-through. A small follow-through between f42 and f46 cannot be measured because those joint frames are missing."
+    },
+    "recovery": {
+      "feet": "Ankles stay elevated after contact and return near standing height by f61-64. A right ankle z is 0.253 m at f61 and 0.202 m at f64.",
+      "pop": "A pelvis jumps 0.873 m horizontally from f60 to f61, and summary max step for A pelvis is 91.3 cm at f61. That is a pose pop, above the 15 cm POP-01 threshold.",
+      "return_to_ready": "Not a clean return. By f104 the pelvises are 3.04 m apart, and later about 5.08 m apart."
+    },
+    "mirror": "The two reactions are not mirrors. A snaps to the neck limit on f42. B reacts less and later."
+  },
+  "fail_risks": [
+    "Forearm skin overlap of 0.69 cm at f46-50, after contact.",
+    "A neck extension pinned at the -50 deg limit on the contact frame, which reads as a broken neck rather than a hit reaction.",
+    "A trunk extension reaches the -30 deg limit at f52.",
+    "Feet stay elevated through the strike, consistent with a leap rather than a grounded lunge.",
+    "Pose pop of about 0.91 m at f61.",
+    "B gate gap -0.47 cm disagrees with the event gap 0.22 cm.",
+    "AIM-01 and BODY-01 disagree with the packet skin gaps.",
+    "Both reactions are not matched: A is extreme and immediate, B is small and late."
+  ],
+  "checks": [
+    "On frame 42, each fist-to-face skin gap is 0 to 0.5 cm, with zero penetration. Recommended target.",
+    "Forearm-to-forearm skin gap >= 1 cm, or a declared brush with gap 0 to 1 cm and no negative gap. Recommended target.",
+    "Neck extension of the hit reaction is 25-35 deg, readable, and stays inside the -50 deg limit. Recommended target.",
+    "Trunk backward extension stays inside the -30 deg limit, readable target about 15-25 deg. Recommended target.",
+    "The reaction starts on the contact frame or within 2 frames.",
+    "No undeclared airborne frame: foot skin height <= 1 cm unless a leap is planned.",
+    "No joint step above 15 cm in one frame.",
+    "Head-to-head skin clearance >= 2 cm except the fist contacts. contacts.csv minimum head-head gap is 14.26 cm at f81, so the frame 89 preview overlap is not a head penetration in the packet."
+  ],
+  "withdrawn_v36_clip4_advice": [
+    "Treating the lean-back as a slip or miss.",
+    "Fist-to-head clearance of at least 2 cm during a slip.",
+    "Judging the clip as two misses.",
+    "The 0.42 m pelvis-to-head lever, which the packet shows is about 0.48 m.",
+    "The ~1.55 m body scale. The locked height is 1.777 m."
+  ],
+  "missing_numbers": [
+    "Fist or hand joint positions and speeds. Only wrists are in the packet.",
+    "Foot skin heights. Only ankle joint z is available.",
+    "Joint positions at frames 41, 43, 45, 46 and 47.",
+    "Definition of gate_gap_cm.",
+    "Face contact zone on the skull: cheekbone, jaw or mouth.",
+    "joints_full.csv, listed in the summary but not posted."
+  ]
+}
