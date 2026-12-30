@@ -1,0 +1,381 @@
+{
+"format": "goode-gate-manifest/1",
+"rules_version": "1de4fca0427b",
+"render_ok": false,
+"blocked_by": [
+"joint_law",
+"contacts",
+"sync",
+"face_zone",
+"slide",
+"pop",
+"facing",
+"canary"
+],
+"not_ran": [],
+"failed": [
+"joint_law",
+"contacts",
+"sync",
+"face_zone",
+"slide",
+"pop",
+"facing"
+],
+"checks": [
+{
+"id": "joint_law",
+"ran": true,
+"verdict": "FAIL",
+"code": "JOINT-01",
+"reason": null,
+"detail": {
+"violations": 2,
+"by_kind": {
+"A": {
+"ankle": 2
+},
+"B": {}
+},
+"auto_exceptions": {
+"A": {},
+"B": {
+"split": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"list": [
+{
+"code": "JOINT-01",
+"joint": "Right_ankle",
+"kind": "ankle",
+"dof": "plantar",
+"signed_deg": -36.4,
+"limit": -35,
+"frame": 12,
+"actor": "A"
+},
+{
+"code": "JOINT-01",
+"joint": "Right_ankle",
+"kind": "ankle",
+"dof": "plantar",
+"signed_deg": -36.4,
+"limit": -35,
+"frame": 13,
+"actor": "A"
+}
+]
+}
+},
+{
+"id": "body_body",
+"ran": true,
+"verdict": "PASS",
+"code": "SHARE-01",
+"reason": null,
+"detail": {
+"shared_frames": 0,
+"rows": [],
+"frames_measured": 143
+}
+},
+{
+"id": "world_board",
+"ran": true,
+"verdict": "PASS",
+"code": "SCENE-01",
+"reason": null,
+"detail": {
+"debris": [],
+"board": {
+"flags_total": 8,
+"imported": 0,
+"counts": {
+"SELF_PENETRATION": 8
+},
+"blocking": []
+},
+"world_state": {
+"records": 0,
+"open_blocking": [],
+"n_open_blocking": 0,
+"file": "C:\\AI\\Tools\\anim-studio\\engine\\runs\\ENG-20261230-E2E-CLIP4l-v17side-1527\\_gate_manifest_work\\ws\\final.exceptions.json",
+"sha256": "0392fec6e38378e210717dc0e30b59f874d4f56f5cf042cd8300174de8ada79d"
+},
+"board_s": 0.56
+}
+},
+{
+"id": "contacts",
+"ran": true,
+"verdict": "FAIL",
+"code": "MISS-01",
+"reason": null,
+"detail": {
+"fails": [
+{
+"code": "STRIKE_MISS",
+"actors": [
+"library_showcase_A",
+"library_showcase_B"
+],
+"frames": [
+[
+39,
+44
+]
+],
+"severity": "fail",
+"detail": "RightHand misses library_showcase_B by 2.46 cm (closest B.RightHand)"
+},
+{
+"code": "STRIKE_MISS",
+"actors": [
+"library_showcase_B",
+"library_showcase_A"
+],
+"frames": [
+[
+39,
+44
+]
+],
+"severity": "fail",
+"detail": "RightHand misses library_showcase_A by 2.7 cm (closest A.RightLowerArm)"
+}
+],
+"n_fail": 2,
+"warns": [],
+"status": "fail"
+}
+},
+{
+"id": "sync",
+"ran": true,
+"verdict": "FAIL",
+"code": "SYNC-01",
+"reason": null,
+"detail": "{\"groups\": [{\"group\": {\"shot\": 2, \"t0\": 23.5, \"t1\": 59.5}, \"phases\": {\"A\": {\"windup_start\": 23, \"peak_cockback\": 25, \"extension_start\": 26, \"contact\": 42, \"reaction_start_of_target\": 46, \"screen_frame\": 42, \"hand\": \"RightHand\", \"defender\": \"B\", \"min_gap_cm\": 2.7}, \"B\": {\"windup_start\": 25, \"peak_cockback\": 25, \"extension_start\": 26, \"contact\": 42, \"reaction_start_of_target\": 46, \"screen_frame\": 42, \"hand\": \"RightHand\", \"defender\": \"A\", \"min_gap_cm\": 2.7}}, \"window\": [23, 45], \"mirror_rms_cm\": 22.47, \"ok\": false, \"why\": [\"windup_start A f23 vs B f25 (tol 1)\", \"mirror wrist RMS 22.5 cm > 3.0\"]}]\u2026"
+},
+{
+"id": "face_zone",
+"ran": true,
+"verdict": "FAIL",
+"code": "ZONE-01",
+"reason": null,
+"detail": {
+"max_angle_deg": 60.0,
+"rows": [
+{
+"attacker": "A",
+"defender": "B",
+"frame": 42,
+"story_frame": 41.5,
+"gap_cm": 2.7,
+"target_bone": "RightHand",
+"angle_deg": 61.0,
+"ok": false,
+"window_min": {
+"frame": 42,
+"gap_cm": 2.7,
+"bone": "RightHand"
+}
+},
+{
+"attacker": "B",
+"defender": "A",
+"frame": 42,
+"story_frame": 41.5,
+"gap_cm": 2.7,
+"target_bone": "RightHand",
+"angle_deg": 58.2,
+"ok": true,
+"window_min": {
+"frame": 42,
+"gap_cm": 2.7,
+"bone": "RightHand"
+}
+}
+],
+"n_head_hits": 2
+}
+},
+{
+"id": "air",
+"ran": true,
+"verdict": "PASS",
+"code": "AIR-01",
+"reason": null,
+"detail": {
+"fails": [],
+"n_fail": 0,
+"warns": [],
+"status": "fail"
+}
+},
+{
+"id": "acc",
+"ran": true,
+"verdict": "PASS",
+"code": "ACC-01",
+"reason": null,
+"detail": {
+"fails": [],
+"n_fail": 0,
+"warns": [],
+"status": "fail"
+}
+},
+{
+"id": "slide",
+"ran": true,
+"verdict": "FAIL",
+"code": "SLIDE-01",
+"reason": null,
+"detail": "{\"fails\": [{\"code\": \"FOOT_SLIDE\", \"actors\": [\"library_showcase_A\"], \"frames\": [[15, 27], [41, 58], [60, 79], [84, 94], [96, 103]], \"severity\": \"fail\", \"detail\": \"LeftFoot slides up to 4.14 m/s\"}, {\"code\": \"FOOT_SLIDE\", \"actors\": [\"library_showcase_A\"], \"frames\": [[3, 31], [33, 48], [52, 82], [116, 119]], \"severity\": \"fail\", \"detail\": \"RightFoot slides up to 5.39 m/s\"}, {\"code\": \"FOOT_SLIDE\", \"actors\": [\"library_showcase_A\"], \"frames\": [[3, 9], [15, 25], [27, 31], [33, 48], [52, 58], [60, 79], [86, 90], [95, 103]], \"severity\": \"fail\", \"detail\": \"feet glide along the floor (no foot holds): f3-9 \u2026"
+},
+{
+"id": "pop",
+"ran": true,
+"verdict": "FAIL",
+"code": "POP-01",
+"reason": null,
+"detail": "{\"fails\": [{\"code\": \"POSE_POP\", \"actors\": [\"library_showcase_A\"], \"frames\": [[11, 12]], \"severity\": \"fail\", \"detail\": \"pelvis jumps 19.1 cm in one step (raw joints, holds included; body CoM vertical 4.8 cm) (blend / pose glitch); gravity / friction items next to it are folded in\"}, {\"code\": \"POSE_POP\", \"actors\": [\"library_showcase_A\"], \"frames\": [[13, 14]], \"severity\": \"fail\", \"detail\": \"pelvis jumps 20.7 cm in one step (raw joints, holds included; body CoM vertical 4.7 cm) (blend / pose glitch); gravity / friction items next to it are folded in\"}, {\"code\": \"POSE_POP\", \"actors\": [\"library_show\u2026"
+},
+{
+"id": "speed",
+"ran": true,
+"verdict": "PASS",
+"code": "SPEED-01",
+"reason": null,
+"detail": {
+"fails": [],
+"n_fail": 0,
+"warns": [],
+"status": "fail"
+}
+},
+{
+"id": "camera",
+"ran": true,
+"verdict": "PASS",
+"code": "CAM-01",
+"reason": null,
+"detail": {
+"verdicts": {
+"camera_safety": "pass",
+"camera_clearance": "pass",
+"heads_torsos_in_frame": "pass",
+"contact_visible": "pass"
+},
+"camera_inside": [],
+"worst": {}
+}
+},
+{
+"id": "return_to_ready",
+"ran": true,
+"verdict": "PASS",
+"code": "READY-01",
+"reason": null,
+"detail": {
+"not_ready": [],
+"down_listed": [],
+"pose_gate_runs": [],
+"checked": 6
+}
+},
+{
+"id": "bone_length",
+"ran": true,
+"verdict": "PASS",
+"code": "BONE-01",
+"reason": null,
+"detail": {
+"tol_pct": 1.0,
+"worst_pct": 0.0,
+"rows": [],
+"physics_bone_length": [],
+"physics_gate_ran": true
+}
+},
+{
+"id": "react_dir",
+"ran": true,
+"verdict": "PASS",
+"code": "REACT-01",
+"reason": null,
+"detail": {
+"rows": [
+{
+"attacker": "A",
+"defender": "B",
+"frame": 42,
+"away_cm": 15.3,
+"ok": true
+},
+{
+"attacker": "B",
+"defender": "A",
+"frame": 42,
+"away_cm": 26.4,
+"ok": true
+}
+]
+}
+},
+{
+"id": "facing",
+"ran": true,
+"verdict": "FAIL",
+"code": "FACING-01",
+"reason": null,
+"detail": {
+"rows": [
+{
+"attacker": "A",
+"defender": "B",
+"frame": 42,
+"off_deg": 30.3,
+"ok": false
+},
+{
+"attacker": "B",
+"defender": "A",
+"frame": 42,
+"off_deg": 30.3,
+"ok": false
+}
+]
+}
+},
+{
+"id": "leap_airtime",
+"ran": true,
+"verdict": "PASS",
+"code": "AIR-02",
+"reason": null,
+"detail": {
+"spans": []
+}
+},
+{
+"id": "contact_consistency",
+"ran": true,
+"verdict": "PASS",
+"code": "INCONSISTENT-01",
+"reason": null,
+"detail": {
+"inconsistent": [],
+"tol_cm": 3.0
+}
+}
+]
+}
