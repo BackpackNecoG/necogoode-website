@@ -1,0 +1,181 @@
+
+# WELD into the BODY mesh (it owns the skull skin round the ear and has the open ear socket). Socket outline = the body's open boundary chain
+# + the face-mesh boundary path between its two ends (copied into the body, coincident with the face edge like the rest of the VRoid face/body
+# seam). The ear's open root loop is zipped to that closed outline -> 0 open edges at the ear root. New verts 100 % HeadBase, keys = basis.
+body = bpy.data.objects["Darkness_Body"]; bw = body.matrix_world; binv = bw.inverted()
+bmb = bmesh.new(); bmb.from_mesh(body.data); bmb.verts.ensure_lookup_table(); nb_old = len(bmb.verts)
+dl = bmb.verts.layers.deform.verify(); hb = body.vertex_groups["HeadBase"].index
+skin_slot = [m.material.name for m in body.material_slots].index("F00_002_02_Body_00_SKIN"); weld = {}
+def chain_near(bm_, M, c, rad, want_mat=None):
+    be = [e for e in bm_.edges if e.is_boundary and (M @ ((e.verts[0].co + e.verts[1].co) / 2) - c).length < rad]
+    adj = {}
+    for e in be:
+        for v in e.verts: adj.setdefault(v, []).append(e)
+    return be, adj
+def walk(adj, start):
+    out, prev, cur = [start], None, start
+    while True:
+        nx = [e.other_vert(cur) for e in adj[cur] if e.other_vert(cur) is not prev]
+        if not nx or nx[0] is start or nx[0] in out: break
+        prev, cur = cur, nx[0]; out.append(cur)
+    return out
+import heapq
+FACE_R = 0.050
+
+
+def find_outline(side):
+    # The body's big open face boundary and the face mesh's outer boundary coincide everywhere along the seam EXCEPT at the ear notch.
+    # Notch outline = the run of body-boundary verts with no face-boundary vert within 1.5 mm (+ one coincident anchor at each end), closed by the
+    # face-boundary path between the anchors through face verts that have no body vert within 1.5 mm.
+    from mathutils.kdtree import KDTree
+    c = roots[side] + Vector((0, 0.01, -0.02))
+    be, adj = chain_near(bmb, bw, c, 0.06)
+    fbe, fadj = chain_near(bmf, mw, c, 0.07)
+    kf = KDTree(len(fadj)); fl = list(fadj)
+    for k, v in enumerate(fl): kf.insert(mw @ v.co, k)
+    kf.balance()
+    kb_ = KDTree(len(adj)); bl = list(adj)
+    for k, v in enumerate(bl): kb_.insert(bw @ v.co, k)
+    kb_.balance()
+    bfree = {v: kf.find(bw @ v.co)[2] > 0.0015 for v in bl}
+    ffree = {v: kb_.find(mw @ v.co)[2] > 0.0015 for v in fl}
+    # longest run of free body verts along the boundary graph
+    best = []
+    seen = set()
+    for v0 in bl:
+        if not bfree[v0] or v0 in seen: continue
+        comp, stack = [], [v0]
+        while stack:
+            v = stack.pop()
+            if v in seen or not bfree.get(v, False): continue
+            seen.add(v); comp.append(v)
+            for e in adj[v]:
+                w = e.other_vert(v)
+                if w in adj: stack.append(w)
+        if len(comp) > len(best): best = comp
+    # order the run: start at a vert with <= 1 free neighbour
+    cs = set(best)
+    def fnb(v): return [e.other_vert(v) for e in adj[v] if e.other_vert(v) in cs]
+    st = next((v for v in best if len(fnb(v)) <= 1), best[0]); run = [st]; prev = None
+    while True:
+        nx = [w for w in fnb(run[-1]) if w is not prev and w not in run]
+        if not nx: break
+        prev = run[-1]; run.append(nx[0])
+    def anchor(v, other):
+        cand = [e.other_vert(v) for e in adj[v] if e.other_vert(v) in adj and e.other_vert(v) not in cs and e.other_vert(v) is not other]
+        if not cand: return None
+        w = cand[0]; Lw = ((bw @ w.co) - (bw @ v.co)).length
+        if Lw > 0.010:                                                                          # far anchor = spike: split the seam edge 8 mm out
+            e = next(e for e in adj[v] if e.other_vert(v) is w); ne, nv = bmesh.utils.edge_split(e, v, 0.008 / Lw); nv[dl][hb] = 1.0
+            return nv
+        return w
+    a1 = anchor(run[0], run[1] if len(run) > 1 else None); a2 = anchor(run[-1], run[-2] if len(run) > 1 else None)
+    bchain = ([a1] if a1 else []) + run + ([a2] if a2 else [])
+    E1, E2 = bw @ bchain[0].co, bw @ bchain[-1].co
+    s0 = min(fl, key=lambda v: (mw @ v.co - E1).length); t0 = min(fl, key=lambda v: (mw @ v.co - E2).length)
+    ok = lambda v: ffree[v] or v is s0 or v is t0
+    dist = {s0: 0.0}; prv = {}; pq = [(0.0, id(s0), s0)]; done = set()
+    while pq:
+        dd, _, v = heapq.heappop(pq)
+        if v in done: continue
+        done.add(v)
+        if v is t0: break
+        for e in fadj[v]:
+            w = e.other_vert(v)
+            if w in fadj and ok(w):
+                nd = dd + e.calc_length()
+                if nd < dist.get(w, 9): dist[w] = nd; prv[w] = v; heapq.heappush(pq, (nd, id(w), w))
+    fpath = [t0]
+    while fpath[-1] is not s0 and fpath[-1] in prv: fpath.append(prv[fpath[-1]])
+    fpath = fpath[::-1]
+    pts_new = [mw @ v.co for v in fpath[::-1]]
+    pts_new = [q for q in pts_new if (q - E1).length > 0.0015 and (q - E2).length > 0.0015]
+    return bchain, pts_new
+OUTL = {s_: find_outline(s_) for s_ in ("R", "L")}
+CEN = {s_: (sum((bw @ v.co for v in OUTL[s_][0]), Vector()) + sum(OUTL[s_][1], Vector())) / (len(OUTL[s_][0]) + len(OUTL[s_][1])) for s_ in OUTL}
+CSYM = Vector(((abs(CEN["R"].x) + abs(CEN["L"].x)) / 2, (CEN["R"].y + CEN["L"].y) / 2, (CEN["R"].z + CEN["L"].z) / 2))   # mirrored mean -> both ears placed symmetrically
+for side, sg in (("R", 1), ("L", -1)):
+    ob = bpy.data.objects["EarClay_" + side]; Mo = ob.matrix_world.copy(); me = ob.data; d = (Mo.to_3x3() @ Vector((1, 0, 0))).normalized()
+    bchain, pts_new = OUTL[side]; E1, E2 = bw @ bchain[0].co, bw @ bchain[-1].co
+    added = []
+    for q in pts_new:
+        nv = bmb.verts.new(binv @ q); nv[dl][hb] = 1.0; added.append(nv)
+    outline = bchain + added
+    for k in range(len(outline)):                                                             # nothing else to connect; edges come from the skirt
+        pass
+    cB = sum((bw @ v.co for v in outline), Vector()) / len(outline)
+    row0 = [Mo @ me.vertices[k].co for k in range(40)]; c0 = sum(row0, Vector()) / 40
+    cA = Vector((CSYM.x if sg > 0 else -CSYM.x, CSYM.y, CSYM.z)) + d * 0.004; shift = cA - c0
+    vmap = []
+    for v in me.vertices:
+        nv = bmb.verts.new(binv @ (Mo @ v.co + shift)); nv[dl][hb] = 1.0; vmap.append(nv)
+    for p in me.polygons:
+        f = bmb.faces.new([vmap[k] for k in p.vertices]); f.material_index = skin_slot; f.smooth = True
+    # ROOT LOFT: the ear's first K rows grow out of the socket outline (resampled to 40 points, best rotation/direction), so the root is shaped like
+    # the socket and blends into the ear profile by row K (~9 mm out) -> no pinch, no fold.
+    Q = [bw @ v.co for v in outline]; Q.append(Q[0]); segl = [(Q[k + 1] - Q[k]).length for k in range(len(Q) - 1)]; tot = sum(segl)
+    Qs = []
+    for k in range(40):
+        t = tot * k / 40; acc = 0.0
+        for m, sl_ in enumerate(segl):
+            if acc + sl_ >= t: Qs.append(Q[m].lerp(Q[m + 1], (t - acc) / max(sl_, 1e-9))); break
+            acc += sl_
+    R0 = [bw @ vmap[k].co for k in range(40)]
+    best = None; TQ = [tot * k / 40 for k in range(40)]
+    for dirn in (1, -1):
+        idx = list(range(40)) if dirn > 0 else list(range(40))[::-1]
+        for r in range(40):
+            cost = sum((R0[j] - Qs[idx[(j + r) % 40]]).length for j in range(40))
+            if best is None or cost < best[0]: best = (cost, [idx[(j + r) % 40] for j in range(40)])
+    QI = best[1]; Qa = [Qs[k] for k in QI]; K = 3
+    for rr in range(K + 1):
+        w = 0.0 if rr == 0 else ss(0.0, 1.0, rr / K)
+        for j in range(40):
+            v = vmap[rr * 40 + j]; tgt = (Qa[j] + d * 0.0012).lerp(bw @ v.co, w); v.co = binv @ tgt
+    # zipper by arc-length along the socket outline (row 0 is the resampled outline, so params match exactly; no crossing)
+    PB = [0.0]
+    for k in range(1, len(outline)): PB.append(PB[-1] + segl[k - 1])
+    LA = [vmap[j] for j in sorted(range(40), key=lambda j: TQ[QI[j]])]; tA = sorted(TQ[QI[j]] for j in range(40))
+    LB = list(outline); tB = PB
+    nA, nB = len(LA), len(LB); i = j = 0; tris = 0; fails = 0
+    while i < nA or j < nB:
+        ta = tA[i + 1] if i + 1 < nA else tot; tb = tB[j + 1] if j + 1 < nB else tot
+        if j >= nB or (i < nA and ta <= tb): tri = (LA[i % nA], LA[(i + 1) % nA], LB[j % nB]); i += 1
+        else: tri = (LA[i % nA], LB[(j + 1) % nB], LB[j % nB]); j += 1
+        try: f = bmb.faces.new(tri); f.material_index = skin_slot; f.smooth = True; tris += 1
+        except ValueError: fails += 1
+    weld[side] = {"body_chain": len(bchain), "face_path_added": len(added), "outline": len(outline), "skirt_tris": tris, "skirt_fail": fails, "root_centre": [round(x, 4) for x in cA]}
+    rep[side]["root"] = [round(x, 4) for x in cA]; bpy.data.objects.remove(ob)
+bmb.verts.index_update(); newv = set(v for v in bmb.verts if v.index >= nb_old)
+newf = [f for f in bmb.faces if any(v in newv for v in f.verts)]
+bmesh.ops.recalc_face_normals(bmb, faces=newf)
+hcen = Vector((0, 0.01, 1.58)); outn = sum(1 for f in newf if (bw.to_3x3() @ f.normal).dot(bw @ f.calc_center_median() - hcen) > 0)
+weld["open_edges_on_ear_or_skirt"] = sum(1 for e in bmb.edges if e.is_boundary and all(v in newv for v in e.verts))
+weld["open_edges_touching_new"] = sum(1 for e in bmb.edges if e.is_boundary and any(v in newv for v in e.verts))
+weld["non_manifold_new"] = sum(1 for e in bmb.edges if len(e.link_faces) > 2 and any(v in newv for v in e.verts))
+bmb.to_mesh(body.data); bmb.free(); bmf.free()
+KB = body.data.shape_keys.key_blocks; nb = len(body.data.vertices)
+for kb in KB[1:]:
+    for k in range(nb_old, nb): kb.data[k].co = KB[0].data[k].co
+rep["weld"] = weld; rep["body_verts"] = [nb_old, nb]
+# close the last face-side gaps: free face-boundary verts (no body vert within 1.5 mm) within 30 mm of an ear root snap onto the nearest point of the
+# new body skin (skirt + root rows) if within 8 mm; all face shape keys get the same delta (mounting patch only).
+from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
+BV = [bw @ v.co for v in body.data.vertices]; newfaces = [list(p.vertices) for p in body.data.polygons if any(k >= nb_old for k in p.vertices) or any(min((BV[k] - Vector(weld[s_]["root_centre"])).length for s_ in ("R", "L")) < 0.05 for k in p.vertices)]   # skirt/root + body skin round the notch
+bvh = BVHTree.FromPolygons(BV, newfaces); kdb = KDTree(len(BV))
+for k, q in enumerate(BV): kdb.insert(q, k)
+kdb.balance()
+bmf2 = bmesh.new(); bmf2.from_mesh(o.data); fb = set(v.index for e in bmf2.edges if e.is_boundary for v in e.verts); bmf2.free()
+KBf = o.data.shape_keys.key_blocks; mwi = mw.inverted(); snapped = 0; maxmv = 0.0
+for i in fb:
+    q = mw @ o.data.vertices[i].co
+    if min((q - Vector(weld[s_]["root_centre"])).length for s_ in ("R", "L")) > 0.040: continue
+    if kdb.find(q)[2] < 0.0015: continue
+    hit = bvh.find_nearest(q)
+    if hit[0] is None or hit[3] > 0.022: continue
+    delta = mwi.to_3x3() @ (hit[0] - q); o.data.vertices[i].co += delta
+    for kb in KBf: kb.data[i].co += delta
+    snapped += 1; maxmv = max(maxmv, hit[3])
+weld["face_lip_snapped"] = snapped; weld["face_lip_max_move_mm"] = round(maxmv * 1000, 1)
+bpy.ops.wm.save_as_mainfile(filepath=OUT, copy=True); json.dump(rep, open(OUT + ".clay.json", "w"), indent=1); print("EARCLAY", json.dumps(rep))

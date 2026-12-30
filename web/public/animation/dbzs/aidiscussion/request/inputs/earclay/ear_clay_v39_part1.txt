@@ -1,0 +1,134 @@
+# ear_clay_v39.py (MERGED_ear_plan_v39.md, Neco 15:00 "anatomy first"): anatomical elf ear, CLAY stage (shape only, no look). v2: cross-section build.
+# One ear in its own frame (u = root -> tip along ONE 3D direction, v = in-plane up, w = front/concha normal), mirrored for the other side.
+# Each station u is a CLOSED profile in (v, w): back shell -> rolled helix rim over the top edge (curls forward and in) -> front surface with the
+# anatomy relief (scapha groove, antihelix + two crura, triangular fossa, concha bowl + canal recess, tragus, antitragus) -> lower edge (thick
+# rounded lobe near the root, a thinner helix tail toward the tip) -> back. Elf length lives in helix + scapha only; concha/tragus/lobe stay
+# human-sized at the root. Tip closes on ~1 mm. Root loop open, sunk into the head.
+# Old card ear: its verts are DELETED from the face mesh in the output copy (input .blend untouched); weld = later step.
+#   blender -b Dark_v2_v17b.blend --python ear_clay_v39.py -- <out.blend> [--len 0.112] [--rim 0.0032] [--bowl 0.008] [--lobe 0.005]
+#                                                                       [--elev 17.7] [--sweep 36.3] [--root_w 0.046] [--sink 0.006] [--tag L1]
+import bpy, bmesh, sys, math, json
+from mathutils import Vector, Matrix
+_a = sys.argv[sys.argv.index("--") + 1:]
+def opt(n, d): return type(d)(_a[_a.index(n) + 1]) if n in _a else d
+OUT = _a[0]; L = opt("--len", 0.112); RIM = opt("--rim", 0.0032); BOWL = opt("--bowl", 0.008); LOBE = opt("--lobe", 0.005)
+ELEV = opt("--elev", 17.7); SWEEP = opt("--sweep", 36.3); WR = opt("--root_w", 0.052); SINK = opt("--sink", 0.006); TAG = opt("--tag", "L1")
+SHELL = 0.0022; NA = 28; NBK, NRT, NF, NRB = 9, 9, 14, 8           # 40 points per loop, 28 stations -> ~2,200 tris per ear
+def ss(a, b, x): t = min(1.0, max(0.0, (x - a) / max(b - a, 1e-9))); return t * t * (3 - 2 * t)
+def g2(u, uc, us, b, bc, bs): return math.exp(-((u - uc) / us) ** 2 - ((b - bc) / bs) ** 2)
+def topw(u): return (WR * 0.52) * (1 - u / L) + 0.0045 * (u / L)
+def botw(u):
+    lobe = 0.007 * math.exp(-((u - 0.10 * L) / (0.05 * L)) ** 2)
+    return -(WR * 0.48) * (1 - u / L) ** 1.2 + 0.0030 * (u / L) - lobe
+def rim_r(u): return max(0.0006, RIM * (1 - 0.78 * ss(0.15 * L, L, u)))
+def low_r(u): return max(0.0006, (LOBE / 2) * (1 - ss(0.12 * L, 0.35 * L, u)) + 0.65 * rim_r(u) * ss(0.12 * L, 0.35 * L, u))
+def front(u, b):
+    w = -0.0030 * math.sin(math.pi * b) * (1 - ss(0.3 * L, L, u))                         # overall cup
+    rr2 = ((u - 0.13 * L) / (0.065 * L)) ** 2 + ((b - 0.42) / 0.24) ** 2
+    w += -BOWL * math.exp(-rr2 * rr2)                                                     # concha bowl: flat floor + steep walls (super-gaussian) so it reads
+    w += 0.0015 * math.exp(-((math.sqrt(rr2) - 1.15) / 0.18) ** 2) * ss(0.04 * L, 0.08 * L, u)   # raised bowl rim (antihelix/antitragus ring, open)
+    w += -0.0030 * g2(u, 0.10 * L, 0.022 * L, b, 0.40, 0.07)                             # canal recess
+    w += 0.0040 * g2(u, 0.07 * L, 0.020 * L, b, 0.28, 0.09)                              # tragus
+    w += 0.0025 * g2(u, 0.20 * L, 0.035 * L, b, 0.14, 0.08)                               # antitragus
+    bh = 0.52 + 0.30 * ss(0.15 * L, 0.65 * L, u)
+    w += 0.0028 * math.exp(-((b - bh) / 0.08) ** 2) * ss(0.16 * L, 0.24 * L, u) * (1 - ss(0.55 * L, 0.80 * L, u))   # antihelix
+    w += 0.0018 * g2(u, 0.19 * L, 0.04 * L, b, 0.80, 0.06)                                # superior crus
+    w += 0.0014 * g2(u, 0.17 * L, 0.035 * L, b, 0.60, 0.05)                               # inferior crus
+    w += -0.0020 * g2(u, 0.18 * L, 0.03 * L, b, 0.70, 0.05)                               # triangular fossa
+    w += -0.0016 * math.exp(-((b - 0.88) / 0.07) ** 2) * ss(0.15 * L, 0.30 * L, u) * (1 - ss(0.75 * L, 0.95 * L, u))   # scapha
+    return w
+def profile(u):
+    t, bo = topw(u), botw(u); r, rb = rim_r(u), low_r(u)
+    need = 2 * r + 2 * rb + 0.0008
+    if t - bo < need: c = (t + bo) / 2; t, bo = c + need / 2, c - need / 2
+    vf0, vf1 = bo + 2 * rb, t - 1.7 * r
+    def fr(v): return front(u, (v - bo) / (t - bo))
+    P = []
+    for k in range(NBK):                                                                   # back shell, lower -> upper
+        v = vf0 + (vf1 - vf0) * k / (NBK - 1); P.append((v, fr(v) - SHELL - 0.0012 * math.sin(math.pi * k / (NBK - 1))))
+    cw = fr(vf1) - SHELL + r; cv = t - r                                                   # rolled helix: (cos -> v, sin -> w)
+    for k in range(NRT):
+        ph = math.radians(-100 + 300 * k / (NRT - 1)); P.append((cv + r * math.cos(ph), cw + r * math.sin(ph)))
+    for k in range(NF):                                                                    # front surface, upper -> lower
+        v = vf1 - (vf1 - vf0) * (k + 1) / (NF + 1); P.append((v, fr(v)))
+    cwb = fr(vf0) - SHELL / 2; cvb = bo + rb                                               # lower roll: front (90) -> bottom (180) -> back (260)
+    for k in range(NRB):
+        ph = math.radians(100 + 160 * k / (NRB - 1)); P.append((cvb + rb * math.cos(ph), cwb + rb * math.sin(ph)))
+    return P
+def build(side):
+    bm = bmesh.new(); rows = []
+    for i in range(NA):
+        u = L * (i / (NA - 1)) ** 1.3                                                     # denser stations at the root
+        rows.append([bm.verts.new((u, v, w)) for v, w in profile(u)])
+    n = len(rows[0])
+    for i in range(NA - 1):
+        for j in range(n): bm.faces.new((rows[i][j], rows[i][(j + 1) % n], rows[i + 1][(j + 1) % n], rows[i + 1][j]))
+    tipc = bm.verts.new((L + 0.0008, sum(v.co.y for v in rows[-1]) / n, sum(v.co.z for v in rows[-1]) / n))
+    for j in range(n): bm.faces.new((rows[-1][j], rows[-1][(j + 1) % n], tipc))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new("EarClay_" + side); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    return me, n
+o = bpy.data.objects["Darkness_Body_Face"]; K = o.data.shape_keys.key_blocks; mw = o.matrix_world
+B = K[0].data; E = K["AT_EarSheet"].data; ev = set(i for i in range(len(B)) if (E[i].co - B[i].co).length > 1e-5)
+Pw = [mw @ B[i].co for i in range(len(B))]
+arm = next(x for x in bpy.data.objects if x.type == "ARMATURE")
+rep = {"tag": TAG, "len_m": L, "rim_m": RIM, "bowl_m": BOWL, "lobe_m": LOBE, "elev": ELEV, "sweep": SWEEP, "root_w": WR}; roots = {}
+for side, sg in (("R", 1), ("L", -1)):
+    vs = [i for i in ev if Pw[i].x * sg > 0]; xs = sorted(abs(Pw[i].x) for i in vs); x0, x1 = xs[0], xs[-1]
+    ring = [Pw[i] for i in vs if (abs(Pw[i].x) - x0) / (x1 - x0) < 0.12]; root = roots[side] = sum(ring, Vector()) / len(ring)
+    d = Vector((sg * math.cos(math.radians(ELEV)) * math.cos(math.radians(SWEEP)), math.cos(math.radians(ELEV)) * math.sin(math.radians(SWEEP)), math.sin(math.radians(ELEV))))
+    upv = Vector((0, 0, 1)); upv = (upv - d * upv.dot(d)).normalized(); wn = d.cross(upv).normalized()
+    if wn.y > 0: wn = -wn                                                                  # concha faces forward
+    me, n = build(side); M = Matrix((d, upv, wn)).transposed()
+    if M.determinant() < 0: me.flip_normals()                                              # mirrored frame -> fix winding
+    ob = bpy.data.objects.new("EarClay_" + side, me); bpy.context.scene.collection.objects.link(ob)
+    ob.matrix_world = Matrix.Translation(root - d * SINK) @ M.to_4x4()
+    vg = ob.vertex_groups.new(name="HeadBase"); vg.add(list(range(len(me.vertices))), 1.0, "REPLACE")
+    ob.parent = arm; ob.matrix_parent_inverse = arm.matrix_world.inverted(); mo = ob.modifiers.new("Armature", "ARMATURE"); mo.object = arm
+    rep[side] = {"root": [round(x, 4) for x in root], "front_deg": round(math.degrees(math.atan2(d.z, abs(d.x))), 1), "side_deg": round(math.degrees(math.atan2(d.z, abs(d.y))), 1),
+                 "verts": len(me.vertices), "tris": sum(len(p.vertices) - 2 for p in me.polygons), "loop": n}
+# Remove the old card ear from the face mesh (all AT_EarSheet verts + leftover root verts outside the skull).
+for nm in ("AT_EarSheet", "AT_EarAngle", "AT_EarShape"):
+    kb = o.data.shape_keys.key_blocks.get(nm)
+    if kb: o.shape_key_remove(kb)
+extra = set(i for i in range(len(B)) if i not in ev and any(Pw[i].x * sg > 0 and abs(Pw[i].x) > abs(roots[s_].x) - 0.003 and abs(Pw[i].z - roots[s_].z) < 0.06
+                                                         and abs(Pw[i].y - roots[s_].y) < 0.06 for s_, sg in (("R", 1), ("L", -1))))
+bmf = bmesh.new(); bmf.from_mesh(o.data); bmf.verts.ensure_lookup_table()
+bmesh.ops.delete(bmf, geom=[bmf.verts[i] for i in sorted(ev | extra)], context="VERTS"); bmf.to_mesh(o.data)
+rep["deleted_old_ear_verts"] = len(ev | extra)
+bmf.free()
+# FLUSH THE EAR POCKET: the VRoid body has a recessed ear pocket whose rim sits up to ~35 mm inside the skull. Fit an axis-aligned ellipsoid to the
+# body skull skin (z > 1.50, away from both sockets) and push every body/face skin vert within POCKET_R of a socket that lies INSIDE it out onto it
+# (radially from the ellipsoid centre; all shape keys get the same delta). The ear then grows from the skull surface.
+import numpy as np
+POCKET_R = 0.032
+def skin_verts(ob):
+    sl = [m.material.name if m.material else "" for m in ob.material_slots]
+    return sorted(set(v for p in ob.data.polygons if "SKIN" in sl[p.material_index] for v in p.vertices))
+body = bpy.data.objects["Darkness_Body"]; bw = body.matrix_world
+sock = {s_: roots[s_] + Vector((0, 0.01, -0.02)) for s_ in roots}
+# local skull sphere per socket: skin points (body + face) 38-80 mm from the socket on that side of the head
+SPH = {}
+allp = [bw @ body.data.vertices[i].co for i in skin_verts(body)] + [o.matrix_world @ o.data.vertices[i].co for i in skin_verts(o)]
+for s_, sg in (("R", 1), ("L", -1)):
+    fp = [q for q in allp if 0.038 < (q - sock[s_]).length < 0.080 and q.x * sg > 0.02]
+    A = np.array([[2 * q.x, 2 * q.y, 2 * q.z, 1.0] for q in fp]); bb = np.array([q.length_squared for q in fp])
+    cx, cy, cz, k = np.linalg.lstsq(A, bb, rcond=None)[0]; C = Vector((cx, cy, cz)); SPH[s_] = (C, math.sqrt(k + C.length_squared), len(fp))
+pushed = {}
+for ob in (body, o):
+    M = ob.matrix_world; Mi = M.inverted(); KBs = ob.data.shape_keys.key_blocks if ob.data.shape_keys else None; n_ = 0
+    for i in skin_verts(ob):
+        q = M @ ob.data.vertices[i].co
+        s_ = "R" if q.x > 0 else "L"; dd = (q - sock[s_]).length
+        if dd > POCKET_R: continue
+        C, Rr, _ = SPH[s_]
+        if (q - C).length < Rr - 0.001:                                                           # inside the local skull sphere
+            tgt = C + (q - C).normalized() * Rr; w = ss(POCKET_R, POCKET_R * 0.6, dd)
+            delta = Mi.to_3x3() @ ((tgt - q) * w); ob.data.vertices[i].co += delta
+            if KBs:
+                for kb in KBs: kb.data[i].co += delta
+            n_ += 1
+    pushed[ob.name] = n_
+rep["pocket_flush"] = {"spheres": {k: [[round(x, 4) for x in v[0]], round(v[1], 4), v[2]] for k, v in SPH.items()}, "pushed": pushed}
+bmf = bmesh.new(); bmf.from_mesh(o.data); bmf.verts.ensure_lookup_table()

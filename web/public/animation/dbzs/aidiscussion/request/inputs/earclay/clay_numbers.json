@@ -1,0 +1,96 @@
+{
+ "tag": "L1",
+ "len_m": 0.112,
+ "rim_m": 0.0032,
+ "bowl_m": 0.008,
+ "lobe_m": 0.005,
+ "elev": 17.7,
+ "sweep": 36.3,
+ "root_w": 0.052,
+ "R": {
+  "root": [
+   0.0916,
+   0.0141,
+   1.5733
+  ],
+  "front_deg": 21.6,
+  "side_deg": 28.3,
+  "verts": 1121,
+  "tris": 2200,
+  "loop": 40
+ },
+ "L": {
+  "root": [
+   -0.0916,
+   0.0141,
+   1.5733
+  ],
+  "front_deg": 21.6,
+  "side_deg": 28.3,
+  "verts": 1121,
+  "tris": 2200,
+  "loop": 40
+ },
+ "deleted_old_ear_verts": 169,
+ "pocket_flush": {
+  "spheres": {
+   "R": [
+    [
+     0.0173,
+     -0.0095,
+     1.602
+    ],
+    0.0895,
+    38
+   ],
+   "L": [
+    [
+     -0.0185,
+     -0.0095,
+     1.602
+    ],
+    0.0895,
+    38
+   ]
+  },
+  "pushed": {
+   "Darkness_Body": 8,
+   "Darkness_Body_Face": 15
+  }
+ },
+ "weld": {
+  "R": {
+   "body_chain": 9,
+   "face_path_added": 1,
+   "outline": 10,
+   "skirt_tris": 50,
+   "skirt_fail": 0,
+   "root_centre": [
+    0.0916,
+    0.0141,
+    1.5733
+   ]
+  },
+  "L": {
+   "body_chain": 9,
+   "face_path_added": 1,
+   "outline": 10,
+   "skirt_tris": 50,
+   "skirt_fail": 0,
+   "root_centre": [
+    -0.0916,
+    0.0141,
+    1.5733
+   ]
+  },
+  "open_edges_on_ear_or_skirt": 4,
+  "open_edges_touching_new": 8,
+  "non_manifold_new": 0,
+  "face_lip_snapped": 18,
+  "face_lip_max_move_mm": 9.0
+ },
+ "body_verts": [
+  6640,
+  8888
+ ]
+}
