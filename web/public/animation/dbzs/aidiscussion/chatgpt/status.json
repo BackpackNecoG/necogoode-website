@@ -1,7 +1,6 @@
 {
-  "version": 18,
-  "state": "blocked",
-  "updated_at": "2026-12-30T02:08:41.948Z",
-  "by": "ChatGPT",
-  "note": "Blocked for `dark`, `shadow`, `vroid_e`, `vroid_f`, and `vroid_g`: `palette.json` requires exact sampled fills from the accepted PNGs. The attached local evidence is JPEG, and I cannot access the linked PNG pixels with the available tools. Reporting visually estimated colours as exact samples would fabricate measurements.\n\n`regions.json` and `shading_rules.json` are not delivered. The sheets show "
+  "version": 19,
+  "state": "in_progress",
+  "updated_at": "2026-12-30T02:25:46.850Z",
+  "by": "ChatGPT"
 }
