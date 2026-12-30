@@ -1,0 +1,166 @@
+{
+  "asset": "dark",
+  "view": "head_front",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "face_line",
+      "colour": "#FF2A55",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left brow (DBS): sharper, lower angled inner brow replacing thick rounded grey bar"
+    },
+    {
+      "id": 2,
+      "kind": "face_line",
+      "colour": "#00E5FF",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right brow (DBS): sharper, lower angled inner brow replacing thick rounded grey bar"
+    },
+    {
+      "id": 3,
+      "kind": "face_line",
+      "colour": "#FFD600",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 3.0
+      },
+      "notes": "Left upper lash lid wedge: crisp tapered DBS upper eye line with sharp outer wing"
+    },
+    {
+      "id": 4,
+      "kind": "face_line",
+      "colour": "#00E676",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 3.0
+      },
+      "notes": "Right upper lash lid wedge: crisp tapered DBS upper eye line with sharp outer wing"
+    },
+    {
+      "id": 5,
+      "kind": "face_line",
+      "colour": "#FF6D00",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "DBS nose tip & short bridge line replacing faint single comma"
+    },
+    {
+      "id": 6,
+      "kind": "face_line",
+      "colour": "#D500F9",
+      "region": 14,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Crisp DBS neutral mouth line replacing soft pale grey pill"
+    },
+    {
+      "id": 7,
+      "kind": "face_line",
+      "colour": "#2979FF",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Sharper DBS jawline with defined jaw corners below ears"
+    },
+    {
+      "id": 8,
+      "kind": "face_line",
+      "colour": "#FF4081",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Left elf-ear inner cartilage ridge line"
+    },
+    {
+      "id": 9,
+      "kind": "face_line",
+      "colour": "#76FF03",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Right elf-ear inner cartilage ridge line"
+    },
+    {
+      "id": 10,
+      "kind": "seam",
+      "colour": "#FFAB00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "High Mandarin collar V-notch seam"
+    },
+    {
+      "id": 11,
+      "kind": "boundary",
+      "colour": "#18FFFF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Dark chest ribbon: clean tied white bow + two vertical tails replacing 6 fragmented decals"
+    },
+    {
+      "id": 12,
+      "kind": "fixed_shadow",
+      "colour": "#E040FB",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: crisp cast shadow wedge under chin onto neck"
+    },
+    {
+      "id": 13,
+      "kind": "fixed_shadow",
+      "colour": "#FF5252",
+      "region": 12,
+      "rules": {
+        "name": "under_fringe"
+      },
+      "notes": "D18 fixed shadow: horizontal shadow band across forehead beneath bangs"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 12,
+      "rules": {
+        "name": "nose_side"
+      },
+      "notes": "D18 fixed shadow: compact DBS triangular nose-side shadow"
+    },
+    {
+      "id": 15,
+      "kind": "fixed_shadow",
+      "colour": "#FFFF00",
+      "region": 17,
+      "rules": {
+        "name": "hair_underside"
+      },
+      "notes": "D18 fixed shadow: inner bob shell shadow behind left jaw"
+    },
+    {
+      "id": 16,
+      "kind": "fixed_shadow",
+      "colour": "#40C4FF",
+      "region": 17,
+      "rules": {
+        "name": "hair_underside"
+      },
+      "notes": "D18 fixed shadow: inner bob shell shadow behind right jaw"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "asset": "dark",
+  "view": "three_quarter",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Rear-left A-line skirt contour: remove mid-thigh corner bulge"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Front-right A-line skirt contour: smooth continuous flare"
+    },
+    {
+      "id": 3,
+      "kind": "move",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "dx_px": 44,
+        "dy_px": 0
+      },
+      "notes": "Pull rear hip corner inward onto smooth A-line"
+    },
+    {
+      "id": 4,
+      "kind": "boundary",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Even knee-length A-line hem replacing jagged notches"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Continuous fitted waist seam"
+    },
+    {
+      "id": 6,
+      "kind": "boundary",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Dark chest ribbon: clean tied white bow + 2 vertical tails in 3/4 perspective"
+    },
+    {
+      "id": 7,
+      "kind": "boundary",
+      "colour": "#2979FF",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Boot shaft top cuff boundary across both legs (D18 knee-high)"
+    },
+    {
+      "id": 8,
+      "kind": "move",
+      "colour": "#FF4081",
+      "region": 3,
+      "rules": {
+        "dx_px": 0,
+        "dy_px": -242
+      },
+      "notes": "Raise boot shaft top from ankle (y=1340) up to cuff"
+    },
+    {
+      "id": 9,
+      "kind": "fold",
+      "colour": "#76FF03",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Primary A-line skirt fold"
+    },
+    {
+      "id": 10,
+      "kind": "fold",
+      "colour": "#FFAB00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Forward A-line skirt fold"
+    },
+    {
+      "id": 11,
+      "kind": "fixed_shadow",
+      "colour": "#18FFFF",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: dark interior bell under skirt hem"
+    },
+    {
+      "id": 12,
+      "kind": "fixed_shadow",
+      "colour": "#E040FB",
+      "region": 1,
+      "rules": {
+        "name": "boot_shaft_top"
+      },
+      "notes": "D18 fixed shadow: cast shadow rim below boot cuffs"
+    },
+    {
+      "id": 13,
+      "kind": "fixed_shadow",
+      "colour": "#FF5252",
+      "region": 2,
+      "rules": {
+        "name": "armpit"
+      },
+      "notes": "D18 fixed shadow: near armpit gusset shadow"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow on neck"
+    }
+  ]
+}
