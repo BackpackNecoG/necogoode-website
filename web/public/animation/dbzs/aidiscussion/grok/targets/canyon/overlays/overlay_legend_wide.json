@@ -1,0 +1,350 @@
+{
+  "view": "wide",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "seam",
+      "colour": "#FA5825",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left hero cliff outer vertical flute"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#1F29D1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left hero cliff mid-left broad vertical cleft"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#8FFA57",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left hero cliff mid-right broad vertical cleft"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#D11F90",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left hero cliff shadow-flank vertical cleft"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#25EAFA",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Left hero cliff inner buttress vertical seam"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D1B349",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Center-left corridor wall vertical flute 1"
+    },
+    {
+      "id": 7,
+      "kind": "seam",
+      "colour": "#8D25FA",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Center-left corridor wall vertical flute 2"
+    },
+    {
+      "id": 8,
+      "kind": "seam",
+      "colour": "#1FD142",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Center-left corridor wall deep vertical cleft"
+    },
+    {
+      "id": 9,
+      "kind": "seam",
+      "colour": "#FA5767",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Far center mesa vertical flute 1"
+    },
+    {
+      "id": 10,
+      "kind": "seam",
+      "colour": "#1F64D1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Far center mesa vertical flute 2"
+    },
+    {
+      "id": 11,
+      "kind": "seam",
+      "colour": "#B5FA25",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Far center mesa bevel-edge vertical cleft"
+    },
+    {
+      "id": 12,
+      "kind": "seam",
+      "colour": "#D149CD",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Far center mesa shadow-flank vertical flute"
+    },
+    {
+      "id": 13,
+      "kind": "seam",
+      "colour": "#25FAC2",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right hero wall inner vertical flute"
+    },
+    {
+      "id": 14,
+      "kind": "seam",
+      "colour": "#D16F1F",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Right hero wall broad vertical cleft 1"
+    },
+    {
+      "id": 15,
+      "kind": "seam",
+      "colour": "#7157FA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Right hero wall broad vertical cleft 2"
+    },
+    {
+      "id": 16,
+      "kind": "seam",
+      "colour": "#38D11F",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right hero wall outer vertical flute"
+    },
+    {
+      "id": 17,
+      "kind": "split",
+      "colour": "#FA2581",
+      "region": 2,
+      "rules": {
+        "depth": "notch"
+      },
+      "notes": "Left foreground mesa crown notch"
+    },
+    {
+      "id": 18,
+      "kind": "split",
+      "colour": "#49ABD1",
+      "region": 1,
+      "rules": {
+        "depth": "notch"
+      },
+      "notes": "Far center mesa flat-top silhouette notch"
+    },
+    {
+      "id": 19,
+      "kind": "split",
+      "colour": "#FAF725",
+      "region": 1,
+      "rules": {
+        "depth": "cleft"
+      },
+      "notes": "Right wall upper crest cleft"
+    },
+    {
+      "id": 20,
+      "kind": "shadow",
+      "colour": "#9B1FD1",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left foreground cliff right-facing form shadow (sun az 151.7 el 28)"
+    },
+    {
+      "id": 21,
+      "kind": "shadow",
+      "colour": "#57FA99",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Center-left wall cast shadow onto far mesa cleft"
+    },
+    {
+      "id": 22,
+      "kind": "shadow",
+      "colour": "#D1331F",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Far center mesa right bevel form shadow"
+    },
+    {
+      "id": 23,
+      "kind": "shadow",
+      "colour": "#254CFA",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Right hero wall deep vertical flute shadow"
+    },
+    {
+      "id": 24,
+      "kind": "plate",
+      "colour": "#89D149",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Left foreground cliff lower bench plate break"
+    },
+    {
+      "id": 25,
+      "kind": "plate",
+      "colour": "#FA25C8",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 4
+      },
+      "notes": "Far center mesa mid-height stratum plate break"
+    },
+    {
+      "id": 26,
+      "kind": "plate",
+      "colour": "#1FD1C7",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Right hero wall horizontal ledge plate break"
+    },
+    {
+      "id": 27,
+      "kind": "crack",
+      "colour": "#FAC257",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Left foreground cliff major diagonal fracture"
+    },
+    {
+      "id": 28,
+      "kind": "crack",
+      "colour": "#601FD1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Right hero wall secondary fissure"
+    },
+    {
+      "id": 29,
+      "kind": "seam",
+      "colour": "#25FA34",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 6
+      },
+      "notes": "Foreground boulder A left lobe cleft"
+    },
+    {
+      "id": 30,
+      "kind": "seam",
+      "colour": "#D14967",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 6
+      },
+      "notes": "Foreground boulder A center-crown lobe cleft"
+    },
+    {
+      "id": 31,
+      "kind": "seam",
+      "colour": "#2593FA",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 6
+      },
+      "notes": "Foreground boulder A right lobe cleft"
+    },
+    {
+      "id": 32,
+      "kind": "sky",
+      "colour": "#AFD11F",
+      "region": 7,
+      "rules": {
+        "top_hex": "#8ACAE2",
+        "horizon_hex": "#F0EFC9"
+      },
+      "notes": "Target sky zenith-to-horizon colour correction (haze=0% at aim; style correction only)"
+    },
+    {
+      "id": 33,
+      "kind": "cloud",
+      "colour": "#EA57FA",
+      "region": 8,
+      "rules": {
+        "direction_deg": 5,
+        "speed_px_s_1080p": 12,
+        "layer_depth_m": 900
+      },
+      "notes": "Hero cumulus bank drift right-slightly-up"
+    },
+    {
+      "id": 34,
+      "kind": "cloud",
+      "colour": "#1FD18C",
+      "region": 7,
+      "rules": {
+        "direction_deg": 5,
+        "speed_px_s_1080p": 9,
+        "layer_depth_m": 1400
+      },
+      "notes": "Upper-right secondary wispy cloud layer"
+    }
+  ]
+}
