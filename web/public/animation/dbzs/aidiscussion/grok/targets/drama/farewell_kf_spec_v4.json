@@ -1,0 +1,226 @@
+{
+ "schema": "goode-drama-kf-spec/1",
+ "scene": "farewell_v1",
+ "resolution": [
+  1920,
+  1080
+ ],
+ "keyframes": [
+  {
+   "file": "farewell_kf_01_v2.png",
+   "beat": "converse",
+   "shot_size": "two_shot (medium-wide)",
+   "lens_mm": 35,
+   "camera_height_m": 1.35,
+   "camera_angle": "eye_level",
+   "characters": {
+    "Dark": {
+     "screen_x_pct": 29.6,
+     "height_pct": 88.9,
+     "bbox_norm": [
+      0.191,
+      0.106,
+      0.401,
+      0.994
+     ]
+    },
+    "Shadow": {
+     "screen_x_pct": 69.7,
+     "height_pct": 88.1,
+     "bbox_norm": [
+      0.6,
+      0.114,
+      0.794,
+      0.994
+     ]
+    }
+   },
+   "eye_line": "Dark looks screen-right (+X) at Shadow; Shadow looks screen-left (-X) at Dark",
+   "contact_points": [
+    "feet on canyon ground"
+   ]
+  },
+  {
+   "file": "farewell_kf_02_v2.png",
+   "beat": "shoulder_pat",
+   "shot_size": "medium_two_shot",
+   "lens_mm": 50,
+   "camera_height_m": 1.4,
+   "camera_angle": "eye_level",
+   "characters": {
+    "Dark": {
+     "screen_x_pct": 36.1,
+     "height_pct": 94.9,
+     "bbox_norm": [
+      0.185,
+      0.044,
+      0.537,
+      0.993
+     ]
+    },
+    "Shadow": {
+     "screen_x_pct": 68.4,
+     "height_pct": 93.8,
+     "bbox_norm": [
+      0.543,
+      0.056,
+      0.825,
+      0.994
+     ]
+    }
+   },
+   "eye_line": "Dark looks screen-right (+X) at Shadow; Shadow looks screen-left (-X) at Dark",
+   "contact_points": [
+    "Dark right palm on Shadow right shoulder (from above, <= 1 cm press, zero overlap)"
+   ]
+  },
+  {
+   "file": "farewell_kf_03_v2.png",
+   "beat": "high_five",
+   "shot_size": "medium_two_shot",
+   "lens_mm": 35,
+   "camera_height_m": 1.35,
+   "camera_angle": "eye_level",
+   "characters": {
+    "Dark": {
+     "screen_x_pct": 37.7,
+     "height_pct": 86.0,
+     "bbox_norm": [
+      0.29,
+      0.104,
+      0.464,
+      0.964
+     ]
+    },
+    "Shadow": {
+     "screen_x_pct": 62.1,
+     "height_pct": 86.9,
+     "bbox_norm": [
+      0.536,
+      0.096,
+      0.706,
+      0.966
+     ]
+    }
+   },
+   "eye_line": "Dark looks screen-right (+X); Shadow looks screen-left (-X) toward shared palm point",
+   "contact_points": [
+    "Dark right palm meets Shadow right palm at one shared point (x=50.0%, y=27.5% of frame), zero overlap"
+   ]
+  },
+  {
+   "file": "farewell_kf_04_v2.png",
+   "beat": "passing_each_other",
+   "shot_size": "medium_wide_two_shot",
+   "lens_mm": 35,
+   "camera_height_m": 1.35,
+   "camera_angle": "eye_level",
+   "characters": {
+    "Dark": {
+     "screen_x_pct": 72.8,
+     "height_pct": 78.7,
+     "bbox_norm": [
+      0.666,
+      0.111,
+      0.791,
+      0.898
+     ]
+    },
+    "Shadow": {
+     "screen_x_pct": 27.2,
+     "height_pct": 81.9,
+     "bbox_norm": [
+      0.207,
+      0.101,
+      0.336,
+      0.919
+     ]
+    }
+   },
+   "eye_line": "Shadow (screen-left) looks down-left walking forward; Dark (screen-right) faces away into background",
+   "contact_points": [
+    "feet planted per gait cycle on canyon ground; clear lateral lane separation > 0.6 m"
+   ]
+  },
+  {
+   "file": "farewell_kf_05_v4.png",
+   "beat": "cry_closeup",
+   "shot_size": "medium_closeup_front_track",
+   "lens_mm": 50,
+   "camera_height_m": 1.48,
+   "camera_angle": "eye_level",
+   "characters": {
+    "Dark": {
+     "screen_x_pct": 25.3,
+     "height_pct": 44.0,
+     "bbox_norm": [
+      0.208,
+      0.463,
+      0.297,
+      0.903
+     ]
+    },
+    "Shadow": {
+     "screen_x_pct": 64.8,
+     "height_pct": 100.0,
+     "face_height_pct": 48.1,
+     "bbox_norm": [
+      0.322,
+      0.0,
+      0.974,
+      1.0
+     ]
+    }
+   },
+   "eye_line": "Shadow looks slightly down toward camera-left; Dark faces away in background",
+   "contact_points": [
+    "hand-drawn anime cel tear streams starting strictly at Shadow lower-lid rims (0% iris cover), narrowing along cheek curves to chin beads and falling drops"
+   ],
+   "tears": {
+    "lid": 0.9,
+    "run_30pct": 0.33,
+    "chin": 0.18,
+    "iris_cover": 0
+   },
+   "generation_method": "image-model redraw, not edited"
+  },
+  {
+   "file": "farewell_kf_06_v2.png",
+   "beat": "final_walk_away",
+   "shot_size": "wide_two_shot_rear",
+   "lens_mm": 35,
+   "camera_height_m": 1.5,
+   "camera_angle": "eye_level_slight_high",
+   "characters": {
+    "Dark": {
+     "screen_x_pct": 73.3,
+     "height_pct": 80.9,
+     "bbox_norm": [
+      0.679,
+      0.059,
+      0.787,
+      0.869
+     ]
+    },
+    "Shadow": {
+     "screen_x_pct": 25.3,
+     "height_pct": 77.4,
+     "bbox_norm": [
+      0.2,
+      0.094,
+      0.305,
+      0.869
+     ]
+    }
+   },
+   "eye_line": "Both backs to camera walking away down the canyon corridor",
+   "contact_points": [
+    "feet on canyon ground; widening negative space between actors"
+   ]
+  }
+ ],
+ "eye_colour": {
+  "dark": "red",
+  "shadow": "amber"
+ }
+}
