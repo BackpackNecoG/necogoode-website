@@ -1,0 +1,256 @@
+{
+  "view": "high",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "seam",
+      "colour": "#FA5825",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left foreground mesa outer vertical flute 1"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#1F29D1",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left foreground mesa broad vertical cleft 2"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#8FFA57",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left corridor wall vertical flute 3"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#D11F90",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left corridor wall broad vertical cleft 4"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#25EAFA",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left corridor wall mid vertical flute 5"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D1B349",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left corridor wall far shoulder vertical cleft 6"
+    },
+    {
+      "id": 7,
+      "kind": "seam",
+      "colour": "#8D25FA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Far hero mesa vertical flute 1"
+    },
+    {
+      "id": 8,
+      "kind": "seam",
+      "colour": "#1FD142",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Far hero mesa broad vertical cleft 2"
+    },
+    {
+      "id": 9,
+      "kind": "seam",
+      "colour": "#FA5767",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Far hero mesa bevel vertical cleft 3"
+    },
+    {
+      "id": 10,
+      "kind": "seam",
+      "colour": "#1F64D1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Far hero mesa right shadow-flank flute 4"
+    },
+    {
+      "id": 11,
+      "kind": "seam",
+      "colour": "#B5FA25",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right foreground wall inner vertical flute 1"
+    },
+    {
+      "id": 12,
+      "kind": "seam",
+      "colour": "#D149CD",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Right foreground wall broad vertical cleft 2"
+    },
+    {
+      "id": 13,
+      "kind": "seam",
+      "colour": "#25FAC2",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right foreground wall outer vertical flute 3"
+    },
+    {
+      "id": 14,
+      "kind": "seam",
+      "colour": "#D16F1F",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Foreground left standing pillar vertical cleft"
+    },
+    {
+      "id": 15,
+      "kind": "seam",
+      "colour": "#7157FA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Mid-right standing pillar vertical cleft"
+    },
+    {
+      "id": 16,
+      "kind": "seam",
+      "colour": "#38D11F",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Mid-floor boulder crown lobe cleft"
+    },
+    {
+      "id": 17,
+      "kind": "split",
+      "colour": "#FA2581",
+      "region": 2,
+      "rules": {
+        "depth": "notch"
+      },
+      "notes": "Left foreground mesa crown notch"
+    },
+    {
+      "id": 18,
+      "kind": "shadow",
+      "colour": "#49ABD1",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left foreground mesa right-flank form shadow"
+    },
+    {
+      "id": 19,
+      "kind": "shadow",
+      "colour": "#FAF725",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left wall cast shadow onto far mesa base"
+    },
+    {
+      "id": 20,
+      "kind": "shadow",
+      "colour": "#9B1FD1",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Far hero mesa right bevel form shadow"
+    },
+    {
+      "id": 21,
+      "kind": "plate",
+      "colour": "#57FA99",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 4
+      },
+      "notes": "Far hero mesa mid stratum plate break"
+    },
+    {
+      "id": 22,
+      "kind": "plate",
+      "colour": "#D1331F",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Right foreground wall lower ledge plate break"
+    },
+    {
+      "id": 23,
+      "kind": "crack",
+      "colour": "#254CFA",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Left foreground mesa major diagonal crack"
+    },
+    {
+      "id": 24,
+      "kind": "crack",
+      "colour": "#89D149",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Right foreground wall major fracture"
+    },
+    {
+      "id": 25,
+      "kind": "sky",
+      "colour": "#FA25C8",
+      "region": 7,
+      "rules": {
+        "top_hex": "#8ECBE6",
+        "horizon_hex": "#E4ECD0"
+      },
+      "notes": "Target sky colour correction in upper-right sky wedge (haze=0% at aim)"
+    }
+  ]
+}
