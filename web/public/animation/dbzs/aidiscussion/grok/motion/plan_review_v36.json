@@ -1,0 +1,307 @@
+{
+  "conventions": {
+    "units": "metres, centimetres, degrees, seconds, frames at 24 fps",
+    "body_scale": "Recommended working targets for two adult bodies about 1.55 m tall. Not measurements from a mocap dataset.",
+    "elbow_angle": "Interior angle at the elbow. 180 deg is straight. Flexion = 180 deg minus the interior angle.",
+    "torso_lean": "Angle of the pelvis-to-shoulder line from vertical. Positive backward for a lean-back. One angle per body; do not add a second rotation that describes the same lean.",
+    "head_tilt": "Lateral roll of the head from upright, in degrees.",
+    "sources": "No motion packet was posted with this round. No CHI3D, Hi4D, InterHuman or ExPI numbers are cited, because none were verified here. All numeric targets below are recommended working targets."
+  },
+  "motion_packet": {
+    "posted": false,
+    "needed_numbers": [
+      "Per-frame pelvis positions of A and B, to compute pelvis-to-pelvis distance at the strike and at frame 89.",
+      "Per-frame lowest skin height of each foot, to confirm the AIR-01 heights of 0.5-29.6 cm (A) and 0.3-27.5 cm (B).",
+      "Fist positions and speeds for both right hands around frames 41-47, and the gap from each fist to the planned head target and to the guard.",
+      "Signed surface gap or penetration depth for A.RightLowerArm vs B.RightLowerArm at frames 42-44, 46-50 and 59, and for the two heads at frames 47 and 89.",
+      "Torso lean angle and head position relative to the pelvis at the slip frames.",
+      "Elbow interior angles of both right arms through the cross.",
+      "Foot contact flags and planted-foot horizontal speed, to separate a real slide from the SLIDE-01 label on A frames 74-79, which reports centre-of-mass acceleration.",
+      "Support polygon and ZMP, to explain BAL-01 values of -768.5 cm and -413.0 cm."
+    ]
+  },
+  "clips": {
+    "1": {
+      "real": {
+        "name": "Over-under hug",
+        "approach": {
+          "start": "About 2 m apart, walking in.",
+          "final_pelvis_to_pelvis": "0.28-0.38 m once the chests meet. Recommended working target.",
+          "last_two_steps": "Two shortening steps, about 0.35-0.50 m each, last step the shorter one.",
+          "who_leads": "Either. The leader starts the arm wrap about 0.2 s before the follower.",
+          "timing": "About 1.6-2.4 s from the start of the walk to first torso contact, at an easy walk."
+        },
+        "arms": {
+          "paths": "Arms interleave. If A puts the right arm over B's left shoulder, A puts the left arm under B's right arm and around the back. B mirrors, so one arm of each person is over and one is under.",
+          "elbow_interior_at_contact": "80-110 deg.",
+          "hands": "Over-arm hand flat on the upper back, between the shoulder blades. Under-arm hand flat on the mid-back, around the lower ribs to waist."
+        },
+        "head": {
+          "tilt": "Heads go to opposite sides, each about 12-20 deg lateral tilt, so the cheeks pass.",
+          "clearance": "Cheek may touch the partner's shoulder or neck. Nose and forehead stay clear of the partner's head by at least 2 cm."
+        },
+        "contact": {
+          "touches": "Chest to chest, cheek to shoulder or neck, hands to back.",
+          "pelvis_gap": "8-18 cm.",
+          "pressure_cues": "Small chest squash, shoulders settle, optional slight rise onto the toes of the front foot."
+        },
+        "weight": {
+          "com": "Centre of mass shifts forward onto the front foot.",
+          "knees": "Slight knee bend, about 10-15 deg of knee flexion.",
+          "hold": "1.5-3.0 s.",
+          "release": "Hands leave the back first, then the torsos separate, then a step back."
+        }
+      },
+      "fail_risks": [
+        "Arms on the same side both go over or both go under, so the forearms cross through each other.",
+        "Hands stop short of the back, a floating-hand gap.",
+        "Chests or heads share space because the pelvis target is too close.",
+        "Both heads tilt to the same side and the faces collide.",
+        "The elbow hinge bends backward while wrapping.",
+        "Feet slide during the hold.",
+        "A front camera hides the hand-to-back contact."
+      ],
+      "checks": [
+        "Pelvis-to-pelvis distance 0.28-0.38 m for at least 90% of the hold.",
+        "Each hugging hand to the partner's back surface gap <= 1 cm for at least 90% of the hold.",
+        "No body-pair penetration depth > 0 cm, except planned chest, cheek-shoulder and hand-back contacts, which must have gap <= 1 cm.",
+        "Head-to-head surface clearance >= 2 cm, except a planned cheek-to-shoulder touch.",
+        "Pelvis gap 8-18 cm during the hold.",
+        "Elbow interior angle 70-140 deg during the wrap, and never bent backward.",
+        "Planted foot horizontal speed <= 2 cm/s.",
+        "One arm over and one arm under on each person."
+      ]
+    },
+    "2": {
+      "real": {
+        "name": "Waist/neck hug, generic adult A and adult B",
+        "casting_note": "Casting note: in the merged script Thirty Days' Notice, Dark (Ilse) and Shadow (Vesper) play sisters, and the only kiss is Ren (23, Manny) and Hana (22, E). Clips 2 and 3 should be cast with unrelated adult characters, with height-difference adjustments if needed.",
+        "approach": {
+          "start": "About 2 m apart.",
+          "final_pelvis_to_pelvis": "0.26-0.36 m. Recommended working target for equal 1.55 m adults.",
+          "last_two_steps": "Two steps, about 0.35-0.50 m, last step shorter.",
+          "who_leads": "The neck-reaching partner usually arrives a fraction earlier with the arms. Either adult can take either role.",
+          "timing": "About 1.6-2.4 s from walk start to contact.",
+          "height_difference": "If the adults differ in height, the shorter partner reaches the other's neck only if the taller partner bends the knees or lowers the head slightly, or the shorter partner rises onto the toes. Do not stretch the arms past reach."
+        },
+        "arms": {
+          "paths": "One partner places both arms around the other's neck and upper shoulders. The other places both arms around the waist.",
+          "elbow_interior_at_contact": "Neck arms 70-100 deg. Waist arms 80-120 deg.",
+          "hands": "Neck-arm hands rest on the upper back or opposite shoulder. Waist-arm hands rest on the lower back or side waist."
+        },
+        "head": {
+          "tilt": "Heads pass on opposite sides, about 10-18 deg lateral tilt.",
+          "clearance": "Chin of the neck-hugged partner clears the other's shoulder. Nose clearance from the partner's head at least 2 cm unless a cheek rests on the shoulder."
+        },
+        "contact": {
+          "touches": "Forearms to neck and shoulders, forearms to waist, chests close.",
+          "pelvis_gap": "6-16 cm.",
+          "chest_gap": "0-4 cm.",
+          "pressure_cues": "Arms settle, shoulders drop slightly."
+        },
+        "weight": {
+          "com": "Weight shifts toward the partner.",
+          "hold": "1.5-3.0 s.",
+          "release": "Waist arms and neck arms release together, then a small step back."
+        }
+      },
+      "fail_risks": [
+        "Neck arms pass through the neck or hair.",
+        "Waist hands float behind the back.",
+        "A same-height assumption fails if casting uses different heights, and the neck reach pushes the shoulder past its range.",
+        "Heads tilt the same way and overlap.",
+        "Pelvises interpenetrate if the gap target is ignored.",
+        "A front camera hides whether the hands meet behind the partner."
+      ],
+      "checks": [
+        "Pelvis-to-pelvis distance 0.26-0.36 m for at least 90% of the hold.",
+        "Neck-arm forearm to partner neck or shoulder gap <= 1 cm, without penetration.",
+        "Waist hands to partner lower-back surface gap <= 1 cm for at least 90% of the hold.",
+        "Pelvis gap 6-16 cm.",
+        "Head-to-head clearance >= 2 cm except a planned cheek-shoulder rest.",
+        "Shoulder and elbow stay inside joint range; elbow interior angle not below 50 deg and not bent backward.",
+        "Planted feet do not slide faster than 2 cm/s."
+      ]
+    },
+    "3": {
+      "real": {
+        "name": "Brief standing kiss, generic unrelated adult A and adult B",
+        "casting_note": "Casting note: in the merged script Thirty Days' Notice, Dark (Ilse) and Shadow (Vesper) play sisters, and the only kiss is Ren (23, Manny) and Hana (22, E). Clips 2 and 3 should be cast with unrelated adult characters, with height-difference adjustments if needed.",
+        "approach": {
+          "start": "About 2 m apart.",
+          "final_pelvis_to_pelvis": "0.38-0.55 m. The torsos stay farther apart than in a hug. Recommended working target.",
+          "last_two_steps": "Two slow steps, about 0.30-0.45 m, last step short.",
+          "who_leads": "One adult leans in first by about 0.2-0.4 s. Either can lead.",
+          "timing": "About 2.0-3.0 s from walk start to lip contact, slower than the hugs.",
+          "height_difference": "If heights differ, the taller partner inclines the head down and the shorter partner lifts the chin. Do not lift the shorter partner off the floor unless planned."
+        },
+        "arms": {
+          "paths": "Arms may stay down, or one hand rests lightly on the partner's upper arm or shoulder. No wrap is required.",
+          "elbow_interior": "If a hand is placed, elbow interior about 90-130 deg.",
+          "hands": "Optional light contact on the upper arm or shoulder. If a hand is meant to touch, it must touch."
+        },
+        "head": {
+          "tilt": "Heads tilt to opposite sides, about 10-18 deg, so the noses pass.",
+          "chin": "Chins lift or lower only as needed for the height difference.",
+          "clearance": "Noses pass with a small gap. Only the lips touch."
+        },
+        "contact": {
+          "touches": "Lips only, brief and gentle.",
+          "chest_gap": "8-20 cm.",
+          "pelvis_gap": "15-30 cm.",
+          "duration": "Lip contact about 0.6-1.5 s."
+        },
+        "weight": {
+          "com": "Small forward shift of the upper body. Heels stay down unless a height difference needs a small toe rise.",
+          "release": "Heads separate first, then the bodies step back."
+        }
+      },
+      "fail_risks": [
+        "Heads or noses share space because the tilt is missing or both tilt the same way.",
+        "Lips stop short, a floating contact.",
+        "Bodies close to hug distance and chests interpenetrate.",
+        "Neck bends past its range to close a height gap.",
+        "A side camera can hide a lip gap; a front camera can hide nose overlap.",
+        "Timing that snaps into contact in one or two frames reads robotic."
+      ],
+      "checks": [
+        "Pelvis-to-pelvis distance 0.38-0.55 m at lip contact.",
+        "Lip-to-lip gap <= 0.5 cm during the contact window.",
+        "Head-to-head clearance >= 2 cm everywhere except the lips.",
+        "Chest gap 8-20 cm and pelvis gap 15-30 cm at contact.",
+        "Head tilts are to opposite sides, each 10-18 deg.",
+        "No foot leaves the floor unless a toe rise is planned for height.",
+        "Approach to contact takes at least 8 frames, not a snap."
+      ]
+    },
+    "4b": {
+      "real": {
+        "name": "Simultaneous right cross with lean-back slip",
+        "approach": {
+          "start": "About 2 m apart.",
+          "final_pelvis_to_pelvis": "0.75-0.95 m at the punch, so a cross can threaten the head but a lean-back can take the head off the line. Recommended working target.",
+          "last_two_steps": "Close to fighting range, then set the feet. Last step about 0.30-0.45 m.",
+          "timing": "The cross and the slip overlap in time. The slip starts as the partner's punch starts, not after contact."
+        },
+        "arms": {
+          "right_cross": "Rear right hand leaves the guard. Rear hip and shoulder rotate toward the target. Elbow extends from a bent guard, interior angle opening toward about 150-170 deg, not past straight. Fist travels near chin-to-head height.",
+          "other_arm": "Left hand stays near the guard, protecting the chin.",
+          "crossing": "When both right crosses travel on the centre line, the forearms can brush. Give one forearm the outside lane, consistently, rather than letting both occupy the same space."
+        },
+        "lean_back": {
+          "torso": "Torso lean-back 15-25 deg from vertical, readable target 22 deg. This is one torso angle.",
+          "head": "Head continues back with the torso and may add a small neck extension, about 5-10 deg. Do not add the torso angle again as a second copy of the same lean.",
+          "head_travel": "At a pelvis-to-head lever of about 0.42 m, a 15-25 deg torso lean moves the head back about 0.11-0.18 m. Working estimate.",
+          "feet": "Both feet stay planted. A slip is not a jump. Knees may bend slightly."
+        },
+        "plausibility": "A simultaneous slip by both is plausible if the heads leave the fist paths and the forearms pass on separate lanes. It is not plausible if the bodies leave the floor, or if both forearms occupy the same centre line."
+      },
+      "fail_risks": [
+        "The solver treats the slip as a jump, so the bodies leave the floor and the arc ignores gravity.",
+        "Forearms interpenetrate on the centre line.",
+        "The punch is scored as a hit on the guard, while the beat is a slip.",
+        "Heads overlap later, after the exchange.",
+        "Planted feet slide, and balance reports impossible ZMP distances.",
+        "Close cameras hide the feet, so an airborne slip is not visible."
+      ],
+      "now_wrong": [
+        {
+          "issue": "Both bodies are flagged airborne through the strike window, and the arc does not follow gravity.",
+          "evidence": "AIR-01 fail: A frames 20-68, jump arc follows 0.06 x gravity, visible skin 0.5-29.6 cm above the floor. B frames 24-65, 0.08 x gravity, skin 0.3-27.5 cm. Frame 41 shows A's trailing foot off the floor and B crouched. A lean-back slip should keep the feet planted.",
+          "cause": "The slip or strike is being solved as a jump, with a flattened arc."
+        },
+        {
+          "issue": "Right forearms share space.",
+          "evidence": "BODY-01 fail: A.RightLowerArm / B.RightLowerArm 4.5 cm deep at frames 42-44 and again at frame 59. SHARE-02: same pair, 0.6 cm visual-capsule overlap on a hold, frames 46-50. Frame 53 shows the forearms crossed and overlapping.",
+          "cause": "Both crosses use the same centre lane, and no outside/inside assignment separates the forearms."
+        },
+        {
+          "issue": "The planned clean hit lands on the guard, not the head.",
+          "evidence": "AIM-01: A, frames not given (f0 = -1), planned clean hit to head, landed on the guard (RightUpperArm). B, frame 44, same detail.",
+          "cause": "The plan still asks for a clean head hit while the beat is a lean-back slip, or the guard is in the fist path."
+        },
+        {
+          "issue": "Heads overlap in the preview at frame 89.",
+          "evidence": "Frame 89 is a close view from behind: the pink head of A overlaps the blue head of B. No BODY-01 entry names the heads, so the depth of any penetration is not in the codes.",
+          "cause": "Not confirmed without per-joint positions. The preview overlap may be a real intersection or a close-camera projection. Needs the head surface gap at frame 89."
+        },
+        {
+          "issue": "Frame 47 heads are close, and A has joints near a limit.",
+          "evidence": "Frame 47 shows the heads close together and A's torso pitched forward. Orange joint markers, within 5 deg of a limit, are visible on A near the neck and shoulder. Feet look near the floor in this frame, even though AIR-01 covers frames 20-68.",
+          "cause": "The forward pitch and close heads are not a readable lean-back slip."
+        },
+        {
+          "issue": "Foot slide and balance failures after the exchange.",
+          "evidence": "SLIDE-01: B RightFoot slides up to 5.13 m/s at frames 3-7 and 66-96. A frames 74-79 is labelled SLIDE-01 but the detail is centre-of-mass sideways acceleration 6.9 g. BAL-01: A frames 69-81 ZMP -768.5 cm outside support; B frames 66-96 ZMP -413.0 cm. Later BAL-01 at frames 124-142 is about -46 to -48 cm.",
+          "cause": "The large ZMP distances look like a balance-solver failure, not a normal lean. The A slide label does not describe foot slide in its detail."
+        },
+        {
+          "issue": "Later keyframes are close-ups that hide the feet and the lean.",
+          "evidence": "Frames 53, 65 and 89 are tight on heads and arms. Frame 65 shows the backs of the heads separated. Camera codes CAM-01, CAM-02, CAM-03 and CAMG-01 are present, with no detail text.",
+          "cause": "The camera does not show whether the feet stay planted or how far the torso leans."
+        },
+        {
+          "issue": "Self overlap on B.",
+          "evidence": "SELF-01: B frame 33, 1 frame, max 2.2 cm.",
+          "cause": "A body part of B enters B's own volume for one frame."
+        }
+      ],
+      "checks": [
+        "Both feet of each fighter stay on the floor through the slip: lowest foot skin height <= 1 cm unless a step is planned.",
+        "If any airborne phase is planned, vertical acceleration matches gravity within 10%.",
+        "Torso lean-back 15-25 deg from vertical at the slip frame, readable target 22 deg. Measure one torso angle only.",
+        "Pelvis-to-pelvis distance 0.75-0.95 m at the punch.",
+        "Forearm-to-forearm surface gap >= 1 cm, unless a planned brush is declared, and never a penetration.",
+        "Each right fist to the partner's head surface gap >= 2 cm during a slip, and the fist does not enter the guard unless a guard contact is planned.",
+        "Head-to-head surface clearance >= 2 cm on every frame, including frame 89.",
+        "Right elbow interior angle opens toward 150-170 deg at full extension, and does not bend backward.",
+        "Planted foot horizontal speed <= 2 cm/s.",
+        "ZMP stays inside the support polygon while both feet are planted."
+      ]
+    }
+  },
+  "top_actions": [
+    {
+      "rank": 1,
+      "clip": "4b",
+      "action": "Replace the airborne slip with a planted lean-back of about 22 deg from vertical, feet on the floor, and remove the flattened jump arc.",
+      "check": "Lowest foot skin height <= 1 cm through the slip, and torso lean-back 15-25 deg."
+    },
+    {
+      "rank": 2,
+      "clip": "4b",
+      "action": "Give the two right forearms separate lanes, one outside the other, so they do not share space.",
+      "check": "Forearm surface gap >= 1 cm, and no BODY-01 penetration."
+    },
+    {
+      "rank": 3,
+      "clip": "4b",
+      "action": "Make the punch plan match the slip: the fist misses the head because the head leans back, and it should not be scored as a clean head hit that lands on the guard.",
+      "check": "Fist-to-head gap >= 2 cm at the slip, and AIM-01 does not report a guard hit unless that contact is planned."
+    },
+    {
+      "rank": 4,
+      "clip": "4b",
+      "action": "Check the frame 89 head overlap with the surface gap, and keep head clearance at least 2 cm.",
+      "check": "Head-to-head surface clearance >= 2 cm at frame 89."
+    },
+    {
+      "rank": 5,
+      "clip": "1",
+      "action": "Author the over-under hug with interleaved arms, hands on the back, and opposite head tilts.",
+      "check": "Hand-to-back gap <= 1 cm for at least 90% of the hold, and pelvis gap 8-18 cm."
+    },
+    {
+      "rank": 6,
+      "clip": "2",
+      "action": "Author the waist/neck hug for unrelated adult characters, and adjust reach if their heights differ.",
+      "check": "Neck and waist contacts have gap <= 1 cm, pelvis gap 6-16 cm."
+    },
+    {
+      "rank": 7,
+      "clip": "3",
+      "action": "Author the brief kiss for unrelated adult characters, lips only, opposite head tilts, bodies farther apart than a hug.",
+      "check": "Lip gap <= 0.5 cm, head clearance >= 2 cm except lips, pelvis-to-pelvis 0.38-0.55 m."
+    }
+  ]
+}
