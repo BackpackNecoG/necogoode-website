@@ -1,0 +1,226 @@
+{
+  "version": 34,
+  "round": 24,
+  "by": "Grok",
+  "scope": "Nose, mouth and ears only, Dark and Shadow. Eyes (v1.7 accepted), hair, brows, costume and body are not graded. Twins may share a face; small sheet differences between them are kept where measured.",
+  "proportion_decision_seen": "Body proportions are ruled: 6 heads (head/total 0.167), legs ~+10%. Not graded in this pass, and nothing here changes them.",
+  "measurement_basis": {
+    "sheets": "Approved head sheets, front cell 512x384. Dark eye width (lash to lash) 67-70 px, use 68. Shadow eye width 75-77 px, use 75. Face width at nose height about 163 px Dark and 161 px Shadow.",
+    "current": "v1.7 close-up AFTER panel in input 1. Eye width including lashes about 122 px. Ratios are compared, not raw pixels, because the panels are at different scales.",
+    "scale_to_1080p_closeup": "Estimate. Sheet front hair is clipped at the panel top, so head height hair-top to chin is about 322 px (estimate). Close-up means the head fills about 60% of frame height, about 648 px at 1080p. Scale about 2.0x. A 1-2 px sheet stroke is then about 2-4 px at 1080p close-up.",
+    "full_body": "Request states the head is about 110 px tall in a 720p full-body frame, about 165 px at 1080p. Input 6 figure runs y 8-768; head top near y 52 and neck near y 168, head about 116 px in that 800 px frame, consistent with the request."
+  },
+  "nose": {
+    "look": {
+      "sheet_front_dark": {
+        "line_colour": "Core median #58362A, darkest #120000. Warm dark brown, not grey.",
+        "line_weight": "1-2 px on the sheet, about 2-4 px at 1080p close-up (estimate). Target 2-3 px.",
+        "length": "19 px, 19/68 = 0.28 of eye width. Accept 0.26-0.31.",
+        "position": "On the face midline, between the eyes. Top about 6 px below the lower lash line (eye bottom y 214, nose top y 220), about 0.09 eye width. Bottom y 238, about 17 px above the mouth.",
+        "taper": "Thinner and lighter at the top (top sample about #795E50), darker toward the lower end. No separate cap above the stroke.",
+        "shadow": "Soft wedge on the viewer-left of the stroke, about x 246-251 beside line x 252-253. Median #D2A596, against skin #F7DDCD. Not a hard diamond, and it does not cross to the right. The stroke ends at about the bottom of the wedge."
+      },
+      "sheet_front_shadow": {
+        "line_colour": "Core median #4F443C, darkest #0D0000. Near-black warm core.",
+        "line_weight": "About 2 px on the sheet, about 3-4 px at 1080p close-up (estimate).",
+        "length": "22 px, 22/75 = 0.29 of eye width. Accept 0.27-0.32.",
+        "position": "On the midline. Same vertical placement as Dark, within about 0.02 eye width.",
+        "taper": "Thin at the top, darker down the stroke. Bottom hooks slightly to the viewer's right (small nostril flick), about 0.06-0.08 eye width long (estimate from the crop).",
+        "shadow": "Soft wedge on the viewer-left, median #D1AE9D, against skin #FBE0CF. A lighter warm tint sits by the right hook, median about #E4BEAD. No diamond."
+      },
+      "sheet_three_quarter": "Short angled hook, like a small check, not a long slash. A small warm shadow sits under the tip. The front vertical stroke is not kept as a long diagonal.",
+      "sheet_profile": "No interior nose line. The nose is a small pointed bump on the silhouette, with a tiny nostril dash under the tip. Mouth is a short lip mark set back from the tip.",
+      "current_v17": "Front nose line length ratio is close (35/122.5 = 0.29), but the stroke is too light: darkest only #684F48 on Dark and #664E42 on Shadow, much of it #7E6D66. A hard diamond shadow crosses the lower half, widest about 24 px, median #CFB0A5 Dark and #CEB0A4 Shadow, and the line continues below the diamond. A small dark cap sits above the stroke. In 3/4 right the nose is a faint curve plus a triangular shadow. In 3/4 left it is a long diagonal slash, closer to the old BEFORE mark. Profile bump is present; the nostril dash is faint or missing.",
+      "close_up": "Match the sheet: short dark warm stroke, left soft wedge, no diamond, no top cap, no tail below the wedge. Shadow keeps the small right hook.",
+      "full_body": "The wedge and the top taper disappear. What must stay is a single dark nose mark, at least 1 px while the head is about 110 px tall at 720p, otherwise the nose reads as blank. Do not thicken it into a blob. Ear points stay more visible than the nose.",
+      "light_side": "The sheet wedge is on the viewer-left of the stroke. The build key is screen-left, about 30 degrees above, which would cast a shadow to screen-right. Keep the sheet placement (viewer-left) as a painted mark, and do not let the toon ramp add a second shadow on the other side."
+    },
+    "build": [
+      {
+        "order": 1,
+        "action": "Repaint the front nose in the face base-colour texture: one short vertical stroke, Dark core #3C190C to #58362A, Shadow core #170C06 to #2F231B with darkest near #0D0000. Length 0.26-0.31 eye width Dark, 0.27-0.32 Shadow. Remove the top cap and the tail below the shadow.",
+        "technique": "Painted texture line. It is an interior mark, so an inverted-hull outline cannot draw it, and a depth/normal edge pass would also catch the nose shading and flicker.",
+        "why": "The sheet stroke is a drawn line with a soft top, which a texture can taper. Hull and edge detection cannot place a short interior stroke.",
+        "acceptance_test": "1080p close-up front: nose stroke 2-3 px wide, length 0.26-0.31 x eye width (Dark) or 0.27-0.32 x eye width (Shadow), darkest pixel luminance <= 45, and no dark pixel of the stroke more than 0.04 eye width below the bottom of the shadow wedge."
+      },
+      {
+        "order": 2,
+        "action": "Replace the hard diamond with a soft wedge painted only on the viewer-left of the stroke, colour #D2A596 Dark and #D1AE9D Shadow, fading into skin within about 0.08 eye width. On Shadow, add the small rightward bottom hook.",
+        "technique": "Painted texture. Not a mesh shadow and not the toon ramp.",
+        "why": "The diamond is a shading shape crossing both sides. The sheet shadow is a one-sided soft wedge.",
+        "acceptance_test": "Front close-up: shadow pixels darker than skin by at least 20 luminance sit only on the viewer-left of the stroke; the right side has no shadow wider than 0.03 eye width, except Shadow's hook which may extend 0.06-0.08 eye width. Shadow median within 12 RGB levels of #D2A596 (Dark) or #D1AE9D (Shadow). No diamond: shadow width at its widest <= 0.12 eye width."
+      },
+      {
+        "order": 3,
+        "action": "Flatten shading normals on the nose bridge so the 2-tone ramp does not draw a second nose shadow. Keep the mesh bump for the profile silhouette only.",
+        "technique": "Shading-normal edit on the bridge, authored once, not per frame.",
+        "why": "The current diamond reads like a ramp or normal shadow crossing the painted line.",
+        "acceptance_test": "With the painted nose texture disabled, front close-up nose region has no shadow patch wider than 0.04 eye width and no luminance drop greater than 12 versus the cheek."
+      },
+      {
+        "order": 4,
+        "action": "View-dependent masks, driven by head yaw, no AI: front stroke and left wedge full from 0 to 20 degrees; blend to the 3/4 short hook between 20 and 50 degrees; from 55 to 75 degrees fade the interior line and let the silhouette bump carry the nose; from 75 to 90 degrees show only the profile bump plus a small painted nostril dash.",
+        "technique": "Two or three painted masks in the face texture, blended by a yaw parameter from the head bone. Profile outline stays the existing inverted-hull silhouette.",
+        "why": "3/4 left currently turns the nose into a long diagonal. The sheet 3/4 nose is a short hook, and the profile nose is the silhouette.",
+        "acceptance_test": "At 0 degrees the stroke is within 8 degrees of vertical. At 45 degrees the visible nose mark length is <= 0.22 eye width and is not a single diagonal longer than 0.30 eye width. At 90 degrees no interior vertical stroke remains (interior dark pixels on the bridge <= 2 px at 1080p close-up), the silhouette bump is present, and a nostril dash of 0.04-0.10 eye width is visible under the tip."
+      },
+      {
+        "order": 5,
+        "action": "Distance fade: keep the stroke while head height >= 140 px at 1080p; fade the wedge out between head heights 280 and 200 px.",
+        "technique": "Material scalar from head screen size, or mip bias plus an opacity fade. Authored, not generated.",
+        "cost": "One extra mask sample and a yaw blend. No extra draw if packed in the face texture. Face texture 2048 recommended so a 2 px line survives; 1024 may blur it.",
+        "failure_risk": "Mipmaps smear the thin stroke into grey, and the yaw blend can pop. Fix: fade by head size instead of relying on mips, and smoothstep the yaw blend over at least 15 degrees.",
+        "acceptance_test": "Head height 165 px at 1080p (full-body): nose mark still present, width 1-2 px, wedge contrast versus cheek < 8 luminance. Head height 648 px: wedge present and stroke 2-3 px."
+      }
+    ]
+  },
+  "mouth": {
+    "look": {
+      "sheet_front_dark": {
+        "line_colour": "Darkest #4E3828, core median #8B7868 including the soft edge. Warm brown-grey, not lavender.",
+        "line_weight": "About 2 px tall on the sheet, about 3-4 px at 1080p close-up (estimate).",
+        "length": "22 px, 22/68 = 0.32 of eye width. Accept 0.29-0.36.",
+        "position": "Centred on the midline, about 17 px below the nose bottom, about 0.25 eye width.",
+        "taper": "Nearly flat. Ends are 1 px lower than the middle and slightly darker. No corner ticks.",
+        "shadow": "No separate mouth shadow on Dark."
+      },
+      "sheet_front_shadow": {
+        "line_colour": "Darkest #4D3D31, core median #9C8E83. Warm brown-grey.",
+        "line_weight": "About 2 px tall on the sheet, about 3-4 px at 1080p close-up (estimate).",
+        "length": "29 px, 29/75 = 0.39 of eye width. Accept 0.35-0.43. Longer and straighter than Dark.",
+        "position": "Centred on the midline, similar gap below the nose.",
+        "taper": "Straight, ends soft, no corner ticks.",
+        "shadow": "Small faint under-lip tint below the mouth, median about #F6D8C7 against skin #FBE0CF. Close-up only."
+      },
+      "sheet_profile": "Short lip mark, slightly curved, set back from the nose tip. Not a long pale dash.",
+      "current_v17": "Pale cool band. Dark: band median #CDC3CD, core median #7E7272, darkest #5E5254. Shadow: band median #C7C0C8, core median #84777C, darkest #6D5E63. The pale band is about 52 px long against an eye of about 122 px, ratio about 0.42, while the darker core is shorter. Colour is lavender-grey rather than warm brown. Profile mouth is a tiny pale speck.",
+      "close_up": "Darken to the sheet warm brown, shorten the pale halo, keep Dark near 0.32 eye width and Shadow near 0.39. No corner ticks.",
+      "full_body": "The under-lip tint and the soft end fade disappear. A 1 px warm mouth mark should stay while the head is about 110 px at 720p, if it can hold 1 px; below that it may drop. Do not leave the pale lavender band."
+    },
+    "build": [
+      {
+        "order": 1,
+        "action": "Repaint the mouth in the face base-colour texture. Darkest #4E3828 Dark and #4D3D31 Shadow. Remove the cool pale halo.",
+        "technique": "Painted texture line. Interior mark, so not inverted hull, and not a screen-space edge.",
+        "why": "The defect is colour and softness, which a texture controls directly.",
+        "acceptance_test": "1080p close-up front: mouth core darkest pixel within 18 RGB levels of #4E3828 (Dark) or #4D3D31 (Shadow), and blue channel not greater than red channel. Core height 2-4 px."
+      },
+      {
+        "order": 2,
+        "action": "Set length to 0.29-0.36 eye width Dark and 0.35-0.43 eye width Shadow, centred on the midline within 0.03 eye width. No corner ticks.",
+        "technique": "Painted texture.",
+        "acceptance_test": "Length / eye width within those ranges. Corner pixels no darker than the mouth core, and no vertical tick at either end taller than 1 px at 1080p close-up."
+      },
+      {
+        "order": 3,
+        "action": "On turns, let the painted mouth foreshorten with the UVs. From 60 to 90 degrees, keep a short profile lip mark and fade the far corner so the line does not stretch into a pale dash.",
+        "technique": "Painted texture plus a yaw mask on the far corner.",
+        "acceptance_test": "At 90 degrees the mouth mark length is 0.08-0.20 eye width, darkest luminance <= 90, and it sits behind the nose tip, not under it."
+      },
+      {
+        "order": 4,
+        "action": "Shadow only: paint the faint under-lip tint #F6D8C7, and fade it out when head height drops below 220 px at 1080p.",
+        "technique": "Painted texture.",
+        "cost": "Same face texture, no extra draw.",
+        "failure_risk": "Thin mouth breaks into dashes at distance. Fix: hold a 1 px line until the drop size, then fade opacity rather than letting mips fragment it.",
+        "acceptance_test": "Head height 165 px at 1080p: mouth still one continuous mark, no gap longer than 1 px. Under-lip tint contrast versus cheek < 6 luminance."
+      }
+    ]
+  },
+  "ears": {
+    "look": {
+      "outline": {
+        "colour": "Sheet outline median #483D34 on the lower edge and #3F3734 on the upper edge, Dark; Shadow median #41362A. Darkest near black. Current v1.7 front outline median #8A817D, paler and greyer.",
+        "weight": "About 2 px perpendicular on the sheet (estimate; horizontal scans read 3-4 px because the edge is diagonal). About 3-4 px at 1080p close-up (estimate).",
+        "shape": "Long pointed elf ear, tip well outside the hair, upper edge nearly straight and slightly down toward the head, lower edge rising from the jaw to the tip."
+      },
+      "inner_fold": {
+        "sheet": "One main fold along the upper inner ridge, running from near the tip inward and slightly down, plus a short crossing fold. Dark inner fold median #6C5445; short cross fold median #886452. Shadow inner fold median #594439.",
+        "current_v17": "One simple inner diagonal stripe, soft, around #C6A999, with no second fold and no bowl. Outline paler than the sheet."
+      },
+      "inner_shadow": {
+        "sheet": "Warm pink-brown bowl near the base, lower-inner side. Dark bowl median #C99987. Shadow bowl samples about #C89781 to #D19B84. Ear lit skin about #F8DDCB, close to cheek #F7DECF.",
+        "light_side": "The bowl is a painted inner-ear shadow, darker toward the base. It should not flip when the key is screen-left."
+      },
+      "views": {
+        "front": "Both ears read as pointed side shapes. Inner fold and bowl visible on both, slightly foreshortened.",
+        "three_quarter": "Near ear shows the bowl and the fold fork more openly. Far ear is a thinner point; inner detail is smaller.",
+        "side": "Ear points backward and up. Helix rim, antihelix curve, concha bowl, and a small fold near the opening. On v1.7 side the ear is partly behind hair and shows only a short inner diagonal."
+      },
+      "close_up": "Dark outline, main fold, short cross fold, and warm bowl.",
+      "full_body": "Inner folds and bowl disappear. The pointed outline must stay, at least 1 px, so the ears still read as elf ears."
+    },
+    "build": [
+      {
+        "order": 1,
+        "action": "Darken the ear silhouette outline to about #3F3734-#483D34, weight about 3-4 px at 1080p close-up.",
+        "technique": "Inverted-hull outline, with a vertex-colour or mask so the ear outline colour can differ from a lighter head outline if needed.",
+        "why": "The outer ear edge is a silhouette. A hull keeps it stable when the head turns. A painted outline would thin out on the silhouette.",
+        "acceptance_test": "1080p close-up front: ear outline median within 20 RGB levels of #443833, and width 3-5 px. Current median #8A817D should no longer match."
+      },
+      {
+        "order": 2,
+        "action": "Paint the main inner fold and the short cross fold into the ear texture. Dark fold #6C5445, Shadow fold #594439. Do not model a ridge.",
+        "technique": "Paint. Not geometry, and not a normal map alone.",
+        "why": "A modelled ridge catches the 2-tone terminator and pops as the head turns. A normal map changes with the key and can vanish or flip. Paint stays put under the 2-tone ramp and stays attached to the UV from 0 to 90 degrees.",
+        "acceptance_test": "Front close-up: two inner fold lines visible, main fold median within 20 RGB levels of #6C5445 (Dark) or #594439 (Shadow). Under the 2-tone ramp, fold luminance changes by <= 12 between lit and the authored colour. At 90 degrees the visible ear still shows at least the main fold if the ear is not hidden by hair."
+      },
+      {
+        "order": 3,
+        "action": "Paint the warm bowl near the base, #C99987 Dark and about #C89781 Shadow. Do not use a normal map for the bowl.",
+        "technique": "Paint.",
+        "acceptance_test": "Front close-up: bowl median within 16 RGB levels of #C99987 (Dark) or #C89781 (Shadow), and at least 25 luminance darker than ear lit skin."
+      },
+      {
+        "order": 4,
+        "action": "On the far ear in 3/4, fade inner folds when the projected ear width is below 8 px. Keep the outline.",
+        "technique": "Material fade from projected size.",
+        "cost": "Ear texture can share the head atlas. Hull outline is one extra pass already used for the character outline.",
+        "failure_risk": "Inner paint swims if UVs stretch, or breaks up at distance. Fix: lock UVs, and fade inner detail by size instead of letting mips fragment it.",
+        "acceptance_test": "Full-body, head about 165 px at 1080p: inner fold contrast versus ear skin < 10 luminance, and ear tip outline still present at >= 1 px."
+      }
+    ]
+  },
+  "distance_rules": [
+    "Reference: 1080p close-up head height about 648 px. Line width scales with head height: width_px = closeup_width_px * head_height_px / 648.",
+    "Nose stroke close-up 2-3 px. At full-body head about 165 px at 1080p, that scales to under 1 px, so clamp to 1 px while head height >= 140 px, then fade.",
+    "Nose wedge: fade out between head heights 280 and 200 px at 1080p. Gone at full-body.",
+    "Mouth line close-up 2-4 px. Keep a 1 px mark while head height >= 150 px at 1080p; fade below that.",
+    "Mouth under-lip tint (Shadow): drop below head height 220 px at 1080p.",
+    "Inner-ear folds and bowl: drop below head height 240 px at 1080p.",
+    "Ear silhouette outline close-up 3-4 px. Keep at least 1 px at full-body and at smaller gameplay sizes.",
+    "At the requested full-body size, head about 110 px at 720p (about 165 px at 1080p): keep ear points, a 1 px nose mark, and a 1 px mouth mark; drop nose wedge, inner-ear folds, bowl, and under-lip tint."
+  ],
+  "top_actions": [
+    {
+      "rank": 1,
+      "area": "nose",
+      "action": "Remove the hard diamond and the tail below it. Paint a soft viewer-left wedge, and darken the short vertical stroke to the sheet brown. Shadow keeps the small right hook.",
+      "acceptance_test": "Front 1080p close-up: stroke 2-3 px, length 0.26-0.31 x eye width Dark and 0.27-0.32 Shadow, darkest luminance <= 45, shadow only on the viewer-left, widest shadow <= 0.12 eye width."
+    },
+    {
+      "rank": 2,
+      "area": "mouth",
+      "action": "Repaint the pale lavender mouth as a warm brown line at the sheet length.",
+      "acceptance_test": "Front 1080p close-up: darkest mouth pixel within 18 RGB levels of #4E3828 Dark or #4D3D31 Shadow, blue not greater than red, length 0.29-0.36 x eye width Dark and 0.35-0.43 Shadow."
+    },
+    {
+      "rank": 3,
+      "area": "ears",
+      "action": "Darken the ear outline and paint the sheet inner fold, short cross fold, and warm bowl. Current ears have one soft diagonal and a pale outline.",
+      "acceptance_test": "Front 1080p close-up: outline median within 20 RGB levels of #443833, two inner folds visible, bowl median within 16 RGB levels of #C99987 Dark or #C89781 Shadow."
+    },
+    {
+      "rank": 4,
+      "area": "nose",
+      "action": "Stop the 3/4 left nose from becoming a long diagonal. Blend from the front stroke to the sheet's short 3/4 hook, then to the profile silhouette bump and nostril dash.",
+      "acceptance_test": "At 45 degrees, nose mark length <= 0.22 eye width and not a diagonal longer than 0.30 eye width. At 90 degrees, no interior vertical stroke, silhouette bump present, nostril dash 0.04-0.10 eye width."
+    },
+    {
+      "rank": 5,
+      "area": "distance",
+      "action": "Fade fine detail by head screen size, and keep ear points plus a 1 px nose and mouth mark at full-body.",
+      "acceptance_test": "Head height 165 px at 1080p: wedge, inner-ear folds and bowl contrast < 10 luminance versus nearby skin; ear outline, nose mark and mouth mark each still >= 1 px."
+    }
+  ]
+}
