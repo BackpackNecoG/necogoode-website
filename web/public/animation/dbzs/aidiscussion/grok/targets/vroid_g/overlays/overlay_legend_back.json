@@ -1,0 +1,76 @@
+{
+  "asset": "vroid_g",
+  "view": "back",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": null,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "D18 mint ponytail ribbon (NOT yet built): closed outline of bow + 2 trailing tails at ponytail tie (back view)"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Back waist seam"
+    },
+    {
+      "id": 3,
+      "kind": "boundary",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Back scalloped skirt hem (clean black inner wedge overhang)"
+    },
+    {
+      "id": 4,
+      "kind": "fold",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left back skirt fold"
+    },
+    {
+      "id": 5,
+      "kind": "fold",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right back skirt fold"
+    },
+    {
+      "id": 6,
+      "kind": "fixed_shadow",
+      "colour": "#D500F9",
+      "region": 14,
+      "rules": {
+        "name": "hair_underside"
+      },
+      "notes": "D18 fixed shadow: rear blonde hair underside shadow"
+    },
+    {
+      "id": 7,
+      "kind": "fixed_shadow",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: back skirt underside"
+    }
+  ]
+}

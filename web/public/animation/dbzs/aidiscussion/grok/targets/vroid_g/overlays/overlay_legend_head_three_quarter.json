@@ -1,0 +1,96 @@
+{
+  "asset": "vroid_g",
+  "view": "head_three_quarter",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": null,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "D18 mint ponytail ribbon (NOT yet built): closed outline at ponytail tie (head_three_quarter)"
+    },
+    {
+      "id": 2,
+      "kind": "face_line",
+      "colour": "#00E5FF",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Near DBS brow: visible crisp brow arc"
+    },
+    {
+      "id": 3,
+      "kind": "face_line",
+      "colour": "#FFD600",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 2.8
+      },
+      "notes": "Near DBS upper lash lid wedge"
+    },
+    {
+      "id": 4,
+      "kind": "face_line",
+      "colour": "#00E676",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "DBS 3/4 nose bridge & tip replacing tiny black nose dot"
+    },
+    {
+      "id": 5,
+      "kind": "face_line",
+      "colour": "#FF6D00",
+      "region": 5,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Crisp DBS neutral mouth line"
+    },
+    {
+      "id": 6,
+      "kind": "face_line",
+      "colour": "#D500F9",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Defined DBS jaw corner & chin"
+    },
+    {
+      "id": 7,
+      "kind": "fixed_shadow",
+      "colour": "#2979FF",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow on neck"
+    },
+    {
+      "id": 8,
+      "kind": "fixed_shadow",
+      "colour": "#FF4081",
+      "region": 12,
+      "rules": {
+        "name": "under_fringe"
+      },
+      "notes": "D18 fixed shadow: forehead shadow under bangs"
+    },
+    {
+      "id": 9,
+      "kind": "fixed_shadow",
+      "colour": "#76FF03",
+      "region": 12,
+      "rules": {
+        "name": "nose_side"
+      },
+      "notes": "D18 fixed shadow: triangular nose-side shadow"
+    }
+  ]
+}

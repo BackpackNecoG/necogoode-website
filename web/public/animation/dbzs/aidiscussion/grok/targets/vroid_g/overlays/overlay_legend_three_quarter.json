@@ -1,0 +1,76 @@
+{
+  "asset": "vroid_g",
+  "view": "three_quarter",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": null,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "D18 mint ponytail ribbon (NOT yet built): closed outline at ponytail tie in 3/4 view"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Fitted waist seam"
+    },
+    {
+      "id": 3,
+      "kind": "boundary",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Even scalloped skirt hem (remove black corner spikes)"
+    },
+    {
+      "id": 4,
+      "kind": "fold",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Primary skirt fold"
+    },
+    {
+      "id": 5,
+      "kind": "boundary",
+      "colour": "#FF6D00",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Knee-high white stocking top boundaries"
+    },
+    {
+      "id": 6,
+      "kind": "fixed_shadow",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: skirt underside"
+    },
+    {
+      "id": 7,
+      "kind": "fixed_shadow",
+      "colour": "#2979FF",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow"
+    }
+  ]
+}

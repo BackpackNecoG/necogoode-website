@@ -1,0 +1,146 @@
+{
+  "asset": "vroid_g",
+  "view": "front",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": null,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "D18 mint ponytail ribbon (NOT yet built): closed outline of bow + 2 trailing tails at left-side ponytail tie"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Fitted bodice-to-skirt waist seam"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Left pink sleeve-to-bodice armscye seam"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Right pink sleeve-to-bodice armscye seam"
+    },
+    {
+      "id": 5,
+      "kind": "boundary",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Even scalloped lace skirt hem boundary (remove sharp black outer corner triangles)"
+    },
+    {
+      "id": 6,
+      "kind": "fold",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left A-line skirt fold"
+    },
+    {
+      "id": 7,
+      "kind": "fold",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right A-line skirt fold"
+    },
+    {
+      "id": 8,
+      "kind": "boundary",
+      "colour": "#FF4081",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Left white knee-high stocking top boundary"
+    },
+    {
+      "id": 9,
+      "kind": "boundary",
+      "colour": "#76FF03",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Right white knee-high stocking top boundary"
+    },
+    {
+      "id": 10,
+      "kind": "seam",
+      "colour": "#FFAB00",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Left pink Mary-Jane ankle strap seam"
+    },
+    {
+      "id": 11,
+      "kind": "seam",
+      "colour": "#18FFFF",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Right pink Mary-Jane ankle strap seam"
+    },
+    {
+      "id": 12,
+      "kind": "fixed_shadow",
+      "colour": "#E040FB",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: interior shadow under scalloped skirt hem"
+    },
+    {
+      "id": 13,
+      "kind": "fixed_shadow",
+      "colour": "#FF5252",
+      "region": 2,
+      "rules": {
+        "name": "armpit"
+      },
+      "notes": "D18 fixed shadow: left armpit gusset shadow"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow on neck"
+    }
+  ]
+}
