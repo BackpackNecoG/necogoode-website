@@ -1,0 +1,242 @@
+{
+  "1": {
+    "base": "#FBE1D2",
+    "shade_1": "#D5B5A5",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "2": {
+    "base": "#86829D",
+    "shade_1": "#6D6983",
+    "shade_2": null,
+    "highlight": "#BFBCC2",
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "3": {
+    "base": "#5F5C76",
+    "shade_1": "#47435C",
+    "shade_2": "#39334C",
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "4": {
+    "base": "#B1A8B5",
+    "shade_1": "#8D89A4",
+    "shade_2": null,
+    "highlight": "#F6F6F6",
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "5": {
+    "base": "#F7F3F0",
+    "shade_1": "#F2E1D8",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "6": {
+    "base": "#CE9137",
+    "shade_1": "#A66F2A",
+    "shade_2": null,
+    "highlight": "#E6B158",
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "7": {
+    "base": "#3F230C",
+    "shade_1": "#190702",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "8": {
+    "base": "#FEF8F1",
+    "shade_1": "#EEE5DB",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "9": {
+    "base": "#6D6983",
+    "shade_1": "#5E5B76",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "10": {
+    "base": "#372D2B",
+    "shade_1": "#060504",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "11": {
+    "base": "#7A758F",
+    "shade_1": "#605D76",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "12": {
+    "base": "#B86A67",
+    "shade_1": "#7F4843",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "13": {
+    "base": "#FFFFFF",
+    "shade_1": "#E4E2E8",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "14": {
+    "base": "#D69D8A",
+    "shade_1": "#C9907E",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "15": {
+    "base": "#D5A894",
+    "shade_1": "#AF8C7C",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "20": {
+    "base": "#3B354F",
+    "shade_1": "#242038",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "21": {
+    "base": "#39334D",
+    "shade_1": "#231E36",
+    "shade_2": "#151027",
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "22": {
+    "base": "#39334D",
+    "shade_1": "#231E36",
+    "shade_2": "#150F27",
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "23": {
+    "base": "#39344C",
+    "shade_1": "#231F35",
+    "shade_2": "#151026",
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "24": {
+    "base": "#EBEAEF",
+    "shade_1": "#D3D3D5",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "25": {
+    "base": "#F7E5D8",
+    "shade_1": "#DBC9BC",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 1.5
+    }
+  },
+  "26": {
+    "base": "#363441",
+    "shade_1": "#201F2B",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "27": {
+    "base": "#3D3751",
+    "shade_1": "#27223A",
+    "shade_2": "#18142B",
+    "highlight": "#E9E9EB",
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  },
+  "28": {
+    "base": "#3D3751",
+    "shade_1": "#2B2839",
+    "shade_2": null,
+    "highlight": null,
+    "outline": {
+      "hex": "#23202D",
+      "px_1080p": 2.0
+    }
+  }
+}
