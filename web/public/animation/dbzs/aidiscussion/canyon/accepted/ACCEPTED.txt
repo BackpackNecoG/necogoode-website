@@ -1,3 +1,5 @@
 canyon_dbz_v1 r4 (frozen 11:38), approved by Neco 2026-12-29 ('The canyon looks good'). This is the fight set.
 
 ACCEPTED by Neco 2026-12-29 17:58 CST: Grok's round-6 target sheets 'as drawn' are the design goalpost (renders measured against grok/targets/canyon/spec.json, decision D18). Full-resolution PNGs + spec.json: /animation/dbzs/aidiscussion/grok/targets/canyon/. Approved design changes: see the targets page. For the canyon this is a STYLE + PALETTE goalpost (Grok's richer hatching and cracks replace the flat-fill look); composition stays the measured D12 corridor rule. The r4 render above stays the accepted render save point.
+
+canyon_dbz_v1 r7 (frozen 2026-12-29 ~20:01) ACCEPTED by Neco 2026-12-29 ~21:25 as "solved for now": "the breakage of the scenery looks fine… I'm ready to move on, saying that this is solved for now." Rock breakage "could be a little bit better" (later). Open items stay in scene_builder/canyon_dbz_v1/FREEZE_REPORT_r7.md. Evidence: r7_sheet_1954.png, r7_readiness_demo_2112.png.

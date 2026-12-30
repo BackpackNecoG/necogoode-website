@@ -7,26 +7,26 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <h1>Engine checks: every automatic gate, with numbers</h1><p>The engine&#x27;s own pass/fail checks on the reference fights (timing, contact, gaps, camera, faces, crash framing), with numbers and what broke or improved versus the last version. Challenge the rules themselves here, not just the pictures.</p>
 <table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 17:00</td><td>2026-12-29 19:00</td><td><b>2026-12-29 19:00</b></td><td>on target</td></tr></table><p class='meta'>Next: milestone fight passing every gate (D1-D6)</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
-<h2>What we did, what we tried, known issues</h2><p># Engine report (2026-12-29 17:54)</p>
+<h2>What we did, what we tried, known issues</h2><p># Engine report (2026-12-29 20:56)</p>
 <p>Every gate per reference fight, measured on the final fight file (CPU, before render). Rules and thresholds: engine/visual_checks.json, engine/stepping_gate.py, engine/stamps.py. &#x27;Broke&#x27; = passed in the recorded baseline, fails now; &#x27;improved&#x27; = the reverse.</p>
 <h2>M5: milestone FAIL</h2>
-<p>File: `engine/runs/ENG-20261229-E2E-M5-v1742/pass1/final/library_showcase.choreo.json` (125 frames)</p>
-<p><b>Engine stamps:</b> played_guard FAIL, gate PASS, overlap_bar FAIL, stepping PASS, v_contact_visible PASS, v_silhouette_separation FAIL, v_expression_readable FAIL, v_grounding FAIL, v_camera_safety PASS, v_screen_direction PASS, v_receiver_size PASS, v_heads_torsos_in_frame PASS, v_screen_side_per_beat PASS, v_contact_quality FAIL, v_size_floors PASS, v_expression_gate PASS, v_face_shadow PASS, v_must_see_size PASS, v_face_per_beat PASS, milestone FAIL, establishing PASS, restage PASS, static_run PASS, hands PASS, regression FAIL</p>
-<p><b>Stepping (per drawing):</b> 57 drawings; one-frame drawings 4 (untagged 0); max one-frame in a row 1; cuts inside a drawing 0; contact holds block f33 held 4/3, hit f85 held 5/5</p>
+<p>File: `engine/runs/ENG-20261229-E2E-M5-v15-1957/pass1/final/library_showcase.choreo.json` (125 frames)</p>
+<p><b>Engine stamps:</b> played_guard PASS, gate PASS, overlap_bar FAIL, stepping PASS, v_contact_visible PASS, v_silhouette_separation PASS, v_expression_readable PASS, v_grounding FAIL, v_camera_safety PASS, v_screen_direction PASS, v_receiver_size PASS, v_heads_torsos_in_frame FAIL, v_screen_side_per_beat PASS, v_contact_quality FAIL, v_size_floors PASS, v_expression_gate PASS, v_face_shadow PASS, v_must_see_size PASS, v_face_per_beat PASS, milestone FAIL, establishing PASS, restage PASS, static_run PASS, hands PASS, regression FAIL</p>
+<p><b>Stepping (per drawing):</b> 58 drawings; one-frame drawings 4 (untagged 0); max one-frame in a row 1; cuts inside a drawing 0; contact holds block f33 held 4/3, hit f85 held 5/5</p>
 <p><b>Visual checks:</b></p>
 <ul>
 <li>contact_visible: pass</li>
-<li>silhouette_separation: fail (4 failing frames); min_gap_px -105.5</li>
-<li>expression_readable: fail (8 failing frames); facing_deg_median 96.8, frames [86, 91]</li>
-<li>grounding: fail (2 failing frames)</li>
+<li>silhouette_separation: pass; min_gap_px 21.9</li>
+<li>expression_readable: pass; facing_deg_median 2.3, frames [86, 91]</li>
+<li>grounding: fail (6 failing frames)</li>
 <li>camera_safety: pass</li>
 <li>screen_direction: pass</li>
 <li>receiver_size: pass</li>
-<li>heads_torsos_in_frame: pass</li>
+<li>heads_torsos_in_frame: fail (12 failing frames)</li>
 <li>screen_side_per_beat: pass</li>
 <li>fx_cover: unmeasured</li>
 <li>contact_quality: fail (4 failing frames)</li>
-<li>size_floors: pass; head_px 89.7</li>
+<li>size_floors: pass; head_px 247.7</li>
 <li>expression_gate: pass</li>
 <li>face_shadow: report</li>
 <li>must_see_size: unmeasured</li>
@@ -34,98 +34,89 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 </ul>
 <p><b>Why the milestone fails:</b></p>
 <ul>
-<li>hard reject - silhouette_zero_gap: 2 drawings (26..57)</li>
-<li>contact quality - block r_fist f33: shared edge 0 px &lt; 6</li>
-<li>silhouette gap - dodge beat f57-65: 33 % of drawings &gt;= gap min, min -105.5 px, zero gap at [57]</li>
-<li>silhouette gap - block beat f26-36: 67 % of drawings &gt;= gap min, min -23.3 px, zero gap at [26]</li>
+<li>hard reject - heads_torsos_in_frame: 12 frames (57..68)</li>
+<li>contact quality - block r_fist f33: apart 2.1 cm; shared edge 0 px &lt; 6</li>
 </ul>
-<p><b>Against the baseline (ENG-20261229-E2E-M5):</b> broke stamp_overlap_bar, stamp_played_guard, visual_expression_readable, visual_grounding; improved visual_heads_torsos_in_frame</p>
+<p><b>Against the baseline (ENG-20261229-E2E-M5):</b> broke stamp_overlap_bar, visual_grounding; improved visual_silhouette_separation</p>
 <h2>DD01: milestone FAIL</h2>
-<p>File: `engine/runs/ENG-20261229-E2E-DD01/pass1/final/library_showcase.choreo.json` (565 frames)</p>
-<p><b>Engine stamps:</b> played_guard PASS, gate PASS, overlap_bar PASS, stepping FAIL, v_contact_visible FAIL, v_silhouette_separation FAIL, v_expression_readable FAIL, v_grounding FAIL, v_camera_safety FAIL, v_screen_direction FAIL, v_receiver_size PASS, v_heads_torsos_in_frame FAIL, v_screen_side_per_beat FAIL, v_contact_quality FAIL, v_size_floors PASS, v_expression_gate FAIL, v_face_shadow PASS, v_must_see_size PASS, v_face_per_beat FAIL, milestone FAIL, establishing FAIL, restage PASS, static_run FAIL, hands PASS</p>
-<p><b>Stepping (per drawing):</b> 273 drawings; one-frame drawings 27 (untagged 27); max one-frame in a row 2; cuts inside a drawing 10; contact holds block f107 held 4/3, block f139 held 4/3, block f191 held 4/3, hit f239 held 4/4, clash f297 held 4/8, hit f367 held 4/3, hit f504 held 4/3</p>
+<p>File: `engine/runs/ENG-20261229-E2E-DD01-v15-1957/pass1/final/library_showcase.choreo.json` (533 frames)</p>
+<p><b>Engine stamps:</b> played_guard FAIL, gate PASS, overlap_bar FAIL, stepping PASS, v_contact_visible PASS, v_silhouette_separation FAIL, v_expression_readable FAIL, v_grounding FAIL, v_camera_safety PASS, v_screen_direction FAIL, v_receiver_size PASS, v_heads_torsos_in_frame FAIL, v_screen_side_per_beat FAIL, v_contact_quality FAIL, v_size_floors PASS, v_expression_gate FAIL, v_face_shadow PASS, v_must_see_size PASS, v_face_per_beat FAIL, milestone FAIL, establishing FAIL, restage PASS, static_run FAIL, hands PASS, regression FAIL</p>
+<p><b>Stepping (per drawing):</b> 226 drawings; one-frame drawings 9 (untagged 0); max one-frame in a row 1; cuts inside a drawing 0; contact holds block f79 held 4/3, block f108 held 4/3, block f161 held 4/3, hit f209 held 4/4, clash f271 held 8/8, hit f339 held 4/3, hit f472 held 4/3</p>
 <p><b>Visual checks:</b></p>
 <ul>
-<li>contact_visible: fail (12 failing frames)</li>
-<li>silhouette_separation: fail (30 failing frames); min_gap_px -308.7</li>
-<li>expression_readable: fail (18 failing frames); facing_deg_median 122.0, frames [368, 375]</li>
-<li>grounding: fail (7 failing frames)</li>
-<li>camera_safety: fail (16 failing frames)</li>
-<li>screen_direction: fail (3 failing frames)</li>
-<li>receiver_size: pass</li>
-<li>heads_torsos_in_frame: fail (74 failing frames)</li>
-<li>screen_side_per_beat: fail (1 failing frames)</li>
-<li>fx_cover: unmeasured</li>
-<li>contact_quality: fail (21 failing frames)</li>
-<li>size_floors: pass; head_px 244.5</li>
-<li>expression_gate: fail</li>
-<li>face_shadow: report</li>
-<li>must_see_size: unmeasured</li>
-<li>face_per_beat: fail (8 failing frames)</li>
-</ul>
-<p><b>Why the milestone fails:</b></p>
-<ul>
-<li>hard reject - contact_visible: 12 frames (191..370)</li>
-<li>hard reject - heads_torsos_in_frame: 74 frames (99..370)</li>
-<li>hard reject - screen_side_per_beat: 1 frames (296..296)</li>
-<li>hard reject - camera_safety: 16 frames (77..92)</li>
-<li>hard reject - silhouette_zero_gap: 14 drawings (104..497)</li>
-<li>contact quality - block r_fist f191: apart 1.3 cm; contact not visible; shared edge 0 px &lt; 6</li>
-<li>contact quality - hit r_knee f239: penetration 7.2 cm; contact not visible</li>
-<li>contact quality - clash r_fist f301: apart 42.1 cm</li>
-<li>contact quality - clash r_fist f303: apart 42.1 cm</li>
-<li>contact quality - hit r_foot f367: penetration 8.5 cm; contact not visible</li>
-<li>contact quality - hit l_fist f504: apart 3.6 cm</li>
-<li>silhouette gap - dodge beat f159-167: 0 % of drawings &gt;= gap min, min -128.7 px, zero gap at [159, 161, 164]</li>
-<li>silhouette gap - hit beat f231-243: 0 % of drawings &gt;= gap min, min -290.8 px, zero gap at [231, 233, 236]</li>
-<li>silhouette gap - block beat f129-142: 20 % of drawings &gt;= gap min, min -242.4 px, zero gap at [129, 131, 133, 135]</li>
-<li>silhouette gap - clash beat f289-305: 33 % of drawings &gt;= gap min, min -308.7 px, zero gap at [289, 291]</li>
-<li>silhouette gap - hit beat f496-504: 33 % of drawings &gt;= gap min, min -6.9 px, zero gap at [497]</li>
-<li>silhouette gap - block beat f99-110: 67 % of drawings &gt;= gap min, min -60.5 px, zero gap at [104]</li>
-<li>expression gate - A effort vs neutral differ in &lt; 2 features {&#x27;mouth_open&#x27;: 0.0, &#x27;brow_angle&#x27;: 0.54, &#x27;eye_open&#x27;: 0.076}</li>
-<li>expression gate - A effort vs taunt differ in &lt; 2 features {&#x27;mouth_open&#x27;: 0.0, &#x27;brow_angle&#x27;: 0.12, &#x27;eye_open&#x27;: 0.306}</li>
-<li>expression gate - B anguish vs glare differ in &lt; 2 features {&#x27;mouth_open&#x27;: 0.13, &#x27;brow_angle&#x27;: 0.523, &#x27;eye_open&#x27;: 0.004}</li>
-<li>expression gate - B focus vs neutral differ in &lt; 2 features {&#x27;mouth_open&#x27;: 0.0, &#x27;brow_angle&#x27;: 0.0, &#x27;eye_open&#x27;: 0.0}</li>
-</ul>
-<p><b>Against the baseline (ENG-20261229-E2E-DD01):</b> broke stamp_stepping; improved none</p>
-<h2>CR01: milestone FAIL</h2>
-<p>File: `engine/runs/ENG-20261229-E2E-CR01-r6dev/pass1/final/library_showcase.choreo.json` (325 frames)</p>
-<p><b>Engine stamps:</b> played_guard PASS, gate PASS, overlap_bar PASS, stepping FAIL, v_contact_visible FAIL, v_silhouette_separation FAIL, v_expression_readable PASS, v_grounding FAIL, v_camera_safety PASS, v_screen_direction FAIL, v_receiver_size PASS, v_heads_torsos_in_frame PASS, v_screen_side_per_beat PASS, v_contact_quality FAIL, v_size_floors PASS, v_expression_gate PASS, v_face_shadow PASS, v_must_see_size FAIL, v_face_per_beat FAIL, milestone FAIL, establishing FAIL, restage PASS, static_run FAIL, hands PASS</p>
-<p><b>Stepping (per drawing):</b> 149 drawings; one-frame drawings 22 (untagged 22); max one-frame in a row 4; cuts inside a drawing 4; contact holds block f83 held 4/3, block f115 held 4/3, block f171 held 4/3, hit f193 held 4/4</p>
-<p><b>Visual checks:</b></p>
-<ul>
-<li>contact_visible: fail (4 failing frames)</li>
-<li>silhouette_separation: fail (33 failing frames); min_gap_px -115.0</li>
-<li>expression_readable: pass; facing_deg_median 70.8, frames [194, 199]</li>
-<li>grounding: fail (1 failing frames)</li>
+<li>contact_visible: pass</li>
+<li>silhouette_separation: fail (25 failing frames); min_gap_px -482.7</li>
+<li>expression_readable: fail (40 failing frames); facing_deg_median 77.0, frames [473, 476]</li>
+<li>grounding: fail (28 failing frames)</li>
 <li>camera_safety: pass</li>
 <li>screen_direction: fail (1 failing frames)</li>
 <li>receiver_size: pass</li>
-<li>heads_torsos_in_frame: pass</li>
-<li>screen_side_per_beat: pass</li>
+<li>heads_torsos_in_frame: fail (36 failing frames)</li>
+<li>screen_side_per_beat: fail (1 failing frames)</li>
 <li>fx_cover: unmeasured</li>
-<li>contact_quality: fail (12 failing frames)</li>
-<li>size_floors: pass; head_px 116.0</li>
-<li>expression_gate: pass</li>
+<li>contact_quality: fail (24 failing frames)</li>
+<li>size_floors: pass; head_px 131.1</li>
+<li>expression_gate: fail</li>
 <li>face_shadow: report</li>
-<li>must_see_size: fail (11 failing frames); head_px 20.4, contact_frac 0.036</li>
-<li>face_per_beat: fail (27 failing frames)</li>
+<li>must_see_size: unmeasured</li>
+<li>face_per_beat: fail (20 failing frames)</li>
 </ul>
 <p><b>Why the milestone fails:</b></p>
 <ul>
-<li>hard reject - contact_visible: 4 frames (115..118)</li>
-<li>hard reject - must_see_size: 11 frames (249..259)</li>
-<li>hard reject - silhouette_zero_gap: 20 drawings (76..190)</li>
-<li>contact quality - block r_fist f83: apart 3.9 cm; shared edge 0 px &lt; 6</li>
-<li>contact quality - block l_fist f115: contact not visible</li>
-<li>contact quality - block r_fist f171: apart 3.1 cm</li>
-<li>silhouette gap - block beat f76-86: 0 % of drawings &gt;= gap min, min -42.2 px, zero gap at [76, 78, 80]</li>
-<li>silhouette gap - block beat f105-118: 0 % of drawings &gt;= gap min, min -97.1 px, zero gap at [105, 107, 109, 111]</li>
-<li>silhouette gap - dodge beat f142-150: 0 % of drawings &gt;= gap min, min -59.2 px, zero gap at [142, 143, 145, 147]</li>
-<li>silhouette gap - block beat f161-174: 0 % of drawings &gt;= gap min, min -115.0 px, zero gap at [161, 162, 164, 166, 168]</li>
-<li>silhouette gap - hit beat f185-197: 0 % of drawings &gt;= gap min, min -71.9 px, zero gap at [185, 187, 189, 190]</li>
+<li>hard reject - heads_torsos_in_frame: 36 frames (108..470)</li>
+<li>hard reject - screen_side_per_beat: 1 frames (213..213)</li>
+<li>hard reject - backs_to_camera: 1 beats (263-279)</li>
+<li>hard reject - silhouette_zero_gap: 11 drawings (157..468)</li>
+<li>contact quality - block r_fist f79: penetration 6.0 cm; shared edge 0 px &lt; 6</li>
+<li>contact quality - block l_fist f108: apart 1.7 cm</li>
+<li>contact quality - block r_fist f161: shared edge 0 px &lt; 6</li>
+<li>contact quality - hit r_knee f209: penetration 9.2 cm</li>
+<li>contact quality - clash r_fist f271: penetration 8.6 cm</li>
+<li>silhouette gap - hit beat f331-339: 0 % of drawings &gt;= gap min, min -482.7 px, zero gap at [331, 332, 334, 336]</li>
+<li>silhouette gap - hit beat f464-472: 0 % of drawings &gt;= gap min, min -97.7 px, zero gap at [464, 466, 468]</li>
+<li>silhouette gap - clash beat f263-279: 25 % of drawings &gt;= gap min, min -248.1 px, zero gap at [263, 264, 266]</li>
+<li>silhouette gap - block beat f155-164: 50 % of drawings &gt;= gap min, min -78.3 px, zero gap at [157]</li>
+<li>silhouette gap - hit beat f201-213: 67 % of drawings &gt;= gap min, min 5.7 px</li>
+<li>expression gate - A neutral vs taunt differ in &lt; 2 features {&#x27;mouth_open&#x27;: 0.0, &#x27;brow_angle&#x27;: 0.111, &#x27;eye_open&#x27;: 0.108}</li>
+<li>expression gate - B focus vs neutral differ in &lt; 2 features {&#x27;mouth_open&#x27;: 0.0, &#x27;brow_angle&#x27;: 0.0, &#x27;eye_open&#x27;: 0.0}</li>
 </ul>
-<p><b>Against the baseline (ENG-20261229-E2E-CR01-r6dev):</b> broke stamp_stepping; improved none</p>
+<p><b>Against the baseline (ENG-20261229-E2E-DD01):</b> broke stamp_overlap_bar, stamp_played_guard; improved visual_camera_safety, visual_contact_visible</p>
+<h2>CR01: milestone FAIL</h2>
+<p>File: `engine/runs/ENG-20261229-E2E-CR01-v15-1957/pass1/final/library_showcase.choreo.json` (291 frames)</p>
+<p><b>Engine stamps:</b> played_guard FAIL, gate PASS, overlap_bar FAIL, stepping PASS, v_contact_visible PASS, v_silhouette_separation FAIL, v_expression_readable FAIL, v_grounding FAIL, v_camera_safety PASS, v_screen_direction FAIL, v_receiver_size PASS, v_heads_torsos_in_frame FAIL, v_screen_side_per_beat PASS, v_contact_quality FAIL, v_size_floors PASS, v_expression_gate PASS, v_face_shadow PASS, v_must_see_size FAIL, v_face_per_beat PASS, milestone FAIL, establishing FAIL, restage PASS, static_run PASS, hands PASS, regression FAIL</p>
+<p><b>Stepping (per drawing):</b> 129 drawings; one-frame drawings 6 (untagged 0); max one-frame in a row 1; cuts inside a drawing 0; contact holds block f55 held 4/3, block f84 held 4/3, block f137 held 4/3, hit f155 held 4/4</p>
+<p><b>Visual checks:</b></p>
+<ul>
+<li>contact_visible: pass</li>
+<li>silhouette_separation: fail (23 failing frames); min_gap_px -243.4</li>
+<li>expression_readable: fail (7 failing frames); facing_deg_median 77.7, frames [156, 163]</li>
+<li>grounding: fail (27 failing frames)</li>
+<li>camera_safety: pass</li>
+<li>screen_direction: fail (1 failing frames)</li>
+<li>receiver_size: pass</li>
+<li>heads_torsos_in_frame: fail (21 failing frames)</li>
+<li>screen_side_per_beat: pass</li>
+<li>fx_cover: unmeasured</li>
+<li>contact_quality: fail (8 failing frames)</li>
+<li>size_floors: pass; head_px 95.8</li>
+<li>expression_gate: pass</li>
+<li>face_shadow: report</li>
+<li>must_see_size: fail (11 failing frames); head_px 0.0, contact_frac 0.992</li>
+<li>face_per_beat: pass</li>
+</ul>
+<p><b>Why the milestone fails:</b></p>
+<ul>
+<li>hard reject - heads_torsos_in_frame: 21 frames (50..153)</li>
+<li>hard reject - must_see_size: 11 frames (215..225)</li>
+<li>hard reject - silhouette_zero_gap: 11 drawings (79..151)</li>
+<li>contact quality - block l_fist f55: shared edge 0 px &lt; 6</li>
+<li>contact quality - hit r_knee f155: penetration 10.8 cm</li>
+<li>silhouette gap - block beat f79-87: 0 % of drawings &gt;= gap min, min -36.1 px, zero gap at [79, 81]</li>
+<li>silhouette gap - dodge beat f108-116: 0 % of drawings &gt;= gap min, min -94.3 px, zero gap at [108, 110, 112]</li>
+<li>silhouette gap - block beat f131-140: 0 % of drawings &gt;= gap min, min -93.5 px, zero gap at [131, 132, 134]</li>
+<li>silhouette gap - hit beat f147-159: 0 % of drawings &gt;= gap min, min -243.4 px, zero gap at [147, 149, 151]</li>
+</ul>
+<p><b>Against the baseline (ENG-20261229-E2E-CR01-r6dev):</b> broke stamp_overlap_bar, stamp_played_guard, visual_expression_readable, visual_heads_torsos_in_frame; improved visual_contact_visible, visual_face_per_beat</p>
 <h2>Iteration log</h2><ul>
 <li>17:00: engine report published; regenerated after each regression run.</li>
 </ul>
