@@ -1,0 +1,352 @@
+{
+  "sheet": {
+    "source": "Approved Dark and Shadow head sheets, front / 3/4 / profile cells, plus body sheets for crown-to-chin head height. Measured from pixels.",
+    "front_axis": {
+      "definition": "Visible root centre at the side-hair edge to tip. Root under hair is estimated.",
+      "dark_left_deg_above_horizontal": 21.7,
+      "dark_right_deg_above_horizontal": 21.4,
+      "shadow_left_deg_above_horizontal": 22.8,
+      "shadow_right_deg_above_horizontal": 20.7,
+      "dark_mean_deg_above_horizontal": 21.6,
+      "dark_mean_deg_from_vertical": 68.4,
+      "shadow_mean_deg_above_horizontal": 21.8,
+      "wording": "Dark about 68 deg from vertical, i.e. 22 deg above horizontal."
+    },
+    "threequarter_tilt_deg_above_horizontal": {
+      "dark": 23.9,
+      "shadow": 26.8,
+      "note": "Ear sweeps back and moderately up. Root at hair edge, estimated."
+    },
+    "side_tilt_deg_above_horizontal": {
+      "dark": 28.3,
+      "shadow": 32.9,
+      "note": "Profile root is where the lower edge leaves the jaw. Estimated."
+    },
+    "length": {
+      "definition": "Visible root-to-tip on the front view, divided by crown-to-chin head height.",
+      "dark_body_visible_length_over_head": 0.196,
+      "dark_head_sheet_visible_length_over_estimated_head": 0.201,
+      "shadow_body_visible_length_over_head": 0.222,
+      "shadow_head_sheet_visible_length_over_estimated_head": 0.21,
+      "target_dark": 0.201,
+      "head_height_note": "Head-sheet crowns are clipped at the panel top. Head height is estimated by transferring the body-sheet eye-to-chin fraction. Dark estimated head height 369 px; Shadow 393 px.",
+      "root_width_over_visible_length": {
+        "dark_left": 0.727,
+        "dark_right": 0.771,
+        "shadow_left": 0.715,
+        "note": "Vertical root width at the hair edge, divided by visible length."
+      }
+    },
+    "taper_width_over_root_width": {
+      "dark_left": {
+        "25": 0.463,
+        "50": 0.63,
+        "75": 0.833
+      },
+      "dark_right": {
+        "25": 0.436,
+        "50": 0.673,
+        "75": 0.818
+      },
+      "shadow_left": {
+        "25": 0.492,
+        "50": 0.695,
+        "75": 0.864
+      },
+      "method": "Vertical width at 25/50/75% of the tip-to-root span, divided by vertical root width at the hair edge."
+    },
+    "edges": {
+      "upper": "Nearly straight, slightly bowed upward, and nearly horizontal in the front view.",
+      "lower": "Nearly straight, descending from the tip down toward the root.",
+      "upper_sagitta_px_dark_left": -2.5
+    },
+    "tip": {
+      "shape": "Sharp point.",
+      "front_angle_deg": {
+        "dark_left": 40.8,
+        "dark_right": 36.1,
+        "shadow_left": 37.0,
+        "shadow_right": 39.3
+      },
+      "profile_angle_deg_dark": 41.2,
+      "threequarter_angle_deg_dark": 41.1,
+      "tip_end_width_over_root_width": {
+        "front_dark": 0.019,
+        "profile_dark": 0.071,
+        "threequarter_dark": 0.06,
+        "threequarter_shadow": 0.053
+      }
+    },
+    "root_placement": {
+      "dark_root_centre_vs_eye_line_head_heights": -0.004,
+      "shadow_root_centre_vs_eye_line_head_heights": -0.02,
+      "dark_root_centre_above_chin_head_heights": 0.351,
+      "shadow_root_centre_above_chin_head_heights": 0.377,
+      "dark_root_top_vs_eye_line_head_heights": -0.076,
+      "note": "Root centre sits on the eye line. Negative means above the eye line. Estimated head height.",
+      "hair_coverage": "In the front view the root is fully behind the side hair. Visible ear begins at the hair edge. Estimated, because the attachment is hidden."
+    },
+    "outline_and_interior": {
+      "outline_weight_px": 2,
+      "outline_colour": {
+        "dark": "#312B2C",
+        "shadow": "#12100E"
+      },
+      "inner_fold": {
+        "path": "A curved antihelix line runs from the upper root toward the tip, with a shorter concha curve around the bowl near the root.",
+        "weight_px": "2 to 3",
+        "colour": {
+          "dark": "#6B5345",
+          "shadow": "#342019"
+        },
+        "tone": "Dark brown line on a warm bowl."
+      },
+      "inner_bowl": {
+        "shape": "Warm shaded bowl in the root half of the inner ear, lighter rim along the upper edge and toward the tip.",
+        "colour": {
+          "dark": "#C99A87",
+          "shadow": "#CA9886"
+        },
+        "rim_colour": "#F6DFCC"
+      }
+    }
+  },
+  "ours": {
+    "source": "v1.7 turntable front, 3/4, other 3/4 and side, plus full-body front. Dark and Shadow agree closely.",
+    "front_axis": {
+      "dark_left_deg_above_horizontal": 32.4,
+      "dark_right_deg_above_horizontal": 30.7,
+      "shadow_left_deg_above_horizontal": 31.9,
+      "shadow_right_deg_above_horizontal": 31.1,
+      "dark_mean_deg_above_horizontal": 31.6,
+      "dark_mean_deg_from_vertical": 58.4,
+      "wording": "Dark about 58 deg from vertical, i.e. 32 deg above horizontal.",
+      "difference_vs_sheet_deg": 10.0,
+      "note": "About 10 deg more upward than the sheet. Root at hair edge, estimated."
+    },
+    "threequarter_tilt_deg_above_horizontal": {
+      "value": 34.5,
+      "difference_vs_sheet_dark_deg": 10.6,
+      "note": "Inner ear toward camera. Root hidden by hair, estimated."
+    },
+    "side_tilt_deg_above_horizontal": {
+      "dark": 51.8,
+      "shadow": 52.4,
+      "difference_vs_sheet_dark_deg": 23.5,
+      "note": "Horn reading: the profile ear sweeps up about 23 deg more than the sheet."
+    },
+    "length": {
+      "visible_length_over_estimated_head_height": {
+        "dark": 0.225,
+        "shadow": 0.222
+      },
+      "full_body_visible_length_over_head": 0.258,
+      "difference_vs_sheet_dark": "About 10% longer than the sheet on the high-resolution head front (0.225 vs 0.201). Full-body front reads 0.258 and is lower resolution.",
+      "root_width_over_visible_length": {
+        "dark_left": 0.608,
+        "shadow_left": 0.633
+      },
+      "head_height_note": "Head-front crown is clipped. Head height estimated from the full-body eye-to-chin fraction: about 585 px. Estimated."
+    },
+    "taper_width_over_root_width": {
+      "dark_left": {
+        "25": 0.5,
+        "50": 0.688,
+        "75": 0.838
+      },
+      "shadow_left": {
+        "25": 0.506,
+        "50": 0.684,
+        "75": 0.848
+      },
+      "note": "Taper ratios are close to the sheet. Ours is slightly fuller at 25%."
+    },
+    "edges": {
+      "upper": "Slopes down from the tip toward the root and is concave: the midpoint sits about 7 to 8 px below the chord.",
+      "lower": "Curved, sagging below its chord by about 18 px, descending toward the root.",
+      "upper_sagitta_px_dark_left": 8.0
+    },
+    "tip": {
+      "front": "Pointed. Front included angle is sharper than the sheet, not rounder.",
+      "front_angle_deg": {
+        "dark_left": 27.3,
+        "dark_right": 25.3,
+        "shadow_left": 29.8,
+        "shadow_right": 24.8
+      },
+      "threequarter_and_side": "Blunt. The 3/4 tip end is about 20 px wide; the side tip end is about 11 px wide.",
+      "tip_end_width_over_root_width": {
+        "front_dark": 0.013,
+        "side_dark": 0.104,
+        "threequarter": 0.222
+      },
+      "complaint": "Rounded and upwards matches the 3/4 and side tip, plus the upward axis. It does not match the front tip, which is already a point."
+    },
+    "root_placement": {
+      "dark_root_centre_vs_eye_line_head_heights": 0.059,
+      "shadow_root_centre_vs_eye_line_head_heights": 0.062,
+      "dark_root_centre_above_chin_head_heights": 0.362,
+      "dark_root_top_vs_eye_line_head_heights": -0.009,
+      "note": "Root centre is about 0.06 head heights below the eye line, while the sheet root centre is on the eye line. Relative to the chin the centres are similar (0.36 vs 0.35). Estimated.",
+      "hair_coverage": "Front view: root is behind the side hair, same as the sheet. In 3/4 a brown root patch is partly visible. Estimated."
+    },
+    "outline_and_interior": {
+      "outline_weight_px": 1,
+      "outline_colour": {
+        "dark": "#695E56",
+        "shadow": "#685C54"
+      },
+      "note": "Thinner and lighter than the sheet outline. JPEG may soften the line.",
+      "inner_fold": {
+        "path": "One diagonal brown stripe from the root toward the tip in the 3/4 inner view. Side view is mostly pale, with a weak brown strip near the root.",
+        "weight_px": "about 2 to 7, soft",
+        "colour": "#C29C93",
+        "tone": "Softer and lighter than the sheet fold."
+      },
+      "inner_bowl": {
+        "shape": "Brown patch near the root in 3/4; side inner surface is a pale blade.",
+        "colour_3q_root": "#C69986",
+        "side_inner_colour": "#F5E1D6"
+      }
+    },
+    "silhouette_iou_vs_sheet_dark": {
+      "front": 0.773,
+      "side": 0.563,
+      "method": "Sheet ear mask scaled by estimated head height and aligned at the visible root centre. Side sheet mirrored to the same facing. Estimated alignment."
+    }
+  },
+  "build": [
+    {
+      "choice": "shape_key",
+      "asset": "AT_EarSheet",
+      "why": "Use a shape key on the existing v1.7 ear mesh. It keeps skin weights, the outline hull and the hair contact, and the ladder can be morph weights. A mesh edit is harder to step back. A new mesh would need new weights and a new outline. If the current tip has too few vertices to become a point, add a small tip edit inside the same shape key. The mesh itself was not available, so the transforms are inferred from the 2D views."
+    },
+    {
+      "rotation": {
+        "front_roll": "Rotate the ear about the head forward axis (depth axis), around the root, so the tip drops. Target -10.0 deg from the current front axis. L0 overshoot -12.6 deg.",
+        "side_pitch": "Rotate the ear about the head lateral axis (left-right), around the root, so the tip drops in profile. Target -23.5 deg from the current side axis. L0 overshoot -27.1 deg.",
+        "note": "These are projected 2D angles, not measured bone rotations. Estimated without the mesh. Apply both, then check front, 3/4 and side."
+      },
+      "length_scale": {
+        "target": 0.893,
+        "L0": 0.853,
+        "axis": "along the ear long axis from the root",
+        "note": "0.201/0.225. Estimated head heights."
+      },
+      "taper": "Keep the width taper close to the current ratios, which already match the sheet within about 0.04. Root width / length moves from 0.61 toward 0.73, mostly by the length reduction.",
+      "tip_vertex_moves": "In 3/4 and side, pull the blunt tip cap vertices into one point and thin the last 15% of the ear. Do not sharpen the front tip further: the front tip angle is already sharper than the sheet (about 27 deg vs 39 deg). Target tip-end width / root width in 3/4: 0.06, L0 0.04.",
+      "root": "Raise the root slightly so its centre returns to the eye line, about 0.06 head heights up relative to the eyes. Keep the root buried under the side hair.",
+      "interior": "Paint the inner bowl to about #C99A87 (Dark) and #CA9886 (Shadow), with a dark-brown fold line about #6B5345 along the antihelix from the upper root toward the tip, and a pale rim about #F6DFCC. The side inner surface is currently too pale (#F5E1D6)."
+    },
+    {
+      "hair": "Keep the ear root under the side hair at every yaw. Do not cut the ear out of the hair. Use a hair mask only where a card crosses the ear blade, and a small depth offset so hair cards sit in front of the root. Collision rule: ear vertices inside the root stay inside the hair volume; the blade outside the hair edge must not enter hair cards. Check yaw 0, 45 and 90."
+    },
+    {
+      "outline": "The face inverted hull does not match the sheet on the ear. Ours is about 1 px and #695E56; the sheet is about 2 px and #312B2C (Dark) / #12100E (Shadow). Give the ear its own outline width, darker colour, and a taper to zero at the tip so the point stays sharp."
+    }
+  ],
+  "ladder": {
+    "L0": {
+      "front_axis_deg_above_horizontal": 19.0,
+      "front_axis_deg_from_vertical": 71.0,
+      "side_axis_deg_above_horizontal": 25.0,
+      "threequarter_axis_deg_above_horizontal": 21.0,
+      "visible_length_over_head_height": 0.192,
+      "root_width_over_visible_length": 0.76,
+      "tip_end_width_over_root_width_3q": 0.04,
+      "front_tip_angle_deg": 40.0,
+      "note": "Overshoot past the sheet target, further toward the sheet than the measured target."
+    },
+    "L1": {
+      "front_axis_deg_above_horizontal": 21.52,
+      "front_axis_deg_from_vertical": 68.48,
+      "side_axis_deg_above_horizontal": 30.42,
+      "threequarter_axis_deg_above_horizontal": 23.7,
+      "visible_length_over_head_height": 0.199,
+      "root_width_over_visible_length": 0.73,
+      "tip_end_width_over_root_width_3q": 0.076,
+      "front_tip_angle_deg": 37.46,
+      "note": "20% of the way from L0 back toward the current ear."
+    },
+    "L2": {
+      "front_axis_deg_above_horizontal": 23.41,
+      "front_axis_deg_from_vertical": 66.59,
+      "side_axis_deg_above_horizontal": 34.485,
+      "threequarter_axis_deg_above_horizontal": 25.725,
+      "visible_length_over_head_height": 0.204,
+      "root_width_over_visible_length": 0.707,
+      "tip_end_width_over_root_width_3q": 0.104,
+      "front_tip_angle_deg": 35.555,
+      "note": "35% of the way from L0 back toward the current ear."
+    },
+    "L3": {
+      "front_axis_deg_above_horizontal": 25.3,
+      "front_axis_deg_from_vertical": 64.7,
+      "side_axis_deg_above_horizontal": 38.55,
+      "threequarter_axis_deg_above_horizontal": 27.75,
+      "visible_length_over_head_height": 0.209,
+      "root_width_over_visible_length": 0.684,
+      "tip_end_width_over_root_width_3q": 0.131,
+      "front_tip_angle_deg": 33.65,
+      "note": "50% of the way from L0 back toward the current ear."
+    },
+    "targets_from_sheet": {
+      "front_axis_deg_above_horizontal": 21.6,
+      "front_axis_deg_from_vertical": 68.4,
+      "side_axis_deg_above_horizontal": 28.3,
+      "threequarter_axis_deg_above_horizontal": 23.9,
+      "visible_length_over_head_height": 0.201,
+      "root_width_over_visible_length": 0.727,
+      "tip_end_width_over_root_width_3q": 0.06,
+      "front_tip_angle_deg": 38.5
+    },
+    "current": {
+      "front_axis_deg_above_horizontal": 31.6,
+      "front_axis_deg_from_vertical": 58.4,
+      "side_axis_deg_above_horizontal": 52.1,
+      "threequarter_axis_deg_above_horizontal": 34.5,
+      "visible_length_over_head_height": 0.225,
+      "root_width_over_visible_length": 0.608,
+      "tip_end_width_over_root_width_3q": 0.222,
+      "front_tip_angle_deg": 27.3
+    }
+  },
+  "acceptance_tests": [
+    {
+      "test": "front_axis_angle",
+      "rule": "Front long-axis angle within +/-3 deg of the sheet: Dark 21.6 deg above horizontal, Shadow 21.8 deg."
+    },
+    {
+      "test": "side_axis_angle",
+      "rule": "Profile axis within +/-3 deg of the sheet: Dark 28.3 deg above horizontal, Shadow 32.9 deg."
+    },
+    {
+      "test": "threequarter_axis_angle",
+      "rule": "3/4 axis within +/-3 deg of the sheet: Dark 23.9 deg, Shadow 26.8 deg."
+    },
+    {
+      "test": "length_over_head_height",
+      "rule": "Visible root-to-tip / crown-to-chin within +/-5% of the sheet: Dark 0.201, Shadow 0.210."
+    },
+    {
+      "test": "tip",
+      "rule": "3/4 tip end width / root width <= 0.08 (sheet about 0.06). Front tip stays a point, included angle within +/-5 deg of about 38 deg."
+    },
+    {
+      "test": "silhouette_iou",
+      "rule": "Masked ear silhouette IoU vs the sheet, same scale and root alignment, >= 0.88 in front and >= 0.85 in side. Current Dark is 0.773 front and 0.563 side."
+    },
+    {
+      "test": "hair_ear_interpenetration",
+      "rule": "No hair-ear interpenetration pixels at yaw 0, 45 and 90."
+    },
+    {
+      "test": "interior",
+      "rule": "Inner bowl reads warm tan near #C99A87, not pale skin #F5E1D6, and the antihelix fold line is visible."
+    },
+    {
+      "test": "locked",
+      "rule": "Face, nose and mouth unchanged."
+    }
+  ]
+}
