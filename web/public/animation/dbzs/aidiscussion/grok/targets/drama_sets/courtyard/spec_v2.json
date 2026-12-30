@@ -16,14 +16,14 @@
  "light": {
   "key": "sun",
   "sun_dir_to_sun": [
-   0.45,
-   -0.55,
-   0.7
+   -0.842,
+   0.0,
+   0.54
   ],
-  "elevation_deg": 62.0,
-  "azimuth_deg": -30.0,
+  "elevation_deg": 32.7,
+  "azimuth_deg": 180.0,
   "rule": "DBS warm golden morning key, cool blue-lavender shadows; zero black ink outlines on standing scenery",
-  "measurement": "Measured from target.png: right bench seat 0.45 m, shadow tip only ~0.19 m past the seat end along the bench (~315 px = 1.8 m), implying elevation ~62 deg; shadow runs mostly along the bench and slightly away from camera, azimuth roughly -30 deg. Painted target, uncertainty about +/-10 deg."
+  "measurement": "Measured from target_v2.png: right bench seat 0.45 m, seat span 308 px = 1.8 m, shadow tip ~120 px past the seat's right end (~0.70 m) toward frame right, elevation atan(0.45/0.70)=32.7 deg; left bench agrees (~32.4 deg). Shadows run to frame right, sun from frame left, azimuth 180 deg. Uncertainty about +/-3 deg."
  },
  "regions": [
   {
