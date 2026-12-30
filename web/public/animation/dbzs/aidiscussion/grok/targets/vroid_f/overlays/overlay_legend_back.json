@@ -1,0 +1,86 @@
+{
+  "asset": "vroid_f",
+  "view": "back",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Center-back split coat-tail vent line"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Back coat-tail hem at D18 0.332 x stature (y=1029)"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Back coat waist seam"
+    },
+    {
+      "id": 4,
+      "kind": "boundary",
+      "colour": "#00E676",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Back navy boot tops (D18: 0.197 x stature = y=1208)"
+    },
+    {
+      "id": 5,
+      "kind": "fold",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left back coat-tail fold"
+    },
+    {
+      "id": 6,
+      "kind": "fold",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right back coat-tail fold"
+    },
+    {
+      "id": 7,
+      "kind": "fixed_shadow",
+      "colour": "#2979FF",
+      "region": 14,
+      "rules": {
+        "name": "hair_underside"
+      },
+      "notes": "D18 fixed shadow: rear white hair underside shadow"
+    },
+    {
+      "id": 8,
+      "kind": "fixed_shadow",
+      "colour": "#FF4081",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: back coat-tail underside"
+    }
+  ]
+}

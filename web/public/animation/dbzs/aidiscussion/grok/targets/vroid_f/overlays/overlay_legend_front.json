@@ -1,0 +1,166 @@
+{
+  "asset": "vroid_f",
+  "view": "front",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left split coat-tail inner edge: smooth straight tailored cut removing sawtooth spikes"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right split coat-tail inner edge: smooth straight tailored cut removing sawtooth spikes"
+    },
+    {
+      "id": 3,
+      "kind": "boundary",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left coat-tail hem curve ending at D18 0.332 x stature (y=1029)"
+    },
+    {
+      "id": 4,
+      "kind": "boundary",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right coat-tail hem curve ending at D18 0.332 x stature (y=1029)"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Left navy coat lapel edge framing cyan X-straps"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Right navy coat lapel edge framing cyan X-straps"
+    },
+    {
+      "id": 7,
+      "kind": "boundary",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Upper cyan X-strap V-cross boundary (clean straight bands)"
+    },
+    {
+      "id": 8,
+      "kind": "boundary",
+      "colour": "#FF4081",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Lower cyan X-strap waist cross boundary (clean continuous bands)"
+    },
+    {
+      "id": 9,
+      "kind": "boundary",
+      "colour": "#76FF03",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Left navy boot top cuff (D18: 0.197 x stature = y=1208)"
+    },
+    {
+      "id": 10,
+      "kind": "boundary",
+      "colour": "#FFAB00",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Right navy boot top cuff (D18: 0.197 x stature = y=1208)"
+    },
+    {
+      "id": 11,
+      "kind": "fold",
+      "colour": "#18FFFF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left coat-tail vertical fold"
+    },
+    {
+      "id": 12,
+      "kind": "fold",
+      "colour": "#E040FB",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right coat-tail vertical fold"
+    },
+    {
+      "id": 13,
+      "kind": "fixed_shadow",
+      "colour": "#FF5252",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: underside shadow of left coat tail"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: underside shadow of right coat tail"
+    },
+    {
+      "id": 15,
+      "kind": "fixed_shadow",
+      "colour": "#FFFF00",
+      "region": 3,
+      "rules": {
+        "name": "boot_shaft_top"
+      },
+      "notes": "D18 fixed shadow: cast shadow rim below left boot cuff"
+    },
+    {
+      "id": 16,
+      "kind": "fixed_shadow",
+      "colour": "#40C4FF",
+      "region": 2,
+      "rules": {
+        "name": "armpit"
+      },
+      "notes": "D18 fixed shadow: left coat armpit gusset shadow"
+    }
+  ]
+}

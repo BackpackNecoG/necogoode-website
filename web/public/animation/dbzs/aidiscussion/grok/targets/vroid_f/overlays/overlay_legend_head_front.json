@@ -1,0 +1,126 @@
+{
+  "asset": "vroid_f",
+  "view": "head_front",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "face_line",
+      "colour": "#FF2A55",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.4
+      },
+      "notes": "Left DBS brow: sharper angled inner brow"
+    },
+    {
+      "id": 2,
+      "kind": "face_line",
+      "colour": "#00E5FF",
+      "region": 9,
+      "rules": {
+        "width_px_1080p": 2.4
+      },
+      "notes": "Right DBS brow: sharper angled inner brow"
+    },
+    {
+      "id": 3,
+      "kind": "face_line",
+      "colour": "#FFD600",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 2.8
+      },
+      "notes": "Left DBS upper lash lid wedge"
+    },
+    {
+      "id": 4,
+      "kind": "face_line",
+      "colour": "#00E676",
+      "region": 7,
+      "rules": {
+        "width_px_1080p": 2.8
+      },
+      "notes": "Right DBS upper lash lid wedge"
+    },
+    {
+      "id": 5,
+      "kind": "face_line",
+      "colour": "#FF6D00",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "DBS nose bridge & tip"
+    },
+    {
+      "id": 6,
+      "kind": "face_line",
+      "colour": "#D500F9",
+      "region": 5,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Crisp DBS neutral mouth line"
+    },
+    {
+      "id": 7,
+      "kind": "face_line",
+      "colour": "#2979FF",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Sharper DBS jawline with defined corners"
+    },
+    {
+      "id": 8,
+      "kind": "seam",
+      "colour": "#FF4081",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "High navy coat collar seam"
+    },
+    {
+      "id": 9,
+      "kind": "boundary",
+      "colour": "#76FF03",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.2
+      },
+      "notes": "Clean cyan X-strap collar apex boundary (no jagged stair-stepping)"
+    },
+    {
+      "id": 10,
+      "kind": "fixed_shadow",
+      "colour": "#FFAB00",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow on neck"
+    },
+    {
+      "id": 11,
+      "kind": "fixed_shadow",
+      "colour": "#18FFFF",
+      "region": 12,
+      "rules": {
+        "name": "under_fringe"
+      },
+      "notes": "D18 fixed shadow: forehead shadow under white bangs"
+    },
+    {
+      "id": 12,
+      "kind": "fixed_shadow",
+      "colour": "#E040FB",
+      "region": 12,
+      "rules": {
+        "name": "nose_side"
+      },
+      "notes": "D18 fixed shadow: compact DBS nose-side shadow"
+    }
+  ]
+}

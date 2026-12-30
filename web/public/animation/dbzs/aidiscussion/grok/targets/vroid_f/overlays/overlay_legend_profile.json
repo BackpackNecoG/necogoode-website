@@ -1,0 +1,66 @@
+{
+  "asset": "vroid_f",
+  "view": "profile",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Profile coat-tail bottom hem curve at D18 0.332 x stature (y=1029)"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Profile coat waist seam"
+    },
+    {
+      "id": 3,
+      "kind": "boundary",
+      "colour": "#FFD600",
+      "region": 3,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Profile navy boot top (D18: 0.197 x stature = y=1208)"
+    },
+    {
+      "id": 4,
+      "kind": "fold",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Profile coat-tail vertical fold"
+    },
+    {
+      "id": 5,
+      "kind": "fixed_shadow",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: profile coat-tail underside"
+    },
+    {
+      "id": 6,
+      "kind": "fixed_shadow",
+      "colour": "#D500F9",
+      "region": 3,
+      "rules": {
+        "name": "boot_shaft_top"
+      },
+      "notes": "D18 fixed shadow: boot cuff shadow rim"
+    }
+  ]
+}
