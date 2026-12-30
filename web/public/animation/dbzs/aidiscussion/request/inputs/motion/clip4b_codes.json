@@ -1,0 +1,432 @@
+{
+ "run_id": "ENG-20261230-E2E-CLIP4b-v17-1339",
+ "frames": 143,
+ "fps": 24,
+ "summary": {
+  "total": 50,
+  "by_code": {
+   "BAL-01": 7,
+   "DETECT-01": 7,
+   "AIR-01": 5,
+   "CAM-03": 4,
+   "CAMG-01": 3,
+   "PACE-01": 3,
+   "SLIDE-01": 3,
+   "AIM-01": 2,
+   "BODY-01": 2,
+   "CAM-02": 2,
+   "INTAKE-RIG-01": 2,
+   "INTAKE-TAG-01": 2,
+   "INTAKE-ATTR-01": 2,
+   "INTAKE-RENDER-01": 2,
+   "CAM-01": 1,
+   "EXC-01": 1,
+   "SELF-01": 1,
+   "SHARE-02": 1
+  },
+  "critical": 0,
+  "info": {}
+ },
+ "codes": [
+  {
+   "code": "AIM-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "detail": "planned clean hit to head, landed on the guard (RightUpperArm)",
+   "sev": "warn"
+  },
+  {
+   "code": "AIM-01",
+   "actor": "B",
+   "f0": 44,
+   "f1": 44,
+   "detail": "planned clean hit to head, landed on the guard (RightUpperArm)",
+   "sev": "warn"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "A",
+   "f0": 20,
+   "f1": 68,
+   "detail": "jump arc follows 0.06 x gravity; visible skin 0.5-29.6 cm above the floor",
+   "sev": "fail"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "A",
+   "f0": 82,
+   "f1": 86,
+   "detail": "jump arc follows 0.43 x gravity; visible skin 1.1-6.8 cm above the floor",
+   "sev": "warn"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "A",
+   "f0": 93,
+   "f1": 100,
+   "detail": "jump arc follows 0.44 x gravity; visible skin 0.2-2.9 cm above the floor",
+   "sev": "warn"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "B",
+   "f0": 24,
+   "f1": 65,
+   "detail": "jump arc follows 0.08 x gravity; visible skin 0.3-27.5 cm above the floor",
+   "sev": "fail"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "B",
+   "f0": 102,
+   "f1": 114,
+   "detail": "jump arc follows 0.19 x gravity; visible skin 0.6-8.5 cm above the floor",
+   "sev": "fail"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "A",
+   "f0": 69,
+   "f1": 81,
+   "detail": "ZMP -768.5 cm outside the support",
+   "sev": "warn"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "A",
+   "f0": 118,
+   "f1": 120,
+   "detail": "ZMP -34.4 cm outside the support",
+   "sev": "warn"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "A",
+   "f0": 124,
+   "f1": 142,
+   "detail": "ZMP -46.3 cm outside the support",
+   "sev": "warn"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 0,
+   "f1": 7,
+   "detail": "ZMP -21.5 cm outside the support",
+   "sev": "warn"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 66,
+   "f1": 96,
+   "detail": "ZMP -413.0 cm outside the support",
+   "sev": "warn"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 118,
+   "f1": 120,
+   "detail": "ZMP -34.8 cm outside the support",
+   "sev": "warn"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 124,
+   "f1": 142,
+   "detail": "ZMP -47.5 cm outside the support",
+   "sev": "warn"
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "A",
+   "f0": 28,
+   "f1": 28,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "BODY-01",
+   "actor": "A",
+   "f0": 42,
+   "f1": 44,
+   "detail": "A.RightLowerArm / B.RightLowerArm 4.5 cm deep",
+   "sev": "fail"
+  },
+  {
+   "code": "BODY-01",
+   "actor": "A",
+   "f0": 59,
+   "f1": 59,
+   "detail": "A.RightLowerArm / B.RightLowerArm 4.5 cm deep",
+   "sev": "fail"
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "A",
+   "f0": 72,
+   "f1": 72,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "A",
+   "f0": 94,
+   "f1": 98,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 32,
+   "f1": 34,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 54,
+   "f1": 56,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 62,
+   "f1": 62,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 70,
+   "f1": 70,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAM-01",
+   "actor": "B",
+   "f0": 71,
+   "f1": 76,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAM-02",
+   "actor": "B",
+   "f0": 36,
+   "f1": 40,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAM-02",
+   "actor": "B",
+   "f0": 87,
+   "f1": 88,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAM-03",
+   "actor": "A",
+   "f0": 105,
+   "f1": 113,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAM-03",
+   "actor": "B",
+   "f0": 41,
+   "f1": 50,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAM-03",
+   "actor": "B",
+   "f0": 71,
+   "f1": 71,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAM-03",
+   "actor": "B",
+   "f0": 75,
+   "f1": 76,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAMG-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAMG-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "CAMG-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "EXC-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "PACE-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "PACE-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "PACE-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "SELF-01",
+   "actor": "B",
+   "f0": 33,
+   "f1": 33,
+   "detail": "1 frames, max 2.2 cm",
+   "sev": "warn"
+  },
+  {
+   "code": "SHARE-02",
+   "actor": "A",
+   "f0": 46,
+   "f1": 50,
+   "detail": "visual-capsule overlap on a hold: A.RightLowerArm x B.RightLowerArm 0.6 cm (margin 0.5 cm)",
+   "sev": null
+  },
+  {
+   "code": "SLIDE-01",
+   "actor": "A",
+   "f0": 74,
+   "f1": 79,
+   "detail": "centre of mass sideways acceleration per run (story frames): f74-79 6.9 g",
+   "sev": "fail"
+  },
+  {
+   "code": "SLIDE-01",
+   "actor": "B",
+   "f0": 3,
+   "f1": 7,
+   "detail": "RightFoot slides up to 5.13 m/s",
+   "sev": "warn"
+  },
+  {
+   "code": "SLIDE-01",
+   "actor": "B",
+   "f0": 66,
+   "f1": 96,
+   "detail": "RightFoot slides up to 5.13 m/s",
+   "sev": "warn"
+  },
+  {
+   "code": "INTAKE-RIG-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "INTAKE-TAG-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "INTAKE-ATTR-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "INTAKE-RENDER-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "INTAKE-RIG-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "INTAKE-TAG-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "INTAKE-ATTR-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  },
+  {
+   "code": "INTAKE-RENDER-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "detail": null,
+   "sev": null
+  }
+ ]
+}
