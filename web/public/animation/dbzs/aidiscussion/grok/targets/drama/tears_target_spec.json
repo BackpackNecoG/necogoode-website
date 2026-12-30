@@ -1,0 +1,63 @@
+{
+  "schema": "goode-tears-target-spec/1",
+  "file": "tears_target_sheet.png",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "grid": {
+    "cols": 3,
+    "rows": 2,
+    "columns": [
+      "cry_stream",
+      "cry_well",
+      "cry_gag"
+    ],
+    "rows_labels": [
+      "front",
+      "three_quarter"
+    ]
+  },
+  "palette": {
+    "fill": "#A8DCFF",
+    "highlight": "#FFFFFF",
+    "shade_edge": "#6FB7EE",
+    "ink": "#1E4A96"
+  },
+  "cry_stream_measured": {
+    "front": {
+      "eye_width_px": 117.0,
+      "lid_width_px": 92.0,
+      "run30_width_px": 80.0,
+      "chin_width_px": 85.0,
+      "lid_w_ratio": 0.79,
+      "run30_w_ratio": 0.68,
+      "chin_w_ratio": 0.73
+    },
+    "three_quarter": {
+      "eye_width_px": 90.0,
+      "lid_width_px": 57.0,
+      "run30_width_px": 36.5,
+      "chin_width_px": 14.5,
+      "lid_w_ratio": 0.63,
+      "run30_w_ratio": 0.41,
+      "chin_w_ratio": 0.16
+    },
+    "spec_target_ratios": {
+      "lid": 0.9,
+      "at_30pct_run": 0.52,
+      "at_chin": 0.4
+    }
+  },
+  "cry_well": {
+    "waterline_width_ratio": 0.94,
+    "depth_ratio": 0.11,
+    "overflow_s": 0.9,
+    "iris_color_preserved": true
+  },
+  "cry_gag": {
+    "arc_thickness_mm": 28,
+    "launch_speed_mps": 1.7,
+    "splash_droplets": true
+  }
+}
