@@ -1,0 +1,73 @@
+{
+  "classes": {
+    "0": "other",
+    "1": "lit_rock",
+    "2": "shadow_rock",
+    "3": "blue_sky",
+    "4": "haze",
+    "5": "sand",
+    "6": "cloud"
+  },
+  "views": {
+    "wide": {
+      "pct": {
+        "lit_rock": 0.3124,
+        "shadow_rock": 0.3638,
+        "blue_sky": 0.0953,
+        "haze": 0.0621,
+        "sand": 0.138,
+        "cloud": 0.0285
+      }
+    },
+    "mid": {
+      "pct": {
+        "lit_rock": 0.2271,
+        "shadow_rock": 0.281,
+        "blue_sky": 0.2022,
+        "haze": 0.1412,
+        "sand": 0.1411,
+        "cloud": 0.0074
+      }
+    },
+    "low": {
+      "pct": {
+        "lit_rock": 0.2676,
+        "shadow_rock": 0.3442,
+        "blue_sky": 0.1906,
+        "haze": 0.058,
+        "sand": 0.1154,
+        "cloud": 0.0242
+      }
+    },
+    "high": {
+      "pct": {
+        "lit_rock": 0.2419,
+        "shadow_rock": 0.3687,
+        "blue_sky": 0.0788,
+        "haze": 0.0586,
+        "sand": 0.229,
+        "cloud": 0.0231
+      }
+    },
+    "close_rock": {
+      "pct": {
+        "lit_rock": 0.2284,
+        "shadow_rock": 0.316,
+        "blue_sky": 0.1022,
+        "haze": 0.0623,
+        "sand": 0.2589,
+        "cloud": 0.0322
+      }
+    },
+    "crash_mesa": {
+      "pct": {
+        "lit_rock": 0.3418,
+        "shadow_rock": 0.4576,
+        "blue_sky": 0.0492,
+        "haze": 0.0533,
+        "sand": 0.0775,
+        "cloud": 0.0206
+      }
+    }
+  }
+}
