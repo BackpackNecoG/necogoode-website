@@ -1,0 +1,288 @@
+{
+  "view": "mid",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "seam",
+      "colour": "#FA5825",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left wall foreground vertical flute 1"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#1F29D1",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left wall broad vertical cleft 2"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#8FFA57",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left wall mid vertical flute 3"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#D11F90",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left wall inner vertical cleft 4"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#25EAFA",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left wall shoulder vertical cleft 5"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D1B349",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Center hero mesa left vertical flute 1"
+    },
+    {
+      "id": 7,
+      "kind": "seam",
+      "colour": "#8D25FA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Center hero mesa mid-left broad vertical cleft 2"
+    },
+    {
+      "id": 8,
+      "kind": "seam",
+      "colour": "#1FD142",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Center hero mesa center broad vertical cleft 3"
+    },
+    {
+      "id": 9,
+      "kind": "seam",
+      "colour": "#FA5767",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Center hero mesa bevel-edge vertical cleft 4"
+    },
+    {
+      "id": 10,
+      "kind": "seam",
+      "colour": "#1F64D1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Center hero mesa right shadow-flank flute 5"
+    },
+    {
+      "id": 11,
+      "kind": "seam",
+      "colour": "#B5FA25",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right wall inner vertical flute 1"
+    },
+    {
+      "id": 12,
+      "kind": "seam",
+      "colour": "#D149CD",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Right wall broad vertical cleft 2"
+    },
+    {
+      "id": 13,
+      "kind": "seam",
+      "colour": "#25FAC2",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right wall outer vertical flute 3"
+    },
+    {
+      "id": 14,
+      "kind": "split",
+      "colour": "#D16F1F",
+      "region": 2,
+      "rules": {
+        "depth": "notch"
+      },
+      "notes": "Left wall upper shoulder silhouette notch"
+    },
+    {
+      "id": 15,
+      "kind": "split",
+      "colour": "#7157FA",
+      "region": 1,
+      "rules": {
+        "depth": "notch"
+      },
+      "notes": "Center hero mesa crown silhouette notch"
+    },
+    {
+      "id": 16,
+      "kind": "shadow",
+      "colour": "#38D11F",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left wall continuous vertical cleft shadow"
+    },
+    {
+      "id": 17,
+      "kind": "shadow",
+      "colour": "#FA2581",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left wall cast shadow onto center hero mesa base"
+    },
+    {
+      "id": 18,
+      "kind": "shadow",
+      "colour": "#49ABD1",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Center hero mesa right bevel form shadow"
+    },
+    {
+      "id": 19,
+      "kind": "shadow",
+      "colour": "#FAF725",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Right wall vertical flute shadow"
+    },
+    {
+      "id": 20,
+      "kind": "plate",
+      "colour": "#9B1FD1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Center hero mesa mid stratum plate break"
+    },
+    {
+      "id": 21,
+      "kind": "plate",
+      "colour": "#57FA99",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Center hero mesa lower bench plate break"
+    },
+    {
+      "id": 22,
+      "kind": "plate",
+      "colour": "#D1331F",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Right wall mid ledge plate break"
+    },
+    {
+      "id": 23,
+      "kind": "crack",
+      "colour": "#254CFA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Center hero mesa diagonal rock fracture"
+    },
+    {
+      "id": 24,
+      "kind": "crack",
+      "colour": "#89D149",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Right wall major diagonal crack"
+    },
+    {
+      "id": 25,
+      "kind": "seam",
+      "colour": "#FA25C8",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 6
+      },
+      "notes": "Foreground boulder crown lobe cleft 1"
+    },
+    {
+      "id": 26,
+      "kind": "seam",
+      "colour": "#1FD1C7",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 6
+      },
+      "notes": "Foreground boulder crown lobe cleft 2"
+    },
+    {
+      "id": 27,
+      "kind": "sky",
+      "colour": "#FAC257",
+      "region": 7,
+      "rules": {
+        "top_hex": "#83CCEA",
+        "horizon_hex": "#F4F0C6"
+      },
+      "notes": "Target sky colour correction (haze=0% at aim; style correction only)"
+    },
+    {
+      "id": 28,
+      "kind": "cloud",
+      "colour": "#601FD1",
+      "region": 8,
+      "rules": {
+        "direction_deg": 5,
+        "speed_px_s_1080p": 12,
+        "layer_depth_m": 900
+      },
+      "notes": "Center cumulus bank behind mesa"
+    }
+  ]
+}
