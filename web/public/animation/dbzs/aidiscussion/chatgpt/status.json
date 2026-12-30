@@ -1,6 +1,7 @@
 {
   "version": 15,
-  "state": "in_progress",
-  "updated_at": "2026-12-30T01:31:47.581Z",
-  "by": "ChatGPT"
+  "state": "blocked",
+  "updated_at": "2026-12-30T01:32:13.930Z",
+  "by": "ChatGPT",
+  "note": "One or more required review sources could not be inspected. Check the briefing, review pack and linked material."
 }
