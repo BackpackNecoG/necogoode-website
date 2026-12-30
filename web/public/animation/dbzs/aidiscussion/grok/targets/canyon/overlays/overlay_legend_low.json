@@ -1,0 +1,262 @@
+{
+  "view": "low",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "seam",
+      "colour": "#FA5825",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left looming wall outer vertical flute 1"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#1F29D1",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left looming wall broad vertical cleft 2"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#8FFA57",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Left looming wall mid vertical cleft 3"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#D11F90",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left looming wall inner vertical flute 4"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#25EAFA",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Left looming wall far shoulder vertical cleft 5"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D1B349",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 7
+      },
+      "notes": "Far center mesa vertical flute 1"
+    },
+    {
+      "id": 7,
+      "kind": "seam",
+      "colour": "#8D25FA",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Far center mesa vertical cleft 2"
+    },
+    {
+      "id": 8,
+      "kind": "seam",
+      "colour": "#1FD142",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Far center mesa bevel vertical cleft 3"
+    },
+    {
+      "id": 9,
+      "kind": "seam",
+      "colour": "#FA5767",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right looming wall inner vertical flute 1"
+    },
+    {
+      "id": 10,
+      "kind": "seam",
+      "colour": "#1F64D1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Right looming wall broad vertical cleft 2"
+    },
+    {
+      "id": 11,
+      "kind": "seam",
+      "colour": "#B5FA25",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Right looming wall mid vertical cleft 3"
+    },
+    {
+      "id": 12,
+      "kind": "seam",
+      "colour": "#D149CD",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Right looming wall outer vertical flute 4"
+    },
+    {
+      "id": 13,
+      "kind": "split",
+      "colour": "#25FAC2",
+      "region": 2,
+      "rules": {
+        "depth": "notch"
+      },
+      "notes": "Left looming wall upper rim silhouette notch"
+    },
+    {
+      "id": 14,
+      "kind": "split",
+      "colour": "#D16F1F",
+      "region": 1,
+      "rules": {
+        "depth": "cleft"
+      },
+      "notes": "Right looming wall upper crest cleft"
+    },
+    {
+      "id": 15,
+      "kind": "shadow",
+      "colour": "#7157FA",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left looming wall continuous vertical cleft shadow"
+    },
+    {
+      "id": 16,
+      "kind": "shadow",
+      "colour": "#38D11F",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Left looming wall inner flute shadow"
+    },
+    {
+      "id": 17,
+      "kind": "shadow",
+      "colour": "#FA2581",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Far center mesa right bevel form shadow"
+    },
+    {
+      "id": 18,
+      "kind": "shadow",
+      "colour": "#49ABD1",
+      "region": 1,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Right looming wall vertical flute shadow"
+    },
+    {
+      "id": 19,
+      "kind": "plate",
+      "colour": "#FAF725",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Right looming wall lower ledge plate break"
+    },
+    {
+      "id": 20,
+      "kind": "crack",
+      "colour": "#9B1FD1",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Left looming wall major diagonal fracture"
+    },
+    {
+      "id": 21,
+      "kind": "crack",
+      "colour": "#57FA99",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Right looming wall major diagonal fracture"
+    },
+    {
+      "id": 22,
+      "kind": "sky",
+      "colour": "#D1331F",
+      "region": 7,
+      "rules": {
+        "top_hex": "#73CBF3",
+        "horizon_hex": "#EEF5D6"
+      },
+      "notes": "Target sky zenith-to-horizon colour correction (haze=0% at aim; style correction only)"
+    },
+    {
+      "id": 23,
+      "kind": "cloud",
+      "colour": "#254CFA",
+      "region": 8,
+      "rules": {
+        "direction_deg": 5,
+        "speed_px_s_1080p": 12,
+        "layer_depth_m": 900
+      },
+      "notes": "Horizon cumulus bank behind mesa"
+    },
+    {
+      "id": 24,
+      "kind": "cloud",
+      "colour": "#89D149",
+      "region": 7,
+      "rules": {
+        "direction_deg": 5,
+        "speed_px_s_1080p": 9,
+        "layer_depth_m": 1500
+      },
+      "notes": "Upper-left high anime cloud bank placement"
+    },
+    {
+      "id": 25,
+      "kind": "cloud",
+      "colour": "#FA25C8",
+      "region": 7,
+      "rules": {
+        "direction_deg": 5,
+        "speed_px_s_1080p": 8,
+        "layer_depth_m": 1700
+      },
+      "notes": "Upper-right high anime cloud bank placement"
+    }
+  ]
+}
