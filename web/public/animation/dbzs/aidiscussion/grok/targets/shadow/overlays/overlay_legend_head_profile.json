@@ -1,0 +1,97 @@
+{
+  "asset": "shadow",
+  "view": "head_profile",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "face_line",
+      "colour": "#FF2A55",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "DBS profile nose bridge & sharper angular tip"
+    },
+    {
+      "id": 2,
+      "kind": "face_line",
+      "colour": "#00E5FF",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "DBS profile lips-to-chin contour with crisper chin angle"
+    },
+    {
+      "id": 3,
+      "kind": "face_line",
+      "colour": "#FFD600",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Defined DBS profile jaw corner below ear"
+    },
+    {
+      "id": 4,
+      "kind": "face_line",
+      "colour": "#00E676",
+      "region": 12,
+      "rules": {
+        "width_px_1080p": 1.8
+      },
+      "notes": "Profile elf-ear inner cartilage ridge"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Profile high collar top seam"
+    },
+    {
+      "id": 6,
+      "kind": "move",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "dx_px": -70,
+        "dy_px": 0
+      },
+      "notes": "Eliminate protruding chest-collar skin/ribbon mesh poke-through artifact at (855, 976)"
+    },
+    {
+      "id": 7,
+      "kind": "fixed_shadow",
+      "colour": "#2979FF",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: profile chin cast shadow onto neck"
+    },
+    {
+      "id": 8,
+      "kind": "fixed_shadow",
+      "colour": "#FF4081",
+      "region": 17,
+      "rules": {
+        "name": "hair_underside"
+      },
+      "notes": "D18 fixed shadow: rear bob underside shadow above nape"
+    },
+    {
+      "id": 9,
+      "kind": "fixed_shadow",
+      "colour": "#76FF03",
+      "region": 2,
+      "rules": {
+        "name": "collar_under"
+      },
+      "notes": "D18 fixed shadow: shadow band below collar fold onto upper shoulder"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "asset": "shadow",
+  "view": "back",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left back A-line skirt contour: smooth flare removing hip wing"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right back A-line skirt contour: smooth flare removing hip wing"
+    },
+    {
+      "id": 3,
+      "kind": "move",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "dx_px": 52,
+        "dy_px": 0
+      },
+      "notes": "Pull left back hip corner inward"
+    },
+    {
+      "id": 4,
+      "kind": "move",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "dx_px": -52,
+        "dy_px": 0
+      },
+      "notes": "Pull right back hip corner inward"
+    },
+    {
+      "id": 5,
+      "kind": "boundary",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Even knee-length back skirt hem"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Continuous back waist seam"
+    },
+    {
+      "id": 7,
+      "kind": "seam",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Center-back bodice zipper/panel seam"
+    },
+    {
+      "id": 8,
+      "kind": "boundary",
+      "colour": "#FF4081",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Left back boot shaft top cuff boundary"
+    },
+    {
+      "id": 9,
+      "kind": "boundary",
+      "colour": "#76FF03",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Right back boot shaft top cuff boundary"
+    },
+    {
+      "id": 10,
+      "kind": "move",
+      "colour": "#FFAB00",
+      "region": 3,
+      "rules": {
+        "dx_px": 0,
+        "dy_px": -253
+      },
+      "notes": "Raise back boot shaft top from ankle (y=1350) up to cuff"
+    },
+    {
+      "id": 11,
+      "kind": "fold",
+      "colour": "#18FFFF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left back skirt pleat fold"
+    },
+    {
+      "id": 12,
+      "kind": "fold",
+      "colour": "#E040FB",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right back skirt pleat fold"
+    },
+    {
+      "id": 13,
+      "kind": "fixed_shadow",
+      "colour": "#FF5252",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: dark interior bell shadow under back hem"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 17,
+      "rules": {
+        "name": "hair_underside"
+      },
+      "notes": "D18 fixed shadow: underside shadow of rear bob shell above nape"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "asset": "shadow",
+  "view": "front",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "boundary",
+      "colour": "#FF2A55",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Left A-line skirt contour: smooth continuous flare from waist to knee, removing angular hip corner"
+    },
+    {
+      "id": 2,
+      "kind": "boundary",
+      "colour": "#00E5FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Right A-line skirt contour: smooth continuous flare from waist to knee, removing angular hip corner"
+    },
+    {
+      "id": 3,
+      "kind": "move",
+      "colour": "#FFD600",
+      "region": 2,
+      "rules": {
+        "dx_px": 54,
+        "dy_px": 0
+      },
+      "notes": "Pull left protruding hip corner inward onto smooth A-line silhouette"
+    },
+    {
+      "id": 4,
+      "kind": "move",
+      "colour": "#00E676",
+      "region": 2,
+      "rules": {
+        "dx_px": -54,
+        "dy_px": 0
+      },
+      "notes": "Pull right protruding hip corner inward onto smooth A-line silhouette"
+    },
+    {
+      "id": 5,
+      "kind": "boundary",
+      "colour": "#FF6D00",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.5
+      },
+      "notes": "Even knee-length A-line skirt hem: replace jagged sawtooth notches with clean gentle wave"
+    },
+    {
+      "id": 6,
+      "kind": "seam",
+      "colour": "#D500F9",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Continuous fitted bodice-to-skirt waist seam replacing tiny black dart slashes"
+    },
+    {
+      "id": 7,
+      "kind": "boundary",
+      "colour": "#2979FF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Shadow chest ribbon (D18): crisp white diamond emblem centered below collar button, replacing fragmented decals"
+    },
+    {
+      "id": 8,
+      "kind": "boundary",
+      "colour": "#FF4081",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Left boot shaft top cuff boundary (D18 knee-high; see DESIGN QUESTION vs sheet mid-calf y=1150)"
+    },
+    {
+      "id": 9,
+      "kind": "boundary",
+      "colour": "#76FF03",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 2.0
+      },
+      "notes": "Right boot shaft top cuff boundary (D18 knee-high; see DESIGN QUESTION vs sheet mid-calf y=1150)"
+    },
+    {
+      "id": 10,
+      "kind": "move",
+      "colour": "#FFAB00",
+      "region": 3,
+      "rules": {
+        "dx_px": 0,
+        "dy_px": -245
+      },
+      "notes": "Raise boot shaft top material boundary from ankle (y=1343) up to boot cuff"
+    },
+    {
+      "id": 11,
+      "kind": "fold",
+      "colour": "#18FFFF",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Left A-line skirt pleat fold line"
+    },
+    {
+      "id": 12,
+      "kind": "fold",
+      "colour": "#E040FB",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 1.5
+      },
+      "notes": "Right A-line skirt pleat fold line"
+    },
+    {
+      "id": 13,
+      "kind": "fixed_shadow",
+      "colour": "#FF5252",
+      "region": 2,
+      "rules": {
+        "name": "skirt_underside"
+      },
+      "notes": "D18 fixed shadow: dark interior bell shadow under skirt hem"
+    },
+    {
+      "id": 14,
+      "kind": "fixed_shadow",
+      "colour": "#69F0AE",
+      "region": 1,
+      "rules": {
+        "name": "boot_shaft_top"
+      },
+      "notes": "D18 fixed shadow: cast shadow rim just below left boot cuff"
+    },
+    {
+      "id": 15,
+      "kind": "fixed_shadow",
+      "colour": "#FFFF00",
+      "region": 1,
+      "rules": {
+        "name": "boot_shaft_top"
+      },
+      "notes": "D18 fixed shadow: cast shadow rim just below right boot cuff"
+    },
+    {
+      "id": 16,
+      "kind": "fixed_shadow",
+      "colour": "#40C4FF",
+      "region": 2,
+      "rules": {
+        "name": "armpit"
+      },
+      "notes": "D18 fixed shadow: left armpit gusset shadow"
+    },
+    {
+      "id": 17,
+      "kind": "fixed_shadow",
+      "colour": "#FF9100",
+      "region": 2,
+      "rules": {
+        "name": "armpit"
+      },
+      "notes": "D18 fixed shadow: right armpit gusset shadow"
+    },
+    {
+      "id": 18,
+      "kind": "fixed_shadow",
+      "colour": "#EA80FC",
+      "region": 1,
+      "rules": {
+        "name": "under_chin"
+      },
+      "notes": "D18 fixed shadow: chin cast shadow on upper neck"
+    }
+  ]
+}
