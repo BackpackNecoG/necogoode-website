@@ -1,0 +1,201 @@
+{
+ "schema": "goode-set-target-spec/1",
+ "set": "classroom",
+ "author": "grok",
+ "version": 28,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "time_of_day": "morning",
+ "camera": {
+  "eye_height_m": 1.5,
+  "shot": "wide_establishing",
+  "empty_set": true
+ },
+ "light": {
+  "key": "window",
+  "sun_dir_to_sun": [
+   0.62,
+   0.28,
+   0.73
+  ],
+  "elevation_deg": 26.3,
+  "azimuth_deg": 14.0,
+  "rule": "DBS warm golden morning key, cool blue-lavender shadows; zero black ink outlines on standing scenery",
+  "measurement": "Measured from target.png: front-wall window-light patch slope gives |Lz/Lx|~0.51 after board-plane homography; floor patch edges run ~14 deg off +X, so elevation ~26 deg and azimuth ~14 deg. Painted target, uncertainty about +/-5 deg."
+ },
+ "regions": [
+  {
+   "id": 1,
+   "name": "wall",
+   "coverage_pct": 15.95,
+   "sun": "#EBC599",
+   "lit": "#D0AF94",
+   "mid": "#BB9F89",
+   "shadow": "#907D7E",
+   "deep": "#78696C"
+  },
+  {
+   "id": 2,
+   "name": "wainscot",
+   "coverage_pct": 4.29,
+   "sun": "#C7A680",
+   "lit": "#94613B",
+   "mid": "#764C2F",
+   "shadow": "#5F3B24",
+   "deep": "#53331F"
+  },
+  {
+   "id": 3,
+   "name": "floor",
+   "coverage_pct": 13.21,
+   "sun": "#926A4E",
+   "lit": "#534640",
+   "mid": "#48362C",
+   "shadow": "#402D22",
+   "deep": "#252224"
+  },
+  {
+   "id": 4,
+   "name": "ceiling",
+   "coverage_pct": 10.87,
+   "sun": "#E5C4A5",
+   "lit": "#D7B59A",
+   "mid": "#C6A590",
+   "shadow": "#B19587",
+   "deep": "#A08781"
+  },
+  {
+   "id": 5,
+   "name": "blackboard",
+   "coverage_pct": 4.4,
+   "sun": "#334834",
+   "lit": "#283E31",
+   "mid": "#21392E",
+   "shadow": "#1A332C",
+   "deep": "#172F2A"
+  },
+  {
+   "id": 6,
+   "name": "board_frame",
+   "coverage_pct": 0.0,
+   "sun": "#AF8251",
+   "lit": "#9C7448",
+   "mid": "#836142",
+   "shadow": "#64493A",
+   "deep": "#48352A"
+  },
+  {
+   "id": 7,
+   "name": "desk_top",
+   "coverage_pct": 8.02,
+   "sun": "#F6B66A",
+   "lit": "#ECA95F",
+   "mid": "#D38E4E",
+   "shadow": "#BB7A44",
+   "deep": "#AD6E3B"
+  },
+  {
+   "id": 8,
+   "name": "metal",
+   "coverage_pct": 3.49,
+   "sun": "#6D696C",
+   "lit": "#5C595E",
+   "mid": "#504D52",
+   "shadow": "#47464B",
+   "deep": "#424046"
+  },
+  {
+   "id": 9,
+   "name": "chair_wood",
+   "coverage_pct": 22.29,
+   "sun": "#9A643D",
+   "lit": "#835433",
+   "mid": "#71482C",
+   "shadow": "#643F25",
+   "deep": "#5C361D"
+  },
+  {
+   "id": 10,
+   "name": "window_frame",
+   "coverage_pct": 1.48,
+   "sun": "#FEFEFC",
+   "lit": "#FCFEFB",
+   "mid": "#F7FCF9",
+   "shadow": "#F1F9F6",
+   "deep": "#DDDDD2"
+  },
+  {
+   "id": 11,
+   "name": "sky",
+   "coverage_pct": 3.76,
+   "sun": "#E3FAFB",
+   "lit": "#CDF2F4",
+   "mid": "#B4E4E9",
+   "shadow": "#A1BB85",
+   "deep": "#84A577"
+  },
+  {
+   "id": 12,
+   "name": "door",
+   "coverage_pct": 0.0,
+   "sun": "#BC8957",
+   "lit": "#A87A4E",
+   "mid": "#8E684A",
+   "shadow": "#6E5246",
+   "deep": "#4F3B32"
+  },
+  {
+   "id": 13,
+   "name": "teacher_desk",
+   "coverage_pct": 0.84,
+   "sun": "#B3814A",
+   "lit": "#8A552C",
+   "mid": "#784622",
+   "shadow": "#653C1E",
+   "deep": "#3F2412"
+  },
+  {
+   "id": 14,
+   "name": "sunlit_floor",
+   "coverage_pct": 2.99,
+   "sun": "#FDEBB0",
+   "lit": "#FCE1A0",
+   "mid": "#FAD58D",
+   "shadow": "#F7C87F",
+   "deep": "#F1BD74"
+  },
+  {
+   "id": 15,
+   "name": "light_fixture",
+   "coverage_pct": 0.19,
+   "sun": "#FFFFEE",
+   "lit": "#FFFCEB",
+   "mid": "#FEFAE9",
+   "shadow": "#FDF6E2",
+   "deep": "#F6ECD8"
+  },
+  {
+   "id": 16,
+   "name": "notice_board",
+   "coverage_pct": 0.0,
+   "sun": "#E1AE77",
+   "lit": "#C99B6A",
+   "mid": "#AE855E",
+   "shadow": "#8E6A50",
+   "deep": "#664C3A"
+  },
+  {
+   "id": 17,
+   "name": "curtain",
+   "coverage_pct": 8.23,
+   "sun": "#FEF8D4",
+   "lit": "#F3EAAA",
+   "mid": "#EBCCA6",
+   "shadow": "#DFBF9B",
+   "deep": "#D5B594"
+  }
+ ],
+ "region_notes": "Preserves scene-builder draft IDs (1..N) for direct 1:1 engine mapping; regions with 0% coverage in this wide establishing angle remain defined in the palette for reverse/close cameras (e.g., classroom back door/notice_board, courtyard soil/sky_lid, gym door/window_frame/bleacher_trim)."
+}
