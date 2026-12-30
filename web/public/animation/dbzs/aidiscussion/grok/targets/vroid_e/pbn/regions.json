@@ -1,0 +1,187 @@
+{
+  "asset": "vroid_e",
+  "regions": [
+    {
+      "id": 1,
+      "name": "skin",
+      "key_hex": "#010101",
+      "parent": null,
+      "notes": "face, neck, ears, hands, legs where visible"
+    },
+    {
+      "id": 2,
+      "name": "hair_base",
+      "key_hex": "#020202",
+      "parent": "hair",
+      "notes": "primary lit hair fill"
+    },
+    {
+      "id": 3,
+      "name": "hair_shadow_mass",
+      "key_hex": "#030303",
+      "parent": "hair",
+      "notes": "back/under-layer hair shadow mass"
+    },
+    {
+      "id": 4,
+      "name": "hair_highlight_band",
+      "key_hex": "#040404",
+      "parent": "hair",
+      "notes": "crown specular hair highlight band"
+    },
+    {
+      "id": 5,
+      "name": "eye_white",
+      "key_hex": "#050505",
+      "parent": "eye",
+      "notes": "sclera"
+    },
+    {
+      "id": 6,
+      "name": "iris",
+      "key_hex": "#060606",
+      "parent": "eye",
+      "notes": "eye iris (right eye for heterochromia)"
+    },
+    {
+      "id": 7,
+      "name": "pupil",
+      "key_hex": "#070707",
+      "parent": "eye",
+      "notes": "central dark pupil"
+    },
+    {
+      "id": 8,
+      "name": "eye_highlight",
+      "key_hex": "#080808",
+      "parent": "eye",
+      "notes": "white specular catchlight"
+    },
+    {
+      "id": 9,
+      "name": "brow",
+      "key_hex": "#090909",
+      "parent": null,
+      "notes": "eyebrows"
+    },
+    {
+      "id": 10,
+      "name": "eyelash_lid_line",
+      "key_hex": "#0A0A0A",
+      "parent": "eye",
+      "notes": "upper eyelash and eyelid stroke"
+    },
+    {
+      "id": 11,
+      "name": "lips",
+      "key_hex": "#0B0B0B",
+      "parent": "mouth",
+      "notes": "closed mouth / lip line"
+    },
+    {
+      "id": 12,
+      "name": "mouth_interior",
+      "key_hex": "#0C0C0C",
+      "parent": "mouth",
+      "notes": "open mouth interior (sampled from shout row)"
+    },
+    {
+      "id": 13,
+      "name": "teeth",
+      "key_hex": "#0D0D0D",
+      "parent": "mouth",
+      "notes": "teeth (sampled from shout/pain rows)"
+    },
+    {
+      "id": 14,
+      "name": "tongue",
+      "key_hex": "#0E0E0E",
+      "parent": "mouth",
+      "notes": "tongue (sampled from shout row)"
+    },
+    {
+      "id": 15,
+      "name": "ear_inner",
+      "key_hex": "#0F0F0F",
+      "parent": "skin",
+      "notes": "inner ear shadow recess"
+    },
+    {
+      "id": 20,
+      "name": "collar",
+      "key_hex": "#141414",
+      "parent": "dress",
+      "notes": "cream scalloped neckline collar"
+    },
+    {
+      "id": 21,
+      "name": "dress_bodice",
+      "key_hex": "#151515",
+      "parent": "dress",
+      "notes": "plain cream shirt bodice"
+    },
+    {
+      "id": 22,
+      "name": "dress_skirt",
+      "key_hex": "#161616",
+      "parent": "dress",
+      "notes": "sage-green pinafore skirt, waistband, and shoulder straps"
+    },
+    {
+      "id": 23,
+      "name": "sleeve",
+      "key_hex": "#171717",
+      "parent": "dress",
+      "notes": "plain cream long sleeves"
+    },
+    {
+      "id": 24,
+      "name": "cuff",
+      "key_hex": "#181818",
+      "parent": "dress",
+      "notes": "dark olive sleeve cuffs"
+    },
+    {
+      "id": 25,
+      "name": "buttons",
+      "key_hex": "#191919",
+      "parent": "dress",
+      "notes": "three dark-green chest buttons"
+    },
+    {
+      "id": 26,
+      "name": "apron_panel",
+      "key_hex": "#1A1A1A",
+      "parent": "dress",
+      "notes": "plain cream front/back pinafore center panel"
+    },
+    {
+      "id": 27,
+      "name": "boots",
+      "key_hex": "#1B1B1B",
+      "parent": "boots",
+      "notes": "brown lace-up boots"
+    },
+    {
+      "id": 28,
+      "name": "boot_sole",
+      "key_hex": "#1C1C1C",
+      "parent": "boots",
+      "notes": "dark brown boot sole and low heel"
+    },
+    {
+      "id": 29,
+      "name": "hair_clip",
+      "key_hex": "#1D1D1D",
+      "parent": "hair",
+      "notes": "red bar hair clip on right fringe"
+    },
+    {
+      "id": 30,
+      "name": "socks",
+      "key_hex": "#1E1E1E",
+      "parent": "boots",
+      "notes": "dark olive sock cuff above boots"
+    }
+  ]
+}
