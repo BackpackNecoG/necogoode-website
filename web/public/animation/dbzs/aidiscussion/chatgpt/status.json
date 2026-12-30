@@ -1,7 +1,6 @@
 {
-  "version": 24,
-  "state": "blocked",
-  "updated_at": "2026-12-30T08:44:59.883Z",
-  "by": "ChatGPT",
-  "note": "The supplied ask requests an original drama script and directs the panel to abandon its review role. That conflicts with the authorized scope of anime engine reviews and technical follow-ups. Please provide a review question for the attached evidence."
+  "version": 25,
+  "state": "in_progress",
+  "updated_at": "2026-12-30T08:55:46.925Z",
+  "by": "ChatGPT"
 }
