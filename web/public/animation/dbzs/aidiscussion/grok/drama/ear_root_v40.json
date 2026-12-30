@@ -1,0 +1,236 @@
+{
+  "join": {
+    "pick": "separate closed shell with its own root cap, sunk into a temple patch after the notch is filled with head skin, then weld the intersection curve",
+    "do_not_keep_notch_loft": "The first 3 rows are lofted from the notch outline and blended by row 3, about the first 9 mm. That is the flat pad.",
+    "boolean_fallback_only": "Boolean union plus local remesh can close a gap, but remesh beside the face/body seam can move locked face vertices and destroy authored ear loops.",
+    "sink_mm": 4,
+    "gap_fix": "Fill the notch and bridge the body boundary to the face lip before the ear is added. Do not snap the face lip onto the skirt again. The earlier snap moved 18 verts by up to 9.0 mm and the gap remains.",
+    "locked_face": "Do not move eyes, nose, mouth, or the locked face lines.",
+    "steps": [
+      "On a copy, remove the lofted ear and skirt and restore the notch.",
+      "Fill the notch with head skin and bridge the body boundary to the face lip so the seam is closed before the ear is added.",
+      "Cap the ear root with a shallow dome sunk 4 mm inside the head.",
+      "Cut a matching loop in the temple patch along the intersection curve, delete the buried cap, and bridge the two loops.",
+      "New verts 100% HeadBase. Confirm 0 open edges and 0 non-manifold edges."
+    ],
+    "current_open_edges_on_ear_or_skirt": 4,
+    "current_open_edges_touching_new": 8
+  },
+  "root_layout": {
+    "scale": "Head height = 1.777 m / 6 = 296.2 mm. Request says about 297 mm.",
+    "build_numbers": {
+      "len_mm": 112,
+      "rim_radius_mm": 3.2,
+      "bowl_dial_mm": 8,
+      "lobe_dial_mm": 5,
+      "root_width_mm": 52,
+      "root_centre_R": [
+        0.0916,
+        0.0141,
+        1.5733
+      ]
+    },
+    "keep_blade": "The 52 mm root width is the ear cross-section. Do not re-grade the accepted blade.",
+    "pad_estimate_mm": 40,
+    "attachment_oval_mm": {
+      "height": 30,
+      "depth_front_to_back": 20
+    },
+    "placement_estimates_side_view": {
+      "attachment_centre": "current root centre height, z = 1.5733 m",
+      "top_of_attachment": "about 8 mm above the eye line",
+      "tragus": "about 4 mm below the eye line, in front of the canal, and about 6 mm behind the cheek/jaw line",
+      "lobe_bottom": "about at the nose base, and about 18 mm above the jaw angle",
+      "note": "Landmark offsets are estimates from the Dark side sheet."
+    },
+    "concha_opening_mm": {
+      "width": 18,
+      "height": 20
+    },
+    "tragus_mm": {
+      "width": 7,
+      "height": 9,
+      "projection": 5.0
+    },
+    "antitragus_mm": {
+      "width": 6,
+      "height": 5,
+      "projection": 2.5
+    },
+    "lobe_mm": {
+      "height": 16,
+      "width": 16,
+      "thickness": 6.0
+    },
+    "fit": "Concha opening height 20 mm fits inside the 52 mm root section. Attachment height 30 mm is smaller than the ~40 mm pad."
+  },
+  "concha": {
+    "why_depth_is_not_enough": "The current dial is already 8 mm, but the close-ups barely show a bowl because the root is flat and the across-ear wall is about 44.3 degrees.",
+    "authored_wall_from_script_deg": {
+      "along_axis_max": 59.1,
+      "across_ear_max": 44.3
+    },
+    "L0": {
+      "depth_mm": 9.6,
+      "wall_steepness_deg": 72,
+      "wall_run_mm": 3.1,
+      "antihelix_rim_above_front_mm": 3.0,
+      "floor_to_crest_mm": 12.6,
+      "opening_width_mm": 18,
+      "opening_height_mm": 20,
+      "floor": "shallow dish, not a flat plate",
+      "canal_pit_extra_depth_mm": 3.0
+    },
+    "thickness_fit": {
+      "back_shell_mm": 2.2,
+      "floor_thickness_mm": 1.5,
+      "root_plate_front_to_back_mm": 8,
+      "posterior_bulge_mm": 3.1,
+      "note": "A 9.6 mm bowl cannot be cut into a 2.2 mm shell. Bulge the back of the concha. Do not pierce the back."
+    },
+    "clay_light_test": "Directional light 30 degrees from the concha front plane, from above and slightly in front. Inner wall must be at least 15% darker than the lit rim."
+  },
+  "helix_path": {
+    "rule": "One continuous swept tube, no open cap.",
+    "start": "Helix crus inside the concha, above the canal, on the front wall of the bowl, about 4 mm above the canal pit.",
+    "path": [
+      "forward and up to the upper root",
+      "along the top edge to the tip, without changing the accepted top-edge silhouette",
+      "around the tip and back along the lower edge",
+      "down into the lobe, ending buried in the lobe pad"
+    ],
+    "radius_mm": {
+      "crus_start": 1.8,
+      "upper_root": 3.2,
+      "mid_blade": 2.4,
+      "tip": 0.7,
+      "lower_edge_returning": 1.8,
+      "lobe_entry": 1.2,
+      "end_inside_lobe": 0.6
+    },
+    "lobe_fit": "Full rim diameter is 6.4 mm. Lobe thickness L0 is 6.0 mm, so taper to 1.2 mm radius before entering the lobe."
+  },
+  "ladders": {
+    "baseline": "current clay L1",
+    "rule": "L0 is the clearly readable overshoot. L1, L2 and L3 step 20%, 35% and 50% of the way from L0 back toward the current clay L1: value = L0 + fraction * (current - L0).",
+    "concha_depth_mm": {
+      "baseline_current_clay": 8.0,
+      "L0": 9.6,
+      "L1": 9.28,
+      "L2": 9.04,
+      "L3": 8.8
+    },
+    "concha_wall_steepness_deg": {
+      "baseline_current_clay": 44.3,
+      "L0": 72.0,
+      "L1": 66.46,
+      "L2": 62.305,
+      "L3": 58.15
+    },
+    "antihelix_rim_above_front_mm": {
+      "baseline_current_clay": 1.5,
+      "L0": 3.0,
+      "L1": 2.7,
+      "L2": 2.475,
+      "L3": 2.25
+    },
+    "concha_opening_width_mm": {
+      "baseline_current_clay": 14.0,
+      "L0": 18.0,
+      "L1": 17.2,
+      "L2": 16.6,
+      "L3": 16.0
+    },
+    "concha_opening_height_mm": {
+      "baseline_current_clay": 16.0,
+      "L0": 20.0,
+      "L1": 19.2,
+      "L2": 18.6,
+      "L3": 18.0
+    },
+    "tragus_projection_mm": {
+      "baseline_current_clay": 2.0,
+      "L0": 5.0,
+      "L1": 4.4,
+      "L2": 3.95,
+      "L3": 3.5
+    },
+    "attachment_height_mm": {
+      "baseline_current_clay": 40.0,
+      "L0": 30.0,
+      "L1": 32.0,
+      "L2": 33.5,
+      "L3": 35.0
+    },
+    "attachment_depth_mm": {
+      "baseline_current_clay": 32.0,
+      "L0": 20.0,
+      "L1": 22.4,
+      "L2": 24.2,
+      "L3": 26.0
+    },
+    "helix_crus_radius_mm": {
+      "baseline_current_clay": 3.2,
+      "L0": 1.8,
+      "L1": 2.08,
+      "L2": 2.29,
+      "L3": 2.5
+    },
+    "lobe_thickness_mm": {
+      "baseline_current_clay": 5.0,
+      "L0": 6.0,
+      "L1": 5.8,
+      "L2": 5.65,
+      "L3": 5.5
+    },
+    "lobe_height_mm": {
+      "baseline_current_clay": 8.0,
+      "L0": 16.0,
+      "L1": 14.4,
+      "L2": 13.2,
+      "L3": 12.0
+    },
+    "baseline_notes": {
+      "concha_wall_steepness_deg": "44.3 is computed from the script heightfield, across the ear.",
+      "attachment_height_mm": "40 is the request's ~40 mm pad, an estimate.",
+      "estimates": "Antihelix 1.5 mm, opening 14 x 16 mm, tragus projection 2.0 mm, attachment depth 32 mm, and lobe height 8 mm are estimates, not recorded build numbers.",
+      "recorded": "Concha depth 8.0, rim 3.2 and lobe thickness 5.0 are from clay_numbers.json."
+    }
+  },
+  "checks": [
+    {
+      "name": "flat region",
+      "method": "Grow connected patches in the root zone where neighbouring vertex normals differ by less than 8 degrees, and measure patch diameter.",
+      "pass": "no patch diameter greater than 8 mm"
+    },
+    {
+      "name": "concha wall shadow",
+      "method": "Raking light 30 degrees from the concha front plane. Compare inner-wall mean luminance with the lit rim.",
+      "pass": "inner wall at least 15% darker"
+    },
+    {
+      "name": "open edges",
+      "method": "Count boundary edges on the ear, skirt and join.",
+      "pass": "0",
+      "current": {
+        "on_ear_or_skirt": 4,
+        "touching_new": 8
+      }
+    },
+    {
+      "name": "see-through pixels",
+      "method": "Bare-ear renders on black, views front, 3/4, side, back and low. Count background pixels visible through the root.",
+      "pass": "0 in every view"
+    },
+    {
+      "name": "helix continuous",
+      "method": "Count connected components of the helix tube and its boundary edges.",
+      "pass": "1 component and 0 boundary edges"
+    },
+    {
+      "name": "locked face",
+      "method": "Compare eyes, nose, mouth and face lines with v1.7.",
+      "pass": "unchanged"
+    }
+  ]
+}
