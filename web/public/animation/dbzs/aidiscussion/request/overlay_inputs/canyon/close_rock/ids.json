@@ -1,0 +1,42 @@
+{
+ "ids": {
+  "1": "rock_lit_face",
+  "2": "rock_shadow_face",
+  "3": "seam",
+  "4": "plate",
+  "5": "sand",
+  "6": "sand_detail",
+  "7": "sky",
+  "8": "cloud",
+  "9": "haze",
+  "10": "boulder"
+ },
+ "encoding": "region_ids.png: 8-bit grey, value = id, lossless PNG, no anti-aliasing",
+ "share_pct": {
+  "rock_lit_face": 14.17,
+  "rock_shadow_face": 24.74,
+  "seam": 0.64,
+  "plate": 5.15,
+  "sand": 32.97,
+  "sand_detail": 0.1,
+  "sky": 0.0,
+  "cloud": 0.0,
+  "haze": 0.0,
+  "boulder": 22.23
+ },
+ "method": {
+  "rock / boulder / sand / cloud / haze / debris": "Unreal custom-stencil passes (8 rock, 11 boulder, 13 ground, 12 cloud cards, 14 far haze cards, 15 debris), each thresholded at 0.5 -> exact class edges",
+  "sky (7)": "every pixel no stencil covers (the sky sphere)",
+  "rock_lit_face (1) / rock_shadow_face (2)": "2-means on L* (CIE Lab) of rock pixels, same split as colour_check",
+  "seam (3)": "rock pixels darker than their 7x7 median L* by > 8",
+  "plate (4)": "rock pixels (not seam, not within 7 px of a lit/shadow border) whose 15x15 mean L* differs from the 61x61 mean by > 6 (small-scale plate-value patches)",
+  "haze (9)": "far haze card stencil 14 + sky pixels that are not blue (b* > -5): the pale horizon band. NOTE: 0 % in all six views of this render - the planned aims see only blue sky above the 66-87 m corridor walls and the far haze cards are behind them",
+  "sand_detail (6)": "debris stencil + ground pixels darker than their 9x9 median L* by > 6",
+  "boulder (10)": "lobed boulders A / C / E and the faceted small boulders (stencil 11), not split into lit / shadow"
+ },
+ "source": {
+  "config": "canyon_dbz_v1_overlay.json",
+  "frame": 59,
+  "look": "19:1x overlay inputs (orchestrator / Neco): the 1837 LOOK (T_RockLines v1 as rendered at 18:37, near 2.2 m, no far octave) at the PLANNED aims (FINAL_PASS_PLAN C5-C8), 1536x864, stills only (no fighters, no FX), region stencils: 8 rock, 11 boulder, 12 cloud, 13 ground, 14 far haze cards, 15 debris"
+ }
+}
