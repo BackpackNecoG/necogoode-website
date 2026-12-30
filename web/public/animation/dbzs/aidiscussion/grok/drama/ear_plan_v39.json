@@ -1,0 +1,310 @@
+{
+  "anatomy": {
+    "sources_opened": [
+      "https://www.kenhub.com/en/library/anatomy/outer-ear",
+      "https://anatomynote.com/external-ear-anatomy-auricle-helix-tragus-landmarks/",
+      "https://entokey.com/surgery-of-the-auricle-and-ear-canal/"
+    ],
+    "human": {
+      "helix": "Curled outer rim, ending inferiorly in the tail of the helix, continuous with the earlobe.",
+      "antihelix": "Ridge inside and roughly parallel to the helix; splits above into anterior and posterior crura.",
+      "triangular_fossa": "Depression between the two crura of the antihelix.",
+      "scapha": "Groove between helix and antihelix.",
+      "concha": "Deep central bowl, divided by the crus of the helix into upper cymba and lower cavum leading to the canal.",
+      "tragus": "Flap in front of the canal opening.",
+      "antitragus": "Opposite the tragus, separated by the intertragic notch, above the lobule.",
+      "lobe": "Soft lobule, the part with no cartilage; skin with connective tissue and fat.",
+      "canal_shadow": "Canal opening is covered in front by the tragus and reads as a dark opening, not a painted ring.",
+      "attachment": "Helix skin widens anteriorly and blends with the skin over the zygomatic arch. Behind, the postauricular sulcus is the fold where the ear meets the mastoid skin.",
+      "human_angles_entokey": {
+        "profile_long_axis_to_perpendicular_through_frankfurt_horizontal_deg": 30,
+        "concha_mastoid_angle_deg": 30,
+        "scaphoconchal_angle_deg": 90,
+        "front_helix_projection_max_cm": 1.5,
+        "note": "Human reference angles, not measurements of the elf sheet."
+      },
+      "cartilage_thickness_mm_recommendation": 2.0,
+      "cartilage_note": "Opened pages do not give one millimetre cartilage thickness. 2.0 mm is a recommendation."
+    },
+    "elf_modification_recommendation": {
+      "extra_length_from": "helix and scapha drawn out past the human upper rim into one point",
+      "stays": [
+        "antihelix and both crura",
+        "triangular fossa",
+        "concha cymba and cavum",
+        "tragus",
+        "antitragus",
+        "lobe",
+        "canal shadow"
+      ],
+      "do_not": "Do not lengthen by stretching the lobe or by painting a longer card."
+    },
+    "sheet_proportions_dark": {
+      "visible_length_over_head_height": 0.201,
+      "visible_length_mm": 59.5,
+      "root_width_over_visible_length": 0.727,
+      "root_width_mm": 43.3,
+      "taper_width_over_root_width_from_root_to_tip_25_50_75": [
+        0.463,
+        0.63,
+        0.833
+      ],
+      "front_tip_included_angle_deg": [
+        36,
+        41
+      ],
+      "upper_edge": "nearly straight and nearly horizontal"
+    },
+    "conventions": {
+      "long_axis": "One 3D direction from the centre of the attachment root to the tip. Not two stacked rotations.",
+      "elevation": "Angle of that direction above the horizontal plane.",
+      "backward_sweep": "Angle in the horizontal plane from the outward lateral axis toward the back of the head.",
+      "front_projection": "atan2(up, lateral), degrees above horizontal in the front view.",
+      "side_projection": "atan2(up, backward), degrees above horizontal in the side view.",
+      "visible_length": "Hair-edge of the visible root to the tip, divided by head height.",
+      "taper": "Outline width divided by root width at 25%, 50% and 75% of the distance from root to tip.",
+      "head_height_mm": 296.2
+    },
+    "orientation_one_3d_direction": {
+      "sheet_dark": {
+        "elevation_deg": 17.69,
+        "backward_sweep_deg": 36.33,
+        "front_projection_deg": 21.6,
+        "side_projection_deg": 28.3
+      },
+      "current_v1_7": {
+        "elevation_deg": 28.97,
+        "backward_sweep_deg": 25.83,
+        "front_projection_deg": 31.6,
+        "side_projection_deg": 51.8
+      },
+      "L0_overshoot": {
+        "elevation_deg": 15.48,
+        "backward_sweep_deg": 36.44,
+        "front_projection_deg": 19.0,
+        "side_projection_deg": 25.0
+      },
+      "concha_mastoid_angle_deg_recommendation": 32
+    },
+    "anime_simplification_recommendation": {
+      "geometry": [
+        "rolled helix",
+        "recessed concha",
+        "low antihelix ridge",
+        "lobe thickness",
+        "pointed tip",
+        "attachment blend into cheek and temple"
+      ],
+      "ink_lines_max": 2,
+      "ink": [
+        "antihelix continuing into the upper crus",
+        "short helix-inner edge or scapha edge"
+      ],
+      "shade_tones": 2,
+      "shade": "base rim, one mid shade on the bowl, one darker cavity for the canal",
+      "light": "Toon terminator follows the same light as the face. Nose shadow follows the light; ear shade uses that same light direction."
+    }
+  },
+  "geometry": {
+    "recommendation": "New ear mesh. Do not push the flat VRoid card further with AT_EarSheet.",
+    "method": "box model",
+    "blender_steps": [
+      "Start from an 8 x 6 quad grid on the lateral plane, root at the head side.",
+      "Extrude the outer boundary into a helix tube, 6 sides around the roll, radius L0 3.8 mm, tapering to 1.6 mm at the tip.",
+      "Inset the inner face and push the concha in by L0 6.5 mm from the rim plane. Split the bowl into cymba above the crus and cavum below.",
+      "Raise a low antihelix ridge about 1.2 mm; triangular fossa shallow dip about 1.5 mm.",
+      "Model the lobe as a rounded pad, thickness L0 3.6 mm.",
+      "Draw helix and scapha to a point. Front tip included angle 38 degrees.",
+      "Mirror for the other side. Do not sculpt the face.",
+      "Do not use Solidify for the rim; the roll is modelled so the back surface and sulcus exist."
+    ],
+    "topology": "Quad loops along the helix, one loop around the concha rim, poles only at the tip and canal floor.",
+    "poly_budget_triangles_per_ear": {
+      "LOD0": 720,
+      "LOD1": 360,
+      "LOD2": 140
+    },
+    "uv": "One new island per ear, texel density matched to the face. Do not repack or move face UV islands.",
+    "normals": "Shade smooth, then Data Transfer custom normals from a smoothed proxy of the same ear. Fallback: weighted normals, keep sharp off, angle 60 degrees. No faceted bands."
+  },
+  "attachment": {
+    "recommendation": "Weld the new ear into the head mesh at the cheek and temple.",
+    "locked_face_preservation": {
+      "weld_boundary": "Only the ear-root loop, behind the side hair and along the cheek/temple.",
+      "do_not_move": "Eyes, nose, mouth, and the locked nose and mouth lines.",
+      "boundary_relax_max_mm": 0.5,
+      "uv": "Face UV islands stay. Ear gets its own island.",
+      "skinning": "Existing head weights stay. New ear vertices only are 100% head bone. No hair, cloth or ear bone."
+    },
+    "hair": {
+      "layer": "separate",
+      "clearance_mm": 2,
+      "rule": "Hair cards pass around the ear root and never cross the ear volume, so sway cannot move or cut the ear."
+    },
+    "proof": "Ear ID pass and hair ID pass during hair sway. Shared pixels and mesh intersections must be 0 at yaw 0, 45, 90, 135 and 180. Ear-root vertices stay within 1 mm of rest.",
+    "seam": "6 px strip across the weld; colour difference under 4/255 per channel; no dark outline on the join."
+  },
+  "look": {
+    "sampled_hex": {
+      "dark": {
+        "rim_base": "#F6DFCC",
+        "bowl": "#C99A87",
+        "inner_fold": "#6B5345",
+        "outline": "#312B2C"
+      },
+      "shadow": {
+        "rim_base": "#FADDCE",
+        "bowl": "#CA9886",
+        "inner_fold": "#342019",
+        "outline": "#12100E"
+      }
+    },
+    "face_line_ink_locked": "#1f1716",
+    "line_method": "Inverted-hull outline on the ear silhouette. Inner ink is a texture or second thin line, not a hull. No ring.",
+    "outline_weight_px_L0": 2.4,
+    "inner_line_weight_px": 1.2,
+    "cavity": "Bake AO/cavity from the recessed concha and canal into the shade mask. Canal is the darkest small spot at the cavum.",
+    "shade_follows_light": true,
+    "light_rule": "Same face toon light vector as the locked nose shadow. Two shade steps: bowl mid tone and canal dark. Rim stays base."
+  },
+  "unreal": [
+    "Export the head with welded ears from Blender as FBX, transforms applied, smoothing from custom normals.",
+    "Import into Unreal 5.8 as a skeletal mesh and confirm ear vertices are 100% head bone.",
+    "Keep the existing face toon material and the nose-shadow light rule. Put the sampled ear colours on the ear UV island.",
+    "Hair stays its own mesh and material.",
+    "Turntable: front, 3/4, side, back, and opposite 3/4, camera height matching the sheet heads.",
+    "Hair-sway test at yaw 0/45/90/135/180.",
+    "Render must show rolled rim, recessed bowl, small canal shadow, lobe thickness, pointed tip, fused cheek with no seam, hair around the root without a vertical cut, and shade moving with the light.",
+    "Engine output only. No image-model frame is part of the deliverable."
+  ],
+  "acceptance_tests": [
+    {
+      "name": "alignment",
+      "rule": "Scale both images by head height; align on the eye line and head midline, not on the ear tip. Ear silhouette only."
+    },
+    {
+      "name": "front silhouette IoU vs sheet",
+      "pass": ">= 0.85"
+    },
+    {
+      "name": "3/4 silhouette IoU vs sheet",
+      "pass": ">= 0.80"
+    },
+    {
+      "name": "side silhouette IoU vs sheet",
+      "pass": ">= 0.75"
+    },
+    {
+      "name": "depth in 3/4",
+      "pass": "rim, bowl and lobe read as separate tones or lines; bowl darker than rim"
+    },
+    {
+      "name": "hair-ear intersection pixels under sway",
+      "pass": "0 at yaw 0/45/90/135/180"
+    },
+    {
+      "name": "L/R symmetry of long-axis direction",
+      "pass": "within +/-2 deg"
+    },
+    {
+      "name": "seam at attachment",
+      "pass": "no visible line; colour step < 4/255"
+    },
+    {
+      "name": "ear stays put while hair moves",
+      "pass": "<= 1 mm"
+    },
+    {
+      "name": "front tip included angle",
+      "pass": "36-41 deg"
+    },
+    {
+      "name": "locked face",
+      "pass": "eyes, nose, mouth, face ink and nose-shadow rule unchanged"
+    }
+  ],
+  "ladders": {
+    "baseline": "current v1.7 ear",
+    "rule": "L0 is the clearly readable overshoot. L1, L2 and L3 step 20%, 35% and 50% of the way from L0 back toward the current v1.7 ear: value = L0 + fraction * (current - L0).",
+    "orientation_note": "Orientation is laddered as one direction. Elevation and backward sweep are interpolated together, and front and side projections are recomputed from that direction.",
+    "orientation": {
+      "L0": {
+        "elevation_deg": 15.48,
+        "backward_sweep_deg": 36.44,
+        "front_projection_deg": 19.0,
+        "side_projection_deg": 25.0
+      },
+      "L1": {
+        "elevation_deg": 18.43,
+        "backward_sweep_deg": 34.32,
+        "front_projection_deg": 21.97,
+        "side_projection_deg": 30.58
+      },
+      "L2": {
+        "elevation_deg": 20.57,
+        "backward_sweep_deg": 32.73,
+        "front_projection_deg": 24.04,
+        "side_projection_deg": 34.76
+      },
+      "L3": {
+        "elevation_deg": 22.64,
+        "backward_sweep_deg": 31.13,
+        "front_projection_deg": 25.98,
+        "side_projection_deg": 38.89
+      },
+      "current_baseline": {
+        "elevation_deg": 28.97,
+        "backward_sweep_deg": 25.83,
+        "front_projection_deg": 31.6,
+        "side_projection_deg": 51.8
+      },
+      "sheet": {
+        "elevation_deg": 17.69,
+        "backward_sweep_deg": 36.33,
+        "front_projection_deg": 21.6,
+        "side_projection_deg": 28.3
+      }
+    },
+    "visible_length_over_head_height": {
+      "baseline_current": 0.225,
+      "sheet": 0.201,
+      "L0": 0.192,
+      "L1": 0.199,
+      "L2": 0.204,
+      "L3": 0.209
+    },
+    "helix_rim_roll_radius_mm": {
+      "baseline_current": 0.4,
+      "sheet": 3.2,
+      "L0": 3.8,
+      "L1": 3.12,
+      "L2": 2.61,
+      "L3": 2.1
+    },
+    "concha_bowl_depth_mm": {
+      "baseline_current": 0.5,
+      "sheet": 5.5,
+      "L0": 6.5,
+      "L1": 5.3,
+      "L2": 4.4,
+      "L3": 3.5
+    },
+    "lobe_thickness_mm": {
+      "baseline_current": 0.3,
+      "sheet": 3.0,
+      "L0": 3.6,
+      "L1": 2.94,
+      "L2": 2.445,
+      "L3": 1.95
+    },
+    "outline_weight_px_at_sheet_head_scale": {
+      "baseline_current": 1.0,
+      "sheet": 2.0,
+      "L0": 2.4,
+      "L1": 2.12,
+      "L2": 1.91,
+      "L3": 1.7
+    },
+    "depth_baseline_note": "Current rim, bowl and lobe baselines estimate a flat card. Sheet millimetres for rim, bowl and lobe are recommendations, not pixel measurements."
+  }
+}
