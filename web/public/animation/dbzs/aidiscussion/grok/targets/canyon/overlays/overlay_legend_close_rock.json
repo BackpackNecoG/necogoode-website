@@ -1,0 +1,225 @@
+{
+  "view": "close_rock",
+  "marks": [
+    {
+      "id": 1,
+      "kind": "seam",
+      "colour": "#FA5825",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Hero boulder lobe cleft 1 (left flank crown-to-base)"
+    },
+    {
+      "id": 2,
+      "kind": "seam",
+      "colour": "#1F29D1",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 10
+      },
+      "notes": "Hero boulder lobe cleft 2 (left-center deep crown-to-base)"
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "colour": "#8FFA57",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 10
+      },
+      "notes": "Hero boulder lobe cleft 3 (primary center-crest crown-to-base)"
+    },
+    {
+      "id": 4,
+      "kind": "seam",
+      "colour": "#D11F90",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 10
+      },
+      "notes": "Hero boulder lobe cleft 4 (right-center primary crown-to-base)"
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "colour": "#25EAFA",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 9
+      },
+      "notes": "Hero boulder lobe cleft 5 (right-flank deep notch crown-to-base)"
+    },
+    {
+      "id": 6,
+      "kind": "split",
+      "colour": "#D1B349",
+      "region": 10,
+      "rules": {
+        "depth": "notch"
+      },
+      "notes": "Hero boulder crown crest notch"
+    },
+    {
+      "id": 7,
+      "kind": "split",
+      "colour": "#8D25FA",
+      "region": 10,
+      "rules": {
+        "depth": "cleft"
+      },
+      "notes": "Hero boulder right shoulder lobe split"
+    },
+    {
+      "id": 8,
+      "kind": "shadow",
+      "colour": "#1FD142",
+      "region": 10,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Hero boulder left-facing form shadow"
+    },
+    {
+      "id": 9,
+      "kind": "shadow",
+      "colour": "#FA5767",
+      "region": 10,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Hero boulder center lobe cleft continuous shadow"
+    },
+    {
+      "id": 10,
+      "kind": "shadow",
+      "colour": "#1F64D1",
+      "region": 10,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Hero boulder deep right lobe crevice shadow"
+    },
+    {
+      "id": 11,
+      "kind": "plate",
+      "colour": "#B5FA25",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Hero boulder upper crown facet plate break"
+    },
+    {
+      "id": 12,
+      "kind": "plate",
+      "colour": "#D149CD",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Hero boulder lower facet horizontal plate break"
+    },
+    {
+      "id": 13,
+      "kind": "crack",
+      "colour": "#25FAC2",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Hero boulder left lobe branching crack"
+    },
+    {
+      "id": 14,
+      "kind": "crack",
+      "colour": "#D16F1F",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Hero boulder center-right oblique crack"
+    },
+    {
+      "id": 15,
+      "kind": "crack",
+      "colour": "#7157FA",
+      "region": 10,
+      "rules": {
+        "width_px_1080p": 3
+      },
+      "notes": "Hero boulder lower right facet crack"
+    },
+    {
+      "id": 16,
+      "kind": "seam",
+      "colour": "#38D11F",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Background left lit wall vertical flute 1"
+    },
+    {
+      "id": 17,
+      "kind": "seam",
+      "colour": "#FA2581",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Background left lit wall vertical cleft 2"
+    },
+    {
+      "id": 18,
+      "kind": "seam",
+      "colour": "#49ABD1",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Background right pillar vertical flute 1"
+    },
+    {
+      "id": 19,
+      "kind": "seam",
+      "colour": "#FAF725",
+      "region": 1,
+      "rules": {
+        "width_px_1080p": 8
+      },
+      "notes": "Background right pillar vertical flute 2"
+    },
+    {
+      "id": 20,
+      "kind": "plate",
+      "colour": "#9B1FD1",
+      "region": 2,
+      "rules": {
+        "width_px_1080p": 5
+      },
+      "notes": "Background shadowed wall horizontal stratum break"
+    },
+    {
+      "id": 21,
+      "kind": "shadow",
+      "colour": "#57FA99",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Background far-left wall shadow band"
+    },
+    {
+      "id": 22,
+      "kind": "shadow",
+      "colour": "#D1331F",
+      "region": 2,
+      "rules": {
+        "fixed": false
+      },
+      "notes": "Background right-wall cleft shadow"
+    }
+  ]
+}
