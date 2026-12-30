@@ -1,0 +1,747 @@
+{
+ "source": "Grok v18 regions.json per asset (commit 227ad9d87)",
+ "assets": {
+  "dark": [
+   {
+    "id": 1,
+    "name": "skin",
+    "parent": null,
+    "notes": "face, neck, ears, hands, legs where visible"
+   },
+   {
+    "id": 2,
+    "name": "hair_base",
+    "parent": "hair",
+    "notes": "primary lit hair fill"
+   },
+   {
+    "id": 3,
+    "name": "hair_shadow_mass",
+    "parent": "hair",
+    "notes": "back/under-layer hair shadow mass"
+   },
+   {
+    "id": 4,
+    "name": "hair_highlight_band",
+    "parent": "hair",
+    "notes": "crown specular hair highlight band"
+   },
+   {
+    "id": 5,
+    "name": "eye_white",
+    "parent": "eye",
+    "notes": "sclera"
+   },
+   {
+    "id": 6,
+    "name": "iris",
+    "parent": "eye",
+    "notes": "eye iris (right eye for heterochromia)"
+   },
+   {
+    "id": 7,
+    "name": "pupil",
+    "parent": "eye",
+    "notes": "central dark pupil"
+   },
+   {
+    "id": 8,
+    "name": "eye_highlight",
+    "parent": "eye",
+    "notes": "white specular catchlight"
+   },
+   {
+    "id": 9,
+    "name": "brow",
+    "parent": null,
+    "notes": "eyebrows"
+   },
+   {
+    "id": 10,
+    "name": "eyelash_lid_line",
+    "parent": "eye",
+    "notes": "upper eyelash and eyelid stroke"
+   },
+   {
+    "id": 11,
+    "name": "lips",
+    "parent": "mouth",
+    "notes": "closed mouth / lip line"
+   },
+   {
+    "id": 12,
+    "name": "mouth_interior",
+    "parent": "mouth",
+    "notes": "open mouth interior (sampled from shout row)"
+   },
+   {
+    "id": 13,
+    "name": "teeth",
+    "parent": "mouth",
+    "notes": "teeth (sampled from shout/pain rows)"
+   },
+   {
+    "id": 14,
+    "name": "tongue",
+    "parent": "mouth",
+    "notes": "tongue (sampled from shout row)"
+   },
+   {
+    "id": 15,
+    "name": "ear_inner",
+    "parent": "skin",
+    "notes": "inner ear shadow recess"
+   },
+   {
+    "id": 20,
+    "name": "collar",
+    "parent": "dress",
+    "notes": "high standing collar"
+   },
+   {
+    "id": 21,
+    "name": "dress_bodice",
+    "parent": "dress",
+    "notes": "fitted dark purple-navy bodice above waist seam"
+   },
+   {
+    "id": 22,
+    "name": "dress_skirt",
+    "parent": "dress",
+    "notes": "moderate straight A-line knee-length skirt below waist seam"
+   },
+   {
+    "id": 23,
+    "name": "sleeve",
+    "parent": "dress",
+    "notes": "long flared dark sleeves"
+   },
+   {
+    "id": 24,
+    "name": "ribbon",
+    "parent": "dress",
+    "notes": "white chest bow ribbon"
+   },
+   {
+    "id": 25,
+    "name": "buttons",
+    "parent": "dress",
+    "notes": "small white collar button"
+   },
+   {
+    "id": 26,
+    "name": "tights",
+    "parent": null,
+    "notes": "dark opaque tights"
+   },
+   {
+    "id": 27,
+    "name": "boots",
+    "parent": "boots",
+    "notes": "mid-calf/knee-high dark boots"
+   },
+   {
+    "id": 28,
+    "name": "boot_sole",
+    "parent": "boots",
+    "notes": "block heel and sole"
+   }
+  ],
+  "shadow": [
+   {
+    "id": 1,
+    "name": "skin",
+    "parent": null,
+    "notes": "face, neck, ears, hands, legs where visible"
+   },
+   {
+    "id": 2,
+    "name": "hair_base",
+    "parent": "hair",
+    "notes": "primary lit hair fill"
+   },
+   {
+    "id": 3,
+    "name": "hair_shadow_mass",
+    "parent": "hair",
+    "notes": "back/under-layer hair shadow mass"
+   },
+   {
+    "id": 4,
+    "name": "hair_highlight_band",
+    "parent": "hair",
+    "notes": "crown specular hair highlight band"
+   },
+   {
+    "id": 5,
+    "name": "eye_white",
+    "parent": "eye",
+    "notes": "sclera"
+   },
+   {
+    "id": 6,
+    "name": "iris",
+    "parent": "eye",
+    "notes": "eye iris (right eye for heterochromia)"
+   },
+   {
+    "id": 7,
+    "name": "pupil",
+    "parent": "eye",
+    "notes": "central dark pupil"
+   },
+   {
+    "id": 8,
+    "name": "eye_highlight",
+    "parent": "eye",
+    "notes": "white specular catchlight"
+   },
+   {
+    "id": 9,
+    "name": "brow",
+    "parent": null,
+    "notes": "eyebrows"
+   },
+   {
+    "id": 10,
+    "name": "eyelash_lid_line",
+    "parent": "eye",
+    "notes": "upper eyelash and eyelid stroke"
+   },
+   {
+    "id": 11,
+    "name": "lips",
+    "parent": "mouth",
+    "notes": "closed mouth / lip line"
+   },
+   {
+    "id": 12,
+    "name": "mouth_interior",
+    "parent": "mouth",
+    "notes": "open mouth interior (sampled from shout row)"
+   },
+   {
+    "id": 13,
+    "name": "teeth",
+    "parent": "mouth",
+    "notes": "teeth (sampled from shout/pain rows)"
+   },
+   {
+    "id": 14,
+    "name": "tongue",
+    "parent": "mouth",
+    "notes": "tongue (sampled from shout row)"
+   },
+   {
+    "id": 15,
+    "name": "ear_inner",
+    "parent": "skin",
+    "notes": "inner ear shadow recess"
+   },
+   {
+    "id": 20,
+    "name": "collar",
+    "parent": "dress",
+    "notes": "high standing collar"
+   },
+   {
+    "id": 21,
+    "name": "dress_bodice",
+    "parent": "dress",
+    "notes": "fitted dark purple-navy bodice above waist seam"
+   },
+   {
+    "id": 22,
+    "name": "dress_skirt",
+    "parent": "dress",
+    "notes": "moderate straight A-line knee-length skirt below waist seam"
+   },
+   {
+    "id": 23,
+    "name": "sleeve",
+    "parent": "dress",
+    "notes": "long flared dark sleeves"
+   },
+   {
+    "id": 24,
+    "name": "ribbon",
+    "parent": "dress",
+    "notes": "white diamond-shaped chest ribbon"
+   },
+   {
+    "id": 25,
+    "name": "buttons",
+    "parent": "dress",
+    "notes": "small white collar button"
+   },
+   {
+    "id": 26,
+    "name": "tights",
+    "parent": null,
+    "notes": "dark opaque tights"
+   },
+   {
+    "id": 27,
+    "name": "boots",
+    "parent": "boots",
+    "notes": "mid-calf/knee-high dark boots"
+   },
+   {
+    "id": 28,
+    "name": "boot_sole",
+    "parent": "boots",
+    "notes": "block heel and sole"
+   }
+  ],
+  "vroid_e": [
+   {
+    "id": 1,
+    "name": "skin",
+    "parent": null,
+    "notes": "face, neck, ears, hands, legs where visible"
+   },
+   {
+    "id": 2,
+    "name": "hair_base",
+    "parent": "hair",
+    "notes": "primary lit hair fill"
+   },
+   {
+    "id": 3,
+    "name": "hair_shadow_mass",
+    "parent": "hair",
+    "notes": "back/under-layer hair shadow mass"
+   },
+   {
+    "id": 4,
+    "name": "hair_highlight_band",
+    "parent": "hair",
+    "notes": "crown specular hair highlight band"
+   },
+   {
+    "id": 5,
+    "name": "eye_white",
+    "parent": "eye",
+    "notes": "sclera"
+   },
+   {
+    "id": 6,
+    "name": "iris",
+    "parent": "eye",
+    "notes": "eye iris (right eye for heterochromia)"
+   },
+   {
+    "id": 7,
+    "name": "pupil",
+    "parent": "eye",
+    "notes": "central dark pupil"
+   },
+   {
+    "id": 8,
+    "name": "eye_highlight",
+    "parent": "eye",
+    "notes": "white specular catchlight"
+   },
+   {
+    "id": 9,
+    "name": "brow",
+    "parent": null,
+    "notes": "eyebrows"
+   },
+   {
+    "id": 10,
+    "name": "eyelash_lid_line",
+    "parent": "eye",
+    "notes": "upper eyelash and eyelid stroke"
+   },
+   {
+    "id": 11,
+    "name": "lips",
+    "parent": "mouth",
+    "notes": "closed mouth / lip line"
+   },
+   {
+    "id": 12,
+    "name": "mouth_interior",
+    "parent": "mouth",
+    "notes": "open mouth interior (sampled from shout row)"
+   },
+   {
+    "id": 13,
+    "name": "teeth",
+    "parent": "mouth",
+    "notes": "teeth (sampled from shout/pain rows)"
+   },
+   {
+    "id": 14,
+    "name": "tongue",
+    "parent": "mouth",
+    "notes": "tongue (sampled from shout row)"
+   },
+   {
+    "id": 15,
+    "name": "ear_inner",
+    "parent": "skin",
+    "notes": "inner ear shadow recess"
+   },
+   {
+    "id": 20,
+    "name": "collar",
+    "parent": "dress",
+    "notes": "cream scalloped neckline collar"
+   },
+   {
+    "id": 21,
+    "name": "dress_bodice",
+    "parent": "dress",
+    "notes": "plain cream shirt bodice"
+   },
+   {
+    "id": 22,
+    "name": "dress_skirt",
+    "parent": "dress",
+    "notes": "sage-green pinafore skirt, waistband, and shoulder straps"
+   },
+   {
+    "id": 23,
+    "name": "sleeve",
+    "parent": "dress",
+    "notes": "plain cream long sleeves"
+   },
+   {
+    "id": 24,
+    "name": "cuff",
+    "parent": "dress",
+    "notes": "dark olive sleeve cuffs"
+   },
+   {
+    "id": 25,
+    "name": "buttons",
+    "parent": "dress",
+    "notes": "three dark-green chest buttons"
+   },
+   {
+    "id": 26,
+    "name": "apron_panel",
+    "parent": "dress",
+    "notes": "plain cream front/back pinafore center panel"
+   },
+   {
+    "id": 27,
+    "name": "boots",
+    "parent": "boots",
+    "notes": "brown lace-up boots"
+   },
+   {
+    "id": 28,
+    "name": "boot_sole",
+    "parent": "boots",
+    "notes": "dark brown boot sole and low heel"
+   },
+   {
+    "id": 29,
+    "name": "hair_clip",
+    "parent": "hair",
+    "notes": "red bar hair clip on right fringe"
+   },
+   {
+    "id": 30,
+    "name": "socks",
+    "parent": "boots",
+    "notes": "dark olive sock cuff above boots"
+   }
+  ],
+  "vroid_f": [
+   {
+    "id": 1,
+    "name": "skin",
+    "parent": null,
+    "notes": "face, neck, ears, hands, legs where visible"
+   },
+   {
+    "id": 2,
+    "name": "hair_base",
+    "parent": "hair",
+    "notes": "primary lit hair fill"
+   },
+   {
+    "id": 3,
+    "name": "hair_shadow_mass",
+    "parent": "hair",
+    "notes": "back/under-layer hair shadow mass"
+   },
+   {
+    "id": 4,
+    "name": "hair_highlight_band",
+    "parent": "hair",
+    "notes": "crown specular hair highlight band"
+   },
+   {
+    "id": 5,
+    "name": "eye_white",
+    "parent": "eye",
+    "notes": "sclera"
+   },
+   {
+    "id": 6,
+    "name": "iris",
+    "parent": "eye",
+    "notes": "eye iris (right eye for heterochromia)"
+   },
+   {
+    "id": 7,
+    "name": "pupil",
+    "parent": "eye",
+    "notes": "central dark pupil"
+   },
+   {
+    "id": 8,
+    "name": "eye_highlight",
+    "parent": "eye",
+    "notes": "white specular catchlight"
+   },
+   {
+    "id": 9,
+    "name": "brow",
+    "parent": null,
+    "notes": "eyebrows"
+   },
+   {
+    "id": 10,
+    "name": "eyelash_lid_line",
+    "parent": "eye",
+    "notes": "upper eyelash and eyelid stroke"
+   },
+   {
+    "id": 11,
+    "name": "lips",
+    "parent": "mouth",
+    "notes": "closed mouth / lip line"
+   },
+   {
+    "id": 12,
+    "name": "mouth_interior",
+    "parent": "mouth",
+    "notes": "open mouth interior (sampled from shout row)"
+   },
+   {
+    "id": 13,
+    "name": "teeth",
+    "parent": "mouth",
+    "notes": "teeth (sampled from shout/pain rows)"
+   },
+   {
+    "id": 14,
+    "name": "tongue",
+    "parent": "mouth",
+    "notes": "tongue (sampled from shout row)"
+   },
+   {
+    "id": 15,
+    "name": "ear_inner",
+    "parent": "skin",
+    "notes": "inner ear shadow recess"
+   },
+   {
+    "id": 16,
+    "name": "iris_left",
+    "parent": "eye",
+    "notes": "cyan left eye iris (heterochromia)"
+   },
+   {
+    "id": 20,
+    "name": "collar",
+    "parent": "coat",
+    "notes": "navy high turtleneck collar"
+   },
+   {
+    "id": 21,
+    "name": "bodysuit",
+    "parent": null,
+    "notes": "lavender form-fitting bodysuit torso and legs"
+   },
+   {
+    "id": 22,
+    "name": "coat_tails",
+    "parent": "coat",
+    "notes": "navy split coat tails below waist"
+   },
+   {
+    "id": 23,
+    "name": "sleeve",
+    "parent": "coat",
+    "notes": "navy flared coat sleeves"
+   },
+   {
+    "id": 24,
+    "name": "coat_bodice",
+    "parent": "coat",
+    "notes": "navy cropped coat jacket bodice and lapels"
+   },
+   {
+    "id": 25,
+    "name": "straps",
+    "parent": null,
+    "notes": "cyan X-straps on torso, collar stripe, and boot trim"
+   },
+   {
+    "id": 27,
+    "name": "boots",
+    "parent": "boots",
+    "notes": "navy platform block-heel boots"
+   },
+   {
+    "id": 28,
+    "name": "boot_sole",
+    "parent": "boots",
+    "notes": "dark navy platform sole and block heel"
+   },
+   {
+    "id": 29,
+    "name": "horns",
+    "parent": "hair",
+    "notes": "dark-blue small demon horns"
+   }
+  ],
+  "vroid_g": [
+   {
+    "id": 1,
+    "name": "skin",
+    "parent": null,
+    "notes": "face, neck, ears, hands, legs where visible"
+   },
+   {
+    "id": 2,
+    "name": "hair_base",
+    "parent": "hair",
+    "notes": "primary lit hair fill"
+   },
+   {
+    "id": 3,
+    "name": "hair_shadow_mass",
+    "parent": "hair",
+    "notes": "back/under-layer hair shadow mass"
+   },
+   {
+    "id": 4,
+    "name": "hair_highlight_band",
+    "parent": "hair",
+    "notes": "crown specular hair highlight band"
+   },
+   {
+    "id": 5,
+    "name": "eye_white",
+    "parent": "eye",
+    "notes": "sclera"
+   },
+   {
+    "id": 6,
+    "name": "iris",
+    "parent": "eye",
+    "notes": "eye iris (right eye for heterochromia)"
+   },
+   {
+    "id": 7,
+    "name": "pupil",
+    "parent": "eye",
+    "notes": "central dark pupil"
+   },
+   {
+    "id": 8,
+    "name": "eye_highlight",
+    "parent": "eye",
+    "notes": "white specular catchlight"
+   },
+   {
+    "id": 9,
+    "name": "brow",
+    "parent": null,
+    "notes": "eyebrows"
+   },
+   {
+    "id": 10,
+    "name": "eyelash_lid_line",
+    "parent": "eye",
+    "notes": "upper eyelash and eyelid stroke"
+   },
+   {
+    "id": 11,
+    "name": "lips",
+    "parent": "mouth",
+    "notes": "closed mouth / lip line"
+   },
+   {
+    "id": 12,
+    "name": "mouth_interior",
+    "parent": "mouth",
+    "notes": "open mouth interior (sampled from shout row)"
+   },
+   {
+    "id": 13,
+    "name": "teeth",
+    "parent": "mouth",
+    "notes": "teeth (sampled from shout/pain rows)"
+   },
+   {
+    "id": 14,
+    "name": "tongue",
+    "parent": "mouth",
+    "notes": "tongue (sampled from shout row)"
+   },
+   {
+    "id": 15,
+    "name": "ear_inner",
+    "parent": "skin",
+    "notes": "inner ear shadow recess"
+   },
+   {
+    "id": 20,
+    "name": "collar",
+    "parent": "dress",
+    "notes": "pale pink neckline / shirt collar"
+   },
+   {
+    "id": 21,
+    "name": "dress_bodice",
+    "parent": "dress",
+    "notes": "pale pink fitted bodice"
+   },
+   {
+    "id": 22,
+    "name": "dress_skirt",
+    "parent": "dress",
+    "notes": "pale pink A-line skirt"
+   },
+   {
+    "id": 23,
+    "name": "sleeve",
+    "parent": "dress",
+    "notes": "pink puffed upper + flared lower sleeves"
+   },
+   {
+    "id": 24,
+    "name": "lace_trim",
+    "parent": "dress",
+    "notes": "rose-pink lace trim on bodice center, cuffs, and scalloped hem"
+   },
+   {
+    "id": 25,
+    "name": "ribbon",
+    "parent": "hair",
+    "notes": "mint ponytail ribbon"
+   },
+   {
+    "id": 27,
+    "name": "shoes",
+    "parent": "shoes",
+    "notes": "pale pink block-heel shoes"
+   },
+   {
+    "id": 28,
+    "name": "shoe_sole",
+    "parent": "shoes",
+    "notes": "pink shoe sole and block heel"
+   }
+  ]
+ }
+}
