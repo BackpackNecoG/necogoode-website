@@ -1,7 +1,6 @@
 {
-  "version": 25,
-  "state": "blocked",
-  "updated_at": "2026-12-30T08:56:27.848Z",
-  "by": "ChatGPT",
-  "note": "The supplied script texts are incomplete: A stops during SC04’s gym chase, B during SC05’s canyon confrontation, and C during SC04’s gym argument. No tool is available here to retrieve the complete linked files.\n\nPlease provide all three complete scripts. Missing endings prevent fair overall scores, required-action and runtime checks, and a defensible panel pick. No evaluator votes have been gener"
+  "version": 26,
+  "state": "in_progress",
+  "updated_at": "2026-12-30T09:07:47.121Z",
+  "by": "ChatGPT"
 }
