@@ -1,0 +1,1015 @@
+{
+ "format": "goode-motion-packet/1",
+ "run_id": "ENG-20261230-E2E-CLIP4b-v17-1339",
+ "pass_": 1,
+ "choreo": "C:\\AI\\Tools\\anim-studio\\engine\\runs\\ENG-20261230-E2E-CLIP4b-v17-1339\\pass1\\final\\library_showcase.choreo.json",
+ "choreo_sha1_12": "193d8989db24",
+ "rules_version_live": "cfc2d360e75f",
+ "rules_version_stamped": "cfc2d360e75f",
+ "frames": 143,
+ "fps": 24.0,
+ "seconds": 5.958,
+ "bodies": {
+  "A": {
+   "name": "HERO",
+   "profile": "darkness_v1.7-p2",
+   "height_m": 1.777,
+   "rig_json": "C:/AI/Tools/anim-studio/move_player/config/humanoids/darkness_v1.7_rest_bones.json",
+   "proxy": "darkness_v1.7-p2@00abdc1a88",
+   "proxy_points": 7767
+  },
+  "B": {
+   "name": "VILLAIN",
+   "profile": "shadow_v1.7-p2",
+   "height_m": 1.777,
+   "rig_json": "C:/AI/Tools/anim-studio/move_player/config/humanoids/shadow_v1.7_rest_bones.json",
+   "proxy": "shadow_v1.7-p2@00abdc1a88",
+   "proxy_points": 7767
+  }
+ },
+ "joints": [
+  {
+   "label": "pelvis",
+   "bone_head": "LowerTorso"
+  },
+  {
+   "label": "chest",
+   "bone_head": "Chest"
+  },
+  {
+   "label": "neck",
+   "bone_head": "NeckMid"
+  },
+  {
+   "label": "head",
+   "bone_head": "HeadBase"
+  },
+  {
+   "label": "R_shoulder",
+   "bone_head": "RightUpperArm"
+  },
+  {
+   "label": "R_elbow",
+   "bone_head": "RightLowerArm"
+  },
+  {
+   "label": "R_wrist",
+   "bone_head": "RightHand"
+  },
+  {
+   "label": "L_shoulder",
+   "bone_head": "LeftUpperArm"
+  },
+  {
+   "label": "L_elbow",
+   "bone_head": "LeftLowerArm"
+  },
+  {
+   "label": "L_wrist",
+   "bone_head": "LeftHand"
+  },
+  {
+   "label": "R_hip",
+   "bone_head": "RightUpperLeg"
+  },
+  {
+   "label": "R_knee",
+   "bone_head": "RightLowerLeg"
+  },
+  {
+   "label": "R_ankle",
+   "bone_head": "RightFoot"
+  },
+  {
+   "label": "L_hip",
+   "bone_head": "LeftUpperLeg"
+  },
+  {
+   "label": "L_knee",
+   "bone_head": "LeftLowerLeg"
+  },
+  {
+   "label": "L_ankle",
+   "bone_head": "LeftFoot"
+  }
+ ],
+ "peak_speed_mps": {
+  "A": {
+   "pelvis": {
+    "v": 10.96,
+    "f": 60
+   },
+   "chest": {
+    "v": 10.7,
+    "f": 60
+   },
+   "neck": {
+    "v": 10.5,
+    "f": 60
+   },
+   "head": {
+    "v": 10.4,
+    "f": 60
+   },
+   "R_shoulder": {
+    "v": 10.58,
+    "f": 60
+   },
+   "R_elbow": {
+    "v": 10.75,
+    "f": 60
+   },
+   "R_wrist": {
+    "v": 10.27,
+    "f": 40
+   },
+   "L_shoulder": {
+    "v": 10.47,
+    "f": 60
+   },
+   "L_elbow": {
+    "v": 12.19,
+    "f": 60
+   },
+   "L_wrist": {
+    "v": 10.22,
+    "f": 76
+   },
+   "R_hip": {
+    "v": 11.04,
+    "f": 60
+   },
+   "R_knee": {
+    "v": 12.06,
+    "f": 60
+   },
+   "R_ankle": {
+    "v": 13.33,
+    "f": 60
+   },
+   "L_hip": {
+    "v": 10.85,
+    "f": 60
+   },
+   "L_knee": {
+    "v": 10.98,
+    "f": 60
+   },
+   "L_ankle": {
+    "v": 13.16,
+    "f": 60
+   }
+  },
+  "B": {
+   "pelvis": {
+    "v": 8.18,
+    "f": 100
+   },
+   "chest": {
+    "v": 7.95,
+    "f": 100
+   },
+   "neck": {
+    "v": 7.79,
+    "f": 100
+   },
+   "head": {
+    "v": 7.79,
+    "f": 100
+   },
+   "R_shoulder": {
+    "v": 7.42,
+    "f": 100
+   },
+   "R_elbow": {
+    "v": 7.99,
+    "f": 100
+   },
+   "R_wrist": {
+    "v": 7.79,
+    "f": 100
+   },
+   "L_shoulder": {
+    "v": 8.31,
+    "f": 100
+   },
+   "L_elbow": {
+    "v": 9.65,
+    "f": 100
+   },
+   "L_wrist": {
+    "v": 9.58,
+    "f": 100
+   },
+   "R_hip": {
+    "v": 7.86,
+    "f": 100
+   },
+   "R_knee": {
+    "v": 6.79,
+    "f": 40
+   },
+   "R_ankle": {
+    "v": 9.43,
+    "f": 41
+   },
+   "L_hip": {
+    "v": 8.44,
+    "f": 100
+   },
+   "L_knee": {
+    "v": 11.24,
+    "f": 100
+   },
+   "L_ankle": {
+    "v": 12.57,
+    "f": 100
+   }
+  }
+ },
+ "max_step_cm_per_frame": {
+  "A": {
+   "pelvis": {
+    "v": 91.3,
+    "f": 61
+   },
+   "chest": {
+    "v": 89.2,
+    "f": 61
+   },
+   "neck": {
+    "v": 87.5,
+    "f": 61
+   },
+   "head": {
+    "v": 86.7,
+    "f": 61
+   },
+   "R_shoulder": {
+    "v": 88.2,
+    "f": 61
+   },
+   "R_elbow": {
+    "v": 89.6,
+    "f": 61
+   },
+   "R_wrist": {
+    "v": 85.6,
+    "f": 41
+   },
+   "L_shoulder": {
+    "v": 87.3,
+    "f": 61
+   },
+   "L_elbow": {
+    "v": 101.6,
+    "f": 61
+   },
+   "L_wrist": {
+    "v": 85.1,
+    "f": 77
+   },
+   "R_hip": {
+    "v": 92.0,
+    "f": 61
+   },
+   "R_knee": {
+    "v": 100.5,
+    "f": 61
+   },
+   "R_ankle": {
+    "v": 111.1,
+    "f": 61
+   },
+   "L_hip": {
+    "v": 90.4,
+    "f": 61
+   },
+   "L_knee": {
+    "v": 91.5,
+    "f": 61
+   },
+   "L_ankle": {
+    "v": 109.7,
+    "f": 61
+   }
+  },
+  "B": {
+   "pelvis": {
+    "v": 68.2,
+    "f": 101
+   },
+   "chest": {
+    "v": 66.2,
+    "f": 101
+   },
+   "neck": {
+    "v": 65.0,
+    "f": 101
+   },
+   "head": {
+    "v": 64.9,
+    "f": 101
+   },
+   "R_shoulder": {
+    "v": 61.8,
+    "f": 101
+   },
+   "R_elbow": {
+    "v": 66.6,
+    "f": 101
+   },
+   "R_wrist": {
+    "v": 64.9,
+    "f": 101
+   },
+   "L_shoulder": {
+    "v": 69.3,
+    "f": 101
+   },
+   "L_elbow": {
+    "v": 80.4,
+    "f": 101
+   },
+   "L_wrist": {
+    "v": 79.8,
+    "f": 101
+   },
+   "R_hip": {
+    "v": 65.5,
+    "f": 101
+   },
+   "R_knee": {
+    "v": 56.6,
+    "f": 41
+   },
+   "R_ankle": {
+    "v": 78.4,
+    "f": 41
+   },
+   "L_hip": {
+    "v": 70.4,
+    "f": 101
+   },
+   "L_knee": {
+    "v": 93.6,
+    "f": 101
+   },
+   "L_ankle": {
+    "v": 104.7,
+    "f": 101
+   }
+  }
+ },
+ "speed_limits_mps": {
+  "hand": 15.0,
+  "foot": 26.0,
+  "source": "physics_check/check_motion.py CFG"
+ },
+ "contact_frames": [
+  {
+   "attacker": "A",
+   "target": "B",
+   "contact_f": 42,
+   "gap_at_contact_cm": 0.94
+  },
+  {
+   "attacker": "B",
+   "target": "A",
+   "contact_f": 42,
+   "gap_at_contact_cm": 0.22
+  }
+ ],
+ "events": [
+  {
+   "i": 0,
+   "attacker": "A",
+   "target": "B",
+   "target_region": "head",
+   "effector": "r_fist",
+   "kind": "hit",
+   "strength": "heavy",
+   "move": "kimodo_leap_in_punch_kf_s4",
+   "windup_start_f": 25,
+   "contact_f": 42,
+   "recoil_end_f": 65,
+   "planned_window_f": "36-49",
+   "gap_at_contact_cm": 0.94,
+   "touched_bone": "HeadBase",
+   "effector_part": "RightHandPinky3",
+   "min_gap_window_cm": 0.94,
+   "min_gap_frame": 42,
+   "window": "39-44",
+   "gate_verdict": "contact",
+   "gate_gap_cm": 0.68,
+   "hitstop_f": 0,
+   "ext_at_windup_m": 0.168,
+   "ext_at_contact_m": 0.442,
+   "ext_at_recoil_m": 0.171,
+   "ext_seg": "RightUpperArm->RightHand"
+  },
+  {
+   "i": 1,
+   "attacker": "B",
+   "target": "A",
+   "target_region": "head",
+   "effector": "r_fist",
+   "kind": "hit",
+   "strength": "heavy",
+   "move": "kimodo_leap_in_punch_kf_s3",
+   "windup_start_f": 40,
+   "contact_f": 42,
+   "recoil_end_f": 61,
+   "planned_window_f": "38-46",
+   "gap_at_contact_cm": 0.22,
+   "touched_bone": "HeadBase",
+   "effector_part": "RightHandMiddle2",
+   "min_gap_window_cm": 0.22,
+   "min_gap_frame": 42,
+   "window": "39-44",
+   "gate_verdict": "contact",
+   "gate_gap_cm": -0.47,
+   "hitstop_f": 0,
+   "ext_at_windup_m": 0.138,
+   "ext_at_contact_m": 0.466,
+   "ext_at_recoil_m": 0.177,
+   "ext_seg": "RightUpperArm->RightHand"
+  }
+ ],
+ "joint_law": {
+  "rows": 2,
+  "fail_rows": 2,
+  "runs": [
+   {
+    "actor": "A",
+    "joint": "R_ankle",
+    "kind": "ankle",
+    "dof": "plantar",
+    "f0": 12,
+    "f1": 13,
+    "worst_deg": -36.4,
+    "worst_f": 12,
+    "limit": -35,
+    "fail": true
+   }
+  ],
+  "exceptions_active": {
+   "A": {
+    "": 128,
+    "impact": 15
+   },
+   "B": {
+    "split": 6,
+    "": 122,
+    "impact": 15
+   }
+  },
+  "planted_frames": {
+   "A": {
+    "R": 100,
+    "L": 94
+   },
+   "B": {
+    "R": 112,
+    "L": 110
+   }
+  },
+  "margin_vs_measure_mismatches": [],
+  "mismatch_count": 0
+ },
+ "law_codes": [
+  {
+   "code": "AIM-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": "planned clean hit to head, landed on the guard (RightUpperArm)"
+  },
+  {
+   "code": "AIM-01",
+   "actor": "B",
+   "f0": 44,
+   "f1": 44,
+   "severity": "CODE",
+   "detail": "planned clean hit to head, landed on the guard (RightUpperArm)"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "A",
+   "f0": 20,
+   "f1": 68,
+   "severity": "CODE",
+   "detail": "jump arc follows 0.06 x gravity; visible skin 0.5-29.6 cm above the floor"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "A",
+   "f0": 82,
+   "f1": 86,
+   "severity": "CODE",
+   "detail": "jump arc follows 0.43 x gravity; visible skin 1.1-6.8 cm above the floor"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "A",
+   "f0": 93,
+   "f1": 100,
+   "severity": "CODE",
+   "detail": "jump arc follows 0.44 x gravity; visible skin 0.2-2.9 cm above the floor"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "B",
+   "f0": 24,
+   "f1": 65,
+   "severity": "CODE",
+   "detail": "jump arc follows 0.08 x gravity; visible skin 0.3-27.5 cm above the floor"
+  },
+  {
+   "code": "AIR-01",
+   "actor": "B",
+   "f0": 102,
+   "f1": 114,
+   "severity": "CODE",
+   "detail": "jump arc follows 0.19 x gravity; visible skin 0.6-8.5 cm above the floor"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "A",
+   "f0": 69,
+   "f1": 81,
+   "severity": "CODE",
+   "detail": "ZMP -768.5 cm outside the support"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "A",
+   "f0": 118,
+   "f1": 120,
+   "severity": "CODE",
+   "detail": "ZMP -34.4 cm outside the support"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "A",
+   "f0": 124,
+   "f1": 142,
+   "severity": "CODE",
+   "detail": "ZMP -46.3 cm outside the support"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 0,
+   "f1": 7,
+   "severity": "CODE",
+   "detail": "ZMP -21.5 cm outside the support"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 66,
+   "f1": 96,
+   "severity": "CODE",
+   "detail": "ZMP -413.0 cm outside the support"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 118,
+   "f1": 120,
+   "severity": "CODE",
+   "detail": "ZMP -34.8 cm outside the support"
+  },
+  {
+   "code": "BAL-01",
+   "actor": "B",
+   "f0": 124,
+   "f1": 142,
+   "severity": "CODE",
+   "detail": "ZMP -47.5 cm outside the support"
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "A",
+   "f0": 28,
+   "f1": 28,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "BODY-01",
+   "actor": "A",
+   "f0": 42,
+   "f1": 44,
+   "severity": "CODE",
+   "detail": "A.RightLowerArm / B.RightLowerArm 4.5 cm deep"
+  },
+  {
+   "code": "BODY-01",
+   "actor": "A",
+   "f0": 59,
+   "f1": 59,
+   "severity": "CODE",
+   "detail": "A.RightLowerArm / B.RightLowerArm 4.5 cm deep"
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "A",
+   "f0": 72,
+   "f1": 72,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "A",
+   "f0": 94,
+   "f1": 98,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 32,
+   "f1": 34,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 54,
+   "f1": 56,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 62,
+   "f1": 62,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "DETECT-01",
+   "actor": "B",
+   "f0": 70,
+   "f1": 70,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAM-01",
+   "actor": "B",
+   "f0": 71,
+   "f1": 76,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAM-02",
+   "actor": "B",
+   "f0": 36,
+   "f1": 40,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAM-02",
+   "actor": "B",
+   "f0": 87,
+   "f1": 88,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAM-03",
+   "actor": "A",
+   "f0": 105,
+   "f1": 113,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAM-03",
+   "actor": "B",
+   "f0": 41,
+   "f1": 50,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAM-03",
+   "actor": "B",
+   "f0": 71,
+   "f1": 71,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAM-03",
+   "actor": "B",
+   "f0": 75,
+   "f1": 76,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAMG-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAMG-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "CAMG-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "EXC-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "PACE-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "PACE-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "PACE-01",
+   "actor": null,
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "SELF-01",
+   "actor": "B",
+   "f0": 33,
+   "f1": 33,
+   "severity": "CODE",
+   "detail": "1 frames, max 2.2 cm"
+  },
+  {
+   "code": "SHARE-02",
+   "actor": "A",
+   "f0": 46,
+   "f1": 50,
+   "severity": "CODE",
+   "detail": "visual-capsule overlap on a hold: A.RightLowerArm x B.RightLowerArm 0.6 cm (margin 0.5 cm)"
+  },
+  {
+   "code": "SLIDE-01",
+   "actor": "A",
+   "f0": 74,
+   "f1": 79,
+   "severity": "CODE",
+   "detail": "centre of mass sideways acceleration per run (story frames): f74-79 6.9 g"
+  },
+  {
+   "code": "SLIDE-01",
+   "actor": "B",
+   "f0": 3,
+   "f1": 7,
+   "severity": "CODE",
+   "detail": "RightFoot slides up to 5.13 m/s"
+  },
+  {
+   "code": "SLIDE-01",
+   "actor": "B",
+   "f0": 66,
+   "f1": 96,
+   "severity": "CODE",
+   "detail": "RightFoot slides up to 5.13 m/s"
+  },
+  {
+   "code": "INTAKE-RIG-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "INTAKE-TAG-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "INTAKE-ATTR-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "INTAKE-RENDER-01",
+   "actor": "A",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "INTAKE-RIG-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "INTAKE-TAG-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "INTAKE-ATTR-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  },
+  {
+   "code": "INTAKE-RENDER-01",
+   "actor": "B",
+   "f0": -1,
+   "f1": -1,
+   "severity": "CODE",
+   "detail": ""
+  }
+ ],
+ "stamps_run_json": {
+  "played_guard": true,
+  "gate": true,
+  "overlap_bar": false,
+  "visual": null,
+  "stepping": true,
+  "v_contact_visible": true,
+  "v_silhouette_separation": false,
+  "v_expression_readable": false,
+  "v_grounding": true,
+  "v_camera_safety": true,
+  "v_screen_direction": true,
+  "v_receiver_size": true,
+  "v_heads_torsos_in_frame": false,
+  "v_screen_side_per_beat": true,
+  "v_contact_quality": true,
+  "v_size_floors": true,
+  "v_expression_gate": false,
+  "v_face_shadow": true,
+  "v_must_see_size": true,
+  "v_face_per_beat": true,
+  "v_no_fighter_visible": true,
+  "v_camera_clearance": true,
+  "v_no_unmotivated_180": false,
+  "v_fighters_central": false,
+  "v_crash_visibility": true,
+  "v_crash_chunk_occlusion": false,
+  "v_contact_point_visible": true,
+  "v_flat_floor_fill": true,
+  "milestone": false,
+  "establishing": true,
+  "restage": true,
+  "static_run": true,
+  "overlap_exposed": true,
+  "continuity": true,
+  "contact_continuity": true,
+  "debris_clear": true,
+  "anchored_clear": true,
+  "tumble_ground": true,
+  "hands": false,
+  "joint_law": false
+ },
+ "result_final": "FAIL",
+ "min_gaps_cm": {
+  "A.head-B.head": {
+   "v": 14.26,
+   "f": 81
+  },
+  "A.head-B.torso": {
+   "v": 33.62,
+   "f": 93
+  },
+  "A.head-B.arms": {
+   "v": 0.22,
+   "f": 42
+  },
+  "A.head-B.legs": {
+   "v": 53.6,
+   "f": 42
+  },
+  "A.torso-B.head": {
+   "v": 20.91,
+   "f": 97
+  },
+  "A.torso-B.torso": {
+   "v": 21.66,
+   "f": 53
+  },
+  "A.torso-B.arms": {
+   "v": 7.52,
+   "f": 97
+  },
+  "A.torso-B.legs": {
+   "v": 23.67,
+   "f": 46
+  },
+  "A.arms-B.head": {
+   "v": 0.94,
+   "f": 42
+  },
+  "A.arms-B.torso": {
+   "v": 14.39,
+   "f": 57
+  },
+  "A.arms-B.arms": {
+   "v": -0.69,
+   "f": 46
+  },
+  "A.arms-B.legs": {
+   "v": 32.17,
+   "f": 53
+  },
+  "A.legs-B.head": {
+   "v": 42.3,
+   "f": 97
+  },
+  "A.legs-B.torso": {
+   "v": 24.79,
+   "f": 57
+  },
+  "A.legs-B.arms": {
+   "v": 20.05,
+   "f": 97
+  },
+  "A.legs-B.legs": {
+   "v": 5.25,
+   "f": 97
+  }
+ },
+ "body_gap_min_cm": {
+  "v": -0.69,
+  "f": 46,
+  "pair": "A.arms-B.arms"
+ },
+ "pen_frames": [],
+ "pen_frames_outside_strike_windows": [],
+ "files_bytes": {
+  "joints_full.csv": 344333,
+  "joints_key_A.csv": 16740,
+  "joints_key_A_part2.csv": 16535,
+  "joints_key_A_part3.csv": 15566,
+  "joints_key_B.csv": 16375,
+  "joints_key_B_part2.csv": 16382,
+  "joints_key_B_part3.csv": 15401,
+  "events.csv": 631,
+  "contacts.csv": 17368,
+  "PRIMER.md": 2977
+ },
+ "runtime_s": {
+  "load": 0.59,
+  "total": 6.88
+ },
+ "key_files_over_cap": []
+}
