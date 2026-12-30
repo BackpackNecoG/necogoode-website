@@ -3,14 +3,13 @@ a{color:#7cc4ee}h1{font-size:1.5em}h2{border-bottom:1px solid #333;padding-botto
 video,img{max-width:100%;border-radius:6px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
 .prompt{background:#1d2a33;border-left:4px solid #7cc4ee;padding:10px 14px}.meta{color:#999;font-size:.9em}
 pre{white-space:pre-wrap;background:#1a1a1a;padding:10px;border-radius:6px}.spin{cursor:ew-resize;user-select:none;touch-action:pan-y}
-table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 18:26</p>
+table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</style></head><body><p class='meta'><a href='../'>&larr; all topics</a> &middot; updated 2026-12-29 21:55</p>
 <h1>Fight: Dark vs Shadow in the canyon (engine-made, zero AI on frames)</h1><p>A 23.5 s fight written as instructions and produced by the rules engine; rendered in Unreal 5.8.</p>
-<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 16:40</td><td><b>2026-12-29 19:30</b></td><td>170 min behind target</td></tr></table><p class='meta'>Next: milestone fight passing every gate: re-staged dodge + wind-up, hand poses</p>
+<table class='sched'><tr><th>Started</th><th>Target delivery</th><th>Next delivery</th><th>vs target</th></tr><tr><td>2026-12-29 14:35</td><td>2026-12-29 16:40</td><td><b>2026-12-29 22:50</b></td><td>370 min behind target</td></tr></table><p class='meta'>Next: crash camera fixed (camera keeps out of rock; victim held crack-&gt;settle) + an A/B with smooth camera and fluid motion for Neco</p>
 <div class='prompt'><b>Review request:</b> Please assess this holistically against Dragon Ball Super TV anime. Look at the character, the set, the motion and the overall image, not only the items we list as known issues. What reads as &#x27;drawn anime&#x27; and what reads as &#x27;3D game&#x27;? What is missing from the style? Rank your top 5 changes by impact, and for each say how to implement it in a real-time Unreal Engine 5 pipeline where AI is NOT allowed to paint rendered frames (assets are authored once; an engine supplies poses, camera and light per shot).</div>
 <h2>Latest video</h2><video src='video.mp4' controls loop muted playsinline></video>
 <h2>Stills</h2><div class='grid'>
 <a href='still_0.jpg'><img src='still_0.jpg' loading='lazy'></a>
-<a href='still_1.jpg'><img src='still_1.jpg' loading='lazy'></a>
 </div>
 <h2>What we did, what we tried, known issues</h2><h2>Goal</h2>
 <p>A full fight written as plain instructions and produced entirely by the engine: Dark vs Shadow (her relabelled copy), 23.5 s, in the canyon, rendered in Unreal with no AI on any frame. The script says who does what (hits, blocks, dodge, clash); the engine solves the choreography, physics, camera and per-cut light.</p>
@@ -22,7 +21,15 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>Light per cut, from the camera; the canyon&#x27;s painted sun is separate and fixed.</li>
 <li>Render check: the rendered bodies are exactly the solved bodies.</li>
 <li>From written script to finished video: about 20 min of CPU solve plus about 4 min Unreal render.</li>
+<h2>Known issues (CR01, 21:53: Dark vs Shadow, engine-solved, accepted canyon r7, new dress+boots bodies)</h2>
+<li>Neco: &quot;fight is decent; but the actions aren&#x27;t fluid looking... choppy and blocky.&quot; Measuring causes; A/B (smooth camera on 1s + eased arcs/anticipation/follow-through) next.</li>
+<li>The crash through the mesa is seen from inside the rock (camera ends up in the mesa); fixed by a set keep-out + must-see through settle.</li>
+<li>13-frame standstill around f60.</li>
+<li>11 gates fail (listed on the video): overlap (8 hold frames), silhouette, grounding, screen direction, heads/torsos, contact quality, must-see size, milestone, establishing, static run.</li>
+<li>Rock break looks weak (Neco): a crack -&gt; big chunks -&gt; breakup redesign is planned.</li>
+</ul>
 <h2>Known issues (M5 milestone fight, 17:04: attack, block, dodge, heavy counter, 5.4 s)</h2>
+<ul>
 <li>Timing correct: 60 distinct drawings in 129 frames, hits held 4-5 frames.</li>
 <li>Contacts land within 1 cm; outcomes all as scripted.</li>
 <li>Milestone verdict FAIL on framing: heads/torsos cut in the dodge shot (f61-67), the block wind-up arm crosses the defender on screen (f30). A re-staging fix lands ~19:30.</li>
@@ -61,6 +68,7 @@ table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 8px}</sty
 <li>16:23: crash-through-the-mesa fight rendered on canyon r6: first render with true 2s/3s timing (this video). Camera readability problems listed above.</li>
 <li>17:04: 5-second milestone fight rendered (full pass), true 2s/3s, contacts landing. Framing still fails 2 items.</li>
 <li>17:39: 3-up diagnostic of the milestone fight (r5) with Dark part 3 and stronger grounding shadows.</li>
+<li>21:53: first engine-solved fight in the accepted r7 canyon with the v1.5 bodies (this video). Neco: decent but choppy/blocky.</li>
 </ul>
 <script>(function(){var el=document.getElementById('spin');if(!el)return;var n=+el.dataset.n,i=0,x0=null;
 function set(k){i=(k%n+n)%n;el.src='spin/'+String(i).padStart(3,'0')+'.jpg';}
