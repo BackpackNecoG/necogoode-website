@@ -221,3 +221,26 @@ f | wrist speed m/s | elbow interior deg | wrist-to-target-head m | wrist height
 44 | 0.00 | 151 | 0.522 | +0.278 | 0.258 | 103 | 115 | +12
 45 | 0.00 | 151 | 0.522 | +0.278 | 0.258 | 103 | 115 | +12
 SUMMARY: peak wrist speed 5.14 m/s at f37 (contact f41); path f33->f41: length 1.037 m, chord 0.778 m, straightness 0.75, max deviation from chord 28.7 cm; elbow at contact 151 deg
+## Appendix (added for Neco's slow-mo comments): body travel and height, from joints_full
+Forward = toward the partner's pelvis at f26; lateral = left of that line; metres.
+### 0438 Dark (A): f | pelvis fwd | pelvis lateral | pelvis z | L_wrist z − L_shoulder z | L_wrist fwd of chest | R_ankle fwd | L_ankle fwd | L_ankle lat | R_ankle lat
+26 0.000 0.000 1.019 −0.093 0.127 −0.085 0.037 −0.018 −0.034
+30 0.594 −0.002 0.973 −0.093 0.048 0.446 0.605 −0.052 −0.137
+34 1.039 −0.035 0.991 −0.073 −0.051 0.971 1.075 −0.077 −0.242
+36 1.044 −0.064 1.011 −0.077 −0.091 1.049 1.060 0.044 −0.247
+38 1.026 −0.087 1.021 −0.095 −0.121 1.013 1.023 0.087 −0.224
+40 0.866 −0.163 1.020 −0.210 −0.231 0.776 0.848 0.153 −0.225
+42 (contact) 0.784 −0.185 0.988 −0.348 −0.261 0.665 0.791 0.182 −0.250
+46 0.789 −0.183 0.980 −0.321 −0.250 0.740 0.715 0.096 −0.327
+48 0.821 −0.177 0.976 −0.273 −0.248 0.849 0.635 0.023 −0.428
+### 2319 (both): f | A pelvis z | A head z | A pelvis fwd | B pelvis z | B head z | B pelvis fwd | pelvis gap
+26 1.013 1.496 0.000 1.017 1.502 0.000 1.882
+30 0.909 1.392 0.195 0.909 1.392 0.194 1.493
+32 0.803 1.286 0.378 0.812 1.296 0.350 1.154
+34 0.816 1.297 0.491 0.824 1.308 0.368 1.023
+36 0.888 1.329 0.570 0.887 1.354 0.348 0.964
+38 0.967 1.407 0.730 0.963 1.444 0.348 0.807
+40 0.990 1.400 0.771 0.984 1.464 0.343 0.790
+41-44 (contact + hold) 0.979 1.395 0.652 0.973 1.454 0.329 0.913
+46 0.966 1.431 0.695 0.969 1.453 0.275 0.923
+48 0.968 1.453 0.558 0.973 1.456 0.283 1.043
