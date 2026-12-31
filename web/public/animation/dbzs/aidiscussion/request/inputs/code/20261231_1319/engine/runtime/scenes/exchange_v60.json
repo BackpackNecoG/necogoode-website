@@ -1,0 +1,1296 @@
+{
+ "schema_version": "beat_sheet/1",
+ "scene": {
+  "id": "exchange_v60",
+  "title": "The two-person EXCHANGE (Dark vs Shadow, canyon r7)",
+  "set": "canyon_dbz_r7",
+  "fps": 24,
+  "duration": 600,
+  "screen_frames": 708,
+  "neco_words": "both characters trading punches back and forth… heads move… combinations… some evasiveness… a sequence that leverages… almost all the moves… starting to walk, run… the Pixar run for now, and then go into a battle right at that moment. I need explosions from rocks, I need punches, kicks, some of the down punches, maybe somebody's on the ground, now we're down punching them on the floor… high quality.",
+  "sources": [
+   "review/process/MERGED_EXCHANGE_beat_sheet_v60.md",
+   "review/roundtable/dbzs/round-50/chatgpt_v60.md §3",
+   "review/process/EXCHANGE_shot_list_pace_map_v60.md (rev 2)"
+  ],
+  "status": "draft"
+ },
+ "actors": [
+  {
+   "id": "D",
+   "kind": "humanoid",
+   "profile": "darkness_v1.7e",
+   "role": "Dark (attacker in the finish)",
+   "screen_side": "left"
+  },
+  {
+   "id": "S",
+   "kind": "humanoid",
+   "profile": "shadow_v1.7e",
+   "role": "Shadow",
+   "screen_side": "right"
+  },
+  {
+   "id": "rock1",
+   "kind": "set_piece",
+   "profile": "canyon_r7_breakable_selected",
+   "role": "the breakable rock S is driven into"
+  }
+ ],
+ "beats": [
+  {
+   "id": "d_walk",
+   "block_id": "locomotion.walk_v1",
+   "actor": "D",
+   "t0": 0,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "lane",
+    "intent": "region"
+   }
+  },
+  {
+   "id": "s_walk",
+   "block_id": "locomotion.walk_v1",
+   "actor": "S",
+   "t0": 0,
+   "frames": 48,
+   "target": {
+    "actor": "D",
+    "patch": "lane",
+    "intent": "region"
+   }
+  },
+  {
+   "id": "d_run",
+   "block_id": "locomotion.run_pixar_v1",
+   "actor": "D",
+   "t0": 48,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "lane",
+    "intent": "region"
+   },
+   "params": {
+    "stop": "reach_endpoint"
+   }
+  },
+  {
+   "id": "s_run",
+   "block_id": "locomotion.run_pixar_v1",
+   "actor": "S",
+   "t0": 48,
+   "frames": 48,
+   "target": {
+    "actor": "D",
+    "patch": "lane",
+    "intent": "region"
+   },
+   "params": {
+    "stop": "reach_endpoint"
+   }
+  },
+  {
+   "id": "clash",
+   "block_id": "pair.clash_fist_v1",
+   "actor": "D+S",
+   "t0": 96,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "outcome": "clash",
+   "substitute": {
+    "block_id": "punch.rear_straight.jab_v1",
+    "label": "SUBSTITUTE: two golden rear jabs timed to meet fist-to-fist (no clash block yet; forearm clash = labelled fallback)",
+    "params": {
+     "both_actors": true,
+     "meet": "fist"
+    }
+   }
+  },
+  {
+   "id": "d_combo",
+   "block_id": "combo.jab_alternating_5_v1",
+   "actor": "D",
+   "t0": 120,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "mouth_chin",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "pattern": "LRLRL",
+    "hitstop": 2
+   }
+  },
+  {
+   "id": "s_react_combo",
+   "block_id": "face.reaction.straight",
+   "actor": "S",
+   "t0": 120,
+   "frames": 48,
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "note": "cumulative; contact-linked to d_combo"
+  },
+  {
+   "id": "s_combo",
+   "block_id": "combo.jab_alternating_5_v1",
+   "actor": "S",
+   "t0": 168,
+   "frames": 48,
+   "target": {
+    "actor": "D",
+    "patch": "mouth_chin",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "pattern": "LRLRL",
+    "hitstop": 2
+   }
+  },
+  {
+   "id": "d_react_combo",
+   "block_id": "face.reaction.straight",
+   "actor": "D",
+   "t0": 168,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "fist",
+    "intent": "contact"
+   }
+  },
+  {
+   "id": "d_jab_miss",
+   "block_id": "punch.lead_straight.jab_v1",
+   "actor": "D",
+   "t0": 216,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "mouth_chin",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss"
+  },
+  {
+   "id": "s_sway",
+   "block_id": "dodge.sway_slip_vs_jab_v1",
+   "actor": "S",
+   "t0": 216,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_slip_lean_back_s1",
+    "label": "LIBRARY CLIP for dodge.sway_slip_vs_jab_v1 (spec only); miss only with swept-clearance proof"
+   }
+  },
+  {
+   "id": "s_cross",
+   "block_id": "punch.rear_straight.cross_v1",
+   "actor": "S",
+   "t0": 240,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "chin_under",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "speed_tier": "slower"
+   }
+  },
+  {
+   "id": "d_roll",
+   "block_id": "react.roll_with_punch_v1",
+   "actor": "D",
+   "t0": 240,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "after": {
+    "beat": "s_cross",
+    "at": "contact"
+   },
+   "substitute": {
+    "block_id": "face.reaction.straight",
+    "label": "SUBSTITUTE: golden straight-hit reaction for react.roll_with_punch_v1 (spec only)"
+   }
+  },
+  {
+   "id": "d_cross",
+   "block_id": "punch.rear_straight.cross_v1",
+   "actor": "D",
+   "t0": 264,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "chin_under",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "speed_tier": "slower"
+   }
+  },
+  {
+   "id": "s_roll",
+   "block_id": "react.roll_with_punch_v1",
+   "actor": "S",
+   "t0": 264,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "after": {
+    "beat": "d_cross",
+    "at": "contact"
+   },
+   "substitute": {
+    "block_id": "face.reaction.straight",
+    "label": "SUBSTITUTE: golden straight-hit reaction for react.roll_with_punch_v1 (spec only)"
+   }
+  },
+  {
+   "id": "d_bob",
+   "block_id": "head.bob",
+   "actor": "D",
+   "t0": 288,
+   "frames": 12,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_duck_s1",
+    "label": "LIBRARY CLIP for head.bob (spec only)"
+   }
+  },
+  {
+   "id": "s_weave",
+   "block_id": "head.weave",
+   "actor": "S",
+   "t0": 288,
+   "frames": 14,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_duck_s2",
+    "label": "LIBRARY CLIP for head.weave (spec only; a duck is not a U-path weave)"
+   }
+  },
+  {
+   "id": "s_jab_miss",
+   "block_id": "punch.rear_straight.jab_v1",
+   "actor": "S",
+   "t0": 302,
+   "frames": 16,
+   "target": {
+    "actor": "D",
+    "patch": "mouth_chin",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss"
+  },
+  {
+   "id": "d_slip",
+   "block_id": "head.slip_L",
+   "actor": "D",
+   "t0": 302,
+   "frames": 16,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_slip_s1",
+    "label": "LIBRARY CLIP for head.slip_L (spec only)"
+   }
+  },
+  {
+   "id": "d_jab_miss2",
+   "block_id": "punch.lead_straight.jab_v1",
+   "actor": "D",
+   "t0": 318,
+   "frames": 18,
+   "target": {
+    "actor": "S",
+    "patch": "mouth_chin",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss"
+  },
+  {
+   "id": "s_slip",
+   "block_id": "head.slip_R",
+   "actor": "S",
+   "t0": 318,
+   "frames": 18,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_slip_s2",
+    "label": "LIBRARY CLIP for head.slip_R (spec only)"
+   }
+  },
+  {
+   "id": "d_kick",
+   "block_id": "kick.front_push_v1",
+   "actor": "D",
+   "t0": 336,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "solar_plexus",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "knockback_m": 2.5
+   }
+  },
+  {
+   "id": "s_driven",
+   "block_id": "react.driven_back_v1",
+   "actor": "S",
+   "t0": 346,
+   "frames": 38,
+   "target": {
+    "actor": "rock1",
+    "patch": "surface",
+    "intent": "contact"
+   },
+   "params": {
+    "into": "rock1"
+   },
+   "after": {
+    "beat": "d_kick",
+    "at": "contact"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_launched_backwards_s1",
+    "label": "LIBRARY CLIP for react.driven_back_v1 (missing); fight-engine knockback 2-3 m"
+   }
+  },
+  {
+   "id": "rock",
+   "block_id": "environment.rock_fracture_v1",
+   "actor": "rock1",
+   "t0": 372,
+   "frames": 36,
+   "target": {
+    "actor": "S",
+    "patch": "back",
+    "intent": "region"
+   },
+   "params": {
+    "contact_event": "rock_contact",
+    "rock_id": "canyon_r7_breakable_selected"
+   },
+   "note": "fires once from the resolved body-rock collision"
+  },
+  {
+   "id": "s_stagger",
+   "block_id": "react.stagger_recover_v1",
+   "actor": "S",
+   "t0": 384,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_ground_recovery_s1",
+    "label": "LIBRARY CLIP for react.stagger_recover_v1 (missing)"
+   }
+  },
+  {
+   "id": "d_uppercut",
+   "block_id": "punch.rear_uppercut_v1",
+   "actor": "D",
+   "t0": 408,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "chin_under",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "launch": true
+   }
+  },
+  {
+   "id": "s_react_upper",
+   "block_id": "face.reaction.uppercut",
+   "actor": "S",
+   "t0": 408,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "after": {
+    "beat": "d_uppercut",
+    "at": "contact"
+   },
+   "substitute": {
+    "block_id": "face.reaction.straight",
+    "label": "SUBSTITUTE: straight reaction for face.reaction.uppercut (spec only); not an upward reaction"
+   }
+  },
+  {
+   "id": "s_knockdown",
+   "block_id": "react.knockdown_airborne_back_v1",
+   "actor": "S",
+   "t0": 432,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "floor",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_knocked_down_s1",
+    "label": "LIBRARY CLIP for react.knockdown_airborne_back_v1 (missing; v59 Grok ref pending)"
+   }
+  },
+  {
+   "id": "s_downed",
+   "block_id": "posture.downed_supine_v1",
+   "actor": "S",
+   "t0": 480,
+   "frames": 120,
+   "target": {
+    "actor": "S",
+    "patch": "floor",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "pose.hold_last",
+    "label": "SUBSTITUTE: hold the knockdown end pose (posture.downed_supine_v1 missing); support contacts to check"
+   }
+  },
+  {
+   "id": "d_approach",
+   "block_id": "locomotion.walk_v1",
+   "actor": "D",
+   "t0": 480,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "upper_torso",
+    "intent": "region"
+   },
+   "params": {
+    "to": "strike_stance_beside_target"
+   }
+  },
+  {
+   "id": "d_crouch",
+   "block_id": "posture.crouch_v1",
+   "actor": "D",
+   "t0": 504,
+   "frames": 72,
+   "target": {
+    "actor": "D",
+    "patch": "floor",
+    "intent": "region"
+   },
+   "params": {
+    "level": "deep"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_idle_low_crouch_s1",
+    "label": "LIBRARY CLIP for posture.crouch_v1 (spec only)"
+   }
+  },
+  {
+   "id": "d_floor_punches",
+   "block_id": "punch.crouch_down",
+   "actor": "D",
+   "t0": 504,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "upper_torso",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "count": 3,
+   "params": {
+    "alternate": true
+   },
+   "substitute": {
+    "block_id": "punch.lead_straight.jab_v1",
+    "label": "SUBSTITUTE: golden jab on the arms over the crouch, aimed at the floor target (punch.crouch_down spec only)",
+    "as_overlay": true,
+    "params": {
+     "aim": "floor_target",
+     "alternate": true
+    }
+   }
+  },
+  {
+   "id": "s_react_floor_1",
+   "block_id": "face.reaction.straight",
+   "actor": "S",
+   "t0": 512,
+   "frames": 8,
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "after": {
+    "beat": "d_floor_punches",
+    "at": "contact"
+   },
+   "note": "LIMITED: per-contact response under downed-support constraints; a standing head-back reaction on a supine body is unsupported. Split from ChatGPT's 552-600 block (validator V10: the f576 cut fell inside it, and it started after the contacts)."
+  },
+  {
+   "id": "s_react_floor_2",
+   "block_id": "face.reaction.straight",
+   "actor": "S",
+   "t0": 528,
+   "frames": 8,
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "after": {
+    "beat": "d_floor_punches",
+    "at": "contact"
+   },
+   "note": "LIMITED: per-contact response under downed-support constraints; a standing head-back reaction on a supine body is unsupported. Split from ChatGPT's 552-600 block (validator V10: the f576 cut fell inside it, and it started after the contacts)."
+  },
+  {
+   "id": "s_react_floor_3",
+   "block_id": "face.reaction.straight",
+   "actor": "S",
+   "t0": 544,
+   "frames": 8,
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "after": {
+    "beat": "d_floor_punches",
+    "at": "contact"
+   },
+   "note": "LIMITED: per-contact response under downed-support constraints; a standing head-back reaction on a supine body is unsupported. Split from ChatGPT's 552-600 block (validator V10: the f576 cut fell inside it, and it started after the contacts)."
+  },
+  {
+   "id": "d_guard",
+   "block_id": "posture.guard_v1",
+   "actor": "D",
+   "t0": 576,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "upper_torso",
+    "intent": "region"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "clash_contact",
+   "kind": "contact",
+   "beat": "clash",
+   "at": 108
+  },
+  {
+   "id": "s_cross_contact",
+   "kind": "contact",
+   "beat": "s_cross",
+   "at": 250
+  },
+  {
+   "id": "d_cross_contact",
+   "kind": "contact",
+   "beat": "d_cross",
+   "at": 274
+  },
+  {
+   "id": "kick_contact",
+   "kind": "contact",
+   "beat": "d_kick",
+   "at": 346
+  },
+  {
+   "id": "rock_contact",
+   "kind": "anchor",
+   "beat": "s_driven",
+   "at": 372,
+   "note": "solver validates; dependents re-time if infeasible"
+  },
+  {
+   "id": "uppercut_contact",
+   "kind": "contact",
+   "beat": "d_uppercut",
+   "at": 418
+  },
+  {
+   "id": "landing",
+   "kind": "landing",
+   "beat": "s_knockdown",
+   "at": 476
+  },
+  {
+   "id": "floor_1",
+   "kind": "contact",
+   "beat": "d_floor_punches",
+   "at": 512
+  },
+  {
+   "id": "floor_2",
+   "kind": "contact",
+   "beat": "d_floor_punches",
+   "at": 528
+  },
+  {
+   "id": "floor_3",
+   "kind": "contact",
+   "beat": "d_floor_punches",
+   "at": 544
+  },
+  {
+   "id": "brake_plant",
+   "kind": "plant",
+   "beat": "clash",
+   "at": 104
+  }
+ ],
+ "camera": [
+  {
+   "id": "C1",
+   "t0": 0,
+   "t1": 18,
+   "size": "wide",
+   "kind": "static_push_in",
+   "height_m": 1.6,
+   "lens_mm": 24,
+   "intent": "geography"
+  },
+  {
+   "id": "C2",
+   "t0": 18,
+   "t1": 40,
+   "size": "two_shot",
+   "kind": "tracking_low",
+   "height_m": 0.6,
+   "lens_mm": 35,
+   "intent": "who's fighting; gait"
+  },
+  {
+   "id": "C3",
+   "t0": 40,
+   "t1": 48,
+   "size": "ecu",
+   "kind": "static",
+   "height_m": 1.6,
+   "lens_mm": 85,
+   "intent": "D's eyes; stakes"
+  },
+  {
+   "id": "C4",
+   "t0": 48,
+   "t1": 96,
+   "size": "full",
+   "kind": "tracking_side_3q_low",
+   "height_m": 0.6,
+   "lens_mm": 35,
+   "intent": "speed rising"
+  },
+  {
+   "id": "C5",
+   "t0": 96,
+   "t1": 120,
+   "size": "two_shot",
+   "kind": "profile_perpendicular_low",
+   "height_m": 0.5,
+   "lens_mm": 50,
+   "intent": "fist-to-fist reads only in profile"
+  },
+  {
+   "id": "C6",
+   "t0": 120,
+   "t1": 216,
+   "size": "two_shot",
+   "kind": "3q_low_slow_push_in",
+   "height_m": 1.0,
+   "lens_mm": 35,
+   "intent": "one axis, one scale for the reversal"
+  },
+  {
+   "id": "C7",
+   "t0": 216,
+   "t1": 240,
+   "size": "medium",
+   "kind": "3q_front_of_S",
+   "height_m": 1.4,
+   "lens_mm": 50,
+   "intent": "the miss against the launch-frozen corridor"
+  },
+  {
+   "id": "C8",
+   "t0": 240,
+   "t1": 288,
+   "size": "medium",
+   "kind": "stable_3q",
+   "height_m": 1.4,
+   "lens_mm": 35,
+   "intent": "trunk-driven weight"
+  },
+  {
+   "id": "C9",
+   "t0": 288,
+   "t1": 302,
+   "size": "two_face",
+   "kind": "profile",
+   "height_m": 1.5,
+   "lens_mm": 85,
+   "intent": "the reset; faces"
+  },
+  {
+   "id": "C10",
+   "t0": 302,
+   "t1": 336,
+   "size": "two_shot",
+   "kind": "low_same_side",
+   "height_m": 0.8,
+   "lens_mm": 35,
+   "intent": "slips both sides"
+  },
+  {
+   "id": "C11",
+   "t0": 336,
+   "t1": 408,
+   "size": "wide",
+   "kind": "exterior_static_low_side",
+   "height_m": 0.8,
+   "lens_mm": 24,
+   "intent": "PROVISIONAL MERGE of C11+C12 (validator V12/V10): the knock-back starts at the kick contact ~f346, so no legal cut exists between 346 and 384; kick, drive, rock burst and recovery in ONE exterior take, the rock visible behind S from the start"
+  },
+  {
+   "id": "C13",
+   "t0": 408,
+   "t1": 432,
+   "size": "full",
+   "kind": "low_angle_3q",
+   "height_m": 0.4,
+   "lens_mm": 24,
+   "intent": "climax: biggest scale, slowest time, colour drop"
+  },
+  {
+   "id": "C14",
+   "t0": 432,
+   "t1": 480,
+   "size": "wide",
+   "kind": "side_3q_static",
+   "height_m": 1.2,
+   "lens_mm": 24,
+   "intent": "the whole flight readable"
+  },
+  {
+   "id": "C15",
+   "t0": 480,
+   "t1": 490,
+   "size": "cu",
+   "kind": "dutch_auto",
+   "height_m": 0.4,
+   "lens_mm": 85,
+   "intent": "reaction cut on the loser"
+  },
+  {
+   "id": "C16",
+   "t0": 490,
+   "t1": 504,
+   "size": "medium_wide",
+   "kind": "side",
+   "height_m": 1.0,
+   "lens_mm": 35,
+   "intent": "approach; dominance set-up"
+  },
+  {
+   "id": "C17",
+   "t0": 504,
+   "t1": 552,
+   "size": "medium",
+   "kind": "high_3q_over_shoulder",
+   "height_m": 2.2,
+   "lens_mm": 35,
+   "intent": "contacts readable; high angle = power"
+  },
+  {
+   "id": "C18",
+   "t0": 552,
+   "t1": 576,
+   "size": "medium",
+   "kind": "low_hero_push_in",
+   "height_m": 0.5,
+   "lens_mm": 35,
+   "intent": "the winner stands"
+  },
+  {
+   "id": "C19",
+   "t0": 576,
+   "t1": 600,
+   "size": "wide",
+   "kind": "pull_back",
+   "height_m": 1.6,
+   "lens_mm": 24,
+   "intent": "the close; bookend of C1"
+  }
+ ],
+ "pace": [
+  {
+   "kind": "timing",
+   "t0": 0,
+   "t1": 72,
+   "on": 2
+  },
+  {
+   "kind": "timing",
+   "t0": 72,
+   "t1": 288,
+   "on": 1
+  },
+  {
+   "kind": "timing",
+   "t0": 288,
+   "t1": 302,
+   "on": 3,
+   "label": "BREATH"
+  },
+  {
+   "kind": "timing",
+   "t0": 302,
+   "t1": 480,
+   "on": 1
+  },
+  {
+   "kind": "timing",
+   "t0": 480,
+   "t1": 504,
+   "on": 2
+  },
+  {
+   "kind": "timing",
+   "t0": 504,
+   "t1": 552,
+   "on": 1
+  },
+  {
+   "kind": "timing",
+   "t0": 552,
+   "t1": 576,
+   "on": 2
+  },
+  {
+   "kind": "timing",
+   "t0": 576,
+   "t1": 600,
+   "on": 3,
+   "label": "STILL"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "clash_contact",
+    "est": 108
+   },
+   "frames": 2,
+   "label": "clash impact"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "s_cross_contact",
+    "est": 250
+   },
+   "frames": 3
+  },
+  {
+   "kind": "remap",
+   "t0": 251,
+   "t1": 257,
+   "speed": 0.6,
+   "label": "SLOWER cross"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "d_cross_contact",
+    "est": 274
+   },
+   "frames": 3
+  },
+  {
+   "kind": "remap",
+   "t0": 275,
+   "t1": 281,
+   "speed": 0.6,
+   "label": "SLOWER cross"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "kick_contact",
+    "est": 346
+   },
+   "frames": 4
+  },
+  {
+   "kind": "remap",
+   "t0": 368,
+   "t1": 372,
+   "speed_from": 1.0,
+   "speed_to": 0.5,
+   "label": "rock pre-ramp"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "rock_contact",
+    "est": 372
+   },
+   "frames": 4,
+   "label": "held drawing: back in the cracking rock"
+  },
+  {
+   "kind": "remap",
+   "t0": 372,
+   "t1": 384,
+   "speed": 0.25,
+   "label": "SLOW-MO crack-pop-burst"
+  },
+  {
+   "kind": "remap",
+   "t0": 384,
+   "t1": 388,
+   "speed_from": 0.25,
+   "speed_to": 1.0,
+   "label": "ramp back"
+  },
+  {
+   "kind": "remap",
+   "t0": 414,
+   "t1": 418,
+   "speed_from": 1.0,
+   "speed_to": 0.5,
+   "label": "uppercut pre-ramp"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "uppercut_contact",
+    "est": 418
+   },
+   "frames": 8,
+   "label": "CLIMAX held drawing"
+  },
+  {
+   "kind": "remap",
+   "t0": 419,
+   "t1": 425,
+   "speed": 0.5,
+   "label": "lift"
+  },
+  {
+   "kind": "remap",
+   "t0": 445,
+   "t1": 455,
+   "speed": 0.5,
+   "label": "airborne apex"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "landing",
+    "est": 476
+   },
+   "frames": 3
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "floor_1",
+    "est": 512
+   },
+   "frames": 3
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "floor_2",
+    "est": 528
+   },
+   "frames": 3
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "floor_3",
+    "est": 544
+   },
+   "frames": 5
+  },
+  {
+   "kind": "remap",
+   "t0": 545,
+   "t1": 551,
+   "speed": 0.6,
+   "label": "3rd floor punch heavy"
+  }
+ ],
+ "grade": [
+  {
+   "param": "saturation",
+   "at": {
+    "event": "uppercut_contact",
+    "est": 418
+   },
+   "value": 0.4,
+   "instant_in": true,
+   "hold": 8,
+   "ease_out": 8,
+   "reset_at_cut": true,
+   "decision": "review/process/DECISION_saturation_grade.md (60 % = choreographer's level pick)"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "speedlines",
+   "at": 72,
+   "until": 96
+  },
+  {
+   "kind": "dash_trail",
+   "at": 72,
+   "until": 96
+  },
+  {
+   "kind": "dust",
+   "at": {
+    "event": "brake_plant",
+    "est": 104
+   },
+   "actor": "D"
+  },
+  {
+   "kind": "dust",
+   "at": {
+    "event": "brake_plant",
+    "est": 104
+   },
+   "actor": "S"
+  },
+  {
+   "kind": "impact_frame_blackflash",
+   "at": {
+    "event": "clash_contact",
+    "est": 108
+   }
+  },
+  {
+   "kind": "shock",
+   "at": {
+    "event": "clash_contact",
+    "est": 108
+   }
+  },
+  {
+   "kind": "shake",
+   "at": {
+    "event": "clash_contact",
+    "est": 108
+   },
+   "strength": "heavy"
+  },
+  {
+   "kind": "impact_star",
+   "at": 124,
+   "note": "per landed jab: the solver's contact frames"
+  },
+  {
+   "kind": "whoosh",
+   "at": 228,
+   "actor": "S"
+  },
+  {
+   "kind": "afterimage",
+   "at": 228,
+   "actor": "S"
+  },
+  {
+   "kind": "impact_frame_bw",
+   "at": {
+    "event": "d_cross_contact",
+    "est": 274
+   }
+  },
+  {
+   "kind": "breath",
+   "at": 292,
+   "actor": "D"
+  },
+  {
+   "kind": "whoosh",
+   "at": 310,
+   "actor": "D"
+  },
+  {
+   "kind": "whoosh",
+   "at": 327,
+   "actor": "S"
+  },
+  {
+   "kind": "shock",
+   "at": {
+    "event": "kick_contact",
+    "est": 346
+   }
+  },
+  {
+   "kind": "crack",
+   "at": {
+    "event": "rock_contact",
+    "est": 372
+   }
+  },
+  {
+   "kind": "flash",
+   "at": {
+    "event": "rock_contact",
+    "est": 372
+   },
+   "strength": "small"
+  },
+  {
+   "kind": "shake",
+   "at": {
+    "event": "rock_contact",
+    "est": 372
+   },
+   "strength": "heavy"
+  },
+  {
+   "kind": "debris",
+   "at": 374
+  },
+  {
+   "kind": "dust",
+   "at": 374,
+   "strength": "heavy"
+  },
+  {
+   "kind": "impact_frame_blackflash",
+   "at": {
+    "event": "uppercut_contact",
+    "est": 418
+   }
+  },
+  {
+   "kind": "shock",
+   "at": {
+    "event": "uppercut_contact",
+    "est": 418
+   }
+  },
+  {
+   "kind": "dust",
+   "at": {
+    "event": "landing",
+    "est": 476
+   },
+   "strength": "heavy"
+  },
+  {
+   "kind": "ground_mark",
+   "at": {
+    "event": "landing",
+    "est": 476
+   }
+  },
+  {
+   "kind": "shake",
+   "at": {
+    "event": "landing",
+    "est": 476
+   },
+   "strength": "medium"
+  },
+  {
+   "kind": "dust",
+   "at": {
+    "event": "floor_1",
+    "est": 512
+   },
+   "strength": "small"
+  },
+  {
+   "kind": "dust",
+   "at": {
+    "event": "floor_2",
+    "est": 528
+   },
+   "strength": "small"
+  },
+  {
+   "kind": "dust",
+   "at": {
+    "event": "floor_3",
+    "est": 544
+   },
+   "strength": "small"
+  },
+  {
+   "kind": "breath",
+   "at": 556,
+   "actor": "D"
+  }
+ ],
+ "notes": [
+  "Frames are SOURCE frames (t1 exclusive); event 'at' values are planning estimates: the solver exports the true frames and the compiler re-keys pace/grade/fx/camera to them.",
+  "Segment ownership (engine-lead): 0-96 everyday (move-gen), 96-336 strike (pose-solver), 336-600 fight engine; adapters per the registry.",
+  "The choreographer's screen-length estimate was ~675 f; the validator recomputes 708 f (29.5 s) from the pace list.",
+  "C11+C12 merged provisionally (choreographer to confirm): the knock-back begins at the kick contact (~f346), so the old f360 cut fell inside it.",
+  "552-600: S holds the downed pose (breathing via fx); the 3rd floor reaction gets 8 source f before the f552 cut (choreographer to confirm)."
+ ]
+}

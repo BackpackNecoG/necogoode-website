@@ -1,0 +1,367 @@
+{
+ "_doc": "engine/gate_manifest.py thresholds (audit 2026-12-30). A required check that did not RUN (error, missing input, pending, unmeasured) blocks render_ok exactly like a FAIL.",
+ "required": [
+  "joint_law",
+  "body_body",
+  "world_board",
+  "contacts",
+  "sync",
+  "face_zone",
+  "air",
+  "acc",
+  "slide",
+  "pop",
+  "speed",
+  "camera",
+  "return_to_ready",
+  "bone_length",
+  "react_dir",
+  "facing",
+  "leap_airtime",
+  "contact_consistency",
+  "joints_fk",
+  "react_pre",
+  "stage_guard"
+ ],
+ "physics_gate": {
+  "air_codes": [
+   "AIRBORNE_ARC",
+   "ANGULAR_MOMENTUM"
+  ],
+  "acc_codes": [
+   "FRICTION",
+   "PUSH_OVER_4BW",
+   "FALLS_FASTER_THAN_G"
+  ],
+  "slide_codes": [
+   "FOOT_SLIDE",
+   "FOOT_SINK"
+  ],
+  "pop_codes": [
+   "POSE_POP"
+  ],
+  "contact_codes": [
+   "STRIKE_MISS",
+   "DODGE_HIT",
+   "BLOCK_NOT_ON_GUARD",
+   "WRONG_TARGET",
+   "CLASH_MISS",
+   "STRIKE_NOT_FOUND",
+   "STRIKE_TOO_DEEP"
+  ],
+  "fail_on_severity": [
+   "fail"
+  ],
+  "speed_codes": [
+   "SPEED_LIMIT"
+  ],
+  "bone_codes": [
+   "BONE_LENGTH"
+  ],
+  "severity_by_group": {
+   "slide": [
+    "fail",
+    "warn"
+   ],
+   "air": [
+    "fail",
+    "warn"
+   ]
+  },
+  "_doc": "severity_by_group: slide and air block on 'warn' too. FOOT_SLIDE used to be warn-only. AIRBORNE_ARC is a warn for a 30 cm / 0.5 s hover with no jump (0.4 x gravity, clip 4 canary 2026-12-30), and undeclared airborne frames are an AIR-01 FAIL (orchestrator)"
+ },
+ "world_board": {
+  "open_kinds_blocking": [
+   "body_scene",
+   "body_cloth",
+   "body_prop",
+   "body_debris",
+   "body_hair",
+   "camera"
+  ],
+  "board_codes_blocking_severity": [
+   "fail"
+  ]
+ },
+ "camera": {
+  "checks": [
+   "camera_safety",
+   "camera_clearance",
+   "heads_torsos_in_frame",
+   "contact_visible"
+  ]
+ },
+ "bone_length": {
+  "tol_frac": 0.01,
+  "tail_bones": [
+   "RightHand",
+   "LeftHand",
+   "HeadBase",
+   "RightToeBase",
+   "LeftToeBase"
+  ],
+  "_doc": "for every listed bone: |head - parent head| of the FK pose (choreo_fk.pose_frames: rotation x scale x loc, what renders) vs the rest rig (parent from the rig, so a rigid parent-child distance is constant unless scale / loc stretch it); tail_bones: head->tail length too. physics_check's rigidify step is NOT used",
+  "children": [
+   "Spine",
+   "UpperTorso",
+   "Chest",
+   "NeckMid",
+   "HeadBase",
+   "LeftClavicle",
+   "RightClavicle",
+   "RightUpperArm",
+   "RightLowerArm",
+   "RightHand",
+   "LeftUpperArm",
+   "LeftLowerArm",
+   "LeftHand",
+   "RightUpperLeg",
+   "RightLowerLeg",
+   "RightFoot",
+   "RightToeBase",
+   "LeftUpperLeg",
+   "LeftLowerLeg",
+   "LeftFoot",
+   "LeftToeBase"
+  ]
+ },
+ "face_zone": {
+  "max_angle_deg": 60.0,
+  "targets": [
+   "head",
+   "face",
+   "jaw",
+   "chin"
+  ],
+  "kinds": [
+   "hit"
+  ],
+  "window": [
+   -2,
+   2
+  ],
+  "_doc": "ZONE-01: at the strike's SCREEN frame the effector's nearest defender part (mesh_proxy.gap) must be a head bone (head_bones) AND the gap <= contact_tol_cm AND the contact point within max_angle of the head's forward axis (HeadBase rest -Y rotated by the pose). A hand / any other part, or a miss, is a FAIL (board v41: 4l RightHand 2.7 cm read 'ok') | r3: plus the face REGION test (face_region): crown, back, sides, under-chin and neck contacts FAIL.",
+  "head_bones": [
+   "HeadBase",
+   "Head"
+  ],
+  "face_region": {
+   "el_min_deg": -45.0,
+   "el_max_deg": 35.0,
+   "az_max_deg": 40.0,
+   "_doc": "r3 (orchestrator 2026-12-31, moved from r3.1): the contact point is classified in the defender's head frame (centre = HeadBase mid, forward = rest -Y posed, up = HeadBase axis orthogonalised): elevation = atan2(up, fwd), azimuth = atan2(side, fwd). FACE = forward of the centre, elevation within [el_min, el_max] (chin .. brow; zones_v1 face_front 0 deg, forehead +14 deg), |azimuth| <= az_max. crown / head_back / head_side / under_chin / neck / other are NOT a face hit."
+  }
+ },
+ "return_to_ready": {
+  "recover_f": 18,
+  "hands_above_pelvis_m": 0.15,
+  "end_check": true,
+  "down_hip_m": 0.45,
+  "pose_gate_labels": [
+   "ARMS_DANGLE",
+   "HANDS_DOWN",
+   "TORSO_FLAT"
+  ],
+  "_doc": "after each strike (screen_frame + recover_f, clipped to the clip end) and on the last frame: every standing fighter has BOTH arms bent back into guard (|wrist - shoulder| <= ready_arm_ext_frac x (upper arm + forearm length): a punch left out is ~0.95+) with both wrists above pelvis + hands_above_pelvis_m; plus pose_gate (POSE-01) runs_over_6f of the listed labels = 0. A fighter whose pelvis is below down_hip_m is listed as DOWN in the detail.",
+  "ready_arm_ext_frac": 0.8
+ },
+ "react_dir": {
+  "min_away_cm": 5.0,
+  "within_f": 5,
+  "targets": [
+   "head",
+   "face",
+   "jaw",
+   "chin"
+  ],
+  "kinds": [
+   "hit"
+  ],
+  "contact_tol_cm": 0.5,
+  "contact_search_f": [
+   -6,
+   3
+  ],
+  "start_cm": 1.5,
+  "baseline_f": 6,
+  "_doc": "REACT-01: measured contact = first frame in screen + contact_search_f where the attacker's effector skin gap to the defender <= contact_tol_cm (mesh_proxy.gap); none = unmotivated reaction = FAIL. The struck head (baseline = its position baseline_f frames before the screen frame) must not move start_cm AWAY from the attacker before that contact frame, and must move >= min_away_cm away within within_f frames after it."
+ },
+ "facing": {
+  "max_deg": 30.0,
+  "kinds": [
+   "hit",
+   "block"
+  ]
+ },
+ "leap_airtime": {
+  "airborne_lowest_cm": 6.0,
+  "min_span_f": 3,
+  "tol_frac": 0.35,
+  "g": 9.81,
+  "_doc": "airborne = lowest FK foot/toe point more than airborne_lowest_cm above that actor's own lowest point over the clip (ground contact height). A span of T s must match (1) the ballistic apex h = g T^2 / 8 (+-tol_frac) AND (2) the ARC: the quadratic fitted to the lowest-point height has vertical acceleration -g (+-acc_tol_frac x g); a flat hover (a ~ 0) fails even when its height happens to equal g T^2/8 (canary 2026-12-30)",
+  "acc_tol_frac": 0.35,
+  "push_apex_min_cm": 5.0,
+  "_doc_push": "TAKE-OFF PUSH (feeds the 'air' check, AIR-01): a span whose apex > push_apex_min_cm must be launched by the legs - at lift-off the faster-extending leg (pelvis-to-foot distance, central difference over f-2..f) extends at >= push_rate_frac x v0, v0 = sqrt(2 g apex). A body that rises rigidly (float / hover, no jump) has ~0 leg extension. physics_check AIRBORNE_ARC reports nothing for a smooth 30 cm / 0.5 s float (canary 2026-12-30)",
+  "push_rate_frac": 0.5
+ },
+ "contact_consistency": {
+  "agree_tol_cm": 3.0,
+  "_doc": "physics gate capsule verdict (hits[].closest_cm / landed, BODY_OVERLAP) vs skin model (mesh_proxy.gap at the same frame): disagreement beyond agree_tol_cm on landed/not-landed = INCONSISTENT"
+ },
+ "sync": {
+  "phase_tol_f": {
+   "windup_start": 1,
+   "peak_cockback": 1,
+   "extension_start": 1,
+   "contact": 0,
+   "reaction_start": 1
+  },
+  "mirror_rms_cm": 3.0,
+  "event_window_f": 24,
+  "chamber_tol_cm": 1.0,
+  "extend_cm": 1.0,
+  "contact_search_f": 3,
+  "react_cm": 1.5,
+  "react_search_f": 8,
+  "window_pad_f": 3,
+  "story_match_f": 1.0,
+  "_doc": "SYNC-01 (Neco 2026-12-30). Groups: 1) <run>/pass1/library_report.json script.shots rows rule 'parallel_strikes' (same shot, different actors; strikes = those actors' strikes at the rows' story_frames); any 'parallel_shared_contact_late' row = FAIL. 2) no report: choreo strikes A->B and B->A in the same script shot (choreo script_shots). Phases from the MOTION (ext = shoulder->wrist, as motion_packet events.csv): windup_start = most extended frame before the chamber, peak_cockback = most-chambered frame (last within chamber_tol_cm of the min = events.csv windup_start_f), extension_start = first frame after it with ext > chamber + extend_cm, contact = min skin-gap frame within +-contact_search_f of the screen frame (EXACTLY equal), reaction_start = first frame >= contact where the struck head moved react_cm away from its attacker. Mirror = ROLE SWAP: 180 deg about the vertical through the pelvis midpoint at the group start (not a reflection); wrist-path RMS over [first windup_start, last contact + window_pad_f] <= mirror_rms_cm. No group = PASS 'no sync groups' (ran)."
+ },
+ "joint_pop": {
+  "limit_cm_per_frame": {
+   "head": 15.0,
+   "chest": 15.0,
+   "pelvis": 15.0,
+   "hand": 62.0,
+   "foot": 108.0,
+   "neck": 15.0
+  },
+  "hit_snap": {
+   "window_f": [
+    0,
+    3
+   ],
+   "limit_cm_per_frame": {},
+   "named_exception": "hit_snap",
+   "_doc": "NO silent widening (motion bible: 15 cm per step). A hit snap that needs more must be a NAMED exception with its own limit here AND a row in engine/rules_registry.json (limit_cm_per_frame empty = no widening)"
+  },
+  "max_step_f": 3,
+  "_doc": "HEADPOP (part of 'pop', POP-01): every major joint's jump between consecutive DRAWINGS / frames between them (<= max_step_f), FK incl. scale. Body joints (head = HeadBase centre, chest, pelvis) 15 cm per step (motion bible); hands 62 / feet 108 cm per frame = the 15 / 26 m/s speed laws (pending a ruling: the bible says 15 on all joints, which no punch can meet)",
+  "planted_foot_cm_per_frame": 15.0,
+  "planted_height_cm": 3.0,
+  "scope": "POP = BODY (head, neck, chest, pelvis) + PLANTED feet at 15 cm per step; free hands / feet are under the SPEED laws (15 / 26 m/s) - coordinator ruling 2026-12-30 on the motion bible's '15 on all joints'"
+ },
+ "contacts_zone": {
+  "defender_hand_bones": [
+   "RightHand",
+   "LeftHand",
+   "RightLowerArm",
+   "LeftLowerArm"
+  ],
+  "kinds": [
+   "hit"
+  ],
+  "_doc": "a planned HIT whose effector's nearest defender part at the screen frame is the defender's hand / forearm (fist-to-fist, clip 4l 2.7 cm) fails 'contacts' unless the target is a hand / arm"
+ },
+ "permitted_contact_cm": [
+  0.0,
+  0.5
+ ],
+ "_doc_permitted_contact": "STEP 1 item 3 (Neco game plan v41): a permitted contact TOUCHES: skin gap 0 to +0.5 cm on the declared zone, never overlap. Used by contacts (every planned hit at its screen frame), face_zone and react_dir contact detection. physics_check's hit band [-1.5, 1.0] is wider: the rules registry lists it as a conflict",
+ "cannot_gate": {
+  "stamps.played_guard": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.gate": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.overlap_bar": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.stepping": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.establishing": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.static_run": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.overlap_exposed (covered by manifest body_body)": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.continuity": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.contact_continuity": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.debris_clear (covered by manifest world_board debris)": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.anchored_clear (covered by manifest world_board debris)": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.tumble_ground": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.hands": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.milestone": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_silhouette_separation": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_expression_readable": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_grounding": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_screen_direction": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_receiver_size": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_screen_side_per_beat": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_contact_quality": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_size_floors": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_expression_gate": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_face_shadow": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_must_see_size": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_face_per_beat": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_no_fighter_visible": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_no_unmotivated_180": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_fighters_central": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_crash_visibility": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_crash_chunk_occlusion": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_contact_point_visible": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_flat_floor_fill": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stamps.v_max_subject_fill": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "choreographer.pose_gate (inside manifest return_to_ready)": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "choreographer.lull_check": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "choreographer.benchmark_gate": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "choreographer.core_check": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "choreographer.grapple_check": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "choreographer.command_gate": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "stage_guard": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "post_render.flat_frames": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "post_render.held_frame_tests": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "post_render.fx_cover": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "post_render.victim_visible": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)",
+  "mesh_pen_report (guard canary only)": "no planted PASS + FAIL fixture yet: CANNOT GATE (reported only; never counted as a pass; its FAIL still fails the stamp)"
+ },
+ "joints_fk": {
+  "tol_cm": 0.5,
+  "_doc": "C1 fight-r2: stored joints vs FK (render) per actor per frame; PHYSICAL-FIXED tolerance"
+ },
+ "react_pre": {
+  "kinds": [
+   "hit"
+  ],
+  "targets": [
+   "head",
+   "face",
+   "jaw",
+   "chin"
+  ],
+  "contact_search_f": [
+   -6,
+   3
+  ],
+  "contact_band_hi_cm": 0.5,
+  "window_f": 6,
+  "stature_frac": 0.03,
+  "floor_cm": 2.0,
+  "head_top_add_m": 0.1,
+  "declared_ok": [
+   "slip_in",
+   "duck_in",
+   "lean_in"
+  ],
+  "_doc": "REACT-PRE C4a fight-r2: BODY-SCALED bound = max(2 cm, 3% of the defender's measured stature) on head motion toward the attacker / down over the 6 frames before the measured contact"
+ },
+ "contacts_gap_codes_moved": [],
+ "_contacts_demotion_note": "2026-12-31 01:2x engine-lead (auditor 01:10): demotion OFF. Physics gap codes (STRIKE_TOO_DEEP / STRIKE_MISS / VISIBLE_PENETRATION) BLOCK as in r1.1 AND the engine touch band [0, 0.5] blocks too, until the exact measure passes the calibration canary (pushes 0/0.25/0.5/1/2 cm x 7 face entry points x 3 bodies within +-0.15 cm).",
+ "caveats": [
+  "contact depth uncalibrated: hit / touch verdicts read mesh_contact.gap (nearest-surface depth, strided samples; a 2 cm push read 0.9-3.8 cm), so a real ~1.5 cm press can read as a touch; until the calibration canary passes (STEP 4)"
+ ],
+ "stage_guard": {
+  "look_stages": [
+   "strike_look",
+   "pose_layer",
+   "hand_layer"
+  ],
+  "labels": {
+   "strike_look": "no fist / no hip twist (strike look refused)",
+   "pose_layer": "no hip twist",
+   "hand_layer": "no fist"
+  },
+  "_doc": "STAGE-REFUSED (r3 P1, v48 2026-12-31): reads <stem>.stage_guard.json beside the final choreo; FAIL when a look stage was refused (the restored file lacks the fist / hip twist); every other refusal is listed with code STAGE-REFUSED-<stage>. render_label goes on the video label."
+ }
+}

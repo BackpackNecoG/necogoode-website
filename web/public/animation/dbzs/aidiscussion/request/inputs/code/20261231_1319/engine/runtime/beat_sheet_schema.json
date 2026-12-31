@@ -1,0 +1,584 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "anim-studio/engine/runtime/beat_sheet_schema.json",
+  "title": "Beat sheet v1: one scene for the runtime scene compiler",
+  "description": "Roundtable (Claude, ChatGPT input merged) 2026-12-31 for engine-lead's runtime v0 (engine/runtime/SCHEMA.md). A scene = actors + beats (library blocks, each resolved by an adapter) + events + camera + pace + grade + fx. All frames are SOURCE frames at scene.fps, t1 exclusive; the pace map turns source frames into screen frames. Body-unit, rig-agnostic: nothing character-specific in the grammar (the cast only names body profiles). Semantic checks (registry, layer ownership, phrase cuts, grade shape, dependencies, pace totals) live in validate_beat_sheet.py.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scene",
+    "actors",
+    "beats"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "beat_sheet/1"
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "id",
+        "set",
+        "fps",
+        "duration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string",
+          "description": "a locked set id, e.g. canyon_dbz_r7"
+        },
+        "fps": {
+          "type": "integer",
+          "enum": [
+            24,
+            30,
+            48,
+            60
+          ]
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "source frames"
+        },
+        "screen_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "optional: the expected screen length after pace; the validator recomputes it (±2 f)"
+        },
+        "neco_words": {
+          "type": "string",
+          "description": "the request verbatim, for audit"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "validated",
+            "compiled",
+            "rendered"
+          ]
+        }
+      }
+    },
+    "actors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "kind": {
+            "enum": [
+              "humanoid",
+              "prop",
+              "set_piece"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "description": "body profile id (humanoid) or asset id (prop/set_piece)"
+          },
+          "role": {
+            "type": "string",
+            "description": "free text: hero, villain, rock, ..."
+          },
+          "screen_side": {
+            "enum": [
+              "left",
+              "right",
+              "any"
+            ]
+          },
+          "start": {
+            "type": "object",
+            "description": "start mark: xy (m), yaw_deg; optional (the compiler places by pair line otherwise)",
+            "properties": {
+              "xy": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "yaw_deg": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/beat"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "camera": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "pace": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pace"
+      }
+    },
+    "grade": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grade"
+      }
+    },
+    "fx": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fx"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "frame_ref": {
+      "description": "a source frame: an integer, or an event reference resolved by the compiler (est = the planning estimate the validator uses)",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "required": [
+            "event",
+            "est"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer"
+            },
+            "est": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "actor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "patch": {
+          "type": "string",
+          "description": "body patch from the registry's patch list (mouth_chin, nose, head, chin_under, sternum, solar_plexus, stomach, upper_torso, forearm, fist, ...) or a region (own_guard, floor, lane, prop surface)"
+        },
+        "intent": {
+          "enum": [
+            "contact",
+            "launch_frozen_corridor",
+            "region"
+          ],
+          "description": "launch_frozen_corridor = aim frozen at launch (a miss never chases the escaping head)"
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": [
+        "id",
+        "block_id",
+        "actor",
+        "t0",
+        "frames"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "block_id": {
+          "type": "string",
+          "description": "a registry id, or clip:<library_catalogue id>"
+        },
+        "actor": {
+          "type": "string",
+          "description": "one actor id, or 'A+B' for a pair block"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "t0": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "after": {
+          "type": "object",
+          "required": [
+            "beat",
+            "at"
+          ],
+          "additionalProperties": false,
+          "description": "start relative to another beat's moment; t0 stays the planning estimate",
+          "properties": {
+            "beat": {
+              "type": "string"
+            },
+            "at": {
+              "enum": [
+                "start",
+                "contact",
+                "end"
+              ]
+            },
+            "offset": {
+              "type": "integer"
+            }
+          }
+        },
+        "outcome": {
+          "enum": [
+            "land",
+            "miss",
+            "block",
+            "clash",
+            "none"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "repetitions inside the beat (e.g. 3 floor punches)"
+        },
+        "params": {
+          "type": "object"
+        },
+        "substitute": {
+          "type": "object",
+          "required": [
+            "block_id",
+            "label"
+          ],
+          "additionalProperties": false,
+          "description": "used when block_id is not runnable; the render must carry the label",
+          "properties": {
+            "block_id": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 8
+            },
+            "as_overlay": {
+              "type": "boolean",
+              "description": "run this block as an OVERLAY on its registry overlay_parts only (e.g. a punch's arms over a crouch posture); allowed only if the block lists overlay_parts"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "as_overlay": {
+          "type": "boolean",
+          "description": "run this block as an OVERLAY on its registry overlay_parts only (e.g. a punch's arms over a crouch posture); allowed only if the block lists overlay_parts"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "contact",
+            "anchor",
+            "landing",
+            "plant",
+            "release"
+          ]
+        },
+        "beat": {
+          "type": "string"
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "planning estimate (source frame); the solver exports the true frame"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "id",
+        "t0",
+        "t1",
+        "size"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "t0": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t1": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "size": {
+          "enum": [
+            "ecu",
+            "cu",
+            "mcu",
+            "medium",
+            "medium_wide",
+            "full",
+            "wide",
+            "extreme_wide",
+            "two_shot",
+            "two_face"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "description": "static, tracking, push_in, pull_back, over_shoulder, profile, low_angle, high_angle, dutch ..."
+        },
+        "height_m": {
+          "type": "number"
+        },
+        "lens_mm": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 300
+        },
+        "subject": {
+          "type": "string",
+          "description": "actor id(s) or event id the camera frames"
+        },
+        "intent": {
+          "type": "string"
+        }
+      }
+    },
+    "pace": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "hold",
+            "remap",
+            "timing"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/frame_ref",
+          "description": "hold: the held source frame"
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "hold: extra screen frames"
+        },
+        "t0": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t1": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speed": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4,
+          "description": "remap: constant speed (0.25 = quarter speed)"
+        },
+        "speed_from": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "speed_to": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "on": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "timing: drawn on 1s/2s/3s"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "grade": {
+      "type": "object",
+      "required": [
+        "param",
+        "at",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "param": {
+          "enum": [
+            "saturation"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/frame_ref"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "instant_in": {
+          "type": "boolean"
+        },
+        "hold": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "screen frames"
+        },
+        "ease_out": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "screen frames"
+        },
+        "reset_at_cut": {
+          "type": "boolean"
+        },
+        "decision": {
+          "type": "string"
+        }
+      }
+    },
+    "fx": {
+      "type": "object",
+      "required": [
+        "kind",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "impact_frame_blackflash",
+            "impact_frame_bw",
+            "impact_star",
+            "shock",
+            "shake",
+            "dust",
+            "debris",
+            "crack",
+            "flash",
+            "speedlines",
+            "dash_trail",
+            "whoosh",
+            "afterimage",
+            "ground_mark",
+            "breath"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/frame_ref"
+        },
+        "until": {
+          "type": "integer"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "strength": {
+          "enum": [
+            "small",
+            "medium",
+            "heavy"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

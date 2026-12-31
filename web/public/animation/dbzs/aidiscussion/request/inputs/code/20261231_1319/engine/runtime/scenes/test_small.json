@@ -1,0 +1,11 @@
+{"name": "test_small", "fps": 24, "cast": {"A": "darkness_v1.7e", "B": "shadow_v1.7e"},
+ "start_marks": {"A": {"xy": [-6, 0], "yaw_deg": 90}, "B": {"xy": [6, 0], "yaw_deg": -90}},
+ "beats": [
+  {"id": "b1", "block": "locomotion.walk_run", "params": {"walk_s": 2.0, "transition_s": 0.8, "run_s": 2.4, "run_style": "run.pixar_v1", "stop_gap_m": 2.5}},
+  {"id": "b2", "layers": [{"block": "knockdown.fall_back", "params": {"actor": "B"}}, {"block": "dash", "params": {"actor": "A"}}]},
+  {"id": "b3", "block": "getup", "params": {"actor": "B"}}],
+ "cinema": {"shots": [
+   {"id": "C1", "beats": ["b1"], "size": "wide", "kind": "track", "subject": "both", "angle_deg": 70, "height": "low", "lens": 35},
+   {"id": "C2", "beats": ["b2"], "size": "wide", "kind": "static", "subject": "both", "angle_deg": 100, "height": "low", "lens": 24},
+   {"id": "C3", "beats": ["b3"], "size": "medium", "kind": "static", "subject": "B", "angle_deg": 40, "lens": 35}],
+  "pace": [], "grade": {"reset_at_cuts": true, "cues": []}}}

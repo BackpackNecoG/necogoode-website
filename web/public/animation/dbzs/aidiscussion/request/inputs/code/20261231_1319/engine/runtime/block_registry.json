@@ -1,0 +1,1165 @@
+{
+ "registry_version": "blocks/0.1",
+ "owner": "engine-lead (seeded by roundtable 2026-12-31; adapters register here)",
+ "body_parts": [
+  "root",
+  "lower",
+  "trunk",
+  "arm_L",
+  "arm_R",
+  "head"
+ ],
+ "runnable_status": [
+  "golden",
+  "engine",
+  "prototype",
+  "library"
+ ],
+ "status_meaning": {
+  "golden": "Neco-approved",
+  "engine": "engine produces it today",
+  "prototype": "engine runs exist, gates not passed (label PROTOTYPE)",
+  "library": "library clip (label LIBRARY CLIP)",
+  "spec": "specified only: not runnable",
+  "missing": "no block: not runnable"
+ },
+ "patches": [
+  "mouth_chin",
+  "nose",
+  "head",
+  "chin_under",
+  "jaw",
+  "temple",
+  "sternum",
+  "solar_plexus",
+  "stomach",
+  "upper_torso",
+  "ribs",
+  "forearm",
+  "fist",
+  "thigh",
+  "shin",
+  "back",
+  "own_guard",
+  "floor",
+  "lane",
+  "surface"
+ ],
+ "clip_prefix": "clip: = a choreographer/library_catalogue.json 'moves' id, adapter fight, status library, owns all, base, phrase true",
+ "blocks": {
+  "locomotion.walk_v1": {
+   "adapter": "everyday",
+   "status": "engine",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "style",
+     "to"
+    ]
+   },
+   "nearest": [],
+   "aliases": [
+    "locomotion.walk",
+    "walk.pocket_rest_v1"
+   ],
+   "note": "move-gen walk (pocket_rest_v1)"
+  },
+  "locomotion.run_pixar_v1": {
+   "adapter": "everyday",
+   "status": "engine",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "to",
+     "stop"
+    ]
+   },
+   "nearest": [],
+   "aliases": [
+    "run.pixar_v1"
+   ],
+   "note": "Neco's 'Pixar run'; known faults (pelvis drop, flat foot ahead)"
+  },
+  "locomotion.run_v1": {
+   "adapter": "everyday",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "locomotion.run_pixar_v1"
+   ],
+   "aliases": [],
+   "note": "natural run: sourcing (v59 Grok ref)"
+  },
+  "locomotion.dash_v1": {
+   "adapter": "fight",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_dash_side_s3"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "pair.clash_fist_v1": {
+   "adapter": "strike",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 2,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "pair.clash_forearm_v1"
+   ],
+   "aliases": [],
+   "note": "choreographer's pick; fallback forearm, labelled"
+  },
+  "pair.clash_forearm_v1": {
+   "adapter": "strike",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 2,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": ""
+  },
+  "punch.lead_straight.jab_v1": {
+   "adapter": "strike",
+   "status": "golden",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "aim",
+     "speed_tier"
+    ]
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "GOLDEN 105655=100854",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "punch.rear_straight.jab_v1": {
+   "adapter": "strike",
+   "status": "golden",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "aim",
+     "speed_tier"
+    ]
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "GOLDEN 100949",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "combo.jab_alternating_5_v1": {
+   "adapter": "strike",
+   "status": "prototype",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [
+     "pattern"
+    ],
+    "optional": [
+     "hitstop"
+    ]
+   },
+   "nearest": [],
+   "aliases": [
+    "combo.jab_alternating"
+   ],
+   "note": "111342: rhythm approved; gates unresolved"
+  },
+  "punch.rear_straight.cross_v1": {
+   "adapter": "strike",
+   "status": "prototype",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "punch.rear_straight.jab_v1"
+   ],
+   "aliases": [],
+   "note": "110007 elbow-pump FAIL; re-run pending",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "punch.lead_hook_v1": {
+   "adapter": "strike",
+   "status": "prototype",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "punch.lead_straight.jab_v1"
+   ],
+   "aliases": [],
+   "note": "PROTO-hook_lead runs, unverified",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "punch.rear_uppercut_v1": {
+   "adapter": "strike",
+   "status": "prototype",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "launch"
+    ]
+   },
+   "nearest": [
+    "punch.rear_straight.jab_v1"
+   ],
+   "aliases": [],
+   "note": "v50.5 rebuild not rendered; fight-engine library uppercut = WEAK alt",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "punch.rear_overhand_v1": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "strike.elbow.spinning_back_v1": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": ""
+  },
+  "slap.backhand_v1": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "slap.forward_v1": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "",
+   "overlay_parts": [
+    "arm_L",
+    "arm_R"
+   ],
+   "overlay_verified": true,
+   "overlay_contact": "unsolved"
+  },
+  "punch.crouch_down": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "land",
+    "miss"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "alternate"
+    ]
+   },
+   "nearest": [
+    "punch.lead_straight.jab_v1"
+   ],
+   "aliases": [],
+   "note": "Neco 'great' reference; substitute = crouch + low straight, labelled"
+  },
+  "kick.front_push_v1": {
+   "adapter": "strike",
+   "status": "prototype",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "knockback_m"
+    ]
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "121323: lands lower chest; label bug; undersized reaction"
+  },
+  "kick.round_body_v1": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": ""
+  },
+  "kick.side_v1": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "land",
+    "miss",
+    "block",
+    "clash"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": ""
+  },
+  "head.slip_L": {
+   "adapter": "fight",
+   "status": "spec",
+   "owns": [
+    "head",
+    "trunk"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_dodge_slip_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "head.slip_R": {
+   "adapter": "fight",
+   "status": "spec",
+   "owns": [
+    "head",
+    "trunk"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_dodge_slip_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "head.bob": {
+   "adapter": "fight",
+   "status": "spec",
+   "owns": [
+    "head",
+    "trunk",
+    "lower"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_dodge_duck_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "head.weave": {
+   "adapter": "fight",
+   "status": "spec",
+   "owns": [
+    "head",
+    "trunk",
+    "lower"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_dodge_duck_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "dodge.sway_slip_vs_jab_v1": {
+   "adapter": "fight",
+   "status": "spec",
+   "owns": [
+    "head",
+    "trunk"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_slip_lean_back_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "dodge.lean_back": {
+   "adapter": "fight",
+   "status": "spec",
+   "owns": [
+    "head",
+    "trunk"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_dodge_lean_back_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "react.roll_with_punch_v1": {
+   "adapter": "fight",
+   "status": "spec",
+   "owns": [
+    "head",
+    "trunk"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "face.reaction.straight"
+   ],
+   "aliases": [
+    "head.roll_with_punch"
+   ],
+   "note": ""
+  },
+  "face.reaction.straight": {
+   "adapter": "strike",
+   "status": "prototype",
+   "owns": [
+    "head"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "inside the golden jabs; standalone/downed dispatch unverified"
+  },
+  "face.reaction.hook": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "head"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "face.reaction.straight"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "face.reaction.uppercut": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "head"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "face.reaction.straight"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "face.reaction.slap": {
+   "adapter": "strike",
+   "status": "spec",
+   "owns": [
+    "head"
+   ],
+   "mode": "overlay",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "face.reaction.straight"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "react.driven_back_v1": {
+   "adapter": "fight",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": [
+     "distance_m",
+     "into"
+    ]
+   },
+   "nearest": [
+    "clip:kimodo_launched_backwards_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "react.stagger_recover_v1": {
+   "adapter": "fight",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_get_up_s1",
+    "clip:kimodo_ground_recovery_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "react.knockdown_airborne_back_v1": {
+   "adapter": "fight",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_knocked_down_s1",
+    "clip:kimodo_fall_back_breakfall_s1"
+   ],
+   "aliases": [],
+   "note": "v59 Grok reference pending"
+  },
+  "react.get_up_v1": {
+   "adapter": "fight",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "clip:kimodo_get_up_s1"
+   ],
+   "aliases": [],
+   "note": ""
+  },
+  "environment.rock_fracture_v1": {
+   "adapter": "interaction",
+   "status": "engine",
+   "owns": [],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": true,
+   "actors": 1,
+   "params": {
+    "required": [
+     "contact_event"
+    ],
+    "optional": [
+     "rock_id"
+    ]
+   },
+   "nearest": [],
+   "aliases": [
+    "env.rock_fracture_v1"
+   ],
+   "note": "r7 Geometry Collection + FX; fires once from the resolved body-rock collision"
+  },
+  "posture.crouch_v1": {
+   "adapter": "everyday",
+   "status": "spec",
+   "owns": [
+    "root",
+    "lower",
+    "trunk"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [
+     "level"
+    ],
+    "optional": []
+   },
+   "nearest": [
+    "pose.hold_last"
+   ],
+   "aliases": [],
+   "note": "levels light/mid/deep measured"
+  },
+  "posture.downed_supine_v1": {
+   "adapter": "fight",
+   "status": "missing",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [
+    "pose.hold_last"
+   ],
+   "aliases": [],
+   "note": "hold the knockdown end pose with support contacts"
+  },
+  "pose.hold_last": {
+   "adapter": "compiler",
+   "status": "engine",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [],
+   "note": "the compiler holds an actor's last pose"
+  },
+  "posture.guard_v1": {
+   "adapter": "fight",
+   "status": "engine",
+   "owns": [
+    "root",
+    "lower",
+    "trunk",
+    "arm_L",
+    "arm_R",
+    "head"
+   ],
+   "mode": "base",
+   "outcomes": [
+    "none"
+   ],
+   "phrase": false,
+   "actors": 1,
+   "params": {
+    "required": [],
+    "optional": []
+   },
+   "nearest": [],
+   "aliases": [
+    "return_to_ready"
+   ],
+   "note": "get_up + return-to-ready"
+  }
+ },
+ "routing_note": "compile.py should route by blocks[id]['adapter'] (strike | everyday | fight | interaction | compiler); 'clip:<id>' -> fight. Prefix routing misses head./face./posture./pair./pose./slap./environment./clip:.",
+ "v0_compiler_rules": [
+  "A strike beat ABSORBS the other actor's overlapping face/roll reaction: strikegen builds both. The sheet's reaction beat (and its substitute label) stays as the record, but the strike's own reaction is what renders.",
+  "environment.rock_* ABSORBS the overlapping react.driven_back: the fight segment does the push into the rock.",
+  "A standalone reaction with no strike (e.g. the floor reactions) is HELD + labelled in v0.",
+  "as_overlay copies the block's overlay_parts ROTATIONS onto the base actor for the beat's frames (repeated `count` times); contact is NOT solved (overlay_contact: unsolved), so a 'land' outcome on an overlay is unverified."
+ ]
+}
