@@ -1,0 +1,96 @@
+{
+  "pat": {
+    "lift_source": "Upper arm frozen at its contact elevation (0 % shoulder, 0 % torso). 75 % of the vertical lift from elbow rotation of the forearm, elbow kept below the hand; 25 % from wrist extension of the cupped hand.",
+    "kappa": 0.25,
+    "min_px": 12,
+    "timing_f": {
+      "fps": 24,
+      "step": "2s",
+      "window": "13.3-15.2 s = f319-f365",
+      "contact1_hold": 6,
+      "lift_up": 4,
+      "apex_hold": 2,
+      "lower": 4,
+      "contact2_hold": 6,
+      "release": 6,
+      "gap_between_contacts": 10,
+      "down_up_down_per_pat": [
+        4,
+        4,
+        4
+      ],
+      "settle_hold": 18
+    },
+    "cap_rule": "elev_contact <= 85 - 8 = 77 deg. If exceeded, or if shZ_B - shZ_A > 0.22*R_A, lower the target from the acromion to the deltoid/upper-arm mid (v47: shZ_B - 0.10 m) and re-solve. If still exceeded, step closer only while d_pelvis >= d_min_body and the forearm clears the chin. Lift is always 0.75*L elbow + 0.25*L wrist with L = 0.25*L_fore_A and shoulder elevation frozen. Never raise the shoulder through the cap; if the lift cannot reach L, report infeasible.",
+    "canary": "FAIL if max palm-to-shoulder clearance between the two contacts < 0.15*L_fore_A, or projected lift < 12 px at 1080p, or fewer than 2 contact events separated by a lift. Dark: 0.15*20.7 = 3.1 cm. Measured 0.36 cm / <= 2.1 px fails."
+  },
+  "camera": {
+    "fix": "Last shot f451-end stays on Shadow's eyes: lens 50, dist 2.2 m pushing to 1.5 m over 21.4-23.4 s, height ~1.48 m, rise -0.28 m, eye line 0.333, side_m 0.5 (12.8 deg off Shadow's front at 2.2 m, 18.4 deg at 1.5 m). Dark's back view is allowed while she walks away if bg_vis >= 0.5. The 26 frames with bg_vis < 0.5 (f494-f714; bg_vis 0 on f503-506) are fixed by lateral offset, keeping lane_sep 1.8 m, without a reverse, arc to Dark's front, or final wide. Exact side_m cannot be solved: per-frame tracks are not in the inputs. CAM-PERP f413 (30 deg vs 10 deg) is fixed in the 16.7 s high-five shot (lens 28, dist 3.6 m, cam_z 1.2 m) by rotating to within 10 deg of perpendicular to the A-B line at the 17.2 s touch.",
+    "priority": [
+      "CAM-EYES",
+      "CAM-CONTACT",
+      "CAM-FACE",
+      "CAM-OCCLUDE",
+      "CAM-FRONT",
+      "CAM-PERP"
+    ],
+    "crier_framing": "Crier's eyes are the framing anchor; Dark stays in frame as the smaller departing figure (kf_05). Not an eyes-only single that crops Dark out, and not an equal two-shot. Dark's face is not required in the last shot."
+  },
+  "core_goal_alignment": {
+    "pat_general": true,
+    "pat_formula": "L = 0.25 * L_fore_A; lift = 0.75*L elbow + 0.25*L wrist; shoulder elevation frozen; v47 pat_stance and deltoid fallback from measured shZ and R; no actor-name branches.",
+    "pairs_checked": [
+      {
+        "pair": "Dark -> Shadow",
+        "lift_cm": 5.17,
+        "px_kf02": 29.5,
+        "clears_12px": true
+      },
+      {
+        "pair": "Dark -> Manny",
+        "case": "short arm on tall partner",
+        "lift_cm": 5.17,
+        "px_kf02": 29.5,
+        "clears_12px": true
+      },
+      {
+        "pair": "Manny -> Dark",
+        "case": "reverse: long arm on shorter partner",
+        "lift_cm": 6.8,
+        "px_kf02": 38.8,
+        "clears_12px": true
+      },
+      {
+        "pair": "Dark -> E",
+        "case": "tall patter on short partner",
+        "lift_cm": 5.17,
+        "px_kf02": 29.5,
+        "clears_12px": true
+      },
+      {
+        "pair": "E -> Dark",
+        "case": "reverse: short patter on tall partner",
+        "lift_cm": 4.51,
+        "px_kf02": 25.7,
+        "clears_12px": true,
+        "note": "E forearm illustrative; split not exported"
+      },
+      {
+        "pair": "Manny -> E",
+        "lift_cm": 6.8,
+        "px_kf02": 38.8,
+        "clears_12px": true
+      }
+    ],
+    "camera_priority_general": true,
+    "camera_basis": "Beat role, not character identity: the emotional subject keeps its eyes; contact and face readability next; a departing actor may be seen from behind if still visible; perpendicular framing last.",
+    "status": "GENERAL-UNPROVEN until the cross-body sweep runs under one stamped version",
+    "missing_data": [
+      "standing shoulder heights / acromion sockets for all bodies",
+      "E upper-arm/forearm/hand split",
+      "per-frame actor and camera tracks, and the CAM-FRONT angle/bg_vis definitions",
+      "farewell pat contact elevation per frame (manifest gives ARM-ELEV-01 FAIL x14 without frames)"
+    ],
+    "locked_and_tears": "No change to characters, looks, canyon or the approved ending. Camera stays in front of Shadow with the eye line in the upper third, so tears still start at the lower-lid rim and never cover the iris."
+  }
+}
