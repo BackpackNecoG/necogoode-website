@@ -1,6 +1,7 @@
 {
   "version": 50,
-  "state": "in_progress",
-  "updated": "2026-12-31T15:22:51.546Z",
-  "notes": "Claimed v50 (Round 40): reading STRIKE_SPEC_SCHEMA_v50.md, T3 draft/measurements/images, building and verifying coordinate-based strike specs across Dark, Manny, and VRoid E."
+  "state": "complete",
+  "updated": "2026-12-31T15:30:20.184Z",
+  "answer": "grok/answers/round-40-v50.md",
+  "notes": "v50 complete: validated strikes_v50.json (8 coordinate-based strikes + t3 + core_goal_alignment), strikes_v50.md (24/24 cross-body verification PASS across Dark, Manny, VRoid E; 6/6 canaries caught), and round-40-v50.md."
 }
