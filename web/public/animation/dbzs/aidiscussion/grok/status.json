@@ -1,7 +1,7 @@
 {
   "version": 56,
-  "state": "in_progress",
-  "updated_at": "2026-12-31T17:07:50.206Z",
+  "state": "complete",
+  "updated_at": "2026-12-31T17:15:16.766Z",
   "by": "Grok",
-  "notes": "claimed v56 round 46 Dark solo front-on head-movement reference clip"
+  "notes": "v56 round 46 Dark solo head-movement clip committed as FAIL; best of 6 takes; audit in grok/reference and grok/answers/round-46-v56.md"
 }
