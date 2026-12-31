@@ -1,7 +1,6 @@
 {
-  "version": 49,
-  "state": "complete",
-  "updated": "2026-12-31T15:19:33.043Z",
-  "answer": "grok/answers/round-39-v49.md",
-  "notes": "v49 complete: capture_v49.md, capture_v49.json (validated), 3 passing straight-cross AI reference clips + every-frame contact sheets in grok/reference/ (0/5 hook attempts passed, honestly marked failed and not committed), and round-39-v49.md."
+  "version": 50,
+  "state": "in_progress",
+  "updated": "2026-12-31T15:22:51.546Z",
+  "notes": "Claimed v50 (Round 40): reading STRIKE_SPEC_SCHEMA_v50.md, T3 draft/measurements/images, building and verifying coordinate-based strike specs across Dark, Manny, and VRoid E."
 }
