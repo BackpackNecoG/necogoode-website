@@ -1,0 +1,547 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  {
+   "check": "V19",
+   "msg": "beat s_react_f1: absorbed by strike 'd_flurry1' in v0 (strikegen builds the reaction)"
+  },
+  {
+   "check": "V19",
+   "msg": "beat d_react_f1: absorbed by strike 's_flurry1' in v0 (strikegen builds the reaction)"
+  },
+  {
+   "check": "V19",
+   "msg": "beat s_react_power1: absorbed by strike 'd_power1' in v0 (strikegen builds the reaction)"
+  },
+  {
+   "check": "V19",
+   "msg": "beat s_react_j2: absorbed by strike 'd_jab2' in v0 (strikegen builds the reaction)"
+  },
+  {
+   "check": "V19",
+   "msg": "beat d_react_j2: absorbed by strike 's_jab2' in v0 (strikegen builds the reaction)"
+  },
+  {
+   "check": "V19",
+   "msg": "beat s_react_f2: absorbed by strike 'd_flurry2' in v0 (strikegen builds the reaction)"
+  },
+  {
+   "check": "V19",
+   "msg": "beat s_react_upper: absorbed by strike 'd_upper' in v0 (strikegen builds the reaction)"
+  }
+ ],
+ "table": [
+  {
+   "beat": "d_guard_open",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_guard_open",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_run_in",
+   "block": "locomotion.run_pixar_v1",
+   "status": "engine",
+   "runs_as": "locomotion.run_pixar_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "everyday"
+  },
+  {
+   "beat": "s_run_in",
+   "block": "locomotion.run_pixar_v1",
+   "status": "engine",
+   "runs_as": "locomotion.run_pixar_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "everyday"
+  },
+  {
+   "beat": "d_lunge",
+   "block": "locomotion.lunge_in_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_dash_in_punch_s1",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for locomotion.lunge_in_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_guard_wait",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_flurry1",
+   "block": "combo.flurry_v1",
+   "status": "missing",
+   "runs_as": "combo.jab_alternating_5_v1",
+   "runs_status": "prototype",
+   "label": "SUBSTITUTE: 5-jab alternating combo (fast tier) for combo.flurry_v1 (7 hits, missing)",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_react_f1",
+   "block": "face.reaction.straight",
+   "status": "prototype",
+   "runs_as": "face.reaction.straight",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_jab_miss1",
+   "block": "punch.lead_straight.jab_v1",
+   "status": "golden",
+   "runs_as": "punch.lead_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_dash_evade",
+   "block": "locomotion.dash_evade_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_dash_side_s3",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for locomotion.dash_evade_v1 (missing; v59 Grok ref pending)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_lunge",
+   "block": "locomotion.lunge_in_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_dash_in_punch_s2",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for locomotion.lunge_in_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_guard_wait",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_flurry1",
+   "block": "combo.flurry_v1",
+   "status": "missing",
+   "runs_as": "combo.jab_alternating_5_v1",
+   "runs_status": "prototype",
+   "label": "SUBSTITUTE: 5-jab alternating combo (fast tier) for combo.flurry_v1 (7 hits, missing)",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_react_f1",
+   "block": "face.reaction.straight",
+   "status": "prototype",
+   "runs_as": "face.reaction.straight",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_jab_miss1",
+   "block": "punch.rear_straight.jab_v1",
+   "status": "golden",
+   "runs_as": "punch.rear_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_slip1",
+   "block": "head.slip_L",
+   "status": "spec",
+   "runs_as": "clip:kimodo_dodge_slip_s1",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for head.slip_L (spec only)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_power1",
+   "block": "punch.rear_straight.cross_v1",
+   "status": "prototype",
+   "runs_as": "punch.rear_straight.cross_v1",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_react_power1",
+   "block": "face.reaction.straight",
+   "status": "prototype",
+   "runs_as": "face.reaction.straight",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_stagger1",
+   "block": "react.stagger_recover_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_hit_react_head_s1",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for react.stagger_recover_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_reset1",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_jab2",
+   "block": "punch.lead_straight.jab_v1",
+   "status": "golden",
+   "runs_as": "punch.lead_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_react_j2",
+   "block": "face.reaction.straight",
+   "status": "prototype",
+   "runs_as": "face.reaction.straight",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_jab2",
+   "block": "punch.rear_straight.jab_v1",
+   "status": "golden",
+   "runs_as": "punch.rear_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_react_j2",
+   "block": "face.reaction.straight",
+   "status": "prototype",
+   "runs_as": "face.reaction.straight",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_jab3",
+   "block": "punch.lead_straight.jab_v1",
+   "status": "golden",
+   "runs_as": "punch.lead_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_slip2",
+   "block": "head.slip_R",
+   "status": "spec",
+   "runs_as": "clip:kimodo_dodge_slip_s2",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for head.slip_R (spec only)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_set",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_set",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "double_punch",
+   "block": "pair.double_punch_cross_counter_v1",
+   "status": "missing",
+   "runs_as": "punch.rear_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "SUBSTITUTE: two golden rear jabs timed to land on the same frame (pair.double_punch_cross_counter_v1 missing)",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_reel",
+   "block": "react.stagger_recover_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_hit_react_head_s1",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for react.stagger_recover_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_reel",
+   "block": "react.stagger_recover_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_hit_react_head_s2",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for react.stagger_recover_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_lunge2",
+   "block": "locomotion.lunge_in_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_dash_in_punch_s3",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for locomotion.lunge_in_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_guard2",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_kick",
+   "block": "kick.front_push_v1",
+   "status": "prototype",
+   "runs_as": "kick.front_push_v1",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_through",
+   "block": "react.through_wall_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_launched_backwards_s2",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for react.through_wall_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "wall",
+   "block": "environment.wall_push_through_v1",
+   "status": "missing",
+   "runs_as": "environment.rock_fracture_v1",
+   "runs_status": "engine",
+   "label": "SUBSTITUTE: rock fracture on a wall-like canyon rock (environment.wall_push_through_v1 + a breakable wall asset missing)",
+   "adapter": "interaction"
+  },
+  {
+   "beat": "s_watch",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_getup",
+   "block": "react.get_up_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_get_up_s1",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for react.get_up_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_run_back",
+   "block": "locomotion.run_pixar_v1",
+   "status": "engine",
+   "runs_as": "locomotion.run_pixar_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "everyday"
+  },
+  {
+   "beat": "s_run_back",
+   "block": "locomotion.run_pixar_v1",
+   "status": "engine",
+   "runs_as": "locomotion.run_pixar_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "everyday"
+  },
+  {
+   "beat": "clash2",
+   "block": "pair.clash_fist_v1",
+   "status": "missing",
+   "runs_as": "punch.rear_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "SUBSTITUTE: two golden rear jabs timed to meet fist-to-fist (no clash block yet)",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_flurry2",
+   "block": "combo.flurry_v1",
+   "status": "missing",
+   "runs_as": "combo.jab_alternating_5_v1",
+   "runs_status": "prototype",
+   "label": "SUBSTITUTE: 5-jab alternating combo (fast tier) for combo.flurry_v1 (8 hits, missing)",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_react_f2",
+   "block": "face.reaction.straight",
+   "status": "prototype",
+   "runs_as": "face.reaction.straight",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "d_jab_miss2",
+   "block": "punch.rear_straight.jab_v1",
+   "status": "golden",
+   "runs_as": "punch.rear_straight.jab_v1",
+   "runs_status": "golden",
+   "label": "",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_dash_evade2",
+   "block": "locomotion.dash_evade_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_dash_side_s3",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for locomotion.dash_evade_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_load",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_return",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  },
+  {
+   "beat": "d_upper",
+   "block": "punch.rear_uppercut_v1",
+   "status": "prototype",
+   "runs_as": "punch.rear_uppercut_v1",
+   "runs_status": "prototype",
+   "label": "PROTOTYPE",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_react_upper",
+   "block": "face.reaction.uppercut",
+   "status": "spec",
+   "runs_as": "face.reaction.straight",
+   "runs_status": "prototype",
+   "label": "SUBSTITUTE: straight reaction for face.reaction.uppercut (spec only)",
+   "adapter": "strike"
+  },
+  {
+   "beat": "s_knocked",
+   "block": "react.knockdown_airborne_back_v1",
+   "status": "missing",
+   "runs_as": "clip:kimodo_knocked_down_s2",
+   "runs_status": "library",
+   "label": "LIBRARY CLIP for react.knockdown_airborne_back_v1 (missing)",
+   "adapter": "fight"
+  },
+  {
+   "beat": "s_down_hold",
+   "block": "posture.downed_supine_v1",
+   "status": "missing",
+   "runs_as": "pose.hold_last",
+   "runs_status": "engine",
+   "label": "SUBSTITUTE: hold the knockdown end pose",
+   "adapter": "compiler"
+  },
+  {
+   "beat": "d_guard_end",
+   "block": "posture.guard_v1",
+   "status": "engine",
+   "runs_as": "posture.guard_v1",
+   "runs_status": "engine",
+   "label": "",
+   "adapter": "fight"
+  }
+ ],
+ "screen_frames": 775,
+ "canaries": {
+  "V01": "FIRES",
+  "V02": "FIRES",
+  "V03": "FIRES",
+  "V04": "FIRES",
+  "V05": "FIRES",
+  "V06": "FIRES",
+  "V07": "FIRES",
+  "V08": "FIRES",
+  "V09": "FIRES",
+  "V10": "FIRES",
+  "V11": "FIRES",
+  "V12": "FIRES",
+  "V13": "FIRES",
+  "V14": "FIRES",
+  "V15": "FIRES",
+  "V16": "FIRES",
+  "V17": "FIRES",
+  "V18": "FIRES",
+  "V12b": "FIRES"
+ },
+ "checks": {
+  "V01": "schema: the sheet matches beat_sheet_schema.json",
+  "V02": "actor refs: every beat/target/fx actor is declared",
+  "V03": "block ids: every block_id / substitute is in the registry (or clip:<catalogue id>)",
+  "V04": "runnable: a not-runnable block (spec/missing) carries a runnable, labelled substitute",
+  "V05": "params: the resolved block's required params are present",
+  "V06": "frames: beats, events, shots, pace, grade, fx lie inside the scene",
+  "V07": "outcome: the outcome is allowed for the requested block",
+  "V08": "layers: no two beats of one actor own the same body part at the same time (base+base, overlay∩overlay)",
+  "V09": "arity: pair blocks use 'X+Y'; single blocks one actor",
+  "V10": "camera: shots tile the scene; no cut inside a launch/contact/reaction phrase",
+  "V11": "grade: trio shape (instant in, ease 6-8 screen f, value >= 0.4, reset at cut) and it ends before the next cut",
+  "V12": "dependencies: 'after' and event refs resolve; no cycles",
+  "V13": "pace: remaps don't overlap; declared screen_frames == computed (±2 f)",
+  "V14": "pairing (warn): a landed strike has a reaction on its target; a miss has an evasion",
+  "V15": "overlay: as_overlay only on blocks with overlay_parts (warn while the adapter's decomposition is unverified)",
+  "V16": "drawing clock: no cut splits a drawing (a cut inside a timing-on-N span lies on its N-frame grid)",
+  "V17": "environment causality: one fracture beat per breakable set piece; crack/flash bound once per contact event",
+  "V18": "ids: beat, event and shot ids are unique",
+  "V19": "info: v0 compiler absorption (a strike absorbs the target's overlapping reaction; the rock absorbs driven_back; a standalone reaction is held)"
+ }
+}

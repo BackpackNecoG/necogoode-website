@@ -1,0 +1,47 @@
+# Block registry (runtime v0): id | status | adapter | nearest substitute | note
+- combo.flurry_v1 | missing (TODO pose-solver) | strike | combo.jab_alternating_5_v1 | fast anime flurry (6-10 hits, ~2 f between contacts, the arms on ones). Substitute: the 5-jab combo at the fast tier.
+- combo.jab_alternating_5_v1 | prototype | strike | - | 111342: rhythm approved; gates unresolved
+- dodge.lean_back | spec | fight | clip:kimodo_dodge_lean_back_s1 | 
+- dodge.sway_slip_vs_jab_v1 | spec | fight | clip:kimodo_slip_lean_back_s1 | 
+- environment.rock_fracture_v1 | engine | interaction | - | r7 Geometry Collection + FX; fires once from the resolved body-rock collision
+- environment.wall_push_through_v1 | missing (TODO engine-lead + unreal-target) | interaction | environment.rock_fracture_v1 | a body is driven THROUGH a breakable wall/pillar section of the set (fracture with a through-hole; debris both sides). Needs a breakable wal
+- face.reaction.hook | spec | strike | face.reaction.straight | 
+- face.reaction.slap | spec | strike | face.reaction.straight | 
+- face.reaction.straight | prototype | strike | - | inside the golden jabs; standalone/downed dispatch unverified
+- face.reaction.uppercut | spec | strike | face.reaction.straight | 
+- head.bob | spec | fight | clip:kimodo_dodge_duck_s1 | 
+- head.slip_L | spec | fight | clip:kimodo_dodge_slip_s1 | 
+- head.slip_R | spec | fight | clip:kimodo_dodge_slip_s1 | 
+- head.weave | spec | fight | clip:kimodo_dodge_duck_s1 | 
+- kick.front_push_v1 | prototype | strike | - | 121323: lands lower chest; label bug; undersized reaction
+- kick.round_body_v1 | spec | strike | - | 
+- kick.side_v1 | spec | strike | - | 
+- locomotion.dash_evade_v1 | missing (TODO engine-lead) | fight | clip:kimodo_dash_side_s3 | an anime side dash evasion (v59 Grok ref pending).
+- locomotion.dash_v1 | missing | fight | clip:kimodo_dash_side_s3 | 
+- locomotion.lunge_in_v1 | missing (TODO move-gen) | everyday | clip:kimodo_dash_in_punch_s1 | a 1-2 step lunge/dash-in closing to strike range; wind_push + speedlines FX ride on it.
+- locomotion.run_pixar_v1 | engine | everyday | - | Neco's 'Pixar run'; known faults (pelvis drop, flat foot ahead)
+- locomotion.run_v1 | spec | everyday | locomotion.run_pixar_v1 | natural run: sourcing (v59 Grok ref)
+- locomotion.walk_v1 | engine | everyday | - | move-gen walk (pocket_rest_v1)
+- pair.clash_fist_v1 | missing | strike | pair.clash_forearm_v1 | choreographer's pick; fallback forearm, labelled
+- pair.clash_forearm_v1 | missing | strike | - | 
+- pair.double_punch_cross_counter_v1 | missing (TODO pose-solver) | strike | punch.rear_straight.jab_v1 | Neco: 'they collide at the same time, the double punch, bang'. Both rear straights cross over each other's lead arm and BOTH land on the sam
+- pose.hold_last | engine | compiler | - | the compiler holds an actor's last pose
+- posture.crouch_v1 | spec | everyday | pose.hold_last | levels light/mid/deep measured
+- posture.downed_supine_v1 | missing | fight | pose.hold_last | hold the knockdown end pose with support contacts
+- posture.guard_v1 | engine | fight | - | get_up + return-to-ready
+- punch.crouch_down | spec | strike | punch.lead_straight.jab_v1 | Neco 'great' reference; substitute = crouch + low straight, labelled
+- punch.lead_hook_v1 | prototype | strike | punch.lead_straight.jab_v1 | PROTO-hook_lead runs, unverified
+- punch.lead_straight.jab_v1 | golden | strike | - | GOLDEN 105655=100854
+- punch.rear_overhand_v1 | spec | strike | - | 
+- punch.rear_straight.cross_v1 | prototype | strike | punch.rear_straight.jab_v1 | 110007 elbow-pump FAIL; re-run pending
+- punch.rear_straight.jab_v1 | golden | strike | - | GOLDEN 100949
+- punch.rear_uppercut_v1 | prototype | strike | punch.rear_straight.jab_v1 | v50.5 rebuild not rendered; fight-engine library uppercut = WEAK alt
+- react.driven_back_v1 | missing | fight | clip:kimodo_launched_backwards_s1 | 
+- react.get_up_v1 | missing | fight | clip:kimodo_get_up_s1 | 
+- react.knockdown_airborne_back_v1 | missing | fight | clip:kimodo_knocked_down_s1, clip:kimodo_fall_back_breakfall_s1 | v59 Grok reference pending
+- react.roll_with_punch_v1 | spec | fight | face.reaction.straight | 
+- react.stagger_recover_v1 | missing | fight | clip:kimodo_get_up_s1, clip:kimodo_ground_recovery_s1 | 
+- react.through_wall_v1 | missing (TODO engine-lead) | fight | clip:kimodo_launched_backwards_s1 | the receiver's flight through the wall + landing beyond it; the wall block owns the fracture.
+- slap.backhand_v1 | spec | strike | - | 
+- slap.forward_v1 | spec | strike | - | 
+- strike.elbow.spinning_back_v1 | spec | strike | - | 
