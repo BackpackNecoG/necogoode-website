@@ -1,0 +1,583 @@
+{
+  "version": 50,
+  "round": 40,
+  "author": "grok",
+  "timestamp": "2026-12-31T15:27:08.753Z",
+  "frame_F": {
+    "origin": "Attacker pelvis (LowerTorso bone head) at GUARD, projected to floor (z = 0).",
+    "axes": "+x = horizontal toward defender target point (re-aimed each solve); +y = attacker left; +z = up (right-handed).",
+    "yaw_sign_convention": "Right-hand rule about +z: +yaw (CCW from above) rotates right shoulder S_R forward (+x) for rear-hand strikes (cross, jab_rear, uppercut_rear, overhand_rear); -yaw (CW from above) rotates left shoulder S_L forward (+x) for lead-hand strikes (jab_lead, hook_lead) and CW spinning_back_elbow.",
+    "stance_mirror": "Orthodox (left foot lead). Southpaw mirrors y and negates all yaw and forearm roll signs.",
+    "units": "Offsets in L (upper_arm u + forearm v of striking arm); vertical drops in H (rest height); hand closures in h (hand length); head offsets in D (head size); angles in degrees; time in whole frames at 24 fps (fast phases on ones)."
+  },
+  "common": {
+    "guard": {
+      "lead_hand": {
+        "K": "S_L + (0.38 L, -0.06 L, 0.04 L)",
+        "elbow_interior_deg": [
+          65,
+          85
+        ]
+      },
+      "rear_hand": {
+        "K": "S_R + (0.24 L, 0.08 L, 0.08 L)",
+        "elbow_interior_deg": [
+          50,
+          70
+        ]
+      },
+      "chin": "Tucked downward 12 deg toward lead clavicle; head centered over pelvis + (0.04 L, 0.00 L, 0.00 L).",
+      "knees": "Flexed 15-20 deg; pelvis lowered 0.03 H from standing rest.",
+      "stance_width": "Feet separated 0.24 H along x (lead foot forward) and 0.16 H along y (shoulder-width lateral base); lead toe +15 deg, rear toe -45 deg.",
+      "weight": "50% lead / 50% rear balanced on balls of feet."
+    },
+    "hand_shape": {
+      "fist": "Index/Middle/Ring/Pinky MCP 85 deg, PIP 95 deg, DIP 75 deg flexion; fingertip-to-palm closure <= 0.22 h (CROSS-09).",
+      "thumb": "Thumb CMC opposition 55 deg, MCP 45 deg, IP 65 deg locked across Index/Middle middle phalanges (never tucked inside fingers, never sticking out > 0.18 h).",
+      "timeline": "Guard (relaxed semi-fist, closure <= 0.35 h) -> closes fully by launch+1 f -> tightens to max closure <= 0.22 h at impact-1 f through impact+hold -> loosens back to guard semi-fist by retract-1 f.",
+      "ownership": "Striker hand-shape layer owns striking hand from launch-1 f through retract-1 f; defender reaction/guard layers cannot override striker fist (MERGED_punch_plan_v48 P1)."
+    },
+    "speed": "Peak knuckle speed v_peak = k * sqrt(g * L) (g = 9.81 m/s^2), peaking at impact-1 f to impact f (monotonic acceleration through launch, no early peak + stall; CROSS-05).",
+    "rotation_order": "Proximal-to-distal kinetic chain relative to launch frame (f0): rear/drive foot pivot (f-1 or f0) -> pelvis yaw (f0) -> chest yaw (f+1) -> shoulder protraction/elevation (f+1) -> arm/elbow drive (f+1..impact). Lead jabs compress chain into f0..f+1.",
+    "impact": {
+      "hold_frames": 1
+    },
+    "defender": {
+      "response": "Zero reaction before measured contact frame (REACT-PRE = 0); onset at impact+1 f; head translates 0.35-0.65 D and rotates 18-35 deg along impulse vector + lever arm (jaw/temple adds yaw, under_chin adds pitch-up), settling over 6-8 f."
+    }
+  },
+  "strikes": {
+    "jab_lead": {
+      "id": "strike.hand.jab_lead",
+      "hand": "lead",
+      "effector": "K",
+      "target": "nose",
+      "phases_f": {
+        "load": 1,
+        "launch": 3,
+        "impact": 1,
+        "hold": 1,
+        "retract": 3,
+        "total": 9
+      },
+      "chamber": "S_L + (0.38 L, -0.06 L, 0.04 L); minimal load: lead foot glides +0.06 H forward along +x, no arm drawback (zero telegraph).",
+      "path": {
+        "type": "line",
+        "control_points": [
+          "S_L + (0.38 L, -0.06 L, 0.04 L)",
+          "S_L + (0.68 L, -0.09 L, 0.05 L)",
+          "target + (0.00 L, 0.00 L, 0.00 L)"
+        ],
+        "plane": "horizontal_sagittal_line (shoulder-to-nose)",
+        "max_dev": "0.08 L",
+        "straightness": ">= 0.96"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          158,
+          174
+        ],
+        "shoulder": "Flexion 85-95 deg, protraction +0.08 L along +x, shoulder elevates to shield lead chin.",
+        "forearm": "Pronation +90 deg (vertical fist at guard -> palm down at impact, mirrored sign on southpaw).",
+        "wrist": "Neutral <= 10 deg flexion/deviation (forearm-to-knuckle axis <= 12 deg).",
+        "pelvis_yaw_total": "-10 deg (CW about +z, advancing S_L)",
+        "chest_yaw_total": "-18 deg (CW about +z)",
+        "knees": "Lead knee flexes 18->22 deg on step; rear knee drives straight.",
+        "feet": "Lead foot steps +0.06 H along +x; rear heel lifts slightly.",
+        "weight": "50% -> 60% lead at impact -> 50% on retract."
+      },
+      "onsets_f_rel_launch": {
+        "F_lead": -1,
+        "pelvis": 0,
+        "chest": 0,
+        "shoulder": 1,
+        "arm": 1
+      },
+      "speed_k": 2.8,
+      "impact": "Index+middle knuckles (K) square on defender nose; travel direction (+0.99, -0.10, +0.05) toward target.",
+      "retract": "Straight reversal along launch line back to lead guard in 3 f (on ones), fist stays high (dip <= 0.03 H).",
+      "guard_hand": "Rear (right) hand pinned tight to right cheek S_R + (0.22 L, 0.10 L, 0.10 L), elbow tucked to ribs.",
+      "defender": "Onset impact+1 f; head snaps straight back (+x) 0.35 D and pitches up +15 deg over 4 f.",
+      "identity": [
+        "Lead hand (left in orthodox) with -yaw (CW) rotation.",
+        "Straight line: max_dev <= 0.06 L, straightness >= 0.96, vertical dip <= 0.03 H.",
+        "Distinct from cross: |pelvis_yaw| <= 15 deg, |chest_yaw| <= 22 deg, launch <= 3 f, speed_k in [2.4, 3.2].",
+        "Zero telegraph drawback (x_K never decreases during load)."
+      ],
+      "canary": "Planted fault: pelvis_yaw = -35 deg or launch = 6 f or vertical dip = 0.08 H -> must FAIL jab identity.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jab (lead straight punch, fast snap, minimal commitment, forearm pronation)",
+        "MERGED_punch_plan_v48.md CROSS-02/03/07/09/11 (straightness, wrist neutrality, closed fist)",
+        "speed_k=2.8 (~5.7 m/s Dark, ~6.5 m/s Manny): estimate scaled ~0.70x cross speed per boxing biomechanics (Dinu & Louis 2020 PMID 33345181 reports jab slower than cross)",
+        "Timing 1/3/1/1/3 f at 24 fps: design choice (fast phases on ones per standing rules)"
+      ]
+    },
+    "jab_rear": {
+      "id": "strike.hand.jab_rear",
+      "hand": "rear",
+      "effector": "K",
+      "target": "nose",
+      "phases_f": {
+        "load": 1,
+        "launch": 3,
+        "impact": 1,
+        "hold": 1,
+        "retract": 3,
+        "total": 9
+      },
+      "chamber": "S_R + (0.24 L, 0.08 L, 0.08 L); compact rear-hand snap without full power wind-up.",
+      "path": {
+        "type": "line",
+        "control_points": [
+          "S_R + (0.24 L, 0.08 L, 0.08 L)",
+          "S_R + (0.60 L, 0.10 L, 0.06 L)",
+          "target + (0.00 L, 0.00 L, 0.00 L)"
+        ],
+        "plane": "horizontal_sagittal_line (shoulder-to-nose)",
+        "max_dev": "0.08 L",
+        "straightness": ">= 0.96"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          155,
+          172
+        ],
+        "shoulder": "Flexion 85-95 deg, protraction +0.08 L along +x.",
+        "forearm": "Pronation +90 deg (palm down at impact).",
+        "wrist": "Neutral <= 10 deg flexion/deviation.",
+        "pelvis_yaw_total": "+15 deg (CCW about +z, advancing S_R)",
+        "chest_yaw_total": "+22 deg (CCW about +z)",
+        "knees": "Rear knee pivots slightly inward; minimal drop (<= 0.02 H).",
+        "feet": "Rear ball pivots +15 deg CCW; lead foot stays planted.",
+        "weight": "50% -> 58% lead at impact -> 50% on retract."
+      },
+      "onsets_f_rel_launch": {
+        "F_rear": -1,
+        "pelvis": 0,
+        "chest": 0,
+        "shoulder": 1,
+        "arm": 1
+      },
+      "speed_k": 3.1,
+      "impact": "Index+middle knuckles (K) square on defender nose; travel direction (+0.99, +0.10, +0.04).",
+      "retract": "Straight snap-back along launch line to right cheek guard in 3 f (on ones).",
+      "guard_hand": "Lead (left) hand pulls tight to left cheek S_L + (0.24 L, -0.08 L, 0.08 L).",
+      "defender": "Onset impact+1 f; head snaps back (+x) 0.40 D and pitches up +18 deg over 4 f.",
+      "identity": [
+        "Rear hand (right in orthodox) with +yaw (CCW) rotation.",
+        "Straight line: max_dev <= 0.07 L, straightness >= 0.96, vertical dip <= 0.04 H.",
+        "Distinct from cross: |pelvis_yaw| <= 20 deg (vs >= 30 deg cross), launch <= 3 f, weight shift <= 60% lead, speed_k <= 3.3."
+      ],
+      "canary": "Planted fault: pelvis_yaw = +40 deg and weight = 75% lead -> must FAIL jab_rear (that is a cross).",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jab (rapid straight probe mechanics)",
+        "MERGED_punch_plan_v48.md CROSS-02/03/07/09/11",
+        "speed_k=3.1 & yaw limits (+15/+22 deg): design choice separating rapid rear jab from full-commitment cross"
+      ]
+    },
+    "combo_jab_LRLRL": {
+      "id": "strike.combo.jab_LRLRL",
+      "hand": "alternating_L_R_L_R_L",
+      "effector": "K",
+      "target": "nose",
+      "phases_f": {
+        "load": 1,
+        "launch": 3,
+        "impact": 1,
+        "hold": 0,
+        "retract": 3,
+        "total": 28
+      },
+      "chamber": "Starts in standard orthodox guard; beats 2-5 launch from returning guard position as previous hand passes 50% retraction.",
+      "path": {
+        "type": "line",
+        "control_points": [
+          "Beat 1 (L, impact f4): S_L+(0.38 L,-0.06 L,0.04 L) -> nose",
+          "Beat 2 (R, impact f9): S_R+(0.24 L,0.08 L,0.08 L) -> nose",
+          "Beat 3 (L, impact f14): S_L+(0.34 L,-0.06 L,0.05 L) -> nose",
+          "Beat 4 (R, impact f19): S_R+(0.24 L,0.08 L,0.08 L) -> nose",
+          "Beat 5 (L, impact f24): S_L+(0.36 L,-0.06 L,0.05 L) -> chin_point"
+        ],
+        "plane": "horizontal_sagittal_line (alternating L/R rails)",
+        "max_dev": "0.09 L",
+        "straightness": ">= 0.95"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          155,
+          174
+        ],
+        "shoulder": "Alternating protraction +0.08 L on active side while opposite shoulder retracts to guard.",
+        "forearm": "Pronation +90 deg on each active strike.",
+        "wrist": "Neutral <= 12 deg on every beat.",
+        "pelvis_yaw_total": "Oscillating -10 -> +14 -> -10 -> +14 -> -14 deg about +z",
+        "chest_yaw_total": "Oscillating -18 -> +22 -> -18 -> +22 -> -22 deg about +z",
+        "knees": "Continuous springy 16-22 deg flexion advancing +0.03 H per beat.",
+        "feet": "Small forward shuffle +0.03 H on beats 1, 3, 5; zero foot skate during ground stance.",
+        "weight": "Oscillates 55/45 -> 45/55 across beats, ending 60% lead on beat 5."
+      },
+      "onsets_f_rel_launch": {
+        "beat1_L": 0,
+        "beat2_R": 5,
+        "beat3_L": 10,
+        "beat4_R": 15,
+        "beat5_L": 20
+      },
+      "speed_k": 2.9,
+      "impact": "5 rhythmic knuckle impacts at f4, f9, f14, f19, f24 (5-frame / 208 ms beat cadence; beat 5 +10% speed accent k=3.2).",
+      "retract": "Beats 1-4 retract in 2 f overlapping next launch (zero dead frames); Beat 5 retracts to full guard in 4 f (f25-f28).",
+      "guard_hand": "Strict piston rule: at every impact frame, the non-striking hand is already >= 80% returned to its cheek guard.",
+      "defender": "Accumulating micro-recoils on f5, f10, f15, f20 (+0.20 D back each), followed by larger knockback (+0.45 D, +20 deg pitch) after beat 5 at f25.",
+      "identity": [
+        "Exact 5-beat L-R-L-R-L sequence with 5-frame inter-impact cadence (4-6 f allowed).",
+        "Overlap rule: next hand launches before prior hand finishes retracting (overlap >= 1 f, zero pause).",
+        "Alternating yaw sign (- / + / - / + / -) and straightness >= 0.95 on every beat."
+      ],
+      "canary": "Planted fault: two consecutive beats with same hand (L-L) OR 4-frame dead pause between beats -> must FAIL combo rhythm check.",
+      "sources": [
+        "Neco v50 verbatim request ('a jab, like left, right jabs, boom, boom, boom')",
+        "5-frame cadence (~4.8 punches/s): estimate consistent with rapid boxing combination tempo (design choice, all fast phases on ones)"
+      ]
+    },
+    "cross": {
+      "id": "strike.hand.cross",
+      "hand": "rear",
+      "effector": "K",
+      "target": "chin_point",
+      "phases_f": {
+        "load": 2,
+        "launch": 4,
+        "impact": 1,
+        "hold": 1,
+        "retract": 5,
+        "total": 13
+      },
+      "chamber": "S_R + (0.24 L, 0.08 L, 0.08 L); rear heel lifts, rear hip loads -5 deg pre-coil without pulling fist behind shoulder (CROSS-01/11).",
+      "path": {
+        "type": "line",
+        "control_points": [
+          "S_R + (0.24 L, 0.08 L, 0.08 L)",
+          "S_R + (0.62 L, 0.12 L, 0.06 L)",
+          "target + (0.00 L, 0.00 L, 0.00 L)"
+        ],
+        "plane": "horizontal_sagittal_line (shoulder-to-chin)",
+        "max_dev": "0.08 L",
+        "straightness": ">= 0.96"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          158,
+          175
+        ],
+        "shoulder": "Flexion 85-95 deg, protraction +0.12 L along +x, right shoulder rises to protect jaw.",
+        "forearm": "Pronation +90 deg (vertical guard -> horizontal palm-down at impact).",
+        "wrist": "Neutral <= 15 deg flexion/deviation (CROSS-07).",
+        "pelvis_yaw_total": "+35 deg (CCW about +z, driving S_R forward)",
+        "chest_yaw_total": "+50 deg (CCW about +z; +15 deg hip-shoulder separation)",
+        "knees": "Rear knee drives inward/forward; vertical pelvis drop <= 0.04 H (CROSS-11).",
+        "feet": "Rear foot pivots +45 deg CCW on ball of foot; lead foot stays planted (zero skate).",
+        "weight": "50% -> 70% lead foot at impact -> 50% on retract."
+      },
+      "onsets_f_rel_launch": {
+        "F_rear": -1,
+        "pelvis": 0,
+        "chest": 1,
+        "shoulder": 1,
+        "arm": 2
+      },
+      "speed_k": 4,
+      "impact": "Index+middle knuckles (K) drive straight through chin_point; travel direction (+0.99, +0.08, +0.02).",
+      "retract": "Straight retraction back to right cheek guard in 5 f (no downward drop > 0.04 H; CROSS-10).",
+      "guard_hand": "Lead (left) hand stays glued to left cheek S_L + (0.20 L, -0.06 L, 0.08 L) protecting chin.",
+      "defender": "Onset impact+1 f; head drives back (+x) 0.55 D, pitches up +25 deg, and yaws +15 deg over 6 f (zero pre-contact dive; CROSS-12).",
+      "identity": [
+        "Rear hand (right in orthodox), +yaw (CCW) pelvis >= +30 deg, chest >= +42 deg, pelvis leads chest by 1-2 f (CROSS-04).",
+        "Straight path: max_dev <= 0.08 L (provisional CROSS-03), straightness >= 0.96, wrist dip <= 0.04 H (provisional CROSS-11).",
+        "Monotonic elbow extension to [155, 178] deg at impact (CROSS-02); closed fist (CROSS-09).",
+        "Peak speed k >= 3.5 (target 4.0: ~8.1 m/s Dark, ~9.3 m/s Manny)."
+      ],
+      "canary": "Planted fault: lateral bow = 0.20 L OR wrist dip = 0.10 H OR pelvis onset after arm -> must FAIL CROSS-03/04/11.",
+      "sources": [
+        "MERGED_punch_plan_v48.md (CROSS-01..12)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1725037/ (Walilko et al. 2005: Olympic straight punch velocity 8.9 +/- 1.5 m/s -> k~4.0)",
+        "https://pubmed.ncbi.nlm.nih.gov/33345181/ (Dinu & Louis 2020: rear cross velocity & proximal-to-distal kinematics)",
+        "https://en.wikipedia.org/wiki/Cross_(boxing)"
+      ]
+    },
+    "hook_lead": {
+      "id": "strike.hand.hook_lead",
+      "hand": "lead",
+      "effector": "K",
+      "target": "jaw_R",
+      "phases_f": {
+        "load": 2,
+        "launch": 4,
+        "impact": 1,
+        "hold": 1,
+        "retract": 5,
+        "total": 13
+      },
+      "chamber": "S_L + (0.18 L, 0.20 L, 0.04 L); slight +10 deg pre-coil onto lead hip, lead elbow lifts to shoulder height bent ~90 deg.",
+      "path": {
+        "type": "arc",
+        "control_points": [
+          "S_L + (0.18 L, 0.20 L, 0.04 L)",
+          "S_L + (0.52 L, 0.46 L, 0.05 L)",
+          "target + (0.00 L, 0.00 L, 0.00 L)"
+        ],
+        "plane": "horizontal_XY (at jaw/shoulder height, |dz_W_E| <= 0.06 H)",
+        "max_dev": "0.42 L",
+        "straightness": "<= 0.78"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          80,
+          105
+        ],
+        "shoulder": "Abduction 85-95 deg (upper arm horizontal), horizontal adduction sweeping from +35 deg to -15 deg.",
+        "forearm": "Neutral 0 deg (thumb up, palm facing attacker) or +90 deg pronated (palm down) — locked at launch.",
+        "wrist": "Neutral <= 12 deg; rigid line from elbow through wrist to knuckles.",
+        "pelvis_yaw_total": "-35 deg (CW about +z)",
+        "chest_yaw_total": "-55 deg (CW about +z; -20 deg separation driving hook arc)",
+        "knees": "Lead knee pivots CW with hip; pelvis height stays level (drop <= 0.04 H).",
+        "feet": "Lead foot pivots -45 deg CW on ball of foot; rear heel plants to brace torque.",
+        "weight": "55% lead (load) -> 45% lead / 55% rear brace at impact."
+      },
+      "onsets_f_rel_launch": {
+        "F_lead": -1,
+        "pelvis": 0,
+        "chest": 1,
+        "shoulder": 1,
+        "arm": 2
+      },
+      "speed_k": 4.2,
+      "impact": "Index+middle knuckles (K) sweep laterally across defender jaw_R; travel direction (+0.30, -0.95, 0.00) (attacker left -> right).",
+      "retract": "Tight circular pullback along chest plane to lead cheek guard in 5 f (no wild over-swing past -y midline).",
+      "guard_hand": "Rear (right) hand pinned firmly to right jaw S_R + (0.20 L, 0.08 L, 0.10 L).",
+      "defender": "Onset impact+1 f; head whips laterally (-y) 0.50 D and yaws -35 deg (CW) over 6 f.",
+      "identity": [
+        "Elbow MUST stay bent in [75, 110] deg throughout launch and impact (never straightens > 125 deg).",
+        "Horizontal arc in XY plane: lateral deviation in [0.25 L, 0.55 L], straightness <= 0.78, |dz_W_E| <= 0.06 H.",
+        "Lead hand with -yaw (CW) trunk rotation (|chest_yaw| >= 35 deg) and lateral impact velocity (|v_y| > |v_x|)."
+      ],
+      "canary": "Planted fault: elbow straightens to 155 deg at impact OR straightness = 0.95 -> must FAIL hook identity.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hook_(boxing) (elbow bent near 90 deg, horizontal arc driven by core/back rotation)",
+        "https://pubmed.ncbi.nlm.nih.gov/33345181/ (Dinu & Louis 2020: hook peak velocity >= cross -> k=4.2)",
+        "Control points & 2/4/1/1/5 f timing: design choice scaled to L"
+      ]
+    },
+    "uppercut_rear": {
+      "id": "strike.hand.uppercut_rear",
+      "hand": "rear",
+      "effector": "K",
+      "target": "under_chin",
+      "phases_f": {
+        "load": 3,
+        "launch": 4,
+        "impact": 1,
+        "hold": 1,
+        "retract": 5,
+        "total": 14
+      },
+      "chamber": "N + (0.16 L, -0.22 L, 0.04 L); knees flex +12 deg (pelvis drops 0.08 H), slight right lateral trunk bend (10 deg), right fist drops to navel/belly level with elbow tucked near right hip.",
+      "path": {
+        "type": "arc",
+        "control_points": [
+          "N + (0.12 L, -0.22 L, 0.02 L)",
+          "St + (0.68 L, -0.08 L, -0.34 L)",
+          "target + (0.00 L, 0.00 L, 0.00 L)"
+        ],
+        "plane": "vertical_sagittal_XZ (rising upward arc)",
+        "max_dev": "0.26 L",
+        "straightness": "<= 0.86"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          75,
+          100
+        ],
+        "shoulder": "Extension -15 deg at chamber -> flexion +65 deg at impact; elbow drives underneath wrist.",
+        "forearm": "Supination -90 deg (palm facing attacker / upward at impact).",
+        "wrist": "Neutral <= 12 deg (knuckles drive vertically into under_chin).",
+        "pelvis_yaw_total": "+30 deg (CCW about +z)",
+        "chest_yaw_total": "+45 deg (CCW about +z)",
+        "knees": "Explosive knee extension from 30 deg flex at load to 10 deg at impact (+0.08 H upward drive).",
+        "feet": "Rear foot pivots +40 deg CCW while driving vertically off ball of foot.",
+        "weight": "40% lead (load) -> 60% lead + upward vertical impulse at impact."
+      },
+      "onsets_f_rel_launch": {
+        "knees": -1,
+        "F_rear": -1,
+        "pelvis": 0,
+        "chest": 1,
+        "shoulder": 1,
+        "arm": 2
+      },
+      "speed_k": 3.9,
+      "impact": "Index+middle knuckles (K) drive upward into under_chin; travel direction (+0.32, +0.08, +0.94) (+z dominant).",
+      "retract": "Fist loops cleanly back down-and-in to right cheek guard in 5 f.",
+      "guard_hand": "Lead (left) hand stays high at left temple/cheek S_L + (0.20 L, -0.06 L, 0.10 L).",
+      "defender": "Onset impact+1 f; head snaps sharply upward (+z) 0.45 D and pitches back +32 deg over 6 f.",
+      "identity": [
+        "Low belly/navel chamber (z_K <= St_z - 0.10 H) rising vertically to under_chin.",
+        "Elbow stays flexed in [70, 105] deg (bicep flexed) and forearm supinated (-90 deg, palm toward attacker).",
+        "Dominant upward impact velocity (v_z > v_x) and rising sagittal XZ arc (straightness <= 0.86)."
+      ],
+      "canary": "Planted fault: pronated palm-down forearm (+90 deg) OR horizontal impact vector (v_z < 0.3*|v|) -> must FAIL uppercut identity.",
+      "sources": [
+        "Neco v50 verbatim ('Start from like belly area, and then come directly straight up... arching... flexing your bicep')",
+        "https://en.wikipedia.org/wiki/Uppercut (starts low, travels vertically upward to opponent chin, close range)",
+        "https://pubmed.ncbi.nlm.nih.gov/33345181/ (Dinu & Louis 2020: uppercut peak velocity comparable to cross -> k=3.9)"
+      ]
+    },
+    "overhand_rear": {
+      "id": "strike.hand.overhand_rear",
+      "hand": "rear",
+      "effector": "K",
+      "target": "temple_L",
+      "phases_f": {
+        "load": 3,
+        "launch": 5,
+        "impact": 1,
+        "hold": 1,
+        "retract": 6,
+        "total": 16
+      },
+      "chamber": "S_R + (-0.06 L, -0.28 L, 0.10 L); head slips left (+0.6 D along +y) and drops 0.06 H via knee bend to clear opponent's lead jab.",
+      "path": {
+        "type": "arc",
+        "control_points": [
+          "S_R + (-0.06 L, -0.28 L, 0.10 L)",
+          "S_R + (0.34 L, -0.48 L, 0.54 L)",
+          "target + (0.00 L, 0.00 L, 0.00 L)"
+        ],
+        "plane": "oblique_45deg_overtop (rises above shoulder, descends into temple_L/cheek_L)",
+        "max_dev": "0.42 L",
+        "straightness": "<= 0.80"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          110,
+          135
+        ],
+        "shoulder": "High abduction/flexion arc clearing apex +0.30 L above shoulder, then descending across midline.",
+        "forearm": "Hyper-pronation +110 deg (thumb angled slightly downward on downward loop).",
+        "wrist": "Neutral <= 15 deg.",
+        "pelvis_yaw_total": "+40 deg (CCW about +z)",
+        "chest_yaw_total": "+60 deg (CCW about +z, plus 15 deg forward/left torso tilt)",
+        "knees": "Lead knee bends 28 deg absorbing heavy forward drive; pelvis drops 0.06 H.",
+        "feet": "Lead foot steps +0.10 H forward-left; rear foot pivots +55 deg CCW and drags forward.",
+        "weight": "45% lead -> 75% lead at impact -> 50% on retract."
+      },
+      "onsets_f_rel_launch": {
+        "F_lead": -2,
+        "pelvis": 0,
+        "chest": 1,
+        "shoulder": 1,
+        "arm": 2
+      },
+      "speed_k": 4.3,
+      "impact": "Index+middle knuckles (K) descend diagonally into defender temple_L/cheek_L; travel direction (+0.72, +0.50, -0.48) (-z downward component).",
+      "retract": "Arm follows through briefly then circles back to right cheek guard as trunk recovers upright in 6 f.",
+      "guard_hand": "Lead (left) hand stays high at left cheek/rib line balancing torso lean.",
+      "defender": "Onset impact+1 f; head drives down-and-across (+x, +y, -z) 0.55 D with +28 deg yaw and -15 deg pitch over 7 f.",
+      "identity": [
+        "Looping over-the-top arc: mid-flight apex exceeds both chamber and target height by >= 0.15 L.",
+        "Downward impact velocity component (v_z < -0.25*|v|) distinguishing it from horizontal hook and straight cross.",
+        "Semi-flexed elbow [105, 140] deg, hyper-pronated forearm (+95..+120 deg), heavy forward weight (>= 70% lead)."
+      ],
+      "canary": "Planted fault: impact v_z >= 0 (horizontal or rising) OR elbow straightens to 170 deg -> must FAIL overhand identity.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Overhand_(boxing) (semi-circular and vertical looping punch over opponent's lead hand)",
+        "Apex height, +110 deg pronation, speed_k=4.3, and 3/5/1/1/6 f timing: estimate/design choice"
+      ]
+    },
+    "spinning_back_elbow": {
+      "id": "strike.elbow.spinning_back_elbow",
+      "hand": "rear",
+      "effector": "O",
+      "target": "jaw_L",
+      "phases_f": {
+        "load": 3,
+        "launch": 5,
+        "impact": 1,
+        "hold": 1,
+        "retract": 6,
+        "total": 16
+      },
+      "chamber": "Lead foot steps across centerline (+0.12 H along +x, -0.08 H along y) initiating CW spin; right arm folds tightly across chest (hand tucked at St + (0.08 L, 0.12 L, 0.04 L), elbow acutely bent ~45 deg) so olecranon O leads.",
+      "path": {
+        "type": "arc",
+        "control_points": [
+          "O(yaw=-135 deg) on horizontal circle radius (shW + u)",
+          "O(yaw=-225 deg) on horizontal circle radius (shW + u)",
+          "O(yaw=-315 deg) = target + (0.00 L, 0.00 L, 0.00 L)"
+        ],
+        "plane": "horizontal_XY (olecranon sweeps at jaw height)",
+        "max_dev": "0.45 L",
+        "straightness": "<= 0.68"
+      },
+      "angles": {
+        "elbow_interior_impact": [
+          35,
+          55
+        ],
+        "shoulder": "Abduction 85-95 deg (upper arm horizontal at jaw height), horizontal extension driving olecranon O backward-around into target.",
+        "forearm": "Pronated +90 deg with fist tucked tightly against chest (prevents forearm slap; exposes bony olecranon O).",
+        "wrist": "Neutral, hand relaxed or closed against chest.",
+        "pelvis_yaw_total": "-290 deg (CW full spin about +z)",
+        "chest_yaw_total": "-315 deg (CW spin; head whips ahead at -180 deg to spot target over right shoulder before impact)",
+        "knees": "Flexed 20-25 deg through pivot for low stable spin axis.",
+        "feet": "Lead foot steps across and pivots -180 deg CW; rear foot whips around -180 deg completing spin.",
+        "weight": "65% lead pivot foot through spin -> 50/50 on landing."
+      },
+      "onsets_f_rel_launch": {
+        "F_lead": -3,
+        "head_spot": -1,
+        "pelvis": 0,
+        "chest": 1,
+        "shoulder": 2,
+        "arm": 2
+      },
+      "speed_k": 4.1,
+      "impact": "Right olecranon (O) strikes defender jaw_L/cheek_L; travel direction (+0.35, -0.93, 0.00) (horizontal CW whip).",
+      "retract": "Complete spin momentum cleanly back into orthodox guard stance over 6 f without over-rotating off balance.",
+      "guard_hand": "Lead (left) hand stays tucked tight to left cheek/collarbone throughout spin (reduces moment of inertia).",
+      "defender": "Onset impact+1 f; head snaps sharply laterally (-y) 0.60 D and yaws -38 deg over 7 f.",
+      "identity": [
+        "Effector MUST be olecranon O (NOT knuckle K) with acute elbow flexion [30, 60] deg at impact.",
+        "Full CW body spin: |pelvis_yaw| >= 240 deg, |chest_yaw| >= 260 deg, head spots target before impact.",
+        "Short effective reach (driven by upper_arm u + shoulder radius, NOT full arm L); horizontal 180-deg semicircular arc straightness <= 0.68 (continuous 2/pi = 0.637; 5-frame discrete = 0.653)."
+      ],
+      "canary": "Planted fault: elbow opens to 95 deg (forearm/fist contact instead of O) OR |pelvis_yaw| < 180 deg -> must FAIL spinning_back_elbow.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Elbow_(strike) (point of elbow / olecranon strike mechanics)",
+        "Spin angles (-290/-315 deg), acute elbow fold 35-55 deg, speed_k=4.1, and 3/5/1/1/6 f timing: estimate/design choice"
+      ]
+    }
+  },
+  "t3": {
+    "build": "A + C (adopt A immediately via profile config for 0-risk jump on Shadow to 85-91%; add C screen-space CustomDepth-Stencil hair outline in #1F1716 to push Dark and Shadow >= 90% on thin edge-on hair cards; reject B because B adds fringe stippling dots on H648 yaw 0 for only 0-4 pts gain). Mitigate C risks by clamping combined hull+stencil width to token band and adding a depth-discontinuity check so two overlapping characters' hair silhouettes still separate.",
+    "hair_skin_ink": "Yes — include hair->skin borders (matching the Approved Sheet's crisp dark outline around bangs over the forehead and inner side-locks over cheeks), ideally at ~0.5-0.6x outer width (or full width only where hair_depth < skin_depth and strictly masked outside eyes/brows). Reject B's broken dotted hull fringe.",
+    "pass": "Agree with all 5 proposed checks (>= 90% light-edge inked at H310 yaw 0/45/90 for both twins; outer width 2.6-3.1 px Dark / 3.2-3.9 px Shadow; zero ink crossing eyes at H648; STYLE-01 rebuilt with no missing cells; lib_guard unchanged for profiles without new keys) PLUS two amendments: (1) two-character hair-overlap test (Dark in front of Shadow) proving silhouette separation via depth edge, and (2) zero fringe-speckling continuity check on H648 yaw 0.",
+    "c17": "Close C17 as fixed by tt17f / L0 face marks. On the locked path the nose core (#100810 at H648, visible H80-H648) is crisp and legible; face marks are LOCKED and DeltaE00 5.5 darker than #1F1716 should not reopen locked face-mark settings."
+  },
+  "core_goal_alignment": {
+    "a_general_or_tailored": "General — every strike is defined purely in Frame F using body-measured proportions (L, H, h, D) and landmarks, with zero character names or absolute metres. Verified programmatically across Dark (1.777 m, L=0.419 m), Manny (1.81 m, L=0.550 m), and VRoid E (1.41 m, L=0.365 m).",
+    "b_formula_and_proportions": "Reach r = sqrt(u^2 + v^2 - 2*u*v*cos(alpha)) + h_k (for K) or r = u (for O); stance distance derived from attacker L and target height delta dz; peak velocity v = k * sqrt(g * L); all offsets in L/H/h/D.",
+    "c_cross_body_test": "Run one stamped procedural strike generator across Dark x Shadow, Dark x Manny, Dark x VRoid E, and Manny x VRoid E (both directions, orthodox + southpaw mirror) plus parametric +/-15% limb scaling; every strike must pass its identity rules and fail its planted canary.",
+    "d_critique_v48_v49": {
+      "grok_self_critique": [
+        "v49 AI hook clips: 0/5 right hook attempts succeeded (all collapsed into straight punches or broken framing); we correctly refused to commit them, but it proved AI video diffusion cannot reliably depict bent-elbow strikes.",
+        "v48/v49 0438 naming: calling 0438 'sidestep_fade_whip' was overly fancy/over-fitted to one broken retargeted clip rather than a clean base-humanoid move.",
+        "v49 Kimodo recommendation vs GOAL.md no-AI rule: Kimodo (nv-tlabs/kimodo) is a diffusion-based AI motion generator. Even though GOAL.md says 'zero AI in rendering', recommending AI-generated motion as a primary library source conflicts with Neco's v50 directive ('coordinate-based activities... using just the engine' with no stored clip stockpiles). Procedural coordinate specs should be primary; Kimodo should be downgraded to optional offline ideation only, never a runtime or primary library source.",
+        "v48 hand audit error: Grok initially misread 0438 as having a closed fist at f42 when stage_guard had actually shipped 0 finger channels (corrected in MERGED_punch_plan_v48)."
+      ],
+      "chatgpt_and_claude_critique": [
+        "ChatGPT v48/v49: Strong evidence discipline and honest refusal to certify 2319/0459 as crosses/hooks, but v49 still leaned heavily on multi-family video re-sourcing/tracking rather than pushing directly to pure coordinate-based procedural strike generation.",
+        "Claude v48: Correctly isolated that engine stages bent straight 0.98 source clips into <=0.48 arcs and drafted P5 procedural cross, but earlier v48/v49 reviews treated clip-tracking vs procedural as secondary until Neco's v50 reset."
+      ]
+    }
+  }
+}
