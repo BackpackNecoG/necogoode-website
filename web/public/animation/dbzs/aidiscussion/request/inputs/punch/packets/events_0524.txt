@@ -1,0 +1,2 @@
+attacker,target,target_region,effector,kind,strength,windup_start_f,contact_f,recoil_end_f,planned_window_f,gap_at_contact_cm,touched_bone,effector_part,min_gap_window_cm,min_gap_frame,window,gate_verdict,gate_gap_cm,hitstop_f,ext_at_windup_m,ext_at_contact_m,ext_at_recoil_m,ext_seg,move
+A,B,head,r_fist,hit,heavy,25,41,58,37-45,0.37,HeadBase,RightHandRing3,0.37,41,38-43,contact,0.37,0,0.175,0.358,0.175,RightUpperArm->RightHand,pexels_7780185_right_fighter_0036_punch

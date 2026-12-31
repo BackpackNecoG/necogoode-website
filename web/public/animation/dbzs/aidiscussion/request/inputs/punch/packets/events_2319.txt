@@ -1,0 +1,3 @@
+attacker,target,target_region,effector,kind,strength,windup_start_f,contact_f,recoil_end_f,planned_window_f,gap_at_contact_cm,touched_bone,effector_part,min_gap_window_cm,min_gap_frame,window,gate_verdict,gate_gap_cm,hitstop_f,ext_at_windup_m,ext_at_contact_m,ext_at_recoil_m,ext_seg,move
+A,B,head,r_fist,hit,heavy,25,41,54,33-50,0.39,HeadBase,RightHandMiddle3,0.39,41,38-43,contact,0.01,0,0.176,0.419,0.176,RightUpperArm->RightHand,pexels_7780185_left_fighter_0076_punch
+B,A,head,r_fist,hit,heavy,25,41,54,37-45,0.5,HeadBase,RightHand,0.5,41,38-43,contact,0.42,0,0.176,0.376,0.176,RightUpperArm->RightHand,pexels_7780185_left_fighter_0076_punch

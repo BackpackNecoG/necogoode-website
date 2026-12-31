@@ -1,0 +1,1107 @@
+{
+"keys": 8,
+"notes": [],
+"actors": {
+"A": {
+"rig": "darkness_v1.7_rest_bones.json",
+"drawings": 75,
+"held_pairs": 68,
+"stepmap_held_not_actor_held": 0,
+"keys": [
+{
+"side": "Right",
+"pose": "fist",
+"why": "attacker r_fist",
+"strike": 0,
+"frames": [
+33,
+47
+],
+"full_on": 35
+},
+{
+"side": "Right",
+"pose": "splayed_reaction",
+"why": "hit reaction",
+"strike": 1,
+"frames": [
+41,
+48
+],
+"full_on": 41
+},
+{
+"side": "Left",
+"pose": "open_guard",
+"why": "attacker off-hand",
+"strike": 0,
+"frames": [
+33,
+44
+],
+"full_on": 35
+},
+{
+"side": "Left",
+"pose": "splayed_reaction",
+"why": "hit reaction",
+"strike": 1,
+"frames": [
+41,
+48
+],
+"full_on": 41
+}
+],
+"late_keys": [],
+"wrist_frames": 22,
+"poses_Right": {
+"blend": 5,
+"fist": 6,
+"relaxed_ready": 124,
+"splayed_reaction": 8
+},
+"poses_Left": {
+"blend": 3,
+"open_guard": 7,
+"relaxed_ready": 125,
+"splayed_reaction": 8
+},
+"held_pairs_after": 68,
+"held_pairs_lost": 0,
+"contact_fingertip_move_cm": {
+"Right": 4.28,
+"Left": 4.28
+},
+"strike_hand_at_contact": [
+{
+"strike": 0,
+"kind": "hit",
+"effector": "r_fist",
+"frame": 41,
+"fingertips_cm": {
+"index": 3.62,
+"middle": 3.51,
+"ring": 3.43,
+"pinky": 3.6,
+"thumb": 4.28
+}
+}
+]
+},
+"B": {
+"rig": "shadow_v1.7_rest_bones.json",
+"drawings": 75,
+"held_pairs": 68,
+"stepmap_held_not_actor_held": 0,
+"keys": [
+{
+"side": "Right",
+"pose": "fist",
+"why": "attacker r_fist",
+"strike": 1,
+"frames": [
+33,
+47
+],
+"full_on": 35
+},
+{
+"side": "Right",
+"pose": "splayed_reaction",
+"why": "hit reaction",
+"strike": 0,
+"frames": [
+41,
+48
+],
+"full_on": 41
+},
+{
+"side": "Left",
+"pose": "open_guard",
+"why": "attacker off-hand",
+"strike": 1,
+"frames": [
+33,
+44
+],
+"full_on": 35
+},
+{
+"side": "Left",
+"pose": "splayed_reaction",
+"why": "hit reaction",
+"strike": 0,
+"frames": [
+41,
+48
+],
+"full_on": 41
+}
+],
+"late_keys": [],
+"wrist_frames": 22,
+"poses_Right": {
+"blend": 5,
+"fist": 6,
+"relaxed_ready": 124,
+"splayed_reaction": 8
+},
+"poses_Left": {
+"blend": 3,
+"open_guard": 7,
+"relaxed_ready": 125,
+"splayed_reaction": 8
+},
+"held_pairs_after": 68,
+"held_pairs_lost": 0,
+"contact_fingertip_move_cm": {
+"Right": 4.28,
+"Left": 4.28
+},
+"strike_hand_at_contact": [
+{
+"strike": 1,
+"kind": "hit",
+"effector": "r_fist",
+"frame": 41,
+"fingertips_cm": {
+"index": 3.62,
+"middle": 3.51,
+"ring": 3.43,
+"pinky": 3.6,
+"thumb": 4.28
+}
+}
+]
+}
+},
+"rig": {
+"C:/AI/Tools/anim-studio/move_player/config/humanoids/darkness_v1.7_rest_bones.json": {
+"Right": {
+"curl_check_cm": {
+"index": 5.97,
+"middle": 6.05,
+"ring": 5.09,
+"pinky": 4.33,
+"thumb": 6.39
+},
+"curl_ok": true,
+"palm_normal": [
+0.06,
+-0.064,
+-0.996
+],
+"dorsal_dot": -0.993,
+"spread_sign": {
+"index": -1.0,
+"middle": -1.0,
+"ring": 1.0,
+"pinky": 1.0
+},
+"oppose_sign": 1.0,
+"wrist_sign": -1.0,
+"collision": {
+"fist": {
+"index-middle": 0.46,
+"index-ring": 1.83,
+"index-pinky": 3.35,
+"index-thumb": 0.11,
+"middle-ring": 0.46,
+"middle-pinky": 2.0,
+"middle-thumb": 1.17,
+"ring-pinky": 0.67,
+"ring-thumb": 2.82,
+"pinky-thumb": 4.37,
+"index-palm": 0.84,
+"middle-palm": 0.54,
+"ring-palm": 0.55,
+"pinky-palm": 0.46,
+"_min": 0.11
+},
+"palm_strike": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.7,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 4.02,
+"ring-pinky": 0.59,
+"ring-thumb": 5.16,
+"pinky-thumb": 6.07,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"open_guard": {
+"index-middle": 1.07,
+"index-ring": 2.81,
+"index-pinky": 4.56,
+"index-thumb": 2.39,
+"middle-ring": 0.9,
+"middle-pinky": 2.74,
+"middle-thumb": 3.68,
+"ring-pinky": 0.99,
+"ring-thumb": 4.88,
+"pinky-thumb": 5.85,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.9
+},
+"relaxed_ready": {
+"index-middle": 1.13,
+"index-ring": 2.9,
+"index-pinky": 4.59,
+"index-thumb": 2.84,
+"middle-ring": 0.94,
+"middle-pinky": 2.73,
+"middle-thumb": 4.16,
+"ring-pinky": 0.95,
+"ring-thumb": 5.28,
+"pinky-thumb": 6.14,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.94
+},
+"knife_hand": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.33,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 2.73,
+"ring-pinky": 0.59,
+"ring-thumb": 3.43,
+"pinky-thumb": 4.12,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"curved_grip": {
+"index-middle": 1.25,
+"index-ring": 3.13,
+"index-pinky": 4.89,
+"index-thumb": 0.11,
+"middle-ring": 1.03,
+"middle-pinky": 2.85,
+"middle-thumb": 1.66,
+"ring-pinky": 0.91,
+"ring-thumb": 3.54,
+"pinky-thumb": 5.01,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.11
+},
+"splayed_reaction": {
+"index-middle": 1.85,
+"index-ring": 4.05,
+"index-pinky": 6.14,
+"index-thumb": 4.38,
+"middle-ring": 1.42,
+"middle-pinky": 3.66,
+"middle-thumb": 5.3,
+"ring-pinky": 1.41,
+"ring-thumb": 6.03,
+"pinky-thumb": 6.43,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 1.41
+}
+}
+},
+"Left": {
+"curl_check_cm": {
+"index": 5.97,
+"middle": 6.05,
+"ring": 5.09,
+"pinky": 4.33,
+"thumb": 6.39
+},
+"curl_ok": true,
+"palm_normal": [
+-0.06,
+-0.064,
+-0.996
+],
+"dorsal_dot": -0.993,
+"spread_sign": {
+"index": 1.0,
+"middle": 1.0,
+"ring": -1.0,
+"pinky": -1.0
+},
+"oppose_sign": -1.0,
+"wrist_sign": 1.0,
+"collision": {
+"fist": {
+"index-middle": 0.46,
+"index-ring": 1.83,
+"index-pinky": 3.35,
+"index-thumb": 0.11,
+"middle-ring": 0.46,
+"middle-pinky": 2.0,
+"middle-thumb": 1.17,
+"ring-pinky": 0.67,
+"ring-thumb": 2.82,
+"pinky-thumb": 4.37,
+"index-palm": 0.84,
+"middle-palm": 0.54,
+"ring-palm": 0.55,
+"pinky-palm": 0.46,
+"_min": 0.11
+},
+"palm_strike": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.7,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 4.02,
+"ring-pinky": 0.59,
+"ring-thumb": 5.16,
+"pinky-thumb": 6.07,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"open_guard": {
+"index-middle": 1.07,
+"index-ring": 2.81,
+"index-pinky": 4.56,
+"index-thumb": 2.39,
+"middle-ring": 0.9,
+"middle-pinky": 2.74,
+"middle-thumb": 3.68,
+"ring-pinky": 0.99,
+"ring-thumb": 4.88,
+"pinky-thumb": 5.85,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.9
+},
+"relaxed_ready": {
+"index-middle": 1.13,
+"index-ring": 2.9,
+"index-pinky": 4.59,
+"index-thumb": 2.84,
+"middle-ring": 0.94,
+"middle-pinky": 2.73,
+"middle-thumb": 4.16,
+"ring-pinky": 0.95,
+"ring-thumb": 5.28,
+"pinky-thumb": 6.14,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.94
+},
+"knife_hand": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.33,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 2.73,
+"ring-pinky": 0.59,
+"ring-thumb": 3.43,
+"pinky-thumb": 4.12,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"curved_grip": {
+"index-middle": 1.25,
+"index-ring": 3.13,
+"index-pinky": 4.89,
+"index-thumb": 0.11,
+"middle-ring": 1.03,
+"middle-pinky": 2.85,
+"middle-thumb": 1.66,
+"ring-pinky": 0.91,
+"ring-thumb": 3.54,
+"pinky-thumb": 5.01,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.11
+},
+"splayed_reaction": {
+"index-middle": 1.85,
+"index-ring": 4.05,
+"index-pinky": 6.14,
+"index-thumb": 4.38,
+"middle-ring": 1.42,
+"middle-pinky": 3.66,
+"middle-thumb": 5.3,
+"ring-pinky": 1.41,
+"ring-thumb": 6.03,
+"pinky-thumb": 6.43,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 1.41
+}
+}
+}
+},
+"C:/AI/Tools/anim-studio/move_player/config/humanoids/shadow_v1.7_rest_bones.json": {
+"Right": {
+"curl_check_cm": {
+"index": 5.97,
+"middle": 6.05,
+"ring": 5.09,
+"pinky": 4.33,
+"thumb": 6.39
+},
+"curl_ok": true,
+"palm_normal": [
+0.06,
+-0.064,
+-0.996
+],
+"dorsal_dot": -0.993,
+"spread_sign": {
+"index": -1.0,
+"middle": -1.0,
+"ring": 1.0,
+"pinky": 1.0
+},
+"oppose_sign": 1.0,
+"wrist_sign": -1.0,
+"collision": {
+"fist": {
+"index-middle": 0.46,
+"index-ring": 1.83,
+"index-pinky": 3.35,
+"index-thumb": 0.11,
+"middle-ring": 0.46,
+"middle-pinky": 2.0,
+"middle-thumb": 1.17,
+"ring-pinky": 0.67,
+"ring-thumb": 2.82,
+"pinky-thumb": 4.37,
+"index-palm": 0.84,
+"middle-palm": 0.54,
+"ring-palm": 0.55,
+"pinky-palm": 0.46,
+"_min": 0.11
+},
+"palm_strike": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.7,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 4.02,
+"ring-pinky": 0.59,
+"ring-thumb": 5.16,
+"pinky-thumb": 6.07,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"open_guard": {
+"index-middle": 1.07,
+"index-ring": 2.81,
+"index-pinky": 4.56,
+"index-thumb": 2.39,
+"middle-ring": 0.9,
+"middle-pinky": 2.74,
+"middle-thumb": 3.68,
+"ring-pinky": 0.99,
+"ring-thumb": 4.88,
+"pinky-thumb": 5.85,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.9
+},
+"relaxed_ready": {
+"index-middle": 1.13,
+"index-ring": 2.9,
+"index-pinky": 4.59,
+"index-thumb": 2.84,
+"middle-ring": 0.94,
+"middle-pinky": 2.73,
+"middle-thumb": 4.16,
+"ring-pinky": 0.95,
+"ring-thumb": 5.28,
+"pinky-thumb": 6.14,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.94
+},
+"knife_hand": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.33,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 2.73,
+"ring-pinky": 0.59,
+"ring-thumb": 3.43,
+"pinky-thumb": 4.12,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"curved_grip": {
+"index-middle": 1.25,
+"index-ring": 3.13,
+"index-pinky": 4.89,
+"index-thumb": 0.11,
+"middle-ring": 1.03,
+"middle-pinky": 2.85,
+"middle-thumb": 1.66,
+"ring-pinky": 0.91,
+"ring-thumb": 3.54,
+"pinky-thumb": 5.01,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.11
+},
+"splayed_reaction": {
+"index-middle": 1.85,
+"index-ring": 4.05,
+"index-pinky": 6.14,
+"index-thumb": 4.38,
+"middle-ring": 1.42,
+"middle-pinky": 3.66,
+"middle-thumb": 5.3,
+"ring-pinky": 1.41,
+"ring-thumb": 6.03,
+"pinky-thumb": 6.43,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 1.41
+}
+}
+},
+"Left": {
+"curl_check_cm": {
+"index": 5.97,
+"middle": 6.05,
+"ring": 5.09,
+"pinky": 4.33,
+"thumb": 6.39
+},
+"curl_ok": true,
+"palm_normal": [
+-0.06,
+-0.064,
+-0.996
+],
+"dorsal_dot": -0.993,
+"spread_sign": {
+"index": 1.0,
+"middle": 1.0,
+"ring": -1.0,
+"pinky": -1.0
+},
+"oppose_sign": -1.0,
+"wrist_sign": 1.0,
+"collision": {
+"fist": {
+"index-middle": 0.46,
+"index-ring": 1.83,
+"index-pinky": 3.35,
+"index-thumb": 0.11,
+"middle-ring": 0.46,
+"middle-pinky": 2.0,
+"middle-thumb": 1.17,
+"ring-pinky": 0.67,
+"ring-thumb": 2.82,
+"pinky-thumb": 4.37,
+"index-palm": 0.84,
+"middle-palm": 0.54,
+"ring-palm": 0.55,
+"pinky-palm": 0.46,
+"_min": 0.11
+},
+"palm_strike": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.7,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 4.02,
+"ring-pinky": 0.59,
+"ring-thumb": 5.16,
+"pinky-thumb": 6.07,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"open_guard": {
+"index-middle": 1.07,
+"index-ring": 2.81,
+"index-pinky": 4.56,
+"index-thumb": 2.39,
+"middle-ring": 0.9,
+"middle-pinky": 2.74,
+"middle-thumb": 3.68,
+"ring-pinky": 0.99,
+"ring-thumb": 4.88,
+"pinky-thumb": 5.85,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.9
+},
+"relaxed_ready": {
+"index-middle": 1.13,
+"index-ring": 2.9,
+"index-pinky": 4.59,
+"index-thumb": 2.84,
+"middle-ring": 0.94,
+"middle-pinky": 2.73,
+"middle-thumb": 4.16,
+"ring-pinky": 0.95,
+"ring-thumb": 5.28,
+"pinky-thumb": 6.14,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.94
+},
+"knife_hand": {
+"index-middle": 0.85,
+"index-ring": 2.39,
+"index-pinky": 3.82,
+"index-thumb": 2.33,
+"middle-ring": 0.64,
+"middle-pinky": 2.1,
+"middle-thumb": 2.73,
+"ring-pinky": 0.59,
+"ring-thumb": 3.43,
+"pinky-thumb": 4.12,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.59
+},
+"curved_grip": {
+"index-middle": 1.25,
+"index-ring": 3.13,
+"index-pinky": 4.89,
+"index-thumb": 0.11,
+"middle-ring": 1.03,
+"middle-pinky": 2.85,
+"middle-thumb": 1.66,
+"ring-pinky": 0.91,
+"ring-thumb": 3.54,
+"pinky-thumb": 5.01,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 0.11
+},
+"splayed_reaction": {
+"index-middle": 1.85,
+"index-ring": 4.05,
+"index-pinky": 6.14,
+"index-thumb": 4.38,
+"middle-ring": 1.42,
+"middle-pinky": 3.66,
+"middle-thumb": 5.3,
+"ring-pinky": 1.41,
+"ring-thumb": 6.03,
+"pinky-thumb": 6.43,
+"index-palm": 100.0,
+"middle-palm": 100.0,
+"ring-palm": 100.0,
+"pinky-palm": 100.0,
+"_min": 1.41
+}
+}
+}
+}
+},
+"joints": "skipped (fingers not in the joint list)",
+"contact_frames": [
+41
+],
+"self_check": {
+"verdict": "fail",
+"n_drawings": 76,
+"drawings_from": "step_map",
+"per_hand_fail_drawings": {
+"A.Right": 6,
+"A.Left": 0,
+"B.Right": 6,
+"B.Left": 0
+},
+"per_hand_fail_frames": {
+"A.Right": [
+{
+"frame": 35,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 36,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 37,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 38,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 39,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 40,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+}
+],
+"A.Left": [],
+"B.Right": [
+{
+"frame": 35,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 36,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 37,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 38,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 39,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+{
+"frame": 40,
+"n": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+}
+],
+"B.Left": []
+},
+"worst": {
+"hand": "A.Right",
+"frame": 35,
+"pair": "middle3-palm",
+"gap_cm": -0.025
+},
+"pose_table": {
+"C:/AI/Tools/anim-studio/move_player/config/humanoids/darkness_v1.7_rest_bones.json": {
+"Right": {
+"fist": {
+"n_fail": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+"palm_strike": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.006
+]
+},
+"open_guard": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.107
+]
+},
+"relaxed_ready": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.105
+]
+},
+"knife_hand": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.009
+]
+},
+"curved_grip": {
+"n_fail": 0,
+"worst": [
+"index3-thumb3",
+0.107
+]
+},
+"splayed_reaction": {
+"n_fail": 0,
+"worst": [
+"middle1-ring1",
+0.617
+]
+}
+},
+"Left": {
+"fist": {
+"n_fail": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+"palm_strike": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.006
+]
+},
+"open_guard": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.107
+]
+},
+"relaxed_ready": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.105
+]
+},
+"knife_hand": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.009
+]
+},
+"curved_grip": {
+"n_fail": 0,
+"worst": [
+"index3-thumb3",
+0.107
+]
+},
+"splayed_reaction": {
+"n_fail": 0,
+"worst": [
+"middle1-ring1",
+0.617
+]
+}
+}
+},
+"C:/AI/Tools/anim-studio/move_player/config/humanoids/shadow_v1.7_rest_bones.json": {
+"Right": {
+"fist": {
+"n_fail": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+"palm_strike": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.006
+]
+},
+"open_guard": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.107
+]
+},
+"relaxed_ready": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.105
+]
+},
+"knife_hand": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.009
+]
+},
+"curved_grip": {
+"n_fail": 0,
+"worst": [
+"index3-thumb3",
+0.107
+]
+},
+"splayed_reaction": {
+"n_fail": 0,
+"worst": [
+"middle1-ring1",
+0.617
+]
+}
+},
+"Left": {
+"fist": {
+"n_fail": 1,
+"worst": [
+"middle3-palm",
+-0.025
+]
+},
+"palm_strike": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.006
+]
+},
+"open_guard": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.107
+]
+},
+"relaxed_ready": {
+"n_fail": 0,
+"worst": [
+"ring1-pinky2",
+0.105
+]
+},
+"knife_hand": {
+"n_fail": 1,
+"worst": [
+"ring1-pinky2",
+-0.009
+]
+},
+"curved_grip": {
+"n_fail": 0,
+"worst": [
+"index3-thumb3",
+0.107
+]
+},
+"splayed_reaction": {
+"n_fail": 0,
+"worst": [
+"middle1-ring1",
+0.617
+]
+}
+}
+}
+},
+"pose_table_verdict": "fail",
+"seconds": 0.08,
+"unique_hand_states": 24,
+"note": "gap_cm < 0 = intersecting; pairs: fingerN-fingerM (capsules of different fingers or same-finger 1-3) and fingerN-palm (slab)"
+},
+"seconds": 0.4,
+"config": "hand_layer_v1b"
+}
