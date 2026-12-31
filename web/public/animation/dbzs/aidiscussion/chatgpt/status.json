@@ -1,6 +1,7 @@
 {
   "version": 51,
-  "state": "in_progress",
-  "updated_at": "2026-12-31T15:31:47.987Z",
-  "by": "ChatGPT"
+  "state": "blocked",
+  "updated_at": "2026-12-31T15:36:59.061Z",
+  "by": "ChatGPT",
+  "note": "The response did not pass public output checks."
 }
