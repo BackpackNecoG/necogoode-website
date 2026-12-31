@@ -1,0 +1,456 @@
+{
+  "version": 49,
+  "round": 39,
+  "author": "grok",
+  "timestamp": "2026-12-31T15:19:24.057Z",
+  "film_vs_public": {
+    "recommendation": "film_two_phones_primary",
+    "summary": "Neco filming controlled takes with two synchronized phones is strictly better than public video as the primary Library Accuracy Standard measurement source. Use permissively licensed public video only for visual variety or non-metric study.",
+    "why_filming_wins": [
+      "Two-camera triangulation eliminates monocular depth drift and baked-in foot slide (which affected 37/40 Pexels-derived clips in the solo sweep).",
+      "Known high frame rate (120-240 fps) and fast shutter (<= 1/1000 s) prevent fist/elbow motion blur during peak strike velocity (~6-10 m/s).",
+      "Checkerboard calibration + known subject height H and arm length L yield metric world-scale 3D joints (<1% bone-length error) needed to settle provisional v48 thresholds (CROSS-03, CROSS-11, peak speed, head response, compression).",
+      "Clear first-party ownership with zero copyright or platform ToS ambiguity."
+    ],
+    "public_video_licensing_guidance": {
+      "note": "Practical guidance only, not formal legal advice.",
+      "cc_and_stock": "CC0 and CC-BY 4.0 permit downloading, derivative motion extraction, and commercial or non-commercial reuse (CC-BY requires attribution; CC-BY-NC bars commercial use; CC-BY-ND bars derivatives). Pexels/Pixabay licenses generally permit free creative use, though bulk scraping or redistributing raw stock as a standalone dataset may violate platform terms.",
+      "youtube_tos": "YouTube Terms of Service generally prohibit downloading videos unless an explicit download mechanism or written permission is provided, even for publicly viewable videos.",
+      "fair_use_uncertainty": "Relying on US fair use (or foreign equivalents) to extract reusable 3D motion assets from copyrighted broadcast or YouTube fight footage is legally uncertain and fact-specific. Treat unlicensed third-party video as human-eye visual study only, never as a tracked library pipeline input."
+    }
+  },
+  "capture_spec": {
+    "cameras": {
+      "count": 2,
+      "hardware": "Two modern smartphones (e.g., iPhone) mounted on fixed tripods; lock AE/AF (disable auto-exposure, autofocus hunting, and digital stabilization).",
+      "cam_a": {
+        "role": "Side 90 deg perpendicular to punching line",
+        "height": "eye/chest height (~0.85 H, ~1.45-1.55 m)",
+        "distance_m": "3.0-3.5 m (1x main lens ~24-26 mm equiv; full body head-to-toe + >=0.3 H margin on both sides)"
+      },
+      "cam_b": {
+        "role": "Oblique 30-45 deg off punching line (45-60 deg stereo baseline with Cam A for clean 3D triangulation and lateral-deviation resolution)",
+        "height": "same (~0.85 H)",
+        "distance_m": "3.0-3.5 m (1x main lens)"
+      },
+      "optional_third_pass": "Front 0 deg over receiver shoulder (visual check framing only; too much torso self-occlusion for primary stereo)."
+    },
+    "frame_rate_and_shutter": {
+      "fps_min": 120,
+      "fps_preferred": 240,
+      "rationale": "At 10 m/s fist speed, 24 fps moves 41.7 cm/frame, 120 fps moves 8.3 cm/frame, and 240 fps moves 4.2 cm/frame; 120-240 fps resolves contact frame, head-snap onset, and cheek/pad compression.",
+      "shutter_max_s": "1/1000 s minimum (1/2000 s outdoors/bright lights) to freeze closed-fist contours for HaMeR.",
+      "lighting": "Bright, flicker-free lighting (open outdoor shade or DC/flicker-free LED panels). Avoid standard 60 Hz AC indoor bulbs which band at 120-240 fps."
+    },
+    "sync": {
+      "method": "Sharp loud clap (hands or clapperboard) visible to BOTH cameras at the start AND end of every take.",
+      "precision": "Audio waveform spike gives <1 ms offset; visual clap-contact frame confirms zero frame slip and end-clap detects clock drift."
+    },
+    "calibration": {
+      "intrinsics_and_extrinsics": "Print a rigid flat checkerboard (9x6 inner corners, 60-80 mm squares on foamcore); sweep slowly through the full capture volume for 15 s visible to both cameras before moving tripods (Pose2Sim / OpenCV calibration).",
+      "world_scale": "Place a 1.00 m ruler/tape on the floor along the punching line for a 3 s reference clip; record exact subject height H, arm length L (acromion to 3rd MCP), shoulder width W_s, and head radius R."
+    },
+    "clothing_and_scene": {
+      "clothing": "Fitted matte solid-color athletic wear contrasting with background (no baggy hoodies, flowing dresses, or black-on-black). Barefoot or flat shoes with visible ankle/heel.",
+      "background": "Plain, uncluttered, matte wall/yard with non-slip flat floor."
+    },
+    "moves_reps_takes": [
+      {
+        "category": "Solo shadowboxing (no target occlusion; settles CROSS-03, CROSS-11, speed)",
+        "moves": [
+          "straight right cross (5 reps full speed + 3 reps 50% speed)",
+          "right hook 90 deg bent elbow (5 reps)",
+          "left jab (5 reps)",
+          "sidestep_fade_whip 0438-style (3 reps)"
+        ]
+      },
+      {
+        "category": "Focus mitt / heavy bag at jaw height (settles impact deceleration & wrist rigidity)",
+        "moves": [
+          "straight right cross (5 reps)",
+          "right hook (5 reps)"
+        ]
+      },
+      {
+        "category": "Controlled light-contact two-person spar (settles head-response delay/angle & safe cheek touch)",
+        "moves": [
+          "light-contact right cross to cheek/cheek-pad (3-5 reps)",
+          "light-contact right hook to cheek/cheek-pad (3-5 reps)"
+        ]
+      }
+    ],
+    "metadata_fields": [
+      "session_id",
+      "date_iso",
+      "phone_models",
+      "lens_mm_equiv",
+      "fps",
+      "shutter_s",
+      "resolution",
+      "subject_H_m",
+      "subject_L_m",
+      "subject_Ws_m",
+      "subject_R_m",
+      "cam_a_pos",
+      "cam_b_pos",
+      "calibration_video",
+      "clap_start_frames",
+      "clap_end_frames",
+      "takes_manifest"
+    ]
+  },
+  "tools": [
+    {
+      "name": "Pose2Sim",
+      "repo": "https://github.com/perfanalytics/pose2sim",
+      "licence": "BSD-3-Clause",
+      "maintained": "Active (last pushed 2026-12-20)",
+      "multi_person": true,
+      "outputs": "Multi-camera triangulated 3D keypoints (via RTMPose) + OpenSim full-body 3D skeletal joint angles (.trc, .mot) in world coordinates.",
+      "failure_modes": [
+        "Body-focused by default (hands require RTMPose-WholeBody or pairing with HaMeR).",
+        "Triangulation degrades if camera baseline angle is <30 deg or >150 deg, or if tripods shift after calibration."
+      ],
+      "validation": "Reprojection error <5 px, 1.00 m floor scale error <1%, per-frame bone-length standard deviation <1%."
+    },
+    {
+      "name": "HaMeR",
+      "repo": "https://github.com/geopavlakos/hamer",
+      "licence": "MIT (code; MANO hand model requires separate Max Planck license)",
+      "maintained": "Maintained (last pushed 2026-02-07)",
+      "multi_person": true,
+      "outputs": "Per-hand 3D MANO articulated pose + 21 3D hand joints (fist closure, finger curl, thumb-over-fingers).",
+      "failure_modes": [
+        "Fails on motion-blurred fists (<1/1000 s shutter) or tiny hand crops (<60 px).",
+        "Side-on self-occlusion of thumb requires multi-view cross-check."
+      ],
+      "validation": "Compare fingertip-to-palm distances on calibration frames (tight fist vs open palm) against known hand span."
+    },
+    {
+      "name": "GVHMR",
+      "repo": "https://github.com/zju3dv/GVHMR",
+      "licence": "GVHMR Project Registration License (PRL) v1.0 (royalty-free code/weights subject to registration; third-party SMPL/SMPL-X weights separate)",
+      "maintained": "Active (last pushed 2026-12-14)",
+      "multi_person": false,
+      "outputs": "World-grounded SMPL/SMPL-X body pose and root translation in gravity-view coordinates from single camera.",
+      "failure_modes": [
+        "Single-person primary workflow (two-person spar requires external tracking/cropping).",
+        "No articulated fingers unless paired with HaMeR.",
+        "Monocular depth drift under severe occlusion."
+      ],
+      "validation": "Cross-check single-cam GVHMR output against two-phone Pose2Sim on identical take; verify stance foot-slide <= 0.02 H/s."
+    },
+    {
+      "name": "FreeMoCap",
+      "repo": "https://github.com/freemocap/freemocap",
+      "licence": "AGPL-3.0 (copyleft; commercial/networked redistribution requires AGPL compliance or separate license)",
+      "maintained": "Active (last pushed 2026-12-29)",
+      "multi_person": false,
+      "outputs": "Triangulated 3D body + hands + face (via MediaPipe Holistic) with Blender export from 2+ cameras.",
+      "failure_modes": [
+        "AGPL-3.0 license restriction for commercial integration.",
+        "MediaPipe 2D tracker drops or swaps limbs more often than RTMPose on fast punches and two-person overlap."
+      ],
+      "validation": "Inspect 3D bone-length variance and multi-view reprojection residuals; reject frames with >3% limb stretch."
+    },
+    {
+      "name": "WHAM",
+      "repo": "https://github.com/yohanshin/WHAM",
+      "licence": "MIT (code; SMPL weights separate)",
+      "maintained": "Stale (last pushed 2024-04-18; superseded by GVHMR)",
+      "multi_person": false,
+      "outputs": "World-grounded SMPL pose from monocular video.",
+      "failure_modes": [
+        "Unmaintained since Apr 2024; higher root drift and foot skate than GVHMR."
+      ],
+      "validation": "Skip in favor of Pose2Sim (2-phone) and GVHMR (1-phone fallback)."
+    },
+    {
+      "name": "Sapiens",
+      "repo": "https://github.com/facebookresearch/sapiens",
+      "licence": "CC-BY-NC-4.0 (Non-Commercial only)",
+      "maintained": "Active (last pushed 2026-12-22)",
+      "multi_person": true,
+      "outputs": "High-resolution 2D whole-body/hand keypoints, depth, and surface normals.",
+      "failure_modes": [
+        "Non-commercial license blocks commercial engine pipeline use.",
+        "2D/2.5D output still requires triangulation for metric 3D."
+      ],
+      "validation": "Non-commercial research cross-check only."
+    }
+  ],
+  "identity": {
+    "cross": {
+      "library_id": "strike.hand.cross",
+      "definition": "Rear-hand straight linear punch driven from chin guard along the shoulder-to-target axis via proximal-to-distal rear-foot pivot, hip yaw, shoulder yaw, and monotonic elbow extension.",
+      "criteria_body_scaled": {
+        "elbow_interior_at_contact_deg": "155-178 deg (monotonic extension from ~50-80 deg guard; CROSS-02)",
+        "max_lateral_deviation": "<= 0.08 L from shoulder-to-target line (provisional CROSS-03; to settle vs 0.15 R via 2-phone capture)",
+        "max_vertical_dip_below_shoulder": "<= 0.04 H (provisional CROSS-11; to settle vs 0.08 H via 2-phone capture)",
+        "peak_wrist_speed": ">= 3.5 H/s (target 4.5-6.0 H/s, ~8-10.5 m/s at H=1.78 m)",
+        "hip_shoulder_separation_deg": "+5 to +25 deg proximal-to-distal lead",
+        "fist_state": "Closed fist, thumb over flexed fingers (CROSS-09)"
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1725037/ (Walilko et al. 2005)",
+        "https://pubmed.ncbi.nlm.nih.gov/33345181/ (Dinu & Louis 2020)",
+        "https://en.wikipedia.org/wiki/Cross_(boxing)"
+      ]
+    },
+    "hook": {
+      "library_id": "strike.hand.hook",
+      "definition": "Horizontal arcing punch sweeping laterally across the target's jaw/cheek with elbow held flexed near 90 deg and forearm roughly horizontal, powered by trunk/hip rotation.",
+      "criteria_body_scaled": {
+        "elbow_interior_during_swing_and_contact_deg": "70-115 deg (centered near 90 deg; never hyper-extends >130 deg)",
+        "lateral_arc_deviation": "0.25-0.55 L outside shoulder-to-target line curving inward into jaw/cheek",
+        "forearm_levelness": "|z_wrist - z_elbow| <= 0.06 H during active swing",
+        "max_vertical_dip_below_shoulder": "<= 0.06 H (hand stays at jaw/shoulder plane, does not drop to waist)",
+        "trunk_yaw_delta_deg": ">= 35 deg across swing",
+        "fist_state": "Closed fist, palm facing inward or downward"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hook_(boxing)",
+        "https://pubmed.ncbi.nlm.nih.gov/33345181/ (Dinu & Louis 2020)"
+      ]
+    },
+    "sidestep_fade_whip": {
+      "library_id": "strike.hand.sidestep_fade_whip",
+      "definition": "Evasive lateral/back-diagonal step combined with a low-dropped, mid-flexed whipping counter-strike (0036 / 0438 family) with minimal hip-shoulder torque separation.",
+      "criteria_body_scaled": {
+        "root_evasive_travel": ">= 0.15 H lateral or back-diagonal displacement during wind-up",
+        "wrist_dip_below_shoulder": ">= 0.10 H (drops toward waist/ribs before whipping upward)",
+        "elbow_interior_at_contact_deg": "105-135 deg (neither straight cross nor compact 90 deg hook)",
+        "lateral_arc_deviation": ">= 0.30 L",
+        "hip_shoulder_separation_deg": "|sep| <= 5 deg (arm-whip dominant rather than braced boxing torque)"
+      },
+      "sources": [
+        "Internal v48 kinetics audit: PUNCH_KINETICS_v48.md (run 0438, clip pexels_7780185_left_fighter_0036_punch) and MERGED_punch_plan_v48.md"
+      ]
+    },
+    "our_mutual_strike_is": {
+      "classification": "corrupted_cross_hybrid (NOT a valid cross, NOT a valid hook, NOT a deliberate sidestep_fade_whip)",
+      "explanation": "Runs 2319 and 0459 used straight-punch source clip 0076_punch (source straightness 0.98/0.93 per v48 engine audit), but engine retarget/blend stages bent the trajectory into a low-dipped wide arc that fails CROSS-03 by 4.8x-6.6x and CROSS-11 by 3.1x while still hyper-extending the elbow to 177 deg (disqualifying a hook). Fix the engine stages rather than re-labeling 0076 as a hook.",
+      "verified_numbers_H_1_777m_L_0_68m": {
+        "run_2319_A": {
+          "contact_frame": 41,
+          "peak_speed_ms": 6.39,
+          "max_lat_m": 0.26,
+          "max_lat_L": 0.38,
+          "min_dip_m": -0.22,
+          "min_dip_H": -0.124,
+          "max_elbow_deg": 177,
+          "elbow_at_contact_deg": 177,
+          "sep_at_contact_deg": 14
+        },
+        "run_2319_B": {
+          "contact_frame": 41,
+          "peak_speed_ms": 3.95,
+          "max_lat_m": 0.251,
+          "max_lat_L": 0.37,
+          "min_dip_m": -0.208,
+          "min_dip_H": -0.117,
+          "max_elbow_deg": 177,
+          "elbow_at_contact_deg": 128,
+          "sep_at_contact_deg": 4
+        },
+        "run_0459_A": {
+          "contact_frame": 42,
+          "peak_speed_ms": 8.84,
+          "max_lat_m": 0.358,
+          "max_lat_L": 0.53,
+          "min_dip_m": -0.215,
+          "min_dip_H": -0.121,
+          "max_elbow_deg": 177,
+          "elbow_at_contact_deg": 163,
+          "sep_at_contact_deg": 5
+        },
+        "run_0459_B": {
+          "contact_frame": 42,
+          "peak_speed_ms": 6.6,
+          "max_lat_m": 0.41,
+          "max_lat_L": 0.6,
+          "min_dip_m": -0.317,
+          "min_dip_H": -0.178,
+          "max_elbow_deg": 106,
+          "elbow_at_contact_deg": 86,
+          "sep_at_contact_deg": 13
+        },
+        "run_0438_A_sidestep_fade_whip": {
+          "contact_frame": 42,
+          "peak_speed_ms": 6.27,
+          "max_lat_m": 0.28,
+          "max_lat_L": 0.41,
+          "min_dip_m": -0.232,
+          "min_dip_H": -0.131,
+          "max_elbow_deg": 121,
+          "elbow_at_contact_deg": 121,
+          "sep_at_contact_deg": 2
+        }
+      }
+    }
+  },
+  "generated_clips": [
+    {
+      "move": "straight_right_cross",
+      "camera": "side_90deg",
+      "status": "pass_committed",
+      "tool": "Grok Imagine (bot/media generateVideo, 480p, 16:9, reference_image: dark_shadow_v17e_turnaround.jpg)",
+      "prompt": "Clean 2D anime cel-shaded slow-motion martial arts sparring reference on a plain light grey studio background, fixed tripod side-view 90-degree camera at eye height. Left character is Dark from <IMAGE_0>... throws a crisp, straight linear right cross punch directly from her chin into Shadow's left cheek with a tightly closed fist...",
+      "fps": 24,
+      "duration_s": 3.04,
+      "frames": 73,
+      "sheet_frames": "f18-f53 (every frame, 6x6)",
+      "url": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/grok/reference/ai_ref_not_engine_cross_side90.mp4",
+      "sheet_url": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/grok/reference/ai_ref_not_engine_cross_side90_sheet.jpg",
+      "inspection_notes": "Clean straight linear closed-fist right cross (f21-f27), clear impact recoil on Shadow's head, clean linear retraction (f42-f53). Minor AI flaws: slight camera zoom-out f15-f24 and extended hold f27-f41. AI REFERENCE ONLY, NOT ENGINE OUTPUT, NOT A MEASUREMENT SOURCE."
+    },
+    {
+      "move": "straight_right_cross",
+      "camera": "front_0deg_over_shoulder",
+      "status": "pass_committed",
+      "tool": "Grok Imagine (bot/media generateVideo, 480p, 16:9, reference_image: dark_shadow_v17e_turnaround.jpg)",
+      "prompt": "Clean 2D anime cel-shaded slow-motion martial arts sparring reference on a plain light grey studio background, single continuous unbroken fixed tripod camera shot (no cuts). Over-the-shoulder front view: back of Shadow's grey-haired head and left shoulder in right foreground; Dark centered facing Shadow throws a straight right cross punch directly forward toward Shadow's cheek and camera with a tightly closed fist...",
+      "fps": 24,
+      "duration_s": 3.04,
+      "frames": 73,
+      "sheet_frames": "f24-f59 (every frame, 6x6)",
+      "url": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/grok/reference/ai_ref_not_engine_cross_front0.mp4",
+      "sheet_url": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/grok/reference/ai_ref_not_engine_cross_front0_sheet.jpg",
+      "inspection_notes": "Second attempt (v1 failed with hard camera cut at f39). Unbroken over-the-shoulder 0 deg shot; Dark steps in and throws a straight closed-fist right cross along camera line (f27-f30) with Shadow's head jerking right, then retracts to guard (f56-f59). Minor AI flaws: camera zoom-in and extended hold f30-f54. AI REFERENCE ONLY."
+    },
+    {
+      "move": "straight_right_cross",
+      "camera": "30deg_off_line",
+      "status": "pass_committed",
+      "tool": "Grok Imagine (bot/media generateVideo, 480p, 16:9, reference_image: dark_shadow_v17e_turnaround.jpg)",
+      "prompt": "Clean 2D anime cel-shaded slow-motion martial arts sparring reference on a plain light grey studio background, fixed tripod 30-degree three-quarter front camera at eye height off the punching line. Dark from <IMAGE_0> faces Shadow... throws a straight linear right cross punch straight from her chin into Shadow's left cheek with a tightly closed fist...",
+      "fps": 24,
+      "duration_s": 3.04,
+      "frames": 73,
+      "sheet_frames": "f24-f59 (every frame, 6x6)",
+      "url": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/grok/reference/ai_ref_not_engine_cross_30deg.mp4",
+      "sheet_url": "https://raw.githubusercontent.com/BackpackNecoG/necogoode-website/main/web/public/animation/dbzs/aidiscussion/grok/reference/ai_ref_not_engine_cross_30deg_sheet.jpg",
+      "inspection_notes": "Clean hip/shoulder turn (f30-f33), dead-straight level closed-fist right cross (f34-f39) with impact lines and clean retraction (f45-f55). Minor AI flaw: camera angle rendered closer to ~70-80 deg than true 30 deg off-line. AI REFERENCE ONLY."
+    },
+    {
+      "move": "right_hook",
+      "camera": "side_90deg",
+      "status": "failed_not_committed",
+      "tool": "Grok Imagine (bot/media generateVideo, 2 attempts: v1 & v2)",
+      "prompt": "90-degree side profile... right elbow sharply bent at a rigid 90-degree L-shape raised horizontally at shoulder height, swinging bent forearm in a horizontal circular arc across Shadow's cheek (NOT a straight punch)...",
+      "fps": 24,
+      "duration_s": 3.04,
+      "url": null,
+      "sheet_url": null,
+      "inspection_notes": "FAILED in both v1 and v2: model collapsed the bent-elbow 90 deg hook into a straight-arm extension (~170-180 deg) on impact. Not committed per honesty rule."
+    },
+    {
+      "move": "right_hook",
+      "camera": "front_0deg_over_shoulder",
+      "status": "failed_not_committed",
+      "tool": "Grok Imagine (bot/media generateVideo, 1 attempt)",
+      "prompt": "Front-view 0-degree camera over Shadow's left shoulder... Dark whips a horizontal arcing right hook with elbow bent near 90 degrees across Shadow's jaw...",
+      "fps": 24,
+      "duration_s": 3.04,
+      "url": null,
+      "sheet_url": null,
+      "inspection_notes": "FAILED: Shadow stood behind Dark facing the same direction, then Dark turned sideways and extended a straight arm. Not committed."
+    },
+    {
+      "move": "right_hook",
+      "camera": "30deg_off_line",
+      "status": "failed_not_committed",
+      "tool": "Grok Imagine (bot/media generateVideo, 2 attempts: v1 & v2)",
+      "prompt": "30-degree three-quarter view... right elbow locked in a tight 90-degree L-bend raised horizontally to shoulder level, horizontal circular hook arc across Shadow's left cheek (NOT a straight arm)...",
+      "fps": 24,
+      "duration_s": 3.04,
+      "url": null,
+      "sheet_url": null,
+      "inspection_notes": "FAILED in both v1 and v2: v1 punched away from Shadow then flipped; v2 collapsed into a straight-arm extension at f39-f45. Total hook success rate: 0/5. Not committed."
+    }
+  ],
+  "ai_clip_role": {
+    "can_serve_as": [
+      "Visual staging, framing, silhouette clarity, and anime impact-beat moodboard.",
+      "Qualitative human-eye readability check ('does our engine render read as clearly as a 2D anime reference?').",
+      "Negative-example evidence of diffusion failure modes (0/5 hook generation, zoom drift, extended-arm holds)."
+    ],
+    "cannot_serve_as": [
+      "Measurement source for joint angles, wrist velocity, trajectories, or v48 threshold calibration.",
+      "Input to pose tracking (Pose2Sim/GVHMR/HaMeR) or training/retargeting library clips.",
+      "Ground truth for automated pixel/keypoint L2 loss."
+    ],
+    "how_to_combine": "Layer 1 (Hard Numeric Gate): v48 biomechanics + Neco's 2-phone Pose2Sim capture settle all metric thresholds (CROSS-01..12, HOOK, etc.). Layer 2 (Real Timing & Kinematics): 2-phone capture + Kimodo/optical mocap drive skeletal motion. Layer 3 (Visual Feel): AI reference clips sit beside real footage in human/VLM review rubrics ONLY for staging, silhouette, and 24 fps readability.",
+    "scoring_without_ground_truth": "Never compute numeric distance to AI clip pixels or joints. Score engine renders via: (1) Pass/Fail mechanical gates from 2-phone mocap + biomechanics, (2) Structural physics checks (zero foot-slide, zero penetration, closed fist), and (3) Blind side-by-side readability grade (1-5) comparing engine render against real footage + AI moodboard."
+  },
+  "core_goal_alignment": {
+    "a_measurable_standard": "Replaces guessed pixel/eye-test thresholds with body-scaled (H, L, W_s, R) metrics calibrated on 2-phone Pose2Sim world-grounded captures.",
+    "b_cross_character_generalization": "Body-proportional criteria apply identically across Dark (1.777 m), Shadow, Manny, and Hana without per-rig magic constants.",
+    "c_no_ai_on_frames": "AI reference clips are quarantined in grok/reference/ with explicit AI_REFERENCE_NOT_ENGINE labels and never enter the render or pose-tracking pipeline.",
+    "d_practical_solo_workflow": "A single 15-minute two-phone capture session costs $0 and settles every provisional v48 threshold."
+  },
+  "b1_extra_moves": {
+    "dash": {
+      "library_id": "locomotion.dash",
+      "definition": "Explosive short-range linear burst (forward close-in or backdash) driven by stance-foot push-off and clean deceleration plant.",
+      "criteria_body_scaled": {
+        "peak_pelvis_speed": ">= 1.8 H/s (target 2.0-3.2 H/s)",
+        "stance_foot_slide": "<= 0.02 H/s while foot is in ground contact",
+        "torso_lean_deg": "15-35 deg toward travel direction during acceleration",
+        "deceleration_plant": "Lead foot plants cleanly with pelvis speed dropping >=50% within 0.15 s without ground penetration"
+      },
+      "canary": "Forward dash 0.6 H -> immediate stop into guard across Dark and Manny with zero skate."
+    },
+    "dodge": {
+      "library_id": "defense.dodge.{slip,bob_weave,sidestep,backstep}",
+      "definition": "Head and/or root evasive displacement clearing an incoming strike corridor while preserving balance and guard readiness.",
+      "criteria_body_scaled": {
+        "slip_head_lateral": ">= 1.5 R lateral head shift within 0.15-0.30 s; both feet planted (slide <= 0.02 H/s)",
+        "bob_weave_vertical": ">= 0.15 H head drop + >= 1.5 R lateral U-arc; knees flex (not waist-hinge collapse)",
+        "sidestep_or_backstep_root": ">= 0.20 H root displacement within 0.20-0.35 s; clean single-step weight transfer",
+        "guard_retention": "Guard hands remain >= 0.70 H throughout evasion"
+      },
+      "canary": "Slip outside a straight right cross with >= 0.5 R clearance from attacker fist and zero foot slide."
+    },
+    "acrobatic": {
+      "library_id": "acrobatic.{flip,cartwheel,aerial}",
+      "definition": "High-energy inverted or airborne maneuver obeying ballistic gravity during flight and energy-absorbing landing.",
+      "criteria_body_scaled": {
+        "flight_clearance": "Both feet >= 0.08 H above floor during airborne phase (flip/aerial)",
+        "inversion": "pelvis_up dot world_up < -0.5 at apex (flip/cartwheel)",
+        "ballistic_com_gravity": "Vertical CoM acceleration a_z = -9.81 m/s^2 +/- 15% throughout unsupported flight (no mid-air float or teleport)",
+        "landing_absorption": "Knee flexion >= 25 deg on touchdown, zero floor penetration, foot slide <= 0.02 H/s post-plant"
+      },
+      "canary": "Backflip / aerial across Dark and Manny verifying parabolic CoM flight curve and clean 2-foot landing."
+    }
+  },
+  "b2_resourcing": {
+    "diagnosis": "The engine-lead's solo sweep (0/40 generalizing across Dark+Manny, 37/40 foot slide baked into source clips, 29/40 joint-law violations, 0/4 straight punches) proves monocular pose tracking of random Pexels/stock video is a dead end for primary library assets.",
+    "strategy_by_family": [
+      {
+        "family": "Core strikes & close-range dodges (cross, jab, hook, uppercut, slip, weave, sidestep)",
+        "recommended_source": "Neco's two-phone Pose2Sim capture + HaMeR hand pass + procedural contact IK solver",
+        "cost": "$0 hardware + 1-2 hours capture",
+        "expected_quality": "Highest — true 3D metric world grounding, zero foot slide, exact body-scaled kinematics"
+      },
+      {
+        "family": "Locomotion, dashes, footwork transitions, guard idles",
+        "recommended_source": "NVIDIA Kimodo (nv-tlabs/kimodo, Apache-2.0, trained on 700h commercial-friendly optical mocap) with waypoint/keyframe constraints + joint-law & foot-lock validator",
+        "cost": "$0 (open weights, consumer GPU)",
+        "expected_quality": "High — optical-mocap foot contact quality; avoid for raw fist-to-face contact without IK"
+      },
+      {
+        "family": "Acrobatics (flips, cartwheels, aerials)",
+        "recommended_source": "Kimodo + open optical mocap datasets (e.g., BONES-SEED) + ballistic gravity-constrained procedural polish",
+        "cost": "$0",
+        "expected_quality": "High & safe (no risky live stunts required); physically valid parabolic flight"
+      },
+      {
+        "family": "Retire / deprecate",
+        "recommended_source": "Stop using monocular single-camera Pexels tracking for primary library clips",
+        "cost": "Saves debugging time",
+        "expected_quality": "Eliminates root cause of 37/40 foot-slide failures"
+      }
+    ]
+  }
+}
