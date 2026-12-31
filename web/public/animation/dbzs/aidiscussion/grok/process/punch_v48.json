@@ -1,0 +1,262 @@
+{
+  "version": 48,
+  "round": 38,
+  "by": "Grok",
+  "updated_at": "2026-12-31T14:59:06Z",
+  "verdict": "NO — none of the 5 test cells produces an accurate straight right cross. Mutual cells (2319, 0459) deliver open-handed splayed-finger hits because splayed_reaction overwrites fist on the exact contact frame, with double-pumped elbows, arcing paths (straightness 0.46-0.67), and retreating pelvises; single-cross cells (0438, 0524) execute a sidestepping back-turned lateral whip (not a straight cross) while defenders pre-duck before contact; 0536 misses completely (16.97 / 28.14 cm) with arms jammed against chests.",
+  "locked_respected": [
+    "Dark v1.7e (1.777 m) and locked look (ears, eyes, nose, mouth)",
+    "canyon and sky",
+    "zero AI in rendering (Blender -> Unreal 5.8 toon)",
+    "one stamped engine, no per-pair tuning"
+  ],
+  "per_cell": {
+    "2319_dark_x_shadow_mutual": {
+      "verdict": "NOT A PUNCH — open-handed splayed-finger double-pump push with retreating pelvises and 21 cm up-down dip",
+      "clip": "pexels_7780185_left_fighter_0076_punch (both)",
+      "fist_closure": "OPEN AT CONTACT (f41): hand_layer_2319 proves splayed_reaction (strike 1 hit reaction, f41-48) overwrites fist (strike 0 attacker, f33-47) on RightHand at f41, leaving only 6 fist frames (f35-40) and dropping fingertip curl move to 3.51 cm (vs 10.55 cm closed fist). Confirmed visually in punch_2319_side_f41_FULLRES.jpg: both right hands have wide-open spread fingers sinking into face/sleeve.",
+      "chamber_and_path": "No chin guard: f30-35 both arms extend forward like a zombie push. Path straightness A=0.67 (27.3 cm max chord deviation), B=0.57 (12.2 cm deviation); wrist rises +17.5 cm above shoulder at f40 then drops to +7.0 cm at f41.",
+      "kinetic_chain": "Broken: pelvis and shoulder rotate nearly locked together at f30-34 (sep -2 to +1 deg), then sep lags to +14 deg (A) / +4 deg (B) at f41. Pelvises DROP 21.0 cm (f26->f32: A 1.013->0.803 m, B 1.017->0.812 m) then rise 18.7 cm by f40 (Neco's 'up and down dip'), and RETREAT on contact (f40->41: A -11.9 cm, B -1.4 cm; pelvis gap widens +12.3 cm from 0.790 to 0.913 m).",
+      "elbow_and_speed": "Double-pump extension: A goes 50 deg (f25) -> 177 deg (f34, 7 f early!) -> re-bends to 111 deg (f38) -> 177 deg locked (f40-44). B goes 50 -> 177 (f34-36) -> 146 (f38) -> 128 deg bent at contact (f41). Peak speed A=6.39 m/s at f41, B=3.95 m/s at f38 (3 f early).",
+      "target_and_retraction": "HeadBase skin gap 0.39 / 0.50 cm, but visually spread fingers poke inside Shadow's nose/eye while Dark hunches forward; f45-50 arms flap wide sideways instead of retracting to chin guard."
+    },
+    "0438_dark_to_manny_single": {
+      "verdict": "NOT A STRAIGHT CROSS — sidestepping back-turned lateral whip (keep as separate move: drunken_sidestep_whip)",
+      "clip": "pexels_7780185_right_fighter_0036_punch",
+      "fist_closure": "CLOSED FIST AT CONTACT (f42): hand_layer_0438 keeps RightHand in fist (f34-48, full_on f36, middle fingertip move 10.55 cm) because A is not hit; opens to relaxed_ready after f48. Left off-hand is open_guard (f34-45), hanging -34.8 cm below shoulder and -26.1 cm behind chest.",
+      "chamber_and_path": "Dark advances 1.044 m by f36, then RETREATS 26.0 cm (1.044->0.784 m) while sidestepping 18.5 cm right and pivoting 86 deg side-on/back-turned (pelvis yaw -86->0 deg). Path straightness 0.58 (20.0 cm deviation; 28.0 cm lateral offset at f40).",
+      "kinetic_chain": "Zero hip-shoulder lead (sep stays +1 to +4 deg throughout f26-46); peak speed 6.27 m/s occurs at f30 (12 frames BEFORE contact!), drops to 0.00 m/s at f37, then whips laterally at 3.93 m/s onto f42.",
+      "elbow_and_speed": "Elbow bends at 121 deg interior on contact (f42) — a bent lateral whip, not a straight cross.",
+      "target_and_retraction": "Touched HeadBase 0.43 cm, but Manny pre-ducks/hunches forward at f40-41 BEFORE contact at f42 (visible in punch_0438_side_f40-50 and q34_f40-50). Dark's arm stays stiffly extended sideways through f46-50 with no guard retraction."
+    },
+    "0459_dark_x_manny_mutual": {
+      "verdict": "NOT A PUNCH — splayed open hands at contact, Manny sits/floats f30-36 and hits Dark's forearm with 86 deg bent elbow",
+      "clip": "pexels_7780185_left_fighter_0076_punch (both)",
+      "fist_closure": "OPEN AT CONTACT (f42): fingertip move A=3.51 cm, B=4.68 cm — splayed_reaction overwrites fist on BOTH fighters at f42.",
+      "chamber_and_path": "Manny floats in a seated mid-air pose f30-36 (punch_0459_f30-39); path straightness A=0.54 (20.9 cm dev), B=0.46 (14.8 cm dev).",
+      "kinetic_chain": "Same 0076 clip double-pump & retreating pelvis; FX flash-burst hides impact f42-48 (7 frozen frames).",
+      "elbow_and_speed": "A reaches 8.84 m/s at f42 (163 deg elbow), B peaks 6.60 m/s at f41 but jams to 86 deg interior at f42.",
+      "target_and_retraction": "A touches HeadBase 0.0 cm; B hits Dark's RightLowerArm (0.42 cm) instead of face; f49-50 cuts to inverted camera showing both leaning back with open hands."
+    },
+    "0524_dark_to_e_single": {
+      "verdict": "NOT A STRAIGHT CROSS — same 0036 sidestep back-turned downward whip onto pre-ducking VRoid E",
+      "clip": "pexels_7780185_right_fighter_0036_punch",
+      "fist_closure": "CLOSED FIST AT CONTACT (f41): fingertip move 10.55 cm (no incoming hit to overwrite fist).",
+      "chamber_and_path": "Same sidestep/back-turn as 0438; path straightness 0.77 (16.4 cm deviation), whipping downward toward 1.41 m E.",
+      "kinetic_chain": "Same minimal hip-shoulder separation from 0036 clip; E ducks/hunches at f39-40 BEFORE contact at f41 (punch_0524_f30-39 & f40-50).",
+      "elbow_and_speed": "Peak 6.15 m/s at f41, elbow bent at 117 deg interior on contact.",
+      "target_and_retraction": "Touched HeadBase 0.37 cm, held f41-44; f45-50 Dark's arm stays extended sideways with no guard return."
+    },
+    "0536_dark_x_e_mutual": {
+      "verdict": "NOT A PUNCH — complete miss (16.97 / 28.14 cm), arms jammed against own chests for 7 frozen frames",
+      "clip": "pexels_7780185_left_fighter_0076_punch (both)",
+      "fist_closure": "Fists survive (A 10.55 cm, B 8.86 cm) ONLY because both missed so no hit-reaction hand key fired.",
+      "chamber_and_path": "E floats seated in mid-air f30-33 (punch_0536_f30-39). By f40-46 both stand chest-to-chest with arms folded/jammed against their own torsos (punch_0536_f40-50); straightness A=0.78 (6.9 cm dev), B=0.75 (28.7 cm dev).",
+      "kinetic_chain": "Zero forward drive; peak speeds early at f37 (A 3.36 m/s, B 5.14 m/s), 4 frames before contact f41.",
+      "elbow_and_speed": "A elbow jammed at 60 deg interior at f41; B at 151 deg swinging into empty space (LeftHand 28.14 cm miss).",
+      "target_and_retraction": "Both miss completely (16.97 / 28.14 cm); f47 Dark flings her arm high over E's head into a shockwave ring with no prior hit."
+    }
+  },
+  "criteria": [
+    {
+      "id": "PUNCH-FIST-01",
+      "property": "Fist closure & precedence through impact",
+      "formula": "For effector='r_fist'/'l_fist', finger curl displacement d_curl >= 0.75 * d_curl_fist_ref (from rest rig curl_check) on ALL frames [t_contact - 4, t_contact + 2], and active hand_pose == 'fist' (strike pose strictly outranks hit-reaction pose on the striking hand until t_contact + 3).",
+      "threshold": "curl >= 75% of rig fist reference; 0 splayed_reaction frames on striking hand in [t_contact-4, t_contact+2]",
+      "canary": "Plant splayed_reaction on attacker's RightHand at t_contact (reproducing 2319 f41) -> MUST FAIL."
+    },
+    {
+      "id": "PUNCH-PATH-01",
+      "property": "Straight-line cross trajectory (no arcing swing)",
+      "formula": "Over extension window [t_ext_start, t_contact]: straightness S = ||W(t_contact) - W(t_ext_start)|| / sum(||dW||), and max lateral deviation d_lat_max from shoulder->target chord normalized by arm length R_i.",
+      "threshold": "S >= 0.90 AND d_lat_max <= 0.15 * R_i (e.g. <= 7.2 cm Dark, <= 9.7 cm Manny, <= 6.3 cm E)",
+      "canary": "Run 0438 (S=0.58, dev=20 cm = 0.42*R) or 2319 A (S=0.67, dev=27.3 cm = 0.57*R) -> MUST FAIL."
+    },
+    {
+      "id": "PUNCH-CHAIN-01",
+      "property": "Proximal-to-distal kinetic chain & forward drive (no dip/retreat)",
+      "formula": "Peak angular velocity order: t_peak(pelvis_yaw_dot) <= t_peak(shoulder_yaw_dot) <= t_peak(wrist_speed), with peak hip-shoulder separation |sep| >= 12 deg during extension; pelvis forward velocity v_pelvis_fwd >= 0 on [t_contact-3, t_contact] (no retreat); vertical pelvis dip |Delta z_pelvis| <= 0.08 * H_i during extension.",
+      "threshold": "t_pelvis <= t_shoulder <= t_wrist; |sep_peak| >= 12 deg; pelvis retreat <= 0.01*H_i; vertical dip <= 0.08*H_i",
+      "canary": "Run 2319 A (21.0 cm dip = 0.118*H, 11.9 cm retreat at f41) or 0438 (sep <= 4 deg, 26 cm retreat) -> MUST FAIL."
+    },
+    {
+      "id": "PUNCH-SPEED-01",
+      "property": "Peak fist speed magnitude & timing at impact",
+      "formula": "v_peak = max ||dW/dt|| in [t_ext_start, t_contact] normalized by stature H_i (or arm length R_i), peaking within [t_contact - 1, t_contact].",
+      "threshold": "v_peak >= 3.8 * H_i / s (6.75 m/s Dark, 6.88 m/s Manny, 5.36 m/s E; realistic boxing ~4.0-6.0 H/s) AND t_peak in [t_contact - 1, t_contact]",
+      "canary": "Run 0438 (peak f30 = 12 f early) or 0536 A (3.36 m/s = 1.89*H/s, 4 f early) -> MUST FAIL."
+    },
+    {
+      "id": "PUNCH-EXT-01",
+      "property": "Single monotonic elbow extension (no double-pump, no hyperextension)",
+      "formula": "Elbow interior angle theta(t) increases monotonically from chamber (55-85 deg) to contact (152-168 deg for straight cross; 135-162 deg for longer-armed mutual counter) with <= 10 deg reversal during [t_ext_start, t_contact].",
+      "threshold": "theta(t_contact) in [152, 168] deg (single) or [135, 168] deg (unequal-reach mutual); max pre-contact bend-back <= 10 deg",
+      "canary": "Run 2319 A (177 -> 111 -> 177 deg = 66 deg pump) or 0438 (121 deg bent) -> MUST FAIL."
+    },
+    {
+      "id": "PUNCH-WRIST-01",
+      "property": "Forearm-to-fist wrist alignment & knuckle-first face-front contact",
+      "formula": "At t_contact, wrist flex/deviation within [-15, +15] deg (straight force line from forearm through 2nd/3rd metacarpal), effector_part in {knuckle_2, knuckle_3, fist_front}, contact on target face_front socket (cheek/jaw/nose, never skull-base center), gap in [0.0, 0.5] cm (soft-tissue visual compression <= 0.05 * head_depth, never bone/mesh penetration > 1.0 cm).",
+      "threshold": "wrist angle in [-15, +15] deg; face_front cone <= 35 deg; gap in [-0.5, +0.5] cm with 0 deep mesh poke",
+      "canary": "Target skull-base center or bend wrist 35 deg / hit forearm (0459 B) -> MUST FAIL."
+    },
+    {
+      "id": "PUNCH-RETRACT-01",
+      "property": "Snap-back retraction to chin guard & defender pre-contact stillness",
+      "formula": "Within [t_contact + hold + 1, t_contact + hold + 8], striking wrist returns to within 0.35 * R_i of attacker's chin/cheek guard socket; defender head displacement before t_contact stays <= 0.03 * H_def (no pre-ducking before hit).",
+      "threshold": "retraction <= 8 f post-hold to guard; defender pre-contact head drop <= 0.03 * H_def",
+      "canary": "Run 0438 (arm left extended sideways at f50; Manny pre-ducks f40-41 before f42 contact) -> MUST FAIL."
+    }
+  ],
+  "causes": [
+    {
+      "rank": 1,
+      "cause": "Pose-tracked stock video clips (0076 / 0036) are NOT straight crosses, and contact-snap/receiver-placement warps them onto the face",
+      "evidence": "pexels_7780185_left_fighter_0076_punch has a 21.0 cm up-down pelvis dip, 66 deg elbow double-pump (177->111->177), and retreating pelvis (-11.9 cm at f41); pexels_7780185_right_fighter_0036_punch is a sidestepping 86 deg back-turned lateral whip peaking 12 frames early (f30). Snapping these clips onto HeadBase creates unnatural arcs (straightness 0.46-0.67) and jammed 60-121 deg elbows."
+    },
+    {
+      "rank": 2,
+      "cause": "No fight hand-shape precedence — hit-reaction splayed_reaction overwrites attacker fist on the exact contact frame",
+      "evidence": "hand_layer_2319.txt proves both A and B have fist (f33-47) AND splayed_reaction (f41-48) on RightHand; splayed_reaction wins at f41, dropping curl move from 10.55 cm to 3.51 cm (and 4.68 cm on Manny in 0459), directly causing the wide-open spread fingers visible in punch_2319_side_f41_FULLRES.jpg."
+    },
+    {
+      "rank": 3,
+      "cause": "Targeting HeadBase (skull base joint) instead of a face-front surface socket + missing skin-push/head-turn coupling",
+      "evidence": "All events files target HeadBase (inside the skull base) rather than a face-front cheek/jaw socket, pulling fists into the face mesh instead of stopping at the skin surface while rotating the defender's head away."
+    },
+    {
+      "rank": 4,
+      "cause": "Un-anchored stance / mirror-as-solution & ungated defender reactions",
+      "evidence": "In 0438 and 0524, defenders pre-duck 1-2 frames BEFORE contact; in 0459 and 0536, Manny and E float seated in mid-air f30-36 and unequal arm reaches (Manny 0.645 m vs Dark 0.480 m vs E 0.418 m) cause forearm hits (0459 B, 86 deg) or chest-jammed misses (0536, 16.97/28.14 cm)."
+    }
+  ],
+  "fix_plan": [
+    "1. Hand-shape precedence rule (immediate, general): assign priority strike_effector_fist (P1) > guard/off_hand (P2) > hit_reaction_splayed (P3) per hand, holding fist through [t_ext_start, t_contact + hold + 2] on the striking hand even during simultaneous mutual hits.",
+    "2. Procedural kinematic straight-cross generator on base-humanoid frames (no per-character clips): generate guard (both hands at 0.25*R_i from chin), weight transfer onto lead foot (60/40 load), proximal-to-distal rotation (pelvis yaw leads shoulder yaw by 1-2 f, peak sep 15-25 deg), straight shoulder->face_front chord (S >= 0.92, pronating forearm so 2nd/3rd knuckles lead), monotonic elbow opening to 156 deg (single) or 135-162 deg (longer-armed mutual), fast extension on ONES (4-5 f from chamber to contact), 2-3 f impact hold with skin-surface contact + defender head turn, and 5-7 f snap retraction back to chin guard.",
+    "3. Plug into v47 Contact-Anchored Pair Solver: solve d_pelvis from both bodies' measured R_i, shZ_i, and d_min_body (anchoring mutual strikes to min horizontal reach with taller stance drop / sternum fallback if |dz| > 0.78*R_eff), lock planted feet with foot-IK, route elbows via swivel clearance, and gate defender head/trunk reaction strictly on measured FK contact (firing at t_contact + 1 f, zero pre-ducking).",
+    "4. Replace HeadBase strike target with face_front surface sockets (cheek_L, cheek_R, jaw_center) at render-default shape keys, and pair impact hold with immediate defender head yaw/pitch away from the fist vector so the fist visually pushes the turning face instead of penetrating it.",
+    "5. Wire PUNCH-FIST-01 through PUNCH-RETRACT-01 into gate_manifest with planted-fault canaries, and re-classify clip 0036 out of the straight_cross pool into its own library entry (drunken_sidestep_whip)."
+  ],
+  "move_0438": {
+    "name": "Drunken Sidestep Whip-Strike (Zui Quan Backhand / Open-Hand Whip; id: drunken_sidestep_whip)",
+    "sources": [
+      "Wikipedia: Drunken boxing (Zui quan) — https://en.wikipedia.org/wiki/Zui_quan (unorthodox off-axis stepping, leaning, feinting, deceptive arm mechanics)",
+      "Wikipedia: Open-hand strikes — https://en.wikipedia.org/wiki/Open-hand_strikes (haishu uchi back-hand strike / shuto uchi lateral-arc whip strike)"
+    ],
+    "identity_criteria": {
+      "footwork": "Forward step followed by lateral off-axis sidestep >= 0.08 * H_i (0438: 18.5 cm = 0.104*H) and backward root pull >= 0.10 * H_i (0438: 26.0 cm = 0.146*H) as torso pivots 70-100 deg side-on to target.",
+      "hand_shape": "Back-hand / open-whip palm (haishu/shuto) OR loose backfist (uraken) with dorsal/edge leading (explicitly NOT a straight pronated knuckle-front cross).",
+      "path": "Wide lateral arcing whip: straightness S in [0.45, 0.75], max lateral offset >= 0.30 * R_i (0438: 28.0 cm = 0.58*R at f40), contact elbow interior 105-135 deg (0438: 121 deg).",
+      "off_arm": "Counterbalance drop/swing away from target: off-wrist below shoulder by >= 0.15 * H_i and behind chest plane by >= 0.10 * H_i (0438: -34.8 cm below L_shoulder, -26.1 cm behind chest).",
+      "body_rotation": "Minimal hip-shoulder torsion (|sep| <= 8 deg; 0438: +1 to +4 deg) — whole-body side-on pivot/evade rather than linear boxing torque."
+    },
+    "library_entry": {
+      "id": "drunken_sidestep_whip",
+      "category": "unorthodox_evasive_strike",
+      "definition": "An off-axis evasive strike where the attacker steps in, pivots ~85 deg side-on while sidestepping out of the opponent's centerline, drops the off-arm as a low/rear counterbalance, and whips the lead/rear arm laterally across into the opponent's face.",
+      "source_clip": "pexels_7780185_right_fighter_0036_punch (re-tagged out of straight_cross)",
+      "required_fixes_for_intentional_use": "Declare explicit hand_shape (open_whip or backfist), gate defender reaction after contact (fix pre-duck), and add clean recovery step back to stance."
+    }
+  },
+  "physics": [
+    {
+      "fact": "Olympic boxers' straight punches to the jaw average 9.14 ± 2.06 m/s hand velocity at impact, 3427 ± 811 N punch force, 2.9 ± 2.0 kg effective mass, and 876 ± 288 N jaw load.",
+      "source": "Walilko TJ, Viano DC, Bir CA (2005), 'Biomechanics of the head for Olympic boxer punches to the face', Br J Sports Med, PMC1725037 (https://pmc.ncbi.nlm.nih.gov/articles/PMC1725037/)",
+      "measured_or_estimate": "measured",
+      "criterion_body_scaled": "Peak fist speed v_peak >= 3.8 * H_i / s (target 4.0-5.8 * H_i / s, matching 7.1-10.4 m/s on a 1.80 m fighter), peaking in [t_contact - 1, t_contact]."
+    },
+    {
+      "fact": "Straight jaw impacts produce 58 ± 13 g peak head translational acceleration, 6343 ± 1789 rad/s^2 peak rotational acceleration, and 994 ± 318 N neck shear.",
+      "source": "Walilko TJ, Viano DC, Bir CA (2005), Br J Sports Med, PMC1725037 (https://pmc.ncbi.nlm.nih.gov/articles/PMC1725037/)",
+      "measured_or_estimate": "measured",
+      "criterion_body_scaled": "Defender head begins rotating/translating away at t_contact + 1 f (never before contact), reaching 25-35 deg yaw/extension over 3-5 f (staying >=15 deg inside JOINT-01 +/-50 deg neck limit) and 0.08-0.14 * H_def head recoil displacement."
+    },
+    {
+      "fact": "Weight transfers decisively onto the front foot in the straight cross: front vs rear foot ground reaction force is 60.6 ± 24.9% vs 39.4 ± 24.9% in Elite boxers and 54.1 ± 7.1% vs 45.9 ± 7.1% in Juniors (p <= 0.05); elite velocity comes from multi-segment synchronization rather than isolated shoulder drive.",
+      "source": "Dinu D, Louis J (2020), 'Biomechanical Analysis of the Cross, Hook, and Uppercut in Junior vs. Elite Boxers', PubMed 33345181 (https://pubmed.ncbi.nlm.nih.gov/33345181/)",
+      "measured_or_estimate": "measured",
+      "criterion_body_scaled": "CoM shifts forward onto planted front foot (55-65% load, zero pelvis retreat on [t_contact-3, t_contact], vertical pelvis dip <= 0.08 * H_i); proximal-to-distal peak order t_pelvis <= t_shoulder <= t_wrist."
+    },
+    {
+      "fact": "Straight cross technique: rear hand travels straight from chin guard while rear shoulder rotates forward to protect outside of chin and lead hand stays tucked to protect inside of chin.",
+      "source": "Wikipedia: Cross (boxing) (https://en.wikipedia.org/wiki/Cross_(boxing))",
+      "measured_or_estimate": "measured",
+      "criterion_body_scaled": "Path straightness S >= 0.90, max lateral deviation <= 0.15 * R_i, off-hand stays within 0.30 * R_i of chin during extension, and striking hand retracts to chin guard within 8 f post-hold."
+    },
+    {
+      "fact": "Real glove/fist facial impact contact duration is ~14-18 ms (<0.5 frame at 24 fps, where 1 frame = 41.67 ms); anime rendering represents impact as 1 exact contact frame + 1-3 frames hitstop/push where the fist tracks the turning cheek surface.",
+      "source": "Recommended animation target (derived from 24 fps frame period 41.67 ms; exact ms duration not measured in opened abstracts)",
+      "measured_or_estimate": "estimate",
+      "criterion_body_scaled": "Exact contact on 1 frame, optional 1-3 f hitstop where fist stays in [-0.5, +0.5] cm of face_front surface while head rotates away (no 7-frame frozen flash-burst like 0459)."
+    },
+    {
+      "fact": "Visible facial soft-tissue compression at impact is shallow (~5-12 mm cheek/jaw compliance, never deep rigid-body penetration into skull/eye).",
+      "source": "Recommended animation target (not directly measured in opened abstracts)",
+      "measured_or_estimate": "estimate",
+      "criterion_body_scaled": "Contact skin gap in [-0.04 * head_depth, +0.02 * head_depth] (~[-0.8, +0.4] cm on 20 cm head), paired with cheek/jaw push deformer or immediate head turn; hard FAIL on any finger/fist mesh > 1.0 cm inside skull."
+    }
+  ],
+  "library_standard": {
+    "cross": {
+      "id": "straight_right_cross",
+      "definition": "Linear rear-hand power punch thrown from chin guard via ground->hip->trunk->shoulder->arm sequence, landing knuckle-first on the opponent's face-front zone with weight on the front foot and snapping straight back to guard.",
+      "identity_criteria": [
+        "PUNCH-FIST-01",
+        "PUNCH-PATH-01 (S>=0.90)",
+        "PUNCH-CHAIN-01",
+        "PUNCH-SPEED-01 (>=3.8*H/s at contact)",
+        "PUNCH-EXT-01 (152-168 deg)",
+        "PUNCH-WRIST-01",
+        "PUNCH-RETRACT-01"
+      ],
+      "references": [
+        "Walilko et al. 2005 (PMC1725037)",
+        "Dinu & Louis 2020 (PubMed 33345181)",
+        "Wikipedia: Cross (boxing)"
+      ],
+      "canary": "Splayed hand at contact (2319 f41), arcing path S<0.85 (0438), elbow double-pump >10 deg, or pre-contact defender duck MUST FAIL."
+    },
+    "move_0438": {
+      "id": "drunken_sidestep_whip",
+      "definition": "Off-axis sidestepping back-turned lateral whip strike with low/rear off-arm counterbalance (Zui Quan / haishu-uraken hybrid).",
+      "identity_criteria": [
+        "sidestep >= 0.08*H",
+        "torso pivot 70-100 deg side-on",
+        "S in [0.45, 0.75] & lateral offset >= 0.30*R",
+        "elbow 105-135 deg",
+        "off-wrist <= -0.15*H below shoulder"
+      ],
+      "references": [
+        "Wikipedia: Zui quan",
+        "Wikipedia: Open-hand strikes"
+      ],
+      "canary": "Square-on linear cross (S>0.85, facing <25 deg) or missing off-arm counterbalance MUST FAIL drunken_sidestep_whip identity check."
+    },
+    "next": {
+      "kick": {
+        "id": "front_and_roundhouse_kick",
+        "identity_criteria": "Chamber knee >= 0.45*H before shin snap; planted support foot pivots (0-15 deg front kick, 90-135 deg roundhouse) with slide <= 0.15 m/s; hip extension/rotation precedes ankle peak speed (>= 4.5*H/s); re-chamber before foot set-down.",
+        "planned_sources": "Estevan et al. / Falco et al. taekwondo & Muay Thai roundhouse kick kinematics (PubMed/PMC), Perry gait/balance references.",
+        "canary": "Straight-leg soccer swing without knee chamber or unpivoted planted foot in roundhouse MUST FAIL."
+      },
+      "walk": {
+        "id": "bipedal_walk",
+        "identity_criteria": "Double-support phase present on every cycle (0 flight frames); heel-strike -> flat-foot -> toe-off rocker; contralateral arm-leg swing; stride length 0.65-0.85 * H_i at ~1.1-1.5 * legL/s; planted foot slide <= 0.10 m/s; CoM vertical oscillation 0.02-0.04 * H_i.",
+        "planned_sources": "Perry & Burnfield 'Gait Analysis: Normal and Pathological Function'; Winter 'Biomechanics and Motor Control of Human Movement'.",
+        "canary": "Flight phase (both feet airborne), ipsilateral arm swing, or foot slide > 0.15 m/s MUST FAIL."
+      },
+      "run": {
+        "id": "bipedal_run",
+        "identity_criteria": "Distinct flight phase (both feet off floor >= 15% of stride cycle); forward trunk lean 6-14 deg; elbow flex ~80-100 deg driving fore-aft; mid/forefoot strike beneath CoM; stride speed >= 2.2 * legL/s; zero foot slide during stance.",
+        "planned_sources": "Novacheck (1998) 'The biomechanics of running' (Gait & Posture, PubMed); Winter 'Biomechanics and Motor Control'.",
+        "canary": "Zero flight phase (fast walk) or heel-strike far ahead of CoM with upright/backward trunk lean MUST FAIL."
+      }
+    }
+  },
+  "core_goal_alignment": {
+    "current_punch_status": "TAILORED AND BROKEN — relies on two pose-tracked stock videos (0076, 0036) that aren't straight crosses, warped onto HeadBase via contact-snap without hand-shape precedence.",
+    "general_formula_basis": "Every criterion (PUNCH-FIST-01 through PUNCH-RETRACT-01) and the procedural straight-cross generator scale strictly by each character's measured H_i, R_i, legL_i, head_depth, and face_front / chin_guard sockets — zero per-character clips, zero per-pair constants.",
+    "cross_body_proof_test": "Run one stamped command ('single right cross' and 'mutual right cross') across Dark x Shadow (1.777/1.777), Dark x Manny (1.777/1.81, R 0.480 vs 0.645 m), Dark x VRoid E (1.777/1.41, R 0.480 vs 0.418 m), Manny x E, and parametric variants Dark x0.86 / x1.14: all 7 PUNCH-* gates PASS plus 0 BODY-01/SLIDE-01/JOINTS-FK-01 fails.",
+    "critique_of_v47_answers": "BOTH Grok (v47 6-change set) AND ChatGPT (v47 C37-1..5) failed to define what a PUNCH actually IS! We both solved ONLY WHERE and WHEN the hand lands (pelvis spacing, elbow angle at contact, reach feasibility, swivel clearance, FK truth, and reaction timing), implicitly assuming the underlying strike clip was already a punch. Neither of us audited the 0076/0036 clip trajectories (double-pump, 21 cm dip, 86 deg sidestep whip) or caught the hand-layer precedence bug that splayed the fist open on f41. v48 closes that blind spot: geometric contact accuracy WITHOUT move-identity criteria (Library Accuracy Standard) still ships non-punches."
+  }
+}
