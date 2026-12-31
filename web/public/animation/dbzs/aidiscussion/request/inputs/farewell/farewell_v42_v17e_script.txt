@@ -1,0 +1,381 @@
+{
+ "format": "goode-everyday-script/1",
+ "name": "farewell_v42_v17e",
+ "title": "Farewell v4.2 on v1.7e (DR-20261231-D1): hand shapes (relaxed hands everywhere, cupped pat, flat aligned high-five palms with fingers up), two VISIBLE pats (2 contact events, lift 0.25 x forearm between), last shot framed on the REAL eyes (CAM-EYES: eyes + tear start in frame), CAM-CONTACT on every contact. Story/blocking = v4.1 (Neco-approved script).",
+ "set": "canyon_r7",
+ "fps": 24,
+ "res": [
+  1920,
+  1080
+ ],
+ "duration_s": 30.0,
+ "cast": {
+  "A": {
+   "profile": "darkness_v1.7e",
+   "unreal_profile": "dark_v17e",
+   "label": "Dark",
+   "end_state": "walking"
+  },
+  "B": {
+   "profile": "shadow_v1.7e",
+   "unreal_profile": "shadow_v17e",
+   "label": "Shadow",
+   "end_state": "walking"
+  }
+ },
+ "marks": {
+  "A": [
+   -0.33,
+   0.15,
+   90
+  ],
+  "B": [
+   0.33,
+   -0.15,
+   -90
+  ]
+ },
+ "_marks_note": "OC4/kf_02 blocking: facing each other within ~24 deg of the partner line (bodies turned toward each other), small offset so the right shoulders line up for the pat",
+ "dialogue": [
+  {
+   "speaker": "B",
+   "text": "So this is really it, huh.",
+   "t0": 0.6,
+   "t1": 2.2,
+   "tone": "warm, small smile"
+  },
+  {
+   "speaker": "A",
+   "text": "Yeah. The bus leaves at dawn.",
+   "t0": 2.9,
+   "t1": 4.4,
+   "tone": "flat, quiet"
+  },
+  {
+   "speaker": "B",
+   "text": "You'll write? Even just one line?",
+   "t0": 5.0,
+   "t1": 6.8,
+   "tone": "hopeful",
+   "lean_deg": 5,
+   "hand_lift": 0.13
+  },
+  {
+   "speaker": "A",
+   "text": "One line. I can do one line.",
+   "t0": 7.4,
+   "t1": 8.9,
+   "tone": "flat, the hint of a smile"
+  },
+  {
+   "speaker": "B",
+   "text": "Then I'll read it a hundred times.",
+   "t0": 9.4,
+   "t1": 11.0,
+   "tone": "bright, holding it together"
+  },
+  {
+   "speaker": "A",
+   "text": "Take care of yourself, Shadow.",
+   "t0": 12.4,
+   "t1": 13.8,
+   "tone": "low"
+  }
+ ],
+ "beats": [
+  {
+   "component": "converse",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 0.0,
+   "t1": 15.2,
+   "params": {}
+  },
+  {
+   "component": "step_in",
+   "actors": [
+    "A"
+   ],
+   "t0": 11.3,
+   "t1": 12.1,
+   "params": {
+    "to": [
+     -0.111,
+     0.054
+    ],
+    "face": "B"
+   },
+   "_why": "pat stance 0.46 m from Shadow (0.41 m with the weight shift), turned to face her"
+  },
+  {
+   "component": "step_in",
+   "actors": [
+    "B"
+   ],
+   "t0": 12.25,
+   "t1": 12.9,
+   "params": {
+    "to": [
+     0.31,
+     -0.13
+    ],
+    "face": "A"
+   },
+   "_why": "Shadow turns to face Dark before the pat"
+  },
+  {
+   "component": "shoulder_pat",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 13.3,
+   "t1": 15.2,
+   "params": {
+    "pats": 2,
+    "hand": "R",
+    "style": "palm centre on the acromion top, palm facing the shoulder, fingers over toward the back"
+   },
+   "_why": "D1: 2 pats need 2 contact events with a visible lift between (0.25 x forearm); starts 13.3 s = 0.4 s after Shadow turns (plant >= 4 f)"
+  },
+  {
+   "component": "high_five",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 17.2,
+   "t1": 17.39,
+   "params": {
+    "meet": "standing",
+    "step_t0": 15.3,
+    "above_head_m": -0.05,
+    "reach_frac": 0.93,
+    "contact_s": 0.19,
+    "style": "kf_03 option (a): standing, facing, right palms meet at the taller head top -4 cm, palms facing, fingers up; arm down inside the 0.5 s beat"
+   },
+   "_why": "touch 1.1 s after Dark's step-in ends: settled stance (joint_law 8e04 coherence), a held look before the high five"
+  },
+  {
+   "component": "slow_walk",
+   "actors": [
+    "A",
+    "B"
+   ],
+   "t0": 17.9,
+   "t1": 30.0,
+   "params": {
+    "speed": 0.72,
+    "lanes": "auto_pass",
+    "lane_sep_m": 1.8,
+    "length_m": 14.0,
+    "veer_m": 0.45
+   },
+   "_d1": "lanes 1.1 -> 1.8 m: with the camera held on Shadow's eyes, Dark walked away straight behind her (CAM-FRONT hidden ~5 s); a wider lane keeps Dark beside her in frame"
+  },
+  {
+   "component": "cry_walk",
+   "actors": [
+    "B"
+   ],
+   "t0": 18.8,
+   "t1": 30.0,
+   "params": {
+    "from_m": 1.0,
+    "factor": 0.55,
+    "over_m": 1.2
+   }
+  }
+ ],
+ "expressions": [
+  {
+   "actor": "B",
+   "t0": 0.0,
+   "t1": 11.2,
+   "keys": {
+    "Fcl_EYE_Joy": 0.25
+   },
+   "ramp_s": 0.8,
+   "ramp_out_s": 0.6
+  },
+  {
+   "actor": "B",
+   "t0": 12.4,
+   "t1": 18.9,
+   "keys": {
+    "Fcl_MTH_Joy": 0.3,
+    "Fcl_EYE_Joy": 0.2
+   },
+   "ramp_s": 0.8,
+   "ramp_out_s": 0.5,
+   "_why": "keeps the smile until Dark has passed"
+  },
+  {
+   "actor": "A",
+   "t0": 12.0,
+   "t1": 30.0,
+   "keys": {
+    "Fcl_BRW_Sorrow": 0.35
+   },
+   "ramp_s": 1.5
+  },
+  {
+   "actor": "B",
+   "t0": 18.8,
+   "t1": 30.0,
+   "keys": {
+    "Fcl_ALL_Sorrow": 0.3,
+    "Fcl_EYE_Sorrow": 0.5,
+    "Fcl_BRW_Sorrow": 0.0,
+    "browInnerUp": 1.0,
+    "Fcl_MTH_Sorrow": 0.4
+   },
+   "ramp_s": 0.6,
+   "tremble": {
+    "key": "Fcl_MTH_Sorrow",
+    "amp": 0.08,
+    "hz": 3.5
+   },
+   "_why": "v3: closed-lip cry (MTH 0.4 + lip tremble), iris-safe set kept (ALL 0.3, EYE 0.5, BRW 0, browInnerUp 1)"
+  }
+ ],
+ "fx": [
+  {
+   "component": "tears_v2",
+   "owner": "anime-fx",
+   "actor": "B",
+   "phase": "well",
+   "t0": 19.0,
+   "t1": 19.9,
+   "intensity": 0.6,
+   "note": "well up, on camera (S6 from 16.6)"
+  },
+  {
+   "component": "tears_v2",
+   "owner": "anime-fx",
+   "actor": "B",
+   "phase": "stream",
+   "t0": 19.9,
+   "t1": 30.0,
+   "intensity": 1.0,
+   "note": "stream reaches the chin <= 0.5 s after the overflow; never covers the iris"
+  }
+ ],
+ "camera_pair": [
+  "A",
+  "B"
+ ],
+ "camera": [
+  {
+   "t0": 0.0,
+   "kind": "two_shot",
+   "lens": 35,
+   "dist_m": 3.5,
+   "aim_z": 0.95,
+   "rise_m": 0.3,
+   "purpose": "kf_01: facing two-shot, both full figure ~88 % height"
+  },
+  {
+   "t0": 4.5,
+   "kind": "favor",
+   "actor": "B",
+   "lens": 40,
+   "behind_m": 1.4,
+   "side_m": 0.6,
+   "aim_dz": 0.02,
+   "fg_max": 0.3,
+   "speaker_x": 0.64,
+   "purpose": "L3 Shadow OTS"
+  },
+  {
+   "t0": 6.9,
+   "kind": "favor",
+   "actor": "A",
+   "lens": 40,
+   "behind_m": 1.0,
+   "side_m": 0.95,
+   "aim_dz": 0.02,
+   "fg_max": 0.3,
+   "speaker_x": 0.34,
+   "purpose": "L4 Dark OTS (reverse, mirror third)"
+  },
+  {
+   "t0": 8.9,
+   "kind": "favor",
+   "actor": "B",
+   "lens": 40,
+   "behind_m": 1.4,
+   "side_m": 0.6,
+   "aim_dz": 0.02,
+   "fg_max": 0.3,
+   "speaker_x": 0.64,
+   "purpose": "L5 Shadow OTS"
+  },
+  {
+   "t0": 11.0,
+   "kind": "two_shot",
+   "lens": 50,
+   "dist_m": 4.2,
+   "aim_z": 1.0,
+   "rise_m": 0.3,
+   "purpose": "kf_02: three-quarter on Shadow (orbit 30 deg toward Dark's end), both faces + hand on shoulder read; silhouettes overlap <= 15 %",
+   "line_live": true,
+   "line_t": 14.4,
+   "min_sep": 0.2,
+   "three_quarter_on": "B",
+   "orbit_deg": 22,
+   "overlap_window": [
+    13.8,
+    15.2
+   ],
+   "overlap_max": 0.15
+  },
+  {
+   "t0": 16.7,
+   "kind": "two_shot",
+   "lens": 28,
+   "dist_m": 3.6,
+   "aim_z": 0.95,
+   "rise_m": 0.3,
+   "line_live": true,
+   "min_sep": 0.2,
+   "purpose": "kf_03: exactly side-on (perpendicular +-10 deg to the pair line at the touch), chest-height camera, full bodies with raised arms, gap reads",
+   "line_t": 17.2,
+   "cam_z": 1.2,
+   "perp_tol_deg": 10,
+   "overlap_window": [
+    16.9,
+    17.6
+   ],
+   "overlap_max": 0.15
+  },
+  {
+   "t0": 18.8,
+   "kind": "track_front",
+   "actor": "B",
+   "lens": 50,
+   "dist_m": 2.2,
+   "side_sign": -1,
+   "side_m": 0.5,
+   "rise_m": -0.28,
+   "eye_line": 0.333,
+   "frame_other": 0.52,
+   "push": {
+    "t0": 21.4,
+    "t1": 23.4,
+    "dist_m": 1.5
+   },
+   "face_min": 0.4,
+   "purpose": "kf_05 LAST SHOT to the end: facing crying Shadow, eye line upper third, face ~45 % at the end, corridor + sky behind, Dark walking away"
+  }
+ ],
+ "_camera_rules": "one side of the A-B line for every conversation shot (180-degree rule); both bodies in frame in two_shots; final shot is a new setup after they part",
+ "_silence": "11.0-12.4 s: held silence after L5 (>= 0.8 s); Dark steps in at 11.3",
+ "_rulings": "strategy final rulings 2026-12-30: 30 s, 2 soft pats bent elbow, high five ~1.3 m 0.18-0.20 s passing, last shot = crying Shadow + Dark away held to end, no final wide/look-back/wave",
+ "staging_rotate_deg": 0,
+ "_people_only": "Neco 2026-12-30 ~06:0x: canyon/sky locked and not graded; no vista rule, no staging rotation. People items only.",
+ "_oc7": "MERGED_fix_plan_v1 OC7 (non-joint part). Joint pole/ROM waits for engine/joint_law.py.",
+ "_d1": "MERGED_fix_plan_v1 pending items: OC5 hands (HAND-POSE), S2-3/S3-2 palms, S6 framing (CAPABILITY_COVERAGE 18:35: final shot cropped above the eyes) - fixed in the engine (DR-20261231-D1), not by hand"
+}

@@ -1,0 +1,204 @@
+{
+ "input_sha1": "9446a0c9844b1079",
+ "laws": {
+  "BODY-01": {
+   "ran": true,
+   "evaluations": 720,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CONTACT-02": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "SELF-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 4,
+   "verdict": "FAIL"
+  },
+  "CLOTH-01": {
+   "ran": true,
+   "evaluations": 720,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "PROP-01": {
+   "ran": false,
+   "evaluations": 0,
+   "fails": 0,
+   "verdict": "N/A"
+  },
+  "FLOOR-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "GROUND-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "SLIDE-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "REACH-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 57,
+   "verdict": "FAIL"
+  },
+  "GRIP-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 8,
+   "verdict": "FAIL"
+  },
+  "SKIN-01": {
+   "ran": false,
+   "evaluations": 0,
+   "fails": 0,
+   "verdict": "N/A"
+  },
+  "TOUCH-01": {
+   "ran": true,
+   "evaluations": 1,
+   "fails": 27,
+   "verdict": "FAIL"
+  },
+  "FINGER-01": {
+   "ran": true,
+   "evaluations": 720,
+   "fails": 12,
+   "verdict": "FAIL"
+  },
+  "EAR-01": {
+   "ran": true,
+   "evaluations": 720,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "JOINT-01": {
+   "ran": true,
+   "evaluations": 720,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "JOINT-JUMP-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 8,
+   "verdict": "FAIL"
+  },
+  "BONE-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "ARM-ELEV-01": {
+   "ran": true,
+   "evaluations": 1440,
+   "fails": 14,
+   "verdict": "FAIL"
+  },
+  "ELBOW-01": {
+   "ran": true,
+   "evaluations": 31,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "READY-01": {
+   "ran": true,
+   "evaluations": 1,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "KISS-01": {
+   "ran": false,
+   "evaluations": 0,
+   "fails": 0,
+   "verdict": "N/A"
+  },
+  "JOINTS-FK-01": {
+   "ran": true,
+   "evaluations": 1,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "PLANT-01": {
+   "ran": true,
+   "evaluations": 1,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CAM-CLEAR": {
+   "ran": true,
+   "evaluations": 8640,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CAM-SKY": {
+   "ran": false,
+   "evaluations": 0,
+   "fails": 0,
+   "verdict": "N/A"
+  },
+  "CAM-OTS": {
+   "ran": true,
+   "evaluations": 1872,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CAM-OCCLUDE": {
+   "ran": true,
+   "evaluations": 1872,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CAM-FRONT": {
+   "ran": true,
+   "evaluations": 3216,
+   "fails": 69,
+   "verdict": "FAIL"
+  },
+  "CAM-FACE": {
+   "ran": true,
+   "evaluations": 3216,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CAM-OVERLAP": {
+   "ran": true,
+   "evaluations": 600,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CAM-PERP": {
+   "ran": true,
+   "evaluations": 12,
+   "fails": 1,
+   "verdict": "FAIL"
+  },
+  "CAM-CONTACT": {
+   "ran": true,
+   "evaluations": 276,
+   "fails": 0,
+   "verdict": "PASS"
+  },
+  "CAM-EYES": {
+   "ran": true,
+   "evaluations": 3216,
+   "fails": 0,
+   "verdict": "PASS"
+  }
+ },
+ "joints_fk_worst_cm": 0.0006096625591195988
+}
