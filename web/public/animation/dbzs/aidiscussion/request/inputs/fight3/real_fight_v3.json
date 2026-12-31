@@ -1,0 +1,1561 @@
+{
+ "schema_version": "beat_sheet/1",
+ "scene": {
+  "id": "real_fight_v3",
+  "title": "REAL FIGHT v3: two active fighters (Dark vs Shadow, canyon r8)",
+  "set": "canyon_dbz_r8",
+  "fps": 24,
+  "duration": 720,
+  "screen_frames": 782,
+  "neco_words": "two professional fighters trying to fight each other for win... They need to be weaving in and out together... people just standing there taking punches isn't real, or just standing there being able to throw punches isn't real... rendering that as an actual fight.",
+  "exchanges": [
+   {
+    "t0": 96,
+    "t1": 444,
+    "label": "the fight proper"
+   },
+   {
+    "t0": 468,
+    "t1": 532,
+    "label": "the wall push"
+   },
+   {
+    "t0": 576,
+    "t1": 656,
+    "label": "the finish"
+   }
+  ],
+  "clean_hit_max_share": 0.3,
+  "staging": {
+   "fight_line_azimuth_deg": 90,
+   "tolerance_deg": 30,
+   "centre": "arena_centre",
+   "reason": "r8 sun az 0: the faces lit for cameras toward -x"
+  },
+  "sources": [
+   "roundtable DRAFT 2026-12-31 (Neco's real-fight critique)"
+  ],
+  "status": "draft"
+ },
+ "actors": [
+  {
+   "id": "D",
+   "kind": "humanoid",
+   "profile": "darkness_v1.7e",
+   "role": "Dark",
+   "screen_side": "left"
+  },
+  {
+   "id": "S",
+   "kind": "humanoid",
+   "profile": "shadow_v1.7e",
+   "role": "Shadow",
+   "screen_side": "right"
+  },
+  {
+   "id": "wall1",
+   "kind": "set_piece",
+   "profile": "canyon_r8_wall_section",
+   "role": "the wall"
+  }
+ ],
+ "beats": [
+  {
+   "id": "d_stance",
+   "block_id": "stance.fight_bounce_v1",
+   "actor": "D",
+   "t0": 0,
+   "frames": 720,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "note": "additive stance layer (bounce, weight shift, guard micro-adjust)"
+  },
+  {
+   "id": "s_stance",
+   "block_id": "stance.fight_bounce_v1",
+   "actor": "S",
+   "t0": 0,
+   "frames": 720,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "note": "additive stance layer (bounce, weight shift, guard micro-adjust)"
+  },
+  {
+   "id": "d_open",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "D",
+   "t0": 0,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "s_open",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "S",
+   "t0": 0,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "d_run",
+   "block_id": "locomotion.run_pixar_v1",
+   "actor": "D",
+   "t0": 24,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "lane",
+    "intent": "region"
+   },
+   "params": {
+    "stop": "reach_endpoint",
+    "stop_at": "opponent"
+   }
+  },
+  {
+   "id": "s_run",
+   "block_id": "locomotion.run_pixar_v1",
+   "actor": "S",
+   "t0": 24,
+   "frames": 48,
+   "target": {
+    "actor": "D",
+    "patch": "lane",
+    "intent": "region"
+   },
+   "params": {
+    "stop": "reach_endpoint",
+    "stop_at": "opponent"
+   }
+  },
+  {
+   "id": "clash",
+   "block_id": "pair.clash_fist_v1",
+   "actor": "D+S",
+   "t0": 72,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "outcome": "clash",
+   "punctuation": true,
+   "substitute": {
+    "block_id": "punch.rear_straight.jab_v1",
+    "label": "SUBSTITUTE: two golden rear jabs timed to meet fist-to-fist (no clash block yet)",
+    "params": {
+     "both_actors": true,
+     "meet": "fist"
+    }
+   }
+  },
+  {
+   "id": "d_reset1",
+   "block_id": "footwork.step_back_v1",
+   "actor": "D",
+   "t0": 96,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_step_back_s1",
+    "label": "LIBRARY CLIP for footwork.step_back_v1 (missing): kimodo_guard_step_back_s1"
+   }
+  },
+  {
+   "id": "s_reset1",
+   "block_id": "footwork.step_back_v1",
+   "actor": "S",
+   "t0": 96,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_step_back_s1",
+    "label": "LIBRARY CLIP for footwork.step_back_v1 (missing): kimodo_guard_step_back_s1"
+   }
+  },
+  {
+   "id": "d_feint",
+   "block_id": "strike.feint_v1",
+   "actor": "D",
+   "t0": 120,
+   "frames": 16,
+   "target": {
+    "actor": "S",
+    "patch": "mouth_chin",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss",
+   "substitute": {
+    "block_id": "punch.lead_straight.jab_v1",
+    "label": "SUBSTITUTE: a golden lead jab pulled short as a FEINT (strike.feint_v1 missing)",
+    "params": {
+     "feint": true
+    }
+   }
+  },
+  {
+   "id": "s_bites",
+   "block_id": "guard.block_high_v1",
+   "actor": "S",
+   "t0": 120,
+   "frames": 16,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "d_feint",
+    "kind": "block"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_block_high_s1",
+    "label": "LIBRARY CLIP for guard.block_high_v1 (missing): kimodo_block_high_s1"
+   },
+   "note": "S bites on the feint: the guard goes up high"
+  },
+  {
+   "id": "d_body",
+   "block_id": "punch.rear_straight.jab_v1",
+   "actor": "D",
+   "t0": 136,
+   "frames": 18,
+   "target": {
+    "actor": "S",
+    "patch": "solar_plexus",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "note": "CLEAN #1: earned by the feint (the guard is high)"
+  },
+  {
+   "id": "s_body_react",
+   "block_id": "face.reaction.straight",
+   "actor": "S",
+   "t0": 136,
+   "frames": 18,
+   "after": {
+    "beat": "d_body",
+    "at": "contact"
+   },
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "responds_to": {
+    "beat": "d_body",
+    "kind": "absorb"
+   }
+  },
+  {
+   "id": "s_counter_hook",
+   "block_id": "punch.lead_hook_v1",
+   "actor": "S",
+   "t0": 154,
+   "frames": 22,
+   "target": {
+    "actor": "D",
+    "patch": "jaw",
+    "intent": "contact"
+   },
+   "outcome": "miss",
+   "note": "a counter in D's recovery"
+  },
+  {
+   "id": "d_bob",
+   "block_id": "head.bob",
+   "actor": "D",
+   "t0": 154,
+   "frames": 22,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "s_counter_hook",
+    "kind": "bob"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_duck_s1",
+    "label": "LIBRARY CLIP for head.bob (missing): kimodo_dodge_duck_s1"
+   }
+  },
+  {
+   "id": "d_jab_back",
+   "block_id": "punch.lead_straight.jab_v1",
+   "actor": "D",
+   "t0": 176,
+   "frames": 16,
+   "target": {
+    "actor": "S",
+    "patch": "mouth_chin",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss",
+   "note": "D answers in S's hook recovery"
+  },
+  {
+   "id": "s_slip",
+   "block_id": "head.slip_R",
+   "actor": "S",
+   "t0": 176,
+   "frames": 16,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "d_jab_back",
+    "kind": "slip"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_slip_s2",
+    "label": "LIBRARY CLIP for head.slip_R (missing): kimodo_dodge_slip_s2"
+   }
+  },
+  {
+   "id": "d_circle1",
+   "block_id": "footwork.circle_v1",
+   "actor": "D",
+   "t0": 192,
+   "frames": 28,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_side_step_circle_s1",
+    "label": "LIBRARY CLIP for footwork.circle_v1 (missing): kimodo_side_step_circle_s1"
+   }
+  },
+  {
+   "id": "s_circle1",
+   "block_id": "footwork.circle_v1",
+   "actor": "S",
+   "t0": 192,
+   "frames": 28,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_side_step_circle_s2",
+    "label": "LIBRARY CLIP for footwork.circle_v1 (missing): kimodo_side_step_circle_s2"
+   }
+  },
+  {
+   "id": "s_combo",
+   "block_id": "combo.jab_alternating_5_v1",
+   "actor": "S",
+   "t0": 220,
+   "frames": 32,
+   "target": {
+    "actor": "D",
+    "patch": "mouth_chin",
+    "intent": "contact"
+   },
+   "outcome": "block",
+   "params": {
+    "pattern": "LRLRL",
+    "hitstop": 2
+   }
+  },
+  {
+   "id": "d_cover",
+   "block_id": "guard.block_high_v1",
+   "actor": "D",
+   "t0": 220,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "s_combo",
+    "kind": "block"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_block_high_s1",
+    "label": "LIBRARY CLIP for guard.block_high_v1 (missing): kimodo_block_high_s1"
+   }
+  },
+  {
+   "id": "d_sidestep",
+   "block_id": "footwork.sidestep_v1",
+   "actor": "D",
+   "t0": 244,
+   "frames": 16,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "s_combo",
+    "kind": "sidestep"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_sidestep_s1",
+    "label": "LIBRARY CLIP for footwork.sidestep_v1 (missing): kimodo_dodge_sidestep_s1"
+   }
+  },
+  {
+   "id": "s_follow",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "S",
+   "t0": 252,
+   "frames": 8,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "d_cross",
+   "block_id": "punch.rear_straight.cross_v1",
+   "actor": "D",
+   "t0": 260,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "chin_under",
+    "intent": "contact"
+   },
+   "outcome": "parry"
+  },
+  {
+   "id": "s_parry",
+   "block_id": "guard.parry_v1",
+   "actor": "S",
+   "t0": 260,
+   "frames": 20,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "d_cross",
+    "kind": "parry"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_parry_s1",
+    "label": "LIBRARY CLIP for guard.parry_v1 (missing): kimodo_parry_s1"
+   }
+  },
+  {
+   "id": "s_rear",
+   "block_id": "punch.rear_straight.jab_v1",
+   "actor": "S",
+   "t0": 280,
+   "frames": 18,
+   "target": {
+    "actor": "D",
+    "patch": "mouth_chin",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "note": "S counters off the parry; D rolls with it (not clean)"
+  },
+  {
+   "id": "d_roll",
+   "block_id": "react.roll_with_punch_v1",
+   "actor": "D",
+   "t0": 284,
+   "frames": 16,
+   "target": {
+    "actor": "S",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "responds_to": {
+    "beat": "s_rear",
+    "kind": "roll"
+   },
+   "substitute": {
+    "block_id": "face.reaction.straight",
+    "label": "SUBSTITUTE: straight reaction for react.roll_with_punch_v1 (spec only)"
+   }
+  },
+  {
+   "id": "s_reset2",
+   "block_id": "footwork.step_back_v1",
+   "actor": "S",
+   "t0": 298,
+   "frames": 26,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_step_back_s1",
+    "label": "LIBRARY CLIP for footwork.step_back_v1 (missing): kimodo_guard_step_back_s1"
+   }
+  },
+  {
+   "id": "d_reset2",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "D",
+   "t0": 300,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "d_power_miss",
+   "block_id": "punch.rear_straight.cross_v1",
+   "actor": "D",
+   "t0": 324,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "chin_under",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss",
+   "params": {
+    "speed_tier": "power"
+   }
+  },
+  {
+   "id": "s_lean",
+   "block_id": "dodge.lean_back",
+   "actor": "S",
+   "t0": 324,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "d_power_miss",
+    "kind": "lean"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_lean_back_s1",
+    "label": "LIBRARY CLIP for dodge.lean_back (missing): kimodo_dodge_lean_back_s1"
+   }
+  },
+  {
+   "id": "s_kick",
+   "block_id": "kick.front_push_v1",
+   "actor": "S",
+   "t0": 348,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "stomach",
+    "intent": "contact"
+   },
+   "outcome": "block",
+   "params": {
+    "knockback_m": 1.0
+   }
+  },
+  {
+   "id": "d_check",
+   "block_id": "guard.block_low_v1",
+   "actor": "D",
+   "t0": 348,
+   "frames": 20,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "s_kick",
+    "kind": "block"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_block_low_s1",
+    "label": "LIBRARY CLIP for guard.block_low_v1 (missing): kimodo_block_low_s1"
+   }
+  },
+  {
+   "id": "d_inout",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "D",
+   "t0": 368,
+   "frames": 28,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "s_inout",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "S",
+   "t0": 372,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "d_jab1",
+   "block_id": "punch.lead_straight.jab_v1",
+   "actor": "D",
+   "t0": 396,
+   "frames": 12,
+   "target": {
+    "actor": "S",
+    "patch": "mouth_chin",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss"
+  },
+  {
+   "id": "s_slip2",
+   "block_id": "head.slip_L",
+   "actor": "S",
+   "t0": 396,
+   "frames": 12,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "d_jab1",
+    "kind": "slip"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_slip_s1",
+    "label": "LIBRARY CLIP for head.slip_L (missing): kimodo_dodge_slip_s1"
+   }
+  },
+  {
+   "id": "d_jab2",
+   "block_id": "punch.lead_straight.jab_v1",
+   "actor": "D",
+   "t0": 408,
+   "frames": 12,
+   "target": {
+    "actor": "S",
+    "patch": "mouth_chin",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "note": "CLEAN #2: D read the slip direction"
+  },
+  {
+   "id": "s_jab2_react",
+   "block_id": "face.reaction.straight",
+   "actor": "S",
+   "t0": 408,
+   "frames": 12,
+   "after": {
+    "beat": "d_jab2",
+    "at": "contact"
+   },
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "responds_to": {
+    "beat": "d_jab2",
+    "kind": "absorb"
+   }
+  },
+  {
+   "id": "d_power",
+   "block_id": "punch.rear_straight.cross_v1",
+   "actor": "D",
+   "t0": 420,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "jaw",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "speed_tier": "power"
+   },
+   "punctuation": true,
+   "note": "CLEAN #3 + POWER punctuation (slowdown)"
+  },
+  {
+   "id": "s_power_react",
+   "block_id": "face.reaction.straight",
+   "actor": "S",
+   "t0": 420,
+   "frames": 24,
+   "after": {
+    "beat": "d_power",
+    "at": "contact"
+   },
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "responds_to": {
+    "beat": "d_power",
+    "kind": "absorb"
+   }
+  },
+  {
+   "id": "double",
+   "block_id": "pair.double_punch_cross_counter_v1",
+   "actor": "D+S",
+   "t0": 444,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "jaw",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "punctuation": true,
+   "note": "pose-solver's pair block (prototype)"
+  },
+  {
+   "id": "d_reel",
+   "block_id": "react.stagger_recover_v1",
+   "actor": "D",
+   "t0": 468,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_return_to_guard_from_hit_s1",
+    "label": "LIBRARY CLIP for react.stagger_recover_v1 (missing): kimodo_return_to_guard_from_hit_s1"
+   }
+  },
+  {
+   "id": "s_reel",
+   "block_id": "react.stagger_recover_v1",
+   "actor": "S",
+   "t0": 468,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_return_to_guard_from_hit_s2",
+    "label": "LIBRARY CLIP for react.stagger_recover_v1 (missing): kimodo_return_to_guard_from_hit_s2"
+   }
+  },
+  {
+   "id": "s_lunge",
+   "block_id": "locomotion.lunge_in_v1",
+   "actor": "S",
+   "t0": 492,
+   "frames": 12,
+   "target": {
+    "actor": "D",
+    "patch": "lane",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "locomotion.dash_v1",
+    "label": "SUBSTITUTE: anime dash for locomotion.lunge_in_v1 (missing)",
+    "params": {
+     "stop_at": "opponent"
+    }
+   }
+  },
+  {
+   "id": "d_set3",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "D",
+   "t0": 492,
+   "frames": 12,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "s_wallkick",
+   "block_id": "kick.front_push_v1",
+   "actor": "S",
+   "t0": 504,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "stomach",
+    "intent": "contact"
+   },
+   "outcome": "block",
+   "params": {
+    "knockback_m": 4.0
+   },
+   "punctuation": true
+  },
+  {
+   "id": "d_wallblock",
+   "block_id": "guard.block_low_v1",
+   "actor": "D",
+   "t0": 504,
+   "frames": 12,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "s_wallkick",
+    "kind": "block"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_block_low_s1",
+    "label": "LIBRARY CLIP for guard.block_low_v1 (missing): kimodo_block_low_s1"
+   }
+  },
+  {
+   "id": "d_through",
+   "block_id": "react.through_wall_v1",
+   "actor": "D",
+   "t0": 516,
+   "frames": 36,
+   "target": {
+    "actor": "wall1",
+    "patch": "surface",
+    "intent": "contact"
+   },
+   "params": {
+    "into": "wall1",
+    "through": true
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_launched_backwards_s2",
+    "label": "LIBRARY CLIP for react.through_wall_v1 (missing): kimodo_launched_backwards_s2"
+   }
+  },
+  {
+   "id": "wall",
+   "block_id": "environment.wall_push_through_v1",
+   "actor": "wall1",
+   "t0": 530,
+   "frames": 30,
+   "target": {
+    "actor": "D",
+    "patch": "back",
+    "intent": "region"
+   },
+   "params": {
+    "contact_event": "wall_contact",
+    "through": true,
+    "end_posture": "standing"
+   },
+   "substitute": {
+    "block_id": "environment.rock_fracture_v1",
+    "label": "ROCK SUBSTITUTE for the arena r8 wall section",
+    "params": {
+     "contact_event": "wall_contact",
+     "through": true,
+     "end_posture": "standing"
+    }
+   }
+  },
+  {
+   "id": "s_wait",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "S",
+   "t0": 528,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "d_recover",
+   "block_id": "react.stagger_recover_v1",
+   "actor": "D",
+   "t0": 552,
+   "frames": 24,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_return_to_guard_from_hit_s3",
+    "label": "LIBRARY CLIP for react.stagger_recover_v1 (missing): kimodo_return_to_guard_from_hit_s3"
+   }
+  },
+  {
+   "id": "d_runback",
+   "block_id": "locomotion.run_pixar_v1",
+   "actor": "D",
+   "t0": 576,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "lane",
+    "intent": "region"
+   },
+   "params": {
+    "stop": "reach_endpoint",
+    "stop_at": "opponent"
+   }
+  },
+  {
+   "id": "s_ready",
+   "block_id": "footwork.shuffle_v1",
+   "actor": "S",
+   "t0": 576,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_guard_shuffle_s1",
+    "label": "LIBRARY CLIP for footwork.shuffle_v1 (missing): kimodo_guard_shuffle_s1"
+   }
+  },
+  {
+   "id": "s_jab3",
+   "block_id": "punch.lead_straight.jab_v1",
+   "actor": "S",
+   "t0": 600,
+   "frames": 12,
+   "target": {
+    "actor": "D",
+    "patch": "mouth_chin",
+    "intent": "launch_frozen_corridor"
+   },
+   "outcome": "miss"
+  },
+  {
+   "id": "d_slip3",
+   "block_id": "head.slip_R",
+   "actor": "D",
+   "t0": 600,
+   "frames": 12,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "s_jab3",
+    "kind": "slip"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_dodge_slip_s2",
+    "label": "LIBRARY CLIP for head.slip_R (missing): kimodo_dodge_slip_s2"
+   }
+  },
+  {
+   "id": "d_hook",
+   "block_id": "punch.lead_hook_v1",
+   "actor": "D",
+   "t0": 612,
+   "frames": 20,
+   "target": {
+    "actor": "S",
+    "patch": "jaw",
+    "intent": "contact"
+   },
+   "outcome": "block"
+  },
+  {
+   "id": "s_cover",
+   "block_id": "guard.block_high_v1",
+   "actor": "S",
+   "t0": 612,
+   "frames": 20,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "responds_to": {
+    "beat": "d_hook",
+    "kind": "block"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_block_high_s1",
+    "label": "LIBRARY CLIP for guard.block_high_v1 (missing): kimodo_block_high_s1"
+   }
+  },
+  {
+   "id": "d_upper",
+   "block_id": "punch.rear_uppercut_v1",
+   "actor": "D",
+   "t0": 632,
+   "frames": 24,
+   "target": {
+    "actor": "S",
+    "patch": "chin_under",
+    "intent": "contact"
+   },
+   "outcome": "land",
+   "params": {
+    "launch": true
+   },
+   "punctuation": true,
+   "note": "CLEAN #4: the hook pulled the guard wide; the uppercut finishes"
+  },
+  {
+   "id": "s_upper_react",
+   "block_id": "face.reaction.uppercut",
+   "actor": "S",
+   "t0": 632,
+   "frames": 24,
+   "after": {
+    "beat": "d_upper",
+    "at": "contact"
+   },
+   "target": {
+    "actor": "D",
+    "patch": "fist",
+    "intent": "contact"
+   },
+   "responds_to": {
+    "beat": "d_upper",
+    "kind": "absorb"
+   },
+   "substitute": {
+    "block_id": "face.reaction.straight",
+    "label": "SUBSTITUTE: straight reaction for face.reaction.uppercut (spec only)"
+   }
+  },
+  {
+   "id": "s_knocked",
+   "block_id": "react.knockdown_airborne_back_v1",
+   "actor": "S",
+   "t0": 656,
+   "frames": 48,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "clip:kimodo_knocked_down_s2",
+    "label": "LIBRARY CLIP for react.knockdown_airborne_back_v1 (missing): kimodo_knocked_down_s2"
+   }
+  },
+  {
+   "id": "s_down",
+   "block_id": "posture.downed_supine_v1",
+   "actor": "S",
+   "t0": 704,
+   "frames": 16,
+   "target": {
+    "actor": "S",
+    "patch": "own_guard",
+    "intent": "region"
+   },
+   "substitute": {
+    "block_id": "pose.hold_last",
+    "label": "SUBSTITUTE: hold the knockdown end pose"
+   }
+  },
+  {
+   "id": "d_guard_end",
+   "block_id": "posture.guard_v1",
+   "actor": "D",
+   "t0": 656,
+   "frames": 64,
+   "target": {
+    "actor": "D",
+    "patch": "own_guard",
+    "intent": "region"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "clash_c",
+   "kind": "contact",
+   "beat": "clash",
+   "at": 84
+  },
+  {
+   "id": "d_body_c",
+   "kind": "contact",
+   "beat": "d_body",
+   "at": 144
+  },
+  {
+   "id": "s_combo_c",
+   "kind": "contact",
+   "beat": "s_combo",
+   "at": 230
+  },
+  {
+   "id": "d_cross_c",
+   "kind": "contact",
+   "beat": "d_cross",
+   "at": 270
+  },
+  {
+   "id": "s_rear_c",
+   "kind": "contact",
+   "beat": "s_rear",
+   "at": 288
+  },
+  {
+   "id": "s_kick_c",
+   "kind": "contact",
+   "beat": "s_kick",
+   "at": 358
+  },
+  {
+   "id": "d_jab2_c",
+   "kind": "contact",
+   "beat": "d_jab2",
+   "at": 411
+  },
+  {
+   "id": "d_power_c",
+   "kind": "contact",
+   "beat": "d_power",
+   "at": 432
+  },
+  {
+   "id": "double_c",
+   "kind": "contact",
+   "beat": "double",
+   "at": 456
+  },
+  {
+   "id": "s_wallkick_c",
+   "kind": "contact",
+   "beat": "s_wallkick",
+   "at": 514
+  },
+  {
+   "id": "wall_contact",
+   "kind": "anchor",
+   "beat": "d_through",
+   "at": 530
+  },
+  {
+   "id": "d_hook_c",
+   "kind": "contact",
+   "beat": "d_hook",
+   "at": 622
+  },
+  {
+   "id": "d_upper_c",
+   "kind": "contact",
+   "beat": "d_upper",
+   "at": 644
+  }
+ ],
+ "camera": [
+  {
+   "id": "K1",
+   "t0": 0,
+   "t1": 24,
+   "size": "wide",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K2",
+   "t0": 24,
+   "t1": 72,
+   "size": "full",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K3",
+   "t0": 72,
+   "t1": 96,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K4",
+   "t0": 96,
+   "t1": 120,
+   "size": "medium_wide",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K5",
+   "t0": 120,
+   "t1": 192,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K6",
+   "t0": 192,
+   "t1": 220,
+   "size": "wide",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K7",
+   "t0": 220,
+   "t1": 260,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K8",
+   "t0": 260,
+   "t1": 324,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K9",
+   "t0": 324,
+   "t1": 348,
+   "size": "full",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K10",
+   "t0": 348,
+   "t1": 396,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K11",
+   "t0": 396,
+   "t1": 444,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K12",
+   "t0": 444,
+   "t1": 468,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K13",
+   "t0": 468,
+   "t1": 492,
+   "size": "two_face",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K14",
+   "t0": 492,
+   "t1": 504,
+   "size": "medium_wide",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K15",
+   "t0": 504,
+   "t1": 576,
+   "size": "wide",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K16",
+   "t0": 576,
+   "t1": 600,
+   "size": "full",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K17",
+   "t0": 600,
+   "t1": 632,
+   "size": "two_shot",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K18",
+   "t0": 632,
+   "t1": 656,
+   "size": "full",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  },
+  {
+   "id": "K19",
+   "t0": 656,
+   "t1": 720,
+   "size": "wide",
+   "kind": "draft",
+   "intent": "DRAFT (choreographer to replace)"
+  }
+ ],
+ "pace": [
+  {
+   "kind": "timing",
+   "t0": 0,
+   "t1": 24,
+   "on": 2
+  },
+  {
+   "kind": "timing",
+   "t0": 24,
+   "t1": 720,
+   "on": 1
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "clash_c",
+    "est": 84
+   },
+   "frames": 2
+  },
+  {
+   "kind": "remap",
+   "t0": 428,
+   "t1": 432,
+   "speed_from": 1.0,
+   "speed_to": 0.5,
+   "label": "power pre-ramp"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "d_power_c",
+    "est": 432
+   },
+   "frames": 6,
+   "label": "POWER held drawing"
+  },
+  {
+   "kind": "remap",
+   "t0": 433,
+   "t1": 439,
+   "speed": 0.4,
+   "label": "SLOW DOWN"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "double_c",
+    "est": 456
+   },
+   "frames": 8,
+   "label": "DOUBLE PUNCH"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "wall_contact",
+    "est": 530
+   },
+   "frames": 4
+  },
+  {
+   "kind": "remap",
+   "t0": 531,
+   "t1": 541,
+   "speed": 0.3,
+   "label": "through the wall"
+  },
+  {
+   "kind": "hold",
+   "at": {
+    "event": "d_upper_c",
+    "est": 644
+   },
+   "frames": 8,
+   "label": "the finish"
+  }
+ ],
+ "grade": [
+  {
+   "param": "saturation",
+   "at": {
+    "event": "d_upper_c",
+    "est": 644
+   },
+   "value": 0.4,
+   "instant_in": true,
+   "hold": 8,
+   "ease_out": 8,
+   "reset_at_cut": true,
+   "decision": "review/process/DECISION_saturation_grade.md; render-side calibration (keep 0.4 here)"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "hit_mark",
+   "at": {
+    "event": "d_body_c",
+    "est": 144
+   },
+   "actor": "S",
+   "style": "splat"
+  },
+  {
+   "kind": "hit_mark",
+   "at": {
+    "event": "s_rear_c",
+    "est": 288
+   },
+   "actor": "D",
+   "style": "pat"
+  },
+  {
+   "kind": "wind_push",
+   "at": 332,
+   "actor": "D",
+   "style": "behind_fist"
+  },
+  {
+   "kind": "hit_mark",
+   "at": {
+    "event": "d_jab2_c",
+    "est": 411
+   },
+   "actor": "S",
+   "style": "pat"
+  },
+  {
+   "kind": "hit_mark",
+   "at": {
+    "event": "d_power_c",
+    "est": 432
+   },
+   "actor": "S",
+   "style": "burst"
+  },
+  {
+   "kind": "wind_push",
+   "at": 428,
+   "actor": "D",
+   "style": "behind_fist"
+  },
+  {
+   "kind": "hit_mark",
+   "at": {
+    "event": "double_c",
+    "est": 456
+   },
+   "actor": "D",
+   "style": "burst"
+  },
+  {
+   "kind": "hit_mark",
+   "at": {
+    "event": "double_c",
+    "est": 456
+   },
+   "actor": "S",
+   "style": "burst"
+  },
+  {
+   "kind": "hit_mark",
+   "at": {
+    "event": "d_upper_c",
+    "est": 644
+   },
+   "actor": "S",
+   "style": "burst"
+  },
+  {
+   "kind": "wind_push",
+   "at": 640,
+   "actor": "D",
+   "style": "behind_fist"
+  }
+ ],
+ "notes": [
+  "DRAFT: the camera/pace are placeholders for anime-choreographer.",
+  "Every strike has a responds_to partner; clean hits = 4 of 16 strikes (25 %), each earned (a feint, a read slip, a pulled guard) or punctuation.",
+  "Library clips stand in for the missing real-fight blocks (block/parry/footwork/head movement), labelled; stance.fight_bounce_v1 is an optional additive layer until the compiler supports it."
+ ]
+}

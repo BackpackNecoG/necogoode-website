@@ -1,0 +1,62 @@
+# Block registry summary (runtime v0): id | status | nearest substitute
+- combo.flurry_v1 | prototype | combo.jab_alternating_5_v1
+- combo.jab_alternating_5_v1 | prototype | -
+- dodge.lean_back | spec | clip:kimodo_dodge_lean_back_s1
+- dodge.sway_slip_vs_jab_v1 | spec | clip:kimodo_slip_lean_back_s1
+- environment.rock_fracture_v1 | engine | -
+- environment.wall_push_through_v1 | missing (TODO engine-lead + unreal-target) | environment.rock_fracture_v1
+- face.reaction.hook | spec | face.reaction.straight
+- face.reaction.slap | spec | face.reaction.straight
+- face.reaction.straight | prototype | -
+- face.reaction.uppercut | spec | face.reaction.straight
+- footwork.circle_v1 | missing (TODO move-gen) | clip:kimodo_side_step_circle_s1
+- footwork.shuffle_v1 | missing (TODO move-gen) | clip:kimodo_guard_shuffle_s1
+- footwork.sidestep_v1 | missing (TODO move-gen) | clip:kimodo_dodge_sidestep_s1
+- footwork.step_back_v1 | missing (TODO move-gen) | clip:kimodo_guard_step_back_s1
+- getup.kipup_v1 | prototype | clip:kimodo_get_up_s1
+- guard.block_high_v1 | missing (TODO pose-solver) | clip:kimodo_block_high_s1
+- guard.block_low_v1 | missing (TODO pose-solver) | clip:kimodo_block_low_s1
+- guard.parry_v1 | missing (TODO pose-solver) | clip:kimodo_parry_s1
+- head.bob | spec | clip:kimodo_dodge_duck_s1
+- head.slip_L | spec | clip:kimodo_dodge_slip_s1
+- head.slip_R | spec | clip:kimodo_dodge_slip_s1
+- head.weave | spec | clip:kimodo_dodge_duck_s1
+- kick.front_push_v1 | prototype | -
+- kick.round_body_v1 | spec | -
+- kick.side_v1 | spec | -
+- locomotion.dash_evade_v1 | missing (TODO engine-lead) | locomotion.dash_v1, clip:kimodo_dash_side_s3
+- locomotion.dash_v1 | superseded | clip:kimodo_dash_side_s3
+- locomotion.dash_v2 | engine | locomotion.dash_v1
+- locomotion.lunge_in_v1 | missing (TODO move-gen) | locomotion.dash_v1, clip:kimodo_dash_in_punch_s1
+- locomotion.run_back_v1 | engine | -
+- locomotion.run_pixar_v1 | superseded | -
+- locomotion.run_pixar_v2 | engine | -
+- locomotion.run_v1 | spec | locomotion.run_pixar_v1
+- locomotion.step_v1 | engine | locomotion.walk
+- locomotion.walk_v1 | engine | -
+- pair.clash_fist_v1 | missing | pair.clash_forearm_v1
+- pair.clash_forearm_v1 | missing | -
+- pair.double_punch_cross_counter_v1 | prototype | punch.rear_straight.jab_v1
+- pose.hold_last | engine | -
+- posture.crouch_v1 | spec | pose.hold_last
+- posture.downed_supine_v1 | missing | pose.hold_last
+- posture.guard_v1 | engine | -
+- punch.crouch_down | spec | punch.lead_straight.jab_v1
+- punch.lead_hook_v1 | prototype | punch.lead_straight.jab_v1
+- punch.lead_straight.jab_v1 | golden | -
+- punch.lunge_straight_v1 | prototype | punch.rear_straight.jab_v1
+- punch.rear_overhand_v1 | spec | -
+- punch.rear_straight.cross_v1 | prototype | punch.rear_straight.jab_v1
+- punch.rear_straight.jab_v1 | golden | -
+- punch.rear_uppercut_v1 | prototype | punch.rear_straight.jab_v1
+- react.driven_back_v1 | missing | clip:kimodo_launched_backwards_s1
+- react.get_up_v1 | missing | clip:kimodo_get_up_s1
+- react.knockdown_airborne_back_v1 | missing | clip:kimodo_knocked_down_s1, clip:kimodo_fall_back_breakfall_s1
+- react.roll_with_punch_v1 | spec | face.reaction.straight
+- react.stagger_recover_v1 | missing | clip:kimodo_get_up_s1, clip:kimodo_ground_recovery_s1
+- react.through_wall_v1 | missing (TODO engine-lead) | clip:kimodo_launched_backwards_s1
+- slap.backhand_v1 | spec | -
+- slap.forward_v1 | spec | -
+- stance.fight_bounce_v1 | missing (TODO engine-lead (compiler layer) + move-gen) | -
+- strike.elbow.spinning_back_v1 | spec | -
+- strike.feint_v1 | missing (TODO pose-solver) | punch.lead_straight.jab_v1
