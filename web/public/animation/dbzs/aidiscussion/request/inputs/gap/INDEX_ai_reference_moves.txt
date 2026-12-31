@@ -1,0 +1,111 @@
+{
+ "index": "AI-reference move blocks (Grok baseline, Neco 2026-12-31); outside the r3 pin (strategy); each block = one spec file",
+ "made": "2026-12-31",
+ "blocks": {
+  "punch.cross (v49)": {
+   "spec": "grok_cross_2026-12-31/cross_from_grok_ref.json",
+   "source": "v49 cross 3 views",
+   "status": "measured v0.2"
+  },
+  "lead_jab (v51)": {
+   "spec": "v51_batch1_2026-12-31/lead_jab_from_grok_v51.json",
+   "source": "v51 side90 (+v52 views)",
+   "status": "measured"
+  },
+  "front_kick (v51)": {
+   "spec": "v51_batch1_2026-12-31/front_kick_from_grok_v51.json",
+   "source": "v51 side90 (+v52 views)",
+   "status": "measured"
+  },
+  "roundhouse_body (v51)": {
+   "spec": "v51_batch1_2026-12-31/roundhouse_body_from_grok_v51.json",
+   "source": "v51 side90 (+v52 views)",
+   "status": "measured"
+  },
+  "roundhouse_head (v51)": {
+   "spec": "v51_batch1_2026-12-31/roundhouse_head_from_grok_v51.json",
+   "source": "v51 side90 (+v52 views)",
+   "status": "measured"
+  },
+  "side_kick (v51)": {
+   "spec": "v51_batch1_2026-12-31/side_kick_from_grok_v51.json",
+   "source": "v51 side90 (+v52 views)",
+   "status": "measured"
+  },
+  "spinning_back_kick (v51)": {
+   "spec": "v51_batch1_2026-12-31/spinning_back_kick_from_grok_v51.json",
+   "source": "v51 side90 (+v52 views)",
+   "status": "measured"
+  },
+  "low_kick (v51)": {
+   "spec": "v51_batch1_2026-12-31/low_kick_from_grok_v51.json",
+   "source": "v51 side90 (+v52 views)",
+   "status": "measured"
+  },
+  "combo.jab_jab_cross (v52)": {
+   "spec": "v52_2026-12-31/combo_jab_jab_cross_from_grok_v52.json",
+   "source": "v52 side90",
+   "status": "identity FAIL (jab-cross-cross)"
+  },
+  "punch.straights_exchange (v55)": {
+   "spec": "v55_2026-12-31/straights_exchange_from_grok_v55.json",
+   "source": "v55 takes 1-3",
+   "status": "measured v0.2"
+  },
+  "dodge.sway_slip_vs_jab_v1 (v55)": {
+   "spec": "v55_2026-12-31/dodge_sway_slip_vs_jab_v1_from_grok_v55.json",
+   "source": "v55 take 3/1",
+   "status": "candidate; take 3 = look ref (canary)"
+  },
+  "puncher_head_motion (v56)": {
+   "spec": "v56_2026-12-31/puncher_head_motion_from_grok_v56.json",
+   "source": "v56 solo front",
+   "status": "measured (Neco-accepted)"
+  },
+  "kick.mid_L (v57)": {
+   "spec": "v57_2026-12-31/kick_mid_L_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_kick_front.mp4",
+   "status": "measured"
+  },
+  "kick.high_R (v57)": {
+   "spec": "v57_2026-12-31/kick_high_R_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_kick_front.mp4",
+   "status": "measured"
+  },
+  "kick.mid_R (v57)": {
+   "spec": "v57_2026-12-31/kick_mid_R_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_kick_front.mp4",
+   "status": "measured"
+  },
+  "kick.high_L (v57)": {
+   "spec": "v57_2026-12-31/kick_high_L_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_kick_front.mp4",
+   "status": "index only"
+  },
+  "body.bob_lr (v57)": {
+   "spec": "v57_2026-12-31/body_bob_lr_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_jumpkick_front.mp4",
+   "status": "measured"
+  },
+  "punch.crouch (v57)": {
+   "spec": "v57_2026-12-31/punch_crouch_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_jumpkick_front.mp4",
+   "status": "measured"
+  },
+  "kick.jump (v57)": {
+   "spec": "v57_2026-12-31/kick_jump_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_jumpkick_front.mp4",
+   "status": "measured"
+  },
+  "punch.crouch_down (v57)": {
+   "spec": "v57_2026-12-31/punch_crouch_down_from_grok_v57.json",
+   "source": "ai_ref_not_engine_v57_uppercut_front.mp4",
+   "status": "measured"
+  },
+  "locomotion.crouch_run (v57)": {
+   "spec": "v57_2026-12-31/locomotion_crouch_run_from_grok_v57.json",
+   "source": "LOOK_HERE_MG_walkrun_dark_manny_unreal_20261231_1136_FAIL.mp4",
+   "status": "index only"
+  }
+ }
+}

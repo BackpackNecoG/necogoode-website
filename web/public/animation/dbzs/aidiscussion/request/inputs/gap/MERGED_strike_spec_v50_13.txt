@@ -1,0 +1,951 @@
+{
+ "spec": "strike_spec",
+ "version": "1.13-merged-v50.13",
+ "made": "2026-12-31",
+ "by": "merge of Claude + Grok + ChatGPT (round 40 / v50), 2026-12-31",
+ "status": "DECIDED by the trio (agreed values). PROVISIONAL marks a >20 % disagreement to be settled by the capture pilot (v49). Engine-built, zero AI in rendering.",
+ "frame": {
+  "name": "attacker fight frame F",
+  "origin": "attacker pelvis (LowerTorso head) at the GUARD drawing, projected to the floor",
+  "x": "horizontal, from the attacker's pelvis toward the target point on the opponent's face (re-aimed each solve)",
+  "y": "left (attacker's left)",
+  "z": "up",
+  "units": "positions as LANDMARK + offset in units of L (the measured arm length u+v of the striking arm); vertical drops in units of H (rest height); angles in degrees; time in frames at 24 fps",
+  "stance": "orthodox (left foot lead, right rear). A southpaw run mirrors y and swaps L/R; 'lead' and 'rear' are the semantic names",
+  "yaw_sign": "right-hand rule about +z: +yaw brings the RIGHT (rear) shoulder forward (rear strikes), -yaw brings the LEFT (lead) shoulder forward (lead strikes, the spinning back elbow). Southpaw mirrors y, yaw and forearm roll signs (Grok's convention, adopted)",
+  "L_definition": "L = shoulder joint centre -> wrist joint centre (UpperArm + LowerArm bone lengths). Dark measured: 0.212 + 0.206 = 0.418 m (L/H 0.235)"
+ },
+ "landmarks": {
+  "attacker": [
+   "S_L, S_R shoulder heads",
+   "E elbow",
+   "W wrist",
+   "K knuckle patch = midpoint of index+middle MCP heads on the posed fist",
+   "O olecranon (elbow tip) surface point",
+   "C chin (face mesh landmark)",
+   "St sternum (Chest bone head + 0.05 L forward on the skin)",
+   "N navel (Spine bone head projected to the front skin)",
+   "P pelvis",
+   "F_lead, F_rear ball-of-foot points"
+  ],
+  "defender_zones": {
+   "chin_point": "front of the chin",
+   "jaw_L / jaw_R": "mandible angle",
+   "cheek_L / cheek_R": "zygomatic",
+   "nose": "nose tip patch",
+   "temple_L / temple_R": "temple patch",
+   "under_chin": "the underside of the chin (uppercut)"
+  },
+  "note": "zones are patches on each head mesh at render-default shape keys, parented to HeadBase; contact = knuckle patch K (or O for elbows) on the declared zone, gap 0-0.5 cm on the deformed surface"
+ },
+ "common": {
+  "guard": {
+   "lead_hand": {
+    "K": "C + (0.18 L, +0.12 L, +0.02 L)",
+    "elbow_interior_deg": [
+     45,
+     60
+    ],
+    "elbow": "below the shoulder, 0.08-0.15 L in front of the ribs"
+   },
+   "rear_hand": {
+    "K": "C + (0.08 L, -0.10 L, 0.00)",
+    "elbow_interior_deg": [
+     40,
+     55
+    ],
+    "elbow": "tucked against the ribs"
+   },
+   "chin": "tucked: neck flexion 5-15 deg",
+   "knees": "flexed 15-25 deg",
+   "stance_width": "fore-aft: the lead ankle 0.20-0.24 H ahead of the rear ankle (ChatGPT 0.20 H, Grok 0.24 H); lateral: 0.14-0.16 H between the ankle centres (ChatGPT 0.14, Grok 0.16); the pelvis over the midpoint. Scaled by H, not L (L/H varies 0.23-0.30 across the cast)",
+   "weight": "50/50 to 55/45 rear"
+  },
+  "hand_shape": {
+   "fist": "all four fingers curled into the palm (MCP 80-90 deg, PIP 95-105, DIP 50-70), fingertips within 0.15 h of the palm surface; thumb across the middle phalanges of index + middle, never inside the fist; closure certified on the final posed skin: fingertips within 0.15-0.22 h of the palm (Claude 0.15, Grok 0.22) PROVISIONAL; thumb across index+middle middle phalanges (unanimous)",
+   "timeline": "the striking hand is a LOOSE fist at guard (MCP 60-70) and TIGHTENS to the full fist over the last 2 frames before impact; it stays full through the hit hold; loosens during retraction",
+   "ownership": "the striking hand's fist outranks any reaction pose on that hand from launch to separation (v48 P2)"
+  },
+  "speed": "peak knuckle speed v_peak = k * sqrt(g L) in the LAST 1-2 drawings before impact (cited: Olympic straight 9.14 m/s, Walilko 2005; for L = 0.75 m that is k = 3.4). Per strike k below. 24 fps cannot resolve the peak; the generator uses an accelerating ease (s(t) = t^p, p 1.8-2.5) so the last interval is the longest",
+  "rotation_order": "ground -> knee -> pelvis yaw -> chest yaw -> shoulder -> elbow -> wrist; each segment's motion ONSET leads the next by 0-1 frame (24 fps merges peaks; continuous curves are solved at 120 Hz then sampled)",
+  "impact": {
+   "hold_frames": "2 (Neco may change: 1-3 proposed; physical contact on its own clock)",
+   "note": "artistic hitstop on the presentation clock (v48: 2-3 f proposed, Neco to pick); the physical contact is < 1 frame"
+  },
+  "defender": {
+   "response": "starts on the first advancing drawing after the hold; head rotation about the neck in the direction of the impulse (cross: extension + slight rotation away from the punching side; hook: rotation away from the hook side; uppercut: extension), translation 0.05-0.15 D, rotation 10-25 deg over 3 frames, then a recovery step; NO motion toward the fist before contact (CROSS-10)",
+   "estimate": "PROVISIONAL magnitudes: Claude 0.05-0.15 D / 10-25 deg; Grok 0.35-0.65 D / 18-38 deg; ChatGPT estimates. Onset impact+1 f unanimous; nothing before contact unanimous. Magnitude = taste + pilot"
+  },
+  "laws": [
+   "v48 CROSS-01..12 adapted per strike (identity rows below)",
+   "BONE-01, JOINT-01, SLIDE-01 (the pivot foot rotates in place: slide <= 0.01 H)",
+   "no body in body (gap >= 0)"
+  ],
+  "speed_timing_v50_2": {
+   "speed_measurement": "speed_k is judged on the CONTINUOUS delivery curve (solved at >= 120 Hz, then sampled to 24 fps), never on the last 24-fps interval: at 24 fps the last interval cannot exceed the whole travel (e.g. Dark's jab: k 2.7 = 5.5 m/s = 23 cm per frame > the ~20 cm jab). speed_k stays REPORT-ONLY (v50 decision); the solver must not push the ease power past its range to hit k.",
+   "ease_power": "s(t) = t^p with p in [1.8, 2.5] FIXED (it guarantees an accelerating delivery with the peak at contact). A run needing p > 2.5 is a CONFLICT and must instead change the launch frame count (below).",
+   "launch_frames_straights": "GOLDEN WINS: a strike Neco approved keeps its approved launch (jab_lead: 3 f, k_ref 1.30 wrist at 24 fps). For straights WITHOUT a golden yet, the formula N_launch = clamp(ceil(2d/(k*sqrt(gL)*dt)),2,4) is ONLY a proposal to try, never forced; the speed target k for those defaults to the golden jab's k ratio until Neco approves each (cross etc.). The ease power stays 1.8-2.5 and is never pushed to chase k.",
+   "launch_frames_arcs": "hook/uppercut/overhand/spinning elbow keep their phase-table launch frames (clamped 3-6, 8 for the spin); their k is report-only.",
+   "timing_note": "fast phases stay on ones; a 2-f jab launch is anime-normal (a snap). The hold and retraction are unchanged."
+  },
+  "reach_formula_note": "v50.5 (ChatGPT v56): the reach to the KNUCKLE patch K = W + R_hand * d_knuckle (the measured wrist->knuckle offset VECTOR rotated by the solved hand orientation); do NOT add it as a scalar to r_wrist = sqrt(u^2+v^2-2uv cos a) when its direction differs from the forearm"
+ },
+ "strikes": {
+  "jab_lead": {
+   "id": "punch.lead_straight.jab_v1",
+   "hand": "lead (left in orthodox)",
+   "effector": "K",
+   "target": "face-front LOWER (mouth/chin) patch (the golden contact); nose optional",
+   "phases_f": {
+    "load": 1,
+    "launch": 3,
+    "impact": 1,
+    "hold": 1,
+    "retract": 3,
+    "total": 9,
+    "note": "= the golden run (Neco-approved): the launch stays 3 f"
+   },
+   "chamber": "none: launches straight from the lead guard (no wind-up, no drop of the hand)",
+   "path": {
+    "type": "line",
+    "from": "guard.lead_hand.K",
+    "to": "target zone point",
+    "max_dev": "0.06 L",
+    "straightness_min": "0.94 (wrist, world) / 0.98 (knuckle): tightened around the golden 0.96 / 0.998",
+    "plane": "rises/descends only as the target height requires"
+   },
+   "angles": {
+    "elbow_interior_impact": [
+     155,
+     168
+    ],
+    "shoulder": "flexion to bring the upper arm in line with the target; lead shoulder rises to cover the chin (shoulder elevation +3-6 cm)",
+    "forearm": "pronates 70-90 deg during launch so the palm faces down at impact",
+    "pelvis_yaw": "-5..-10 deg",
+    "chest_yaw": "-10..-18 deg",
+    "lead_foot": "may step forward 0.10-0.25 L (a stepping jab), landing on impact or 1 f before"
+   },
+   "speed_k": "REFERENCE = the golden: k 1.30 on the wrist at 24 fps (k 1.61 knuckle, engine), accelerating, the peak in the last interval; ±20 %. Report-only",
+   "retract": "along the same line back to the guard, 3 frames, no drop",
+   "guard_hand": "the rear hand stays at the chin throughout",
+   "identity": [
+    "straightness >= 0.92",
+    "lead hand",
+    "no chamber drop (K never below guard by > 0.05 L)",
+    "total <= 8 f",
+    "rear hand stays at guard",
+    "contact patch = face-front LOWER (mouth/chin) per the golden; the gate must check the declared patch, not only the HeadBase subtree"
+   ],
+   "canary": "a jab that drops the hand before launch (chamber 0.15 L down) must FAIL",
+   "golden_reference": {
+    "run": "PROTO-jab_lead-darkness-shadow-1231_100854 (Dark -> Shadow, spec v50 jab_lead)",
+    "approved": "Neco 2026-12-31: 'jab is great... The extension's good. The pop is there. The head moving on impact is great.'",
+    "measured_by": "Claude from pass1/final/library_showcase.choreo.json + gates.json + hit_contact.json + the render (VERIFY_jab_lead_100854.md)",
+    "values": {
+     "straightness": {
+      "wrist_world": 0.96,
+      "knuckle_engine": 0.998
+     },
+     "elbow_interior_at_impact_deg": {
+      "joints": 157.9,
+      "engine": 162.3
+     },
+     "phases_f": {
+      "launch": 3,
+      "impact": 1,
+      "hold": 1,
+      "retract": 3,
+      "note": "launch f7-f10, impact f10, hold f10-11, retract f12-f14 to the EXACT guard pose"
+     },
+     "fist": "guard MCP ~58 deg -> tightens f9 -> FULL at f10-11 (MCP 76-78, PIP ~96) -> loosens f12-13",
+     "contact": {
+      "gap_cm": 0.32,
+      "effector": "LeftHandMiddle1 (the knuckle patch)",
+      "zone": "face-front LOWER: 3.8 cm below the nose landmark (the mouth/chin)"
+     },
+     "body": {
+      "pelvis_yaw_change_deg": -7.5,
+      "chest_yaw_change_deg": "-14 (engine) / -18 (joints)",
+      "onsets": "all at launch+1 together",
+      "guard_hand_drift_cm": 0.5
+     },
+     "speed": {
+      "wrist_24fps_m_s": [
+       0.66,
+       1.56,
+       2.64
+      ],
+      "k_wrist_24fps": 1.3,
+      "k_knuckle_engine": 1.61,
+      "note": "accelerating, peak in the last interval"
+     },
+     "defender": {
+      "pre_contact_motion": 0,
+      "response_onset": "the first frame after the hold (f12)",
+      "head_translation_cm": "2.1 back + 1.7 up (~2.7 cm) over 3 f",
+      "recovery": "by f19"
+     },
+     "stance": {
+      "pelvis_distance_m": 0.696
+     }
+    }
+   },
+   "defender": "no motion before contact; the response starts on the first frame after the hold; head ~0.1-0.2 D (golden ~2.7 cm) over 3 f; recovery within ~8 f"
+  },
+  "jab_rear": {
+   "id": "punch.rear_straight.jab_v1",
+   "note": "Neco's 'right jab': a quick rear-hand straight with minimal hip turn (a 'rear jab'), distinct from the full cross",
+   "hand": "rear (right)",
+   "target": "face-front LOWER (mouth/chin) per the golden; nose optional",
+   "phases_f": {
+    "load": 1,
+    "launch": 3,
+    "impact": 1,
+    "hold": 1,
+    "retract": 3,
+    "total": 9,
+    "note": "= the golden"
+   },
+   "path": {
+    "type": "line",
+    "from": "guard.rear_hand.K",
+    "to": "target",
+    "max_dev": "0.06 L",
+    "straightness_min": 0.92
+   },
+   "angles": {
+    "elbow_interior_impact": [
+     155,
+     170
+    ],
+    "pelvis_yaw": "+10..+15 deg PROVISIONAL (Claude 10-20, Grok 15, ChatGPT 7)",
+    "chest_yaw": "+15..+25 deg",
+    "rear_heel": "lifts 0-15 deg pivot"
+   },
+   "speed_k": 2.6,
+   "retract": "same line, 3 f",
+   "guard_hand": "lead hand at the chin",
+   "identity": [
+    "straightness >= 0.92",
+    "rear hand",
+    "pelvis yaw change < 25 deg (else it is a cross)"
+   ],
+   "canary": "a rear straight with 45 deg hip turn must classify as CROSS, not jab",
+   "golden_reference": {
+    "run": "PROTO-jab_rear-darkness-shadow-1231_100949 (Dark -> Shadow); renders LOOK_HERE_PROTO_v50_jab_rear_dark_shadow_SIDE_20261231_1031 / _1035",
+    "approved": "Neco ~11:30: 'Left, right. That looks good... we're done with punches'",
+    "measured_by": "Claude from pass1/final choreo + hit_contact (no motion_packet in this run)",
+    "values": {
+     "phases_f": "launch f7-f10 (3 f), impact f10, hold f10-11 (1 f), retract f12-f14 (3 f) to the exact guard",
+     "elbow_deg": "67.6 -> 74.1 -> 94.0 -> 162.4 at impact (monotonic, no pump)",
+     "straightness_wrist": 0.97,
+     "travel_cm": 23.0,
+     "speed": {
+      "wrist_m_s": [
+       0.75,
+       1.94,
+       3.01
+      ],
+      "k_wrist_24fps": 1.49
+     },
+     "pelvis_yaw_change_deg": 12,
+     "chest_yaw_change_deg": 24,
+     "fist": "MCP 58 -> 68 -> 78 FULL at f10-11 -> loosens f12-13",
+     "guard_hand": "the left wrist 22.2-22.6 cm from the head all clip",
+     "contact": {
+      "gap_cm": 0.44,
+      "effector": "RightHandMiddle1",
+      "zone": "~4 cm below the nose landmark: the mouth/chin (face-front lower)"
+     },
+     "defender": "still until after the hold; from f12 the head moves ~2 cm back + 1.7 cm up; recovers",
+     "stance_pelvis_distance_m": 0.634
+    }
+   }
+  },
+  "combo_jab_LRLRL": {
+   "id": "combo.jab_alternating_5_v1",
+   "sequence": [
+    "jab_lead",
+    "jab_rear",
+    "jab_lead",
+    "jab_rear",
+    "jab_lead"
+   ],
+   "rhythm_f": "contacts every 4-5 frames (Grok f4/9/14/19/24; ChatGPT f4/9/13/18/22 with 1-f freezes); total ~28 f; the next launch starts during the previous retraction",
+   "rules": [
+    "each strike passes its own identity",
+    "the non-striking hand is at the guard at every impact frame",
+    "the pelvis/chest oscillate (no cumulative drift > 10 deg)",
+    "the feet stay planted, or the lead foot steps on strikes 1 and 5 only"
+   ],
+   "defender": "a cumulative stagger: each impact adds its response; the defender steps back on hit 3 or 5",
+   "canary": "two consecutive impacts by the same hand must FAIL the alternating combo",
+   "approved_baseline": {
+    "run": "111342 (combo baseline; its rights use the jab_rear builder)",
+    "approved": "Neco ~11:30 'Left, right. That looks good' (alternation/rhythm)",
+    "status": "the APPROVED baseline for ALTERNATION + RHYTHM only, NOT golden on its gates (overlap 4, identity FAIL): fix the gates while keeping its rhythm"
+   }
+  },
+  "cross": {
+   "id": "punch.rear_straight.cross_v1",
+   "hand": "rear (right)",
+   "target": "chin_point (default) / nose",
+   "phases_f": {
+    "load": 3,
+    "launch": 4,
+    "impact": 1,
+    "hold": 2,
+    "retract": 5,
+    "total": 15
+   },
+   "chamber": "load: weight shifts slightly onto the rear foot, pelvis pre-rotates -5..-10 deg (closed); the rear hand stays at the chin (NO drop, NO wind-up behind the head)",
+   "path": {
+    "type": "line",
+    "from": "guard.rear_hand.K",
+    "to": "target",
+    "max_dev": "0.08 L (provisional, v48)",
+    "straightness_min": 0.9,
+    "frame": "pelvis-translated + yaw-rotated"
+   },
+   "angles": {
+    "pelvis_yaw_total": "+30..+45 deg guard-to-impact PROVISIONAL (Claude 40-60, Grok 35, ChatGPT 25-33)",
+    "chest_yaw_total": "+45..+60 deg PROVISIONAL",
+    "rear_foot": "heel lifts and pivots 30-60 deg on the ball (in place)",
+    "rear_knee": "extends 10-20 deg",
+    "lead_knee": "flexes 5-10 deg (absorbs the weight)",
+    "weight_at_impact": "55-65 % on the lead foot (cited: Dinu & Louis 2020)",
+    "elbow_interior_impact": [
+     150,
+     170
+    ],
+    "forearm": "pronated 80-90 deg",
+    "wrist": "flex/dev within +-15 deg",
+    "rear_shoulder": "rises to cover the chin"
+   },
+   "onsets_f_rel_launch": {
+    "rear_foot_pivot": 0,
+    "pelvis": 0,
+    "chest": 1,
+    "shoulder": 1,
+    "elbow_extension": 2
+   },
+   "speed_k": "3.0-4.0 (report only; Walilko 2005 Olympic mean 9.14 m/s)",
+   "retract": "same line back to the rear guard in 4-6 f (rear hand returns to the chin), hips return toward neutral",
+   "guard_hand": "lead hand at the chin/left cheek throughout",
+   "identity": "v48 CROSS-01..12",
+   "canary": "v48 list"
+  },
+  "hook_lead": {
+   "id": "punch.lead_hook_v1",
+   "hand": "lead (left) default; rear hook = mirror with a larger hip turn",
+   "target": "jaw_R (the defender's right jaw for a left hook) / temple_R",
+   "phases_f": {
+    "load": 3,
+    "launch": 4,
+    "impact": 1,
+    "hold": 2,
+    "retract": 5,
+    "total": 15
+   },
+   "chamber": "load: the pelvis and chest pre-rotate 10-20 deg toward the lead side (weight onto the lead foot 60 %); the lead elbow lifts so the upper arm is near horizontal; the fist stays near the lead cheek, 0.20-0.30 L in front of it",
+   "path": {
+    "type": "circular arc in a near-HORIZONTAL plane at the target height (plane tilt <= 15 deg)",
+    "center": "approx. the attacker's chest axis (St), radius = the shoulder-to-K distance at the held elbow angle",
+    "sweep_deg": [
+     60,
+     100
+    ],
+    "straightness_max": "REMOVED as an identity rule. A constant-radius arc of 60/80/100 deg has straightness 0.955/0.921/0.878, so <= 0.80 contradicts the 60-100 deg sweep (it would need >= 130 deg). Straightness is REPORTED only.",
+    "note": "the arc comes from the TRUNK rotating with the arm locked at a fixed elbow angle, not from the arm swinging"
+   },
+   "angles": {
+    "elbow_interior_held": [
+     80,
+     110
+    ],
+    "elbow_height": "at or slightly below the shoulder (upper arm 0-15 deg below horizontal)",
+    "forearm": "parallel to the floor; palm facing down (pronated) or facing the attacker (vertical fist), declared per variant",
+    "pelvis_yaw_total": "-35..-50 deg PROVISIONAL (Claude 45-70, Grok/ChatGPT 35)",
+    "chest_yaw_total": "-50..-70 deg",
+    "lead_foot": "pivots 45-90 deg on the ball (heel turns out)",
+    "weight": "shifts from 60 % lead to 55 % rear through the strike"
+   },
+   "onsets_f_rel_launch": {
+    "lead_foot_pivot": 0,
+    "pelvis": 0,
+    "chest": 1,
+    "arm_locked": "the elbow angle changes < 10 deg during launch"
+   },
+   "speed_k": 2.8,
+   "impact": "knuckles (index+middle) on the side of the jaw, travel direction ~ perpendicular to the defender's facing (60-120 deg off the attacker-defender line)",
+   "retract": "the arm stays bent and returns along the arc to the lead guard as the trunk unwinds, 5 f",
+   "guard_hand": "the rear hand at the chin (rear shoulder covers)",
+   "identity": [
+    "elbow held 80-110 deg, change < 10 deg from launch to impact",
+    "path in a near-horizontal plane (tilt <= 15 deg)",
+    "fist direction sweeps 60-100 deg about the chest axis (measured on the final effector)",
+    "impact travel 60-120 deg off the attacker-defender line (the decisive hook-vs-straight rule)",
+    "trunk yaw >= 35 deg over the launch",
+    "never extend > 130 deg"
+   ],
+   "canary": "a straight path (impact travel within 30 deg of the line) or an elbow extending > 130 deg must FAIL the hook"
+  },
+  "uppercut_rear": {
+   "id": "punch.rear_uppercut_v1",
+   "hand": "rear (right) default; lead uppercut mirrored",
+   "target": "under_chin",
+   "phases_f": {
+    "load": 4,
+    "launch": 4,
+    "impact": 1,
+    "follow_through": 3,
+    "retract": 5,
+    "total": 17,
+    "note": "local physical frames: f0-3 load, f4-7 launch, f8 contact, f9-11 opening follow-through, f12-16 retract; any presentation hitstop is EXTRA and freezes a collision-safe drawing"
+   },
+   "chamber": "INSIDE chamber (Neco v55): K = N + (0.15-0.22 L, -0.03..0.00 L, -0.02 L), the fist in front of the belly (not behind the hip), palm up; surface clearance kept; mirror y for southpaw",
+   "path": {
+    "type": "arc in a near-VERTICAL plane through the target",
+    "control_points": [
+     "K_chamber = N + (0.25-0.30 L, -0.10 L, 0)",
+     "K_mid = St + (0.30 L, -0.05 L, 0)",
+     "K_impact = target under_chin"
+    ],
+    "rise": "K rises >= 0.35 L from chamber to impact",
+    "lateral_dev_max": "0.08 L",
+    "follow_through": "continue UP (tangent within 30 deg of vertical) to a reachable endpoint consistent with 130-150 deg; the fist separates from the chin after contact (the receiver moves clear on the physical clock); never extend through the defender"
+   },
+   "angles": {
+    "elbow_interior": "REPLACED (v50.5): 90-110 deg at first contact, then OPENING to 130-150 deg over the next 2-3 advancing frames (the 'full extension' = a completed upward drive, NOT a locked 180). The old 'held 70-100' rule is VOID",
+    "forearm": "supinated HALF to FULL (palm between up/medial and toward the attacker), always inside the JOINT-01 forearm twist range; identity: >= 45 deg supinated at impact",
+    "knees": "extend 15-25 deg during launch (the legs lift the punch)",
+    "pelvis_yaw": "+25..+40 deg guard-to-contact (provisional)",
+    "chest_yaw": "+30..+45 deg, same sign",
+    "rear_foot": "heel lifts, pivots 20-40 deg",
+    "load": "pelvis drop 0.05-0.07 H over 4 f by leg IK (not a root translation); unreachable with planted feet -> UNSUPPORTED",
+    "drive_order": "at launch onset the knee/hip extension and the pelvis turn start together; chest + shoulder 0-1 f later; the elbow opening develops toward contact and continues after"
+   },
+   "onsets_f_rel_launch": {
+    "knee_extension": 0,
+    "pelvis": 0,
+    "chest": 1,
+    "shoulder_flexion": 1
+   },
+   "speed_k": 2.7,
+   "impact": "knuckles travel UPWARD into the underside of the chin; travel direction within 30 deg of vertical",
+   "retract": "drops back along the arc toward the rear guard at the chin, 5 f",
+   "guard_hand": "the lead hand covers the face",
+   "identity": [
+    "inside chamber (K_chamber at/below the navel, x 0.15-0.22 L)",
+    "measured pelvis load 0.05-0.07 H",
+    "rise >= 0.35 L, lateral dev <= 0.08 L, contact tangent within 30 deg of vertical",
+    "contact elbow 90-110, opening to 130-150 within 3 f after",
+    "planted feet (slide <= 0.01 H)",
+    "final-surface clearance >= 0"
+   ],
+   "canary": "a chest-high chamber; an arm-only rise without the leg/pelvis drive; an elbow staying at 90 through recovery; a horizontal finishing segment: each must FAIL",
+   "neco_direction_v55": {
+    "date": "2026-12-31",
+    "words": "very lackluster. It needs to be a lot more powerful, more inside and then full extension into a full punch.",
+    "changes_PROVISIONAL": [
+     "the chamber MORE INSIDE: K_chamber closer to the body midline and lower, e.g. N + (0.15-0.22 L, -0.03..0 L, -0.02 L), the fist tucked in front of the navel",
+     "a deeper load: the knee dip 0.05-0.07 H (was 0.03-0.05 H); the hips pre-rotated away",
+     "a POWER drive: the knee + hip extension and the hip turn fire together in the launch (pelvis +25..+40 deg), the trunk rising",
+     "FULL EXTENSION through the target: contact with the elbow ~90-110 deg, then a follow-through UP through the target, opening the elbow to 130-150 deg over 2-3 f before the retraction (the 'full punch')",
+     "speed report-only; the golden-wins rule applies once Neco approves a rendered uppercut"
+    ]
+   }
+  },
+  "overhand_rear": {
+   "id": "punch.rear_overhand_v1",
+   "hand": "rear (right)",
+   "target": "temple_L / jaw_L (the defender's left side, over their guard)",
+   "phases_f": {
+    "load": 4,
+    "launch": 5,
+    "impact": 1,
+    "hold": 2,
+    "retract": 6,
+    "total": 18
+   },
+   "chamber": "load: a slight dip and a lean of the trunk toward the lead side/forward (an 'over the top' level change); the rear fist stays near the rear ear/temple",
+   "path": {
+    "type": "looping arc: up and over, descending onto the target",
+    "control_points": [
+     "K_chamber = rear guard + (0, 0, +0.05 L)",
+     "K_apex = S_R + (0.45 L, +0.05 L, +0.25 L)",
+     "K_impact = target"
+    ],
+    "descent_at_impact": "the knuckles travel DOWNWARD 20-45 deg below horizontal at impact",
+    "apex_above_target": ">= 0.10 L (Grok's +0.54 L apex is the high end of the allowed range, PROVISIONAL)"
+   },
+   "angles": {
+    "elbow_interior_impact": [
+     115,
+     140
+    ],
+    "elbow": "rises above the shoulder during launch (shoulder abduction + flexion), then comes over",
+    "trunk": "forward/lateral flexion 15-30 deg toward the lead side during launch",
+    "pelvis_yaw": "+30..+45 deg (Grok +40, ChatGPT +30, Claude 40-60 magnitude)",
+    "chest_yaw": "+45..+65 deg (Grok +60, ChatGPT +45, Claude 60-90 magnitude) + 15-30 deg forward/lead-side trunk tilt",
+    "rear_foot": "pivots 45-70 deg; weight 65-75 % lead at impact",
+    "forearm": "palm DOWN (pronated) at impact; more pronation ('out-down') only if inside the JOINT-01 twist range. The overhand's identity is its PATH (apex above the target, a descending impact), not the palm"
+   },
+   "speed_k": 2.9,
+   "retract": "back down to the guard, 6 f, the trunk returning upright",
+   "guard_hand": "the lead hand at the face",
+   "identity": [
+    "apex >= 0.10 L above the impact point",
+    "descent 20-45 deg at impact",
+    "the elbow above the shoulder at some launch frame",
+    "trunk flexion >= 15 deg"
+   ],
+   "canary": "a level straight path (no apex) must FAIL the overhand"
+  },
+  "spinning_back_elbow": {
+   "id": "strike.elbow.spinning_back_v1",
+   "effector": "O (olecranon / point of the elbow) of the REAR arm (right in orthodox)",
+   "target": "jaw_L / temple_L (the defender's left side)",
+   "phases_f": {
+    "load": 3,
+    "spin": 8,
+    "impact": 1,
+    "hold": 2,
+    "recover": 7,
+    "total": 21,
+    "note": "PROVISIONAL: spin 5 (Grok) / 6 (Claude) / 10 (ChatGPT) frames"
+   },
+   "chamber": "load: a small step of the lead foot across (to the right, 0.10-0.20 L) to set the pivot; the head turns first to look over the rear shoulder",
+   "path": {
+    "type": "horizontal arc about the vertical body axis",
+    "rotation_total_deg": "-220..-290 deg to impact (CW, negative by yaw_sign; Grok -290, ChatGPT -270, Claude 180-240 magnitude) PROVISIONAL",
+    "rotation_axis": "vertical through the pivot (lead) foot",
+    "elbow_height": "at the target height (jaw/temple), the elbow plane within 15 deg of horizontal"
+   },
+   "angles": {
+    "elbow_interior": "folded 35-55 deg (Claude 25-45, Grok 35-55; ChatGPT 55-90 rejected 2 of 3: an elbow strike needs the forearm folded clear of the target)",
+    "shoulder": "abducted 80-100 deg so the elbow leads at head height",
+    "head": "turns 0-2 f BEFORE the trunk (spots the target)",
+    "pivot_foot": "the lead foot rotates on the ball WITH the spin, -200..-290 deg (CW), in place, slide <= 0.01 H",
+    "rear_foot": "steps around to land after impact"
+   },
+   "onsets_f_rel_spin": {
+    "head": 0,
+    "chest": 1,
+    "pelvis": 1,
+    "elbow_already_folded": true
+   },
+   "speed": "the elbow-tip speed k = 2.5 sqrt(gL); angular speed of the trunk peaks at impact",
+   "impact": "O on the side of the jaw/temple, travel direction ~ perpendicular to the defender's facing",
+   "recover": "continue the rotation to a re-faced guard OR unwind back; the guard re-established within 6 f",
+   "guard_hand": "the other hand covers the face during the spin",
+   "identity": [
+    "rotation >= 180 deg about the vertical",
+    "effector = olecranon (not the fist)",
+    "elbow interior <= 45 deg throughout the spin",
+    "the head leads the trunk",
+    "pivot foot in place"
+   ],
+   "canary": "a spinning BACKFIST (elbow extended > 120 deg) must FAIL the spinning elbow"
+  },
+  "slap_backhand": {
+   "id": "slap.backhand_v1",
+   "status": "DRAFT from Neco's definition (~11:40); needs a render + Neco's OK",
+   "neco_words": "my elbow is bent. My hand is reaching... over my own neck. My elbow is almost at my neck with my hand to the side of my face. And then I'm swinging that, fully starting the extension of my arm to then reach my target.",
+   "hand": "either; default rear (right) in orthodox",
+   "effector": "the BACK of the open hand (the dorsal metacarpal patch; the knuckles-back leading)",
+   "target": "the defender's cheek on the side the hand travels toward (a right backhand travelling to the attacker's right meets the defender's LEFT cheek: cheek_L)",
+   "hand_shape": "OPEN: the fingers extended, a slight relaxed curl (MCP 5-15, PIP 5-20), the thumb alongside; open from the chamber through the contact",
+   "chamber": "the elbow BENT (interior 30-50 deg) and raised so the ELBOW sits within ~0.15 L of the attacker's own neck/opposite clavicle; the hand beside the OPPOSITE side of her own face (K_hand = C + (0.05-0.10 L, +0.15..+0.25 L toward the opposite side, 0..+0.05 L)); the trunk pre-rotated toward the hand's side of origin (pelvis -10..-20, chest -20..-30 deg for a right backhand)",
+   "path": "a near-HORIZONTAL arc at the target height (plane tilt <= 15 deg) sweeping OUTWARD (for the right hand: from her left toward her right); the elbow EXTENDS during the sweep (30-50 -> 150-170 deg at contact: unlike the hook's held elbow), the trunk unwinding; contact travel 60-120 deg off the attacker-defender line (lateral)",
+   "phases_f": {
+    "load": 3,
+    "launch": 4,
+    "impact": 1,
+    "hold": 1,
+    "follow_through": 2,
+    "retract": 5,
+    "total": 16,
+    "note": "provisional; the follow-through continues past the face before the return"
+   },
+   "angles": {
+    "elbow_interior": "30-50 at the chamber -> 150-170 at contact (monotonic opening)",
+    "forearm": "pronated so the back of the hand leads",
+    "wrist": "neutral to slight extension (the back of the hand flat)",
+    "pelvis_yaw_total": "+15..+30 deg (unwinding from the pre-rotation)",
+    "chest_yaw_total": "+30..+50 deg"
+   },
+   "identity": [
+    "an open hand (no fist: fingertips > 0.4 h from the palm)",
+    "the chamber elbow near the own neck (<= 0.15 L) with the hand on the opposite side of the own face",
+    "an outward horizontal arc (tilt <= 15 deg)",
+    "the elbow opens through the sweep to 150-170",
+    "the effector = the back of the hand; the contact patch = the defender's cheek",
+    "travel 60-120 deg off the line"
+   ],
+   "canary": "a palm-leading contact (that is the forward slap) FAILS; a closed fist FAILS; a straight path toward the face FAILS",
+   "defender_reaction": "face.reaction.slap"
+  },
+  "slap_forward": {
+   "id": "slap.forward_v1",
+   "status": "DEFINED by Neco ~11:50: 'almost like a hook... a hook punch, but open-handed.' Needs a render + Neco's OK",
+   "lego": "SHARES the hook_lead path generator (a held bent elbow 80-110 deg, a horizontal arc, trunk rotation, the same timing); ONLY the hand shape (OPEN, palm leading) and the contact surface (the PALM onto the cheek) differ",
+   "hand": "either (lead default, like the hook; a rear forward slap mirrors the rear hook)",
+   "effector": "the PALM (the open hand, fingers together, slightly cupped)",
+   "target": "the defender's cheek on the side the hand travels toward (a left forward slap sweeping to her right meets the defender's LEFT cheek... per the hook geometry: jaw/cheek patch on the hook side)",
+   "hand_shape": "OPEN: fingers extended and together (MCP 5-15, PIP 5-15), the thumb alongside; open from the chamber through the contact",
+   "path": "= hook_lead path (v50.1 identity: the elbow HELD 80-110 deg, change < 10 deg; a near-horizontal plane, tilt <= 15 deg; a 60-100 deg sweep about the chest axis; impact travel 60-120 deg off the line; trunk yaw >= 35 deg)",
+   "phases_f": "= hook_lead (3/4/1/2/5)",
+   "forearm": "rotated so the PALM faces the target at contact (vs the hook's knuckles)",
+   "identity": [
+    "the hook path rules",
+    "an open hand (fingertips > 0.4 h from the palm)",
+    "the palm is the first contact surface on the cheek patch"
+   ],
+   "canary": "a fist (= a hook) FAILS; a back-of-hand contact (= a backhand) FAILS; an elbow extending > 130 deg FAILS",
+   "defender_reaction": "face.reaction.slap (the head turns in the hand's travel direction, away from the slap side)"
+  }
+ },
+ "build_notes": [
+  "Generator: K(t) from the path spec in frame F, re-aimed at the target zone each solve; the elbow from the two-bone solve with the swivel by clearance (v47 C3); the trunk/pelvis/foot angles as key curves with the onset order; the hand shape as a curve on the finger chains (measured per rig).",
+  "Everything is a fraction of measured L, H, h, D or a landmark: no character or pair constants (GOAL).",
+  "Each strike's identity rows become gate checks with the canary; the provisional numbers live in config.",
+  "Proposed first prototype: cross, jab_lead and hook_lead on Dark vs Shadow (same body) and Dark vs Manny, side + 30 deg cameras, FX off, after r3 ships the fist."
+ ],
+ "merge_rules": [
+  "Measure every path on the FINAL generated effector after all IK/collision stages (ChatGPT): an authored curve passing its own test proves nothing.",
+  "Solve the knuckle target per frame along the path (no impact-frame delta smoothed over earlier frames: the P3 root cause).",
+  "Reach from the two-segment equation r = sqrt(u^2+v^2-2uv cos a) + the measured wrist->knuckle offset, stance on the 3D sphere dx = sqrt(r^2-dy^2-dz^2) (Grok's verified fix).",
+  "An infeasible strike reports UNSUPPORTED; it never bends its identity path (ChatGPT).",
+  "All CROSS canaries run on every straight; each strike's own canary must FAIL."
+ ],
+ "changelog_v50_1": {
+  "date": "2026-12-31",
+  "by": "Claude (spec patch, no board round; checked against the Grok + ChatGPT + Claude v50 entries)",
+  "trigger": "pose-solver found 4 conflicts",
+  "changes": [
+   "1. uppercut_rear: chest_yaw sign fixed to + (it was Claude's old rear-negative convention); +30..+45 deg, same sign as the pelvis +20..+35.",
+   "2. overhand_rear: pelvis +30..+45, chest +45..+65 (rear strike = + by yaw_sign; Claude's old negative values were the other convention).",
+   "2b. spinning_back_elbow: the rotation sign made explicit: NEGATIVE (CW) -220..-290 deg (Grok and ChatGPT both negative).",
+   "3. hook_lead: the straightness max removed (geometrically inconsistent with a 60-100 deg sweep: 0.88-0.96). The identity now rests on the held elbow + the horizontal plane + the sweep angle + the impact travel 60-120 deg off the line (ChatGPT v49: curvature alone cannot certify a hook). The canary is reworded to the travel direction.",
+   "4. stance: 0.30-0.40 L (Claude, too short: 0.13-0.17 m on Dark) replaced by the reviewers' H-based stance: fore-aft 0.20-0.24 H between the ankles, lateral 0.14-0.16 H, the pelvis over the midpoint.",
+   "2c. spinning_back_elbow pivot_foot aligned with the rotation: -200..-290 deg CW (it said 180-240, unsigned)."
+  ]
+ },
+ "changelog_v50_2": {
+  "date": "2026-12-31",
+  "by": "Claude (spec patch; pose-solver batch-3 conflict: the ease power > 2.5 to hit k on a 3-f launch)",
+  "changes": [
+   "speed_k judged on the continuous curve, report-only; never forces the ease power",
+   "ease power fixed 1.8-2.5; > 2.5 = conflict -> change the launch frames instead",
+   "straights: N_launch = clamp(ceil(2d/(k*sqrt(gL)*dt)),2,4) (Dark jab 2 f, Dark cross 3 f, Manny jab 3 f)",
+   "arcs keep the table frames; k report-only",
+   "REVISED after Neco approved the 100854 jab: GOLDEN WINS. The jab keeps a 3-f launch; k_ref = 1.30 (wrist, 24 fps); target = face-front lower (mouth/chin); thresholds tightened around the golden (straightness >= 0.94 wrist, elbow 155-168, hold 1, retract 3). The N_launch formula is only a proposal for strikes without a golden."
+  ]
+ },
+ "changelog_v50_3": {
+  "date": "2026-12-31",
+  "by": "Claude (pose-solver batch-3 conflicts)",
+  "changes": [
+   "speed_k vs the ease power: already resolved in v50.2.1. k REPORT-ONLY on the continuous curve; the ease p FIXED 1.8-2.5, never raised to chase k (the cross at p 2.5 gives k ~2.0-2.2: accepted, reported). The golden-wins rule applies once Neco approves each strike.",
+   "uppercut_rear chamber: K = N + (0.25-0.30 L, -0.10 L, 0) (it was 0.20 L, which left Dark's elbow at 65 deg); the held elbow range 70-100 applies from launch frame 1.",
+   "uppercut_rear palm: half-to-full supination within the JOINT-01 twist range; identity >= 45 deg supinated at impact.",
+   "overhand_rear palm: down (pronated) is valid; the identity rests on the path (apex + descent), not the palm."
+  ]
+ },
+ "library_candidates": [
+  {
+   "id": "dodge.sway_slip_vs_jab_v1",
+   "source": "Grok v55 take 3 (the defender Shadow); Neco: 'a great movement to try to dodge'",
+   "definition": "the defender sways/slips the head off the line of an incoming jab (lateral + slight backward trunk lean, the feet planted), then returns",
+   "status": "candidate KEPT (keep both; the pre-contact dodge from take 1's timing + take 3's shape); the lateral size awaits a front clip",
+   "frame": "measure in WORLD space against the jab corridor FROZEN at the attacker's launch intent (no target tracker following the escaping head)",
+   "head_path": "peak lateral head-centre displacement 0.50-0.80 D from guard (a style parameter)",
+   "trunk": "back lean 8-15 deg, lateral bend 5-15 deg (Chest vs Pelvis, separate from the neck); chin tuck 5-15 deg",
+   "feet": "planted, translation <= 0.01 H, balance support kept",
+   "clearance": "signed separation between the final deformed head surface and the SWEPT fist/forearm surfaces >= 0.05 D during the crossing (not a head-centre test)",
+   "timing": "the evasion starts no later than the jab's launch onset; peak at the crossing frame C..C+1; return within 0.10 D / 3 deg of the guard by C+7",
+   "canary": "a neck-only roll leaving the swept head surface in the corridor FAILS; a backward-only lean FAILS (it would be a separate pull dodge); a post-contact head move labelled a dodge FAILS; a two-foot retreat FAILS; clearance < 0.05 L FAILS",
+   "contact_policy": "the clip's hand-in-face clipping is ignored as a reference (Neco); production collision checks still apply on every exposure",
+   "measured_v55": "motion-layers (strike_refs/v55_2026-12-31/dodge_sway_slip_vs_jab_v1_from_grok_v55.json): the TRUE pre-contact dodge is in TAKE 1 (lean back 0.38-0.57 L starting 0-2 f after the jab's launch, clearance 0.10-0.12 L = real misses, a small foot shuffle 0.10-0.18 L). Take 3's 'sway' starts AT contact (onset +2-3 f after the launch = the punch peak; 6/11 touch the face): it is a ROLL with a landed punch, not a dodge"
+  },
+  {
+   "id": "react.roll_with_punch_v1",
+   "source": "Grok v55 take 3 (the defender Shadow): what Neco called 'a great movement to try to dodge'; measured by motion-layers as starting AT contact",
+   "definition": "the receiver rides a landed straight: the head moves back + drops + rolls out of line starting at contact, the feet planted, then returns to guard",
+   "measured_v55": "head back 0.09-0.16 L, drop 0.05-0.14 L, a roll/turn out of the line (side-view proxy, conf 0.3); feet <= 0.05 L; back to guard 6-9 f after the peak; 6/11 contacts with clearance <= 0.05 L",
+   "status": "candidate KEPT (orchestrator 2026-12-31: keep both; = what Neco saw in take 3); a hit-reaction family",
+   "canary": "a head motion starting BEFORE contact FAILS this entry (it would be a dodge); a stepping retreat FAILS"
+  },
+  {
+   "id": "kick.mid_L / kick.mid_R / kick.high_R",
+   "source": "Grok v57 kick_front (front-on)",
+   "frames": "mid_L f6-22; high_R f28-48, f166-185; mid_R f144-159",
+   "notes": "heights toward the camera are foreshortened (read visually); the knee readings under the skirt are a tracker failure → use the envelope chamber; high kicks through JOINT-01 per body (UNSUPPORTED rather than stretch); kick.high_L = mirror of high_R (no clip)"
+  },
+  {
+   "id": "body.bob_lr",
+   "source": "Grok v57 jumpkick f9-69",
+   "notes": "a slow side-to-side sway: head ±0.6 L_arm, trunk ±14-15 deg, ~21 f per side, knees near straight; a separate Lego block from head.slip (v56: 0.1-0.2 D per punch)"
+  },
+  {
+   "id": "punch.crouch",
+   "source": "Grok v57 jumpkick f80-132 (x3)",
+   "notes": "= a straight strike block + posture.crouch (Lego): a wide low stance, the pelvis 0.4-0.8 L_leg down, the trunk near horizontal, launch-to-peak ~4 f, ~12 f each; the engine aims them"
+  },
+  {
+   "id": "kick.jump",
+   "source": "Grok v57 jumpkick f152-165, f167-182",
+   "notes": "~8 f airborne (the pelvis 0.6 L_leg up), the kicking ankle up to 1.7-1.9 L_leg, leg out to the side; landing into a crouch; AIR-01/FLIGHT-01 physics; L/R in the air conf 0.3"
+  },
+  {
+   "id": "punch.crouch_down",
+   "source": "Grok v57 uppercut clip (Neco: 'It's great'), x6 in two bursts",
+   "notes": "a drop 3-4 f → the fist at floor level (1.2-1.6 L_arm below the shoulder, the elbow 175-180) 2-3 f → a rise 4-5 f; the pelvis 0.27-0.75 L_leg down, trunk forward 12-17 deg; alternating hands every ~12-15 f; the contact = a floor-level target (a downed opponent's patch) with reach by the formula; the clip's upward punches ignored (Neco)"
+  },
+  {
+   "id": "locomotion.crouch_run",
+   "source": "index only: = locomotion.run + posture.crouch (Neco); the engine walk-run render LOOK_HERE_MG_walkrun_dark_manny_unreal_20261231_1136 is not a reference; the library.json rename → engine-lead proposal (pinned r3 tables)"
+  }
+ ],
+ "changelog_v50_4": {
+  "date": "2026-12-31",
+  "by": "Claude, recording Neco's v55 feedback",
+  "changes": [
+   "uppercut_rear: Neco's direction (a more inside chamber, a deeper load, a power drive, full extension/follow-through up through the target): PROVISIONAL values",
+   "library candidate dodge.sway_slip_vs_jab_v1 from the v55 take 3 defender"
+  ]
+ },
+ "changelog_v50_5": {
+  "date": "2026-12-31",
+  "by": "Claude merge of the v56 assessment (Claude + ChatGPT; Grok's v56 part = generation)",
+  "changes": [
+   "uppercut: the held-elbow rule REPLACED by contact 90-110 -> follow-through 130-150 (Neco v55), the inside chamber, the 0.05-0.07 H load by leg IK, the drive order, 17-f local timing, new identity + canaries",
+   "dodge.sway_slip_vs_jab_v1: merged criteria (world corridor frozen at launch, 0.50-0.80 D, swept-surface clearance >= 0.05 D, planted feet, timing C..C+7)",
+   "the reach formula: the knuckle offset as a rotated VECTOR, not a scalar add",
+   "a puncher head-motion module noted (await v56 front-on + Neco)"
+  ]
+ },
+ "changelog_v50_6": {
+  "date": "2026-12-31",
+  "changes": [
+   "common.puncher_head_motion_v1 from the Neco-accepted v56 (motion-layers measurement)"
+  ]
+ },
+ "neco_decisions_1130": {
+  "punches": "CORRECTED ~11:40 (Neco): DONE = the LEFT + RIGHT JABS only (goldens 105655/100854 and 100949). STILL TO BUILD: HOOKS, UPPERCUTS, then OPEN-HAND SLAPS (a forward slap + a backhand slap) with the face/head reaction for each. 'If we need Grok to assist with these, let's have Grok assist.' A jab stays a jab (no baked head motion).",
+  "lego": "head movement must NOT be tied to punches ('I don't want every time a punch gets thrown, somebody's weaving'): independent library components, combined by the scene planner"
+ },
+ "head_components_v1": {
+  "rule": "INDEPENDENT library blocks (Neco's 'Lego'): none is triggered by a strike; the scene planner places them. Units: D (head size), H, degrees, frames at 24 fps, in the actor's own fight frame after removing the root translation + pelvis yaw. Each needs a render + Neco's OK before it becomes golden.",
+  "components": {
+   "head.slip_L / head.slip_R": {
+    "definition": "the head moves laterally off the centre line by a trunk lateral bend + rotation (little neck roll), the feet planted, then returns",
+    "identity": "lateral head 0.10-0.20 D (puncher-scale, from v56) up to 0.50-0.80 D (a defensive slip); trunk lateral bend 4-9 deg the same side; a dip 0.04-0.10 D; out 2-4 f, hold 0-2 f, back 4-6 f",
+    "canary": "a neck-only roll (trunk bend < 2 deg) FAILS; a step (foot moves > 0.01 H) FAILS",
+    "source": "v56 (Neco-accepted), motion-layers"
+   },
+   "head.bob": {
+    "definition": "a vertical dip of the head by a knee + hip bend, the trunk forward, then up",
+    "identity": "knees +10-20 deg from the guard, the hips down up to 0.07 H, the head down 0.3-0.6 D, the trunk forward <= ~43 deg; 4-6 f down, 4-6 f up",
+    "canary": "a waist-only fold (knees < 5 deg) FAILS",
+    "source": "v56 f084-107"
+   },
+   "head.weave": {
+    "definition": "a U-path: a bob combined with a lateral traverse under an (imaginary or real) strike corridor, exiting on the other side",
+    "identity": "the head down >= 0.3 D AND lateral >= 0.5 D across the centre line, the knees carry it, a continuous path; 8-14 f",
+    "canary": "a pure vertical squat (lateral < 0.2 D) FAILS",
+    "source": "v49 outline; needs a reference clip"
+   },
+   "head.roll_with_punch": {
+    "same_as": "react.roll_with_punch_v1 (library_candidates): starts AT contact, the head back + drop + roll out of line, the feet planted, back in 6-9 f"
+   },
+   "dodge.lean_back": {
+    "definition": "the defender leans the trunk back away from an incoming straight before contact",
+    "identity": "lean back 0.38-0.57 L starting at 0-2 f after the attacker's launch; clearance >= 0.10 L at the punch peak; return <= 9 f; a small shuffle <= 0.18 L allowed",
+    "canary": "a post-contact move FAILS (it is a roll); clearance < 0.05 L FAILS",
+    "source": "v55 take 1"
+   },
+   "dodge.sway_slip_vs_jab_v1": {
+    "same_as": "library_candidates entry (the lateral pre-contact dodge)"
+   }
+  },
+  "correlation_data_for_planner": {
+   "note": "measured pairings, NOT couplings; the planner may use them as plausibility priors",
+   "v56": "a rear straight often co-occurs with head.slip to the LEAD side (0.10-0.20 D, peak on the extension ±1 f, back +5 f); a lead straight with the head on the line; head.bob between combos",
+   "v55": "a defender dodge.lean_back vs straights (take 1); head.roll_with_punch on landed straights (take 3)"
+  },
+  "superseded": "common.puncher_head_motion_v1 (v50.6), which coupled head motion to strikes"
+ },
+ "changelog_v50_7": {
+  "date": "2026-12-31",
+  "by": "Claude per Neco ~11:30",
+  "changes": [
+   "punches DONE (left + right approved; the golden jab unchanged, no baked head motion)",
+   "LEGO: the puncher head-motion module re-scoped into independent head/dodge components + correlation data for the planner"
+  ]
+ },
+ "changelog_v50_8": {
+  "date": "2026-12-31",
+  "changes": [
+   "GOLDEN jab_rear = 100949 (Claude-measured values)",
+   "the combo 111342 = the approved rhythm/alternation baseline (not golden: overlap 4, identity FAIL)"
+  ]
+ },
+ "reactions_v1": {
+  "face.reaction.slap": {
+   "applies_to": "slap.backhand / slap.forward (open-hand, lateral impulse)",
+   "onset": "the first advancing frame after contact (nothing before)",
+   "head": "YAW away in the direction of the hand's travel 15-35 deg + a small roll 3-10 deg the same way + translation 0.05-0.15 D along the impulse; the eyes/face may squint (a face-rig hook, later)",
+   "cheek_patch": "cheek_L or cheek_R (the side hit): a contact gap 0-0.5 cm on the deformed surface; an optional skin compression visual 0.01-0.03 D",
+   "recovery": "back toward the guard over 6-10 f",
+   "status": "provisional; magnitudes are a taste call + a Grok reference"
+  },
+  "face.reaction.hook": {
+   "head": "yaw away from the hook side 15-30 deg + translation 0.05-0.15 D laterally; onset after contact",
+   "status": "provisional"
+  },
+  "face.reaction.uppercut": {
+   "head": "PITCH up (extension) 15-30 deg + upward translation 0.05-0.15 D; onset after contact",
+   "status": "provisional"
+  },
+  "face.reaction.straight": {
+   "head": "back (extension + translation) as in the golden jabs: ~2-3 cm over 3 f",
+   "status": "golden-measured"
+  }
+ },
+ "changelog_v50_9": {
+  "date": "2026-12-31",
+  "changes": [
+   "CORRECTED: only the jabs are done (hooks, uppercuts, slaps still to build)",
+   "slap.backhand_v1 draft from Neco's words; slap.forward_v1 placeholder",
+   "reactions_v1: face reactions for a slap / hook / uppercut / straight"
+  ]
+ },
+ "changelog_v50_10": {
+  "date": "2026-12-31",
+  "changes": [
+   "slap.forward_v1 defined by Neco: the hook path + an open hand, palm leading (a shared path generator; Lego)"
+  ]
+ },
+ "postures_v1": {
+  "posture.crouch_v1": {
+   "neco": "~11:50: 'the crouch itself is a thing': ONE posture layer reused by the crouch walk, crouch run, crouch punch, crouch punch down",
+   "definition": "a sustained lowered stance: knees + hips flexed, the pelvis lowered, the trunk pitched forward, the head lowered with it, the guard kept; an ADDITIVE posture layer that composes with any locomotion or strike block (Lego): crouch run = run + posture.crouch; crouch punch = a strike evaluated from the crouched base",
+   "owns": "the lower-body configuration (knee/hip flexion offsets, the pelvis height, the trunk pitch); NOT the arms (strikes own them) and NOT the step timing (locomotion owns it)",
+   "parameters": {
+    "levels": {
+     "light": {
+      "pelvis_drop_H": [
+       0.05,
+       0.08
+      ],
+      "front_knee_add_deg": [
+       10,
+       28
+      ],
+      "hip_add_deg": [
+       40,
+       45
+      ],
+      "trunk_pitch_add_deg": [
+       35,
+       44
+      ],
+      "note": "a duck: the most trunk fold per unit of knee bend (the v56 bob shape)"
+     },
+     "mid": {
+      "pelvis_drop_H": [
+       0.12,
+       0.24
+      ],
+      "front_knee_add_deg": [
+       55,
+       62
+      ],
+      "rear_knee_add_deg": [
+       26,
+       33
+      ],
+      "hip_add_deg": [
+       39,
+       85
+      ],
+      "trunk_pitch_add_deg": [
+       17,
+       21
+      ],
+      "note": "a wide fighting crouch, the trunk fairly upright in guard, both knees bent"
+     },
+     "deep": {
+      "pelvis_drop_H": [
+       0.3,
+       0.35
+      ],
+      "front_knee_add_deg": [
+       75,
+       82
+      ],
+      "rear_knee": "≈ the guard (the rear leg stays long)",
+      "hip_add_deg": [
+       104,
+       106
+      ],
+      "trunk_pitch_add_deg": [
+       33,
+       42
+      ],
+      "note": "a lunge-crouch that folds again to reach the floor (crouch_down punches)"
+     }
+    },
+    "trunk_rule": "trunk pitch is NOT monotonic with depth (light folds most, mid upright, deep folds again): parametrise by LEVEL (or interpolate between the level shapes), not a single linear depth",
+    "head_gaze": "head pitch down only 12-20 deg; the neck extends 0-25 deg relative to the trunk so the eyes stay on the opponent (never a floor stare)",
+    "confidence": "pelvis drop 0.5; trunk/hip (depth axis, front-on views) <= 0.35; the knees under the skirt are uncertain",
+    "source": "motion-layers strike_refs/posture_crouch_v1_shapes_from_grok.json (v56 f084-107; v57 jump-kick f068-150, f181-200; v57 uppercut f056-105, f161-183)",
+    "not_posture": "lateral trunk lean in the lunges (±12-28 deg) belongs to the strike, not the posture"
+   },
+   "composition": {
+    "locomotion": "the stride length and step height reduce with d (stride x (1 - 0.3 d)); the cadence from the gait model; GAIT-01/FLIGHT-01 still apply (a crouch run keeps its flight phase, lower)",
+    "strikes": "the strike's chamber/path are solved relative to the CROUCHED shoulder; the target zone may change (a crouch punch to the body; 'crouch punch down' = a downward path to a low target); the strike identity rules are unchanged",
+    "entry_exit": "lowering/rising over 4-8 f (on 2s), or instant if the planner chains it"
+   },
+   "identity": [
+    "pelvis drop >= 0.05 H, held >= 6 f (vs the dynamic head.bob, which dips and returns)",
+    "knee flexion >= +25 deg over the guard (the legs carry it)",
+    "the feet support kept (no slide > 0.01 H while planted)"
+   ],
+   "canary": "a waist-only fold (knees < +15 deg) FAILS; a pelvis drop with straight knees FAILS; a dip that returns within 6 f FAILS (that is head.bob)",
+   "sources": "v56 bob numbers (hips -0.07 H, knees +10-20, trunk up to 43 deg) as the shallow end; provisional until a render + Neco's OK"
+  }
+ },
+ "taste_closed_1150": {
+  "hitstop": "2 f (closed by Neco)",
+  "defender_reaction_size": "accepted as currently built (the golden jabs: ~2-3 cm head travel over 3 f after the hold)",
+  "move_0438_name": "'Drunken-style sidestep whip' (closed)"
+ },
+ "changelog_v50_11": {
+  "date": "2026-12-31",
+  "changes": [
+   "posture.crouch_v1 (a reusable posture layer, Lego)",
+   "taste calls closed: hitstop 2 f, the defender reaction size as built, the 0438 name"
+  ]
+ },
+ "ai_reference_index": {
+  "file": "C:/AI/Tools/pose-motion/move_library/strike_refs/INDEX_ai_reference_moves.json",
+  "blocks": 21,
+  "note": "all AI-reference blocks v49-v57 with provenance + confidence + instance frames (motion-layers)"
+ },
+ "changelog_v50_12": {
+  "date": "2026-12-31",
+  "changes": [
+   "v57 measured blocks (kicks, body.bob_lr, punch.crouch, kick.jump, punch.crouch_down) as library candidates; the AI-reference index",
+   "posture.crouch depth range widened to 0.05-0.35 H per the v57 measurement"
+  ]
+ },
+ "changelog_v50_13": {
+  "date": "2026-12-31",
+  "changes": [
+   "posture.crouch_v1 parametrised by 3 measured LEVELS (light/mid/deep) with a non-monotonic trunk pitch + the gaze rule; kick.high_L marked as a derived mirror of high_R"
+  ]
+ }
+}
