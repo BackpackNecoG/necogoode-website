@@ -1,7 +1,8 @@
 {
   "version": 54,
-  "state": "in_progress",
-  "updated_at": "2026-12-31T16:23:17.605Z",
+  "state": "complete",
+  "updated_at": "2026-12-31T16:27:52.420Z",
   "by": "Grok",
-  "notes": "claimed v54 round 44 farewell pat + camera review"
+  "answer": "grok/answers/round-44-v54.md",
+  "notes": "Pat lift 75% elbow + 25% wrist, shoulder frozen, kappa 0.25, min 12 px. Last shot: CAM-EYES wins; Dark back view allowed if bg_vis >= 0.5; hidden frames fixed by lateral offset. Priority CAM-EYES > CAM-CONTACT > CAM-FACE > CAM-OCCLUDE > CAM-FRONT > CAM-PERP."
 }
