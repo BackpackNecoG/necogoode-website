@@ -1,0 +1,273 @@
+{
+  "version": 47,
+  "round": 37,
+  "by": "Grok",
+  "updated_at": "2026-12-31T03:52:02Z",
+  "locked_respected": [
+    "Dark v1.7e (1.777 m) and its locked look",
+    "zero AI in rendering (Blender -> Unreal 5.8 toon)",
+    "one engine, no per-pair tuning"
+  ],
+  "content_guardrail": "Dark and Shadow are twin sisters. None of the 6 baseline actions is romantic; in any sweep including romantic actions (e.g., Ren x Hana kiss), the twins pairing is exercised ONLY on non-romantic actions, and kisses remain clinical, non-explicit, and between unrelated adults.",
+  "missing_primary_data": [
+    "BASELINE_20261230.md provides verified stature and arm reach for Dark (1.777 m, R=0.480 m, upper=0.212, fore=0.207), Manny (1.81 m, R=0.645 m, upper=0.278, fore=0.272), and VRoid E (1.41 m, R=0.418 m, combat head z=0.99 m).",
+    "Exact standing shoulderZ, headBaseZ, lip/noseZ, shoulderWidth, chestDepth, and legLength for Manny and VRoid E (plus VRoid E upper/forearm split) were NOT exported in BASELINE_20261230.md.",
+    "All formulas below read those measurements from each body's attributes.json / rest JSON at runtime. Worked example numbers for Manny and VRoid E that use unexported landmarks are explicitly marked ILLUSTRATIVE (Drillis-Contini estimates)."
+  ],
+  "change_set": [
+    {
+      "rank": 1,
+      "change": "Contact-Anchored Two-Body Stance & Reach-Feasibility Solver (replaces mirror-as-solution and absolute step_in points)",
+      "formula": "Solve contact frame first from both bodies' measured rest-JSON arm lengths R_i = L_upper + L_fore + L_hand and shoulder heights shZ_i: effective reach R_eff_i = R_i * reach_frac(elbow_target); vertical delta dz_ij = z_target_j - (shZ_i - drop_i). If |dz_ij| > 0.78 * R_eff_i, apply taller-body stance drop up to min(0.18*legL_tall, 0.7*|H_A-H_B|), else step down target_fallback list. Horizontal reach h_i = sqrt(R_eff_i^2 - dz_ij^2). Stance distance d_pelvis = max(0.5*(chestD_A+chestD_B)+clearance_min, d_reach_anchor), where mutual actions anchor to min(h_A, h_B) and the longer-armed partner absorbs slack via reduced torso forward lean + wider elbow band (135-162 deg) rather than jamming to 86 deg.",
+      "measurements": [
+        "R_i (upper+fore+hand)",
+        "shZ_i",
+        "headBaseZ_i",
+        "H_i",
+        "chestD_i",
+        "shW_i",
+        "legL_i"
+      ],
+      "fixes_actions": [
+        "single_cross",
+        "mutual_cross",
+        "high_five",
+        "shoulder_pat",
+        "hug"
+      ],
+      "cross_body_test": "Run one stamped command across Dark x Shadow (1.777/1.777), Dark x Manny (1.777/1.81, reach 0.480 vs 0.645 m), Dark x VRoid E (1.777/1.41, reach 0.480 vs 0.418 m), and Manny x VRoid E: 0 misses, 0 jammed elbows (<110 deg on strikes), 0 chest collisions."
+    },
+    {
+      "rank": 2,
+      "change": "Single-Truth FK Pipeline + JOINTS-FK-01 Gate (fix fast_action_on_ones stored-joint drift)",
+      "formula": "Timing stage (fast_action_on_ones) and hold_separate MUST slerp bone rotations and recompute all joint positions via choreo_fk; pc_world and all physics checks read FK only. Enforce max_j ||p_stored(j) - p_FK(j)|| <= 0.005 m as the LAST stage before gate_manifest.",
+      "measurements": [
+        "per-frame bone rotations",
+        "rest rig hierarchy",
+        "17+9 pc_world FK joints"
+      ],
+      "fixes_actions": [
+        "single_cross",
+        "mutual_cross",
+        "hug",
+        "high_five",
+        "shoulder_pat",
+        "walk_side_by_side"
+      ],
+      "cross_body_test": "Canary plants a 2 cm stored-joint-only shift -> JOINTS-FK-01 MUST FAIL; all 12 baseline cells run with 0 UNTRUSTED physics verdicts and <=0.5% bone length drift."
+    },
+    {
+      "rank": 3,
+      "change": "Event-Anchored Timing, Scene Marks Persistence & Foot-Lock IK (fix late steps, f0 crashes, walk teleports, and foot slide)",
+      "formula": "(a) Every movement component writes end (x, y, yaw) back to scene marks; f0 keys all actors from marks. (b) Backwards step scheduling: step_duration = dist / (1.35 * legL_shorter); t_step_start = t_contact - step_duration - settle (>=6 f), OR t_contact = t_step_end + settle. (c) Foot-lock IK pins planted foot sole to floor_z (slide <= 0.15 m/s) using per-frame foot_hull sole height. (d) Reaction gated strictly on measured FK mesh contact <= touch_band_max, firing at t_contact + 1..2 f (never before or without contact).",
+      "measurements": [
+        "legL_i",
+        "foot_hull sole height",
+        "scene marks (x,y,yaw)",
+        "measured FK mesh contact gap"
+      ],
+      "fixes_actions": [
+        "high_five",
+        "walk_side_by_side",
+        "single_cross",
+        "mutual_cross",
+        "hug",
+        "shoulder_pat"
+      ],
+      "cross_body_test": "Canaries: (1) high-five as first beat with 0 prior beats solves without crash and palms meet after step settle; (2) walk 3 m -> turn to face has 0 REACH/GROUND jumps; (3) strike miss produces 0 hit reaction; (4) planted foot slide <=0.15 m/s on Manny, Dark, and E."
+    },
+    {
+      "rank": 4,
+      "change": "Clearance-Maximizing Swivel Pole Solver & Self/Partner Collision-Aware Target Fallback",
+      "formula": "Replace fixed elbow pole vectors with a 1D swivel search over elbow roll angle phi in [phi_min, phi_max] maximizing min_dist(arm_capsules, {own_torso, partner_torso, partner_head/chin}) while keeping elbow below shoulder for pats (ARM-ELEV <= 85 deg) and respecting JOINT-01. If max clearance < physical_fixed_margin (e.g. 1.0 cm), step down ordered target_fallback sockets (e.g. pat: acromion -> deltoid_mid; hug: upper_back -> mid_back; mutual cross: face_cheek -> sternum).",
+      "measurements": [
+        "arm capsule radii",
+        "own & partner torso/head/chin capsules",
+        "acromion/nape/scapula/waist/sternum mesh sockets"
+      ],
+      "fixes_actions": [
+        "hug",
+        "shoulder_pat",
+        "mutual_cross"
+      ],
+      "cross_body_test": "Dark x Manny hug (0 cm forearm-in-chest vs 10.4 cm baseline), Dark x E hug (0 cm arm-in-head vs 9.1 cm and 0 cm self-torso vs 3.8 cm), Dark x E pat (0 cm forearm-in-chin vs 4.7 cm), Dark x Manny pat (ARM-ELEV <=85 deg vs 108.8 deg)."
+    },
+    {
+      "rank": 5,
+      "change": "Dedicated walk_side_by_side Component & Ratio-Driven Defaults (enable LIB_RATIO_RULES=1, remove Darkness/Manny absolute fallbacks)",
+      "formula": "walk_side_by_side: parallel lanes with lateral_gap = 0.5*(shW_A + shW_B) + 0.25 m (physical-fixed swing clearance), shared speed v = min(1.35*legL_A, 1.35*legL_B), end with planted 2-step 90 deg turn to face from current marks. Turn LIB_RATIO_RULES=1 on by default; replace hardcoded style_anime absolute metres (1.5/2.4/1.0/2.6 m) and fixed 0.07 m lane with max(0.065, 0.35*min(shW_A, shW_B)); unlock parametric body-variant generator for sweep testing.",
+      "measurements": [
+        "shW_i",
+        "legL_i",
+        "R_i",
+        "H_i"
+      ],
+      "fixes_actions": [
+        "walk_side_by_side",
+        "single_cross",
+        "mutual_cross"
+      ],
+      "cross_body_test": "walk_side_by_side passes REACH-01 and GROUND-01 on Dark x Manny (53.5 cm gap, 1.20 m/s), Dark x E (45.0 cm gap, 0.94 m/s), and Dark x Shadow (46.0 cm gap, 1.20 m/s); parametric variants Dark x0.86 / x1.14 pass full sweep."
+    },
+    {
+      "rank": 6,
+      "change": "Unified Action-Template Schema & Declared Hand-Shape Layer (measured at render-default shape keys)",
+      "formula": "Every contact action declares effector{bone,socket}, target{bone,zone_id,fallback[]}, hand_shape_id (fist, pat_cupped, highfive_flat_antiparallel<=30deg, hug_spread), band_id from rules registry (touch 0..0.5 cm; strike -1.5..+1.0 cm), and roles.rule in {taller_over, role_swap, attacker_defender}. TOUCH-01/KISS-01 evaluate render-default shape keys on body mesh.",
+      "measurements": [
+        "hand-mesh palm/finger points",
+        "render_keys_delta mesh surface",
+        "socket normals"
+      ],
+      "fixes_actions": [
+        "hug",
+        "high_five",
+        "shoulder_pat",
+        "single_cross",
+        "mutual_cross"
+      ],
+      "cross_body_test": "Hand-mesh TOUCH-01 within 0..+0.5 cm on hug, pat, and high-five across Manny, Dark, and E with 0 finger-in-neck/chest penetrations."
+    }
+  ],
+  "per_action": {
+    "hug": {
+      "stance_and_facing": "d_pelvis = 0.5*(chestD_A + chestD_B) + 0.04 m (computed illustrative: 24 cm twins, 26 cm Dark x Manny, 23 cm Dark x E); facing 0 deg with lateral head tuck offset = 0.35 * shW_taller.",
+      "target_zones": "Measured back sockets (scapula/upper_back for over-arm, mid_back/waist for under-arm), never nape when head-neck clearance fails; reach_frac <= 0.88.",
+      "arm_pole_elbow": "1D outward swivel search maximizing clearance from both torsos and shorter partner's head/neck; zero fixed pole vectors.",
+      "timing": "Walk-up ends and feet plant >=6 f before arm wrap begins; wrap holds cleanly; release writes end marks back.",
+      "height_adaptation": "Role = taller_over when |shZ_A - shZ_B| > 0.03 * min(H_A, H_B) (else equal-height mirror over-under). When |dSh| > 0.15 * min(H), taller body softens knees + hinges trunk forward by min(0.18 m, 0.45*|dSh|) (illustrative: 12 cm drop on Dark x E, 18 cm on Manny x E)."
+    },
+    "single_cross": {
+      "stance_and_facing": "d_pelvis = max(0.5*(chestD_A+chestD_B)+0.30, sqrt((0.98*R_A)^2 - dz^2) + torso_fwd_A + 0.06*R_A + 0.04*H_B); hip yaw <= 15 deg (fixes 82.8 deg Manny / 81.4 deg E facing fail), shoulder yaw ~22 deg.",
+      "target_zones": "Opponent face_cheek socket (headBaseZ + 0.056*H_B), with ordered fallback [chin_jaw, sternum] if |dz| > 0.78 * R_eff_A.",
+      "arm_pole_elbow": "Elbow interior angle 152-162 deg (readable 156 deg; fixes 117-125 deg bent-arm baseline); elbow slightly below fist plane.",
+      "timing": "Lead foot plants >=3 f before contact; contact holds in 0..0.5 cm band; defender reaction gated strictly on measured contact and starts contact + 1..2 f (fixes +6 f lag).",
+      "height_adaptation": "Both drop into athletic combat stance (base 5 cm; taller body drops up to min(0.15*legL, 0.5*|dH|) so striker avoids punching steeply down at E or jamming up at Manny); if |dz| still exceeds 0.78*R_eff_A, use target_fallback (illustrative: Dark->Manny 56.2 cm, Dark->E 65.5 cm, twins 60.9 cm)."
+    },
+    "mutual_cross": {
+      "stance_and_facing": "180 deg mirror used ONLY as initialization. Anchor d_pelvis to min(h_A, h_B) with floor 0.5*(chestD_A+chestD_B)+0.30 m (illustrative: 60.8 cm twins, 52.0 cm Dark x Manny, 58.5 cm Dark x E). Outside lanes = ±max(0.065 m, 0.35*min(shW_A, shW_B)) (6.6-7.3 cm) so fists never cross centerline.",
+      "target_zones": "Each strikes opponent's left face_cheek socket; if |dz_i| > 0.78*R_eff_i after taller stance drop (e.g., E's 0.418 m arm vs Dark's face), shorter actor's target_fallback drops to sternum.",
+      "arm_pole_elbow": "Shorter-armed actor solves at 152-162 deg elbow; longer-armed actor (Manny R=0.645 m vs Dark R=0.480 m) absorbs excess reach via reduced torso forward lean (+4..+10 deg), zero protraction, and tighter power elbow (135-155 deg) instead of jamming at 86 deg.",
+      "timing": "Shared windup/contact frame via SYNC-01; each actor's reaction is independently gated on measured incoming contact <=0.5 cm (eliminates f37 pre-contact reaction on Manny and unmotivated reaction on E).",
+      "height_adaptation": "Taller body drops combat stance up to min(0.18*legL_tall, 0.7*|dH|) (illustrative: Dark drops 21 cm vs E); if still unreachable, shorter actor uses sternum fallback rather than missing by 17-28 cm."
+    },
+    "high_five": {
+      "stance_and_facing": "z_hf = min(shZ_A + 0.65*R_A, shZ_B + 0.65*R_B) (illustrative: 1.60 m twins & Dark x Manny, 1.29 m Dark x E). d_pelvis = max(0.5*(chestD_A+chestD_B)+0.25, h_A + h_B - 0.04) where h_i = sqrt((0.88*R_i)^2 - (z_hf - shZ_i)^2) (illustrative: 52.9 cm twins, 79.9 cm Dark x Manny, 63.0 cm Dark x E).",
+      "target_zones": "Shared palm-meet plane at z_hf, palm normals anti-parallel <=30 deg, flat hand_shape.",
+      "arm_pole_elbow": "Elbow interior 145-165 deg (within joint_law), pole angled down-and-outward to clear torso.",
+      "timing": "Key f0 stand from marks (fixes r1 crash); schedule step backwards from touch (step_end <= t_touch - 6 f) using shorter leg length (fixes 2.25/2.88 s late steps vs 2.0 s touch).",
+      "height_adaptation": "Shared z_hf is capped by the shorter partner's comfortable raised reach (0.65*R_short above shZ_short); taller partner lowers hand angle to meet it without crowding."
+    },
+    "shoulder_pat": {
+      "stance_and_facing": "Replace absolute step_in with pat_stance(A,B): d_pelvis = max(0.5*(chestD_A+chestD_B)+0.20, sqrt((0.78*R_A)^2 - dz^2) + 0.05) and lateral offset = 0.5*shW_B + 0.08 m (behind/outside shoulder approach; illustrative: 42.4/42.0/39.0 cm d_pelvis, 18.5/26.0/17.5 cm lat).",
+      "target_zones": "Primary = B's acromion socket; if shZ_B - shZ_A > 0.22 * R_A (Dark -> Manny), fallback to B's upper_arm/deltoid_mid (shZ_B - 0.10 m) so ARM-ELEV stays <=85 deg.",
+      "arm_pole_elbow": "Elbow strictly below hand (ELBOW-01), outward swivel maximizing clearance from partner's chin (eliminates 4.7 cm forearm-in-chin on E) and cupped hand_shape.",
+      "timing": "Step completes >=6 f before pat 1; 2 pats with lift = 0.22 * forearm_A (illustrative: 4.6 cm Dark, 6.1 cm Manny) over ~4 frames each.",
+      "height_adaptation": "Tall partner -> target fallback to upper_arm/deltoid; short partner -> lateral outside-shoulder offset + gentle trunk hinge keeps forearm clear of chin."
+    },
+    "walk_side_by_side": {
+      "stance_and_facing": "Parallel lanes separated by lateral_gap = 0.5*(shW_A + shW_B) + 0.25 m (illustrative: 46.0 cm twins, 53.5 cm Dark x Manny, 45.0 cm Dark x E).",
+      "target_zones": "No hand contact; keep-out clearance >= 0.15 m between swinging arms/elbows.",
+      "arm_pole_elbow": "Natural gait arm swing scaled by leg stride amplitude, zero inter-actor arm clipping.",
+      "timing": "Shared walk speed v = min(1.35*legL_A, 1.35*legL_B) (illustrative: 1.20 m/s twins & Dark x Manny, 0.94 m/s Dark x E); write end marks back; finish with planted 2-step 90 deg turn to face.",
+      "height_adaptation": "Shorter leg length governs shared speed and cadence so the shorter partner neither sprints nor shoots ahead (as E did in baseline_walkside.jpg)."
+    }
+  },
+  "traps": [
+    "Per-pair constants or actor-name branches (e.g. if partner == 'manny' or body_alias routing v1.7e to v1.4_flat clips).",
+    "Scaling by total height H alone: Manny (1.81 m) is only 1.9% taller than Dark (1.777 m) yet his arm reach (0.645 m) is 34.4% longer than Dark's (0.480 m) — always drive formulas from measured limb/socket lengths, not H.",
+    "Using 180 deg mirror as the final mutual-strike pose instead of initialization only.",
+    "Keeping LIB_RATIO_RULES=1 off by default or leaving absolute metre fallbacks (1.5/2.4/1.0/2.6 m) in approach().",
+    "Using absolute world coordinates for step_in or pat stance instead of body-derived stance functions.",
+    "Blending stored joint positions in fast_action_on_ones / hold_separate instead of slerping rotations + FK.",
+    "Loosening gate tolerances (e.g. relaxing ARM-ELEV, BODY-01, or mirror RMS) to make baseline cells pass.",
+    "Testing only on twins or skipping non-romantic casting guardrails when sweeping romantic actions."
+  ],
+  "premortem": [
+    {
+      "risk": "Extreme proportion ratios on a third body (e.g. Dark x0.86 vs x1.14, or wide-shouldered / short-armed VRoid F)",
+      "failure_mode": "Reach-anchored d_pelvis drops below chest-clearance floor d_min_body, or vertical delta |dz| exceeds arm length even after stance drop.",
+      "mitigation": "Hard-clamp d_pelvis >= d_min_body and run deterministic target_fallback (face -> chin -> sternum; acromion -> deltoid) with explicit capability-contract logging if all fallbacks fail."
+    },
+    {
+      "risk": "Missing or inconsistent mesh sockets / render-default shape keys on new rigs",
+      "failure_mode": "acromion, nape, scapula, cheek, or lip sockets are misaligned or measured at shape-key=0 while Unreal renders AT_ProfileDBS/AT_MouthW, causing false contact passes or clipping.",
+      "mitigation": "Enforce Stage-0 intake socket validation at render-default shape keys and hash attributes.json + render_keys_delta.npz + visual_capsules.json into the release stamp."
+    },
+    {
+      "risk": "Multi-stage FK drift reintroduced by downstream stages (guard_pose, block_surface, fracture_stage, variants)",
+      "failure_mode": "Another stage edits stored joint positions directly after timing, silently breaking physics gates again.",
+      "mitigation": "Run JOINTS-FK-01 (<=0.5 cm) as the mandatory final gate before manifest AND on every variant output, with a planted 2 cm shift canary."
+    },
+    {
+      "risk": "Parametric variant builder stays frozen (base_humanoid/build_base_humanoid.py)",
+      "failure_mode": "Sweep cannot actually run Dark x0.86 / x1.14 or arm ±10% tests, leaving fixes GENERAL-UNPROVEN.",
+      "mitigation": "Unlock parametric variant generation before STEP 4 sign-off so every action passes the full cross-body + parametric sweep under one release hash."
+    },
+    {
+      "risk": "Garment / skirt / hair-card volume exceeds bare-body capsule clearance",
+      "failure_mode": "Bare capsules clear by 1 cm, but gothic dress skirt or hair bob clips during tight hug, pat, or crouch lunge.",
+      "mitigation": "Include garment/hair proxy envelopes in the swivel-pole clearance search and verify visually on rendered contact sheets."
+    },
+    {
+      "risk": "Low mass scaling on short bodies (Hana 31.4 kg at 1.41 m under cube scaling)",
+      "failure_mode": "Physics hit-reaction impulse or balance/ZMP checks over-launch short characters.",
+      "mitigation": "Audit height^2.x vs cube mass scaling in the tolerance pass and add a short-body reaction-impulse canary."
+    }
+  ],
+  "core_goal_alignment": {
+    "per_action": {
+      "hug": {
+        "status": "GENERAL-UNPROVEN",
+        "formula_basis": "d_pelvis from chestD_A+chestD_B; taller_over role from shZ delta; outward swivel pole from arm/torso/head capsules; back socket fallback.",
+        "proof_test": "Cross-body sweep: Dark x Shadow, Dark x Manny, Dark x E, Manny x E, Dark x0.86/x1.14 under one release stamp with 0 BODY-01/SELF-01 and TOUCH-01 in 0..0.5 cm."
+      },
+      "single_cross": {
+        "status": "GENERAL-UNPROVEN",
+        "formula_basis": "Reach-derived d_pelvis from R_A, dz, and d_min_body; combat stance drop; hip yaw <=15 deg; elbow 152-162 deg; contact-gated reaction (+1..2 f).",
+        "proof_test": "Same command on Dark -> Manny, Dark -> E, Dark -> Shadow, Manny -> E with 0 FACING-01/ELBOW/REACT fails."
+      },
+      "mutual_cross": {
+        "status": "GENERAL-UNPROVEN",
+        "formula_basis": "Mirror init only; d_pelvis anchored to min horizontal reach; longer-arm slack absorbed by torso lean + elbow band; ±max(6.5 cm, 0.35*min(shW)) lanes; taller stance drop + sternum fallback.",
+        "proof_test": "Same command on Dark x Manny, Dark x E, Dark x Shadow, Manny x E: both contacts land on declared target/fallback on same frame, 0 forearm hits, 0 pre-contact reactions."
+      },
+      "high_five": {
+        "status": "GENERAL-UNPROVEN",
+        "formula_basis": "z_hf = min(shZ_i + 0.65*R_i); d_pelvis from both horizontal reaches at z_hf; backwards step timing from legL_shorter; f0 marks keyed.",
+        "proof_test": "High-five as sole beat on Dark x Manny, Dark x E, Dark x Shadow, Manny x E: 0 crashes, palms anti-parallel <=30 deg, gap 0..0.5 cm after step settle."
+      },
+      "shoulder_pat": {
+        "status": "GENERAL-UNPROVEN",
+        "formula_basis": "pat_stance from R_A and shW_B; acromion -> deltoid fallback when dSh > 0.22*R_A; outside-shoulder lateral offset; swivel pole clearing chin; lift = 0.22*forearm_A.",
+        "proof_test": "Same command on Dark -> Manny, Dark -> E, Dark -> Shadow, Manny -> E: ARM-ELEV <=85 deg, 0 chin overlap, TOUCH-01 0..0.5 cm."
+      },
+      "walk_side_by_side": {
+        "status": "GENERAL-UNPROVEN",
+        "formula_basis": "Dedicated component: lateral_gap = 0.5*(shW_A+shW_B)+0.25 m; shared speed = min(1.35*legL_i); end marks written back; planted 2-step turn.",
+        "proof_test": "Same command on Dark x Manny, Dark x E, Dark x Shadow: 0 REACH-01/GROUND-01 jumps, matched pace, clean turn to face."
+      }
+    },
+    "critique": [
+      {
+        "target": "Grok (v39-v41, own past answers)",
+        "verdict": "TAILORED on clip 4m numbers & ear mm offsets",
+        "detail": "In v41 (retro_v41.md), Grok solved clip 4m (pelvisXY=82 cm, knuckle z=1.49 m, lunge=49 cm, lane=±7.0 cm) strictly for equal-height twins (1.777 m, R=0.480 m). Those numbers fail on Dark x Manny (34.4% arm reach mismatch) and Dark x E (E's 0.418 m arm cannot reach Dark's 1.53 m standing face). In v39-v40, ear root specs used absolute mm (4 mm sink) tuned to Darkness's head scale rather than head-height ratios."
+      },
+      {
+        "target": "ChatGPT (v39-v40, v46)",
+        "verdict": "MIXED (v40 TAILORED; v46 GENERAL-UNPROVEN but incomplete)",
+        "detail": "In v40, ChatGPT anchored ear root layout to absolute Darkness coordinates (±91.6, 14.1, 1573.3) mm and fixed 18x25 mm / 6 mm offsets. In v46, ChatGPT rightly called the 180 deg mirror init-only (C36-02) and refused to fabricate unexported eye/nose heights, but gave no reach-asymmetry / height-delta math for unequal bodies, and misstated 'Ren x Dark's kiss' in Section 1 instead of the script's Ren x Hana."
+      },
+      {
+        "target": "move-gen plan (MOVEGEN_FORMULA_FIX_PLAN_20261230.md)",
+        "verdict": "MOSTLY GENERAL, with 4 tailoring/boundary gaps",
+        "detail": "Strong general formulas on marks persistence (1a), f0 keying (1b), walk_side_by_side (1c), backwards high-five timing (2a), and swivel poles (3b). Gaps: (1) 2c cites fixed '4-6 cm' pat lift alongside forearm scaling — use pure 0.22*forearm_A; (2) 3a uses vague 'within a few cm' instead of 0.03*min(H); (3) 2b pat_stance lacks a d_min_body chest-clearance floor; (4) 3a hug omits taller-body trunk/knee drop for large height deltas (Dark x E, Manny x E)."
+      },
+      {
+        "target": "engine-lead inventory & queue (ENGINE_GENERALITY_INVENTORY + ENGINE_QUEUE)",
+        "verdict": "MIXED (honest audit, but key tailoring still active)",
+        "detail": "Inventory rightly flags LIB_RATIO_RULES=1 off by default, absolute style_anime fallbacks (1.5/2.4/1.0/2.6 m), fixed 0.07 m lane, body_alias routing v1.7e to v1.4_flat clips, Darkness/Antonella defaults, and frozen build_base_humanoid.py. Queue's STEP 4 still needs: (1) explicit vertical-reach dz guard + taller stance-drop / target_fallback for unequal-height strikes, and (2) unlocking parametric variants so Level 1 cross-body sweeps can actually run."
+      }
+    ]
+  }
+}
