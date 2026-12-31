@@ -1,0 +1,21 @@
+clip,label,type,role,darkness_v1.7e,manny_v2
+anime_ref_krillin_vs_beerus_fighter_a_0034_punch,punch,strike,straight,FAIL:JOINT-01+SLIDE-01+POP-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+POP-01+ACC-01+MOVE-01
+anime_ref_krillin_vs_beerus_fighter_a_0157_stance,stance,stance,guard,FAIL:SLIDE-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+MOVE-01
+anime_ref_krillin_vs_beerus_fighter_a_0162_kick,kick,kick,kick,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01+MOVE-01,FAIL:MOVE-01
+anime_ref_krillin_vs_beerus_fighter_b_0119_dash,dash,dash,,FAIL:JOINT-01+SLIDE-01+AIR-01 NR:MOVE-01,FAIL:JOINT-01+SLIDE-01+POP-01 NR:MOVE-01
+keyframes_proc_chibi_block_high,proc_chibi_block_high,block,block,PASS,FAIL:JOINT-01
+kimodo_backstep_out_of_range_s1,dodge,dodge,,FAIL:SLIDE-01 NR:MOVE-01,FAIL:SLIDE-01 NR:MOVE-01
+kimodo_cartwheel_s3,acrobatic,acrobatic,,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01 NR:MOVE-01,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01 NR:MOVE-01
+kimodo_kick_540_s2,spinning_kick,kick,kick,FAIL:JOINT-01+SLIDE-01+AIR-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+ACC-01
+kimodo_mid_block_left_kf_s3,block,block,block,FAIL:SLIDE-01,FAIL:SLIDE-01
+kimodo_slide_stop_s2,footwork,stance,guard,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+POP-01+MOVE-01
+kimodo_tornado_kick_kf_s3,spinning_kick,kick,kick,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+POP-01+ACC-01+AIR-01+MOVE-01
+kimodo_wall_kick_off_s3,acrobatic,acrobatic,,FAIL:JOINT-01+SLIDE-01+AIR-01 NR:MOVE-01,FAIL:JOINT-01+SLIDE-01+POP-01+ACC-01 NR:MOVE-01
+momask_block_low_s3,block,block,block,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01,FAIL:JOINT-01+SLIDE-01
+momask_dodge_sidestep_s3,dodge,dodge,,FAIL:JOINT-01+SLIDE-01+AIR-01 NR:MOVE-01,FAIL:JOINT-01+SLIDE-01+AIR-01 NR:MOVE-01
+pexels_7777387_right_fighter_0111_punch,punch,strike,straight,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+MOVE-01
+yt_eGzAuoBlktM_live_action_dbz_fanfilm_fighter_orange_0334_punch,punch,strike,straight,FAIL:JOINT-01+SLIDE-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+MOVE-01
+yt_eGzAuoBlktM_live_action_dbz_fanfilm_fighter_white_0108_dash,dash,dash,,FAIL:SLIDE-01+POP-01 NR:MOVE-01,FAIL:SLIDE-01 NR:MOVE-01
+yt_eGzAuoBlktM_live_action_dbz_fanfilm_fighter_white_0183_guard,guard,stance,guard,FAIL:SLIDE-01+MOVE-01,FAIL:SLIDE-01+AIR-01+MOVE-01
+yt_eGzAuoBlktM_live_action_dbz_fanfilm_fighter_white_0877_high_kick,high_kick,kick,kick,FAIL:JOINT-01+SLIDE-01+AIR-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01+MOVE-01
+yt_eGzAuoBlktM_live_action_dbz_fanfilm_fighter_white_0917_punch,punch,strike,straight,FAIL:JOINT-01+SLIDE-01+POP-01+AIR-01+MOVE-01,FAIL:JOINT-01+SLIDE-01+MOVE-01
