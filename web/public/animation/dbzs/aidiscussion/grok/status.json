@@ -1,6 +1,8 @@
 {
   "version": 53,
-  "state": "in_progress",
+  "state": "complete",
   "updated_at": "",
-  "by": "Grok"
+  "by": "Grok",
+  "answer": "grok/answers/round-43-v53.md",
+  "notes": "0/9 passed: all four 30deg takes came out side-on (theta 85-90); all five front 0deg takes crop Shadow at the bottom; plus holds, an extra punch and a two-armed front0 cross. Nothing committed to grok/reference/. 9/9 generations used."
 }
