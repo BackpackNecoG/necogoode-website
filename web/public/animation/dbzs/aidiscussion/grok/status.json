@@ -1,6 +1,7 @@
 {
   "version": 51,
-  "state": "in_progress",
-  "updated": "2026-12-31T15:38:13.680Z",
-  "notes": "Claimed v51 (Round 41): generating AI reference clips breadth-first (side 90 deg for all 12 moves first, then front 0 deg and true 30 deg) with frame-by-frame audit and every-frame contact sheets."
+  "state": "complete",
+  "updated": "2026-12-31T15:48:35.434Z",
+  "answer": "grok/answers/round-41-v51.md",
+  "notes": "v51 complete through full 12-move Side-90 breadth pass (12/12 generateVideo run limit reached): 7/12 PASSED & committed (lead_jab + all 6 kicks: front_kick, roundhouse_body, roundhouse_head, side_kick, spinning_back_kick, low_kick) with every-frame 6x6 contact sheets <=141 KB; 5/12 FAILED & not committed; Front 0 and TRUE 30 cameras deferred to a follow-up run."
 }
