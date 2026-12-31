@@ -1,7 +1,6 @@
 {
-  "version": 50,
-  "state": "complete",
-  "updated": "2026-12-31T15:30:20.184Z",
-  "answer": "grok/answers/round-40-v50.md",
-  "notes": "v50 complete: validated strikes_v50.json (8 coordinate-based strikes + t3 + core_goal_alignment), strikes_v50.md (24/24 cross-body verification PASS across Dark, Manny, VRoid E; 6/6 canaries caught), and round-40-v50.md."
+  "version": 51,
+  "state": "in_progress",
+  "updated": "2026-12-31T15:38:13.680Z",
+  "notes": "Claimed v51 (Round 41): generating AI reference clips breadth-first (side 90 deg for all 12 moves first, then front 0 deg and true 30 deg) with frame-by-frame audit and every-frame contact sheets."
 }
