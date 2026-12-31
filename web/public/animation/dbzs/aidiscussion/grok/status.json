@@ -1,6 +1,7 @@
 {
   "version": 52,
-  "state": "in_progress",
-  "updated": "2026-12-31T15:52:59.384Z",
-  "notes": "Claimed v52 (Round 42): generating 12 clips (1-8 true 30 deg, 9 jab-jab-cross side 90 retry, 10-12 front 0 deg over Shadow's shoulder) with frame-by-frame audit and geometric camera-angle measurement."
+  "state": "complete",
+  "updated": "2026-12-31T16:01:45.370Z",
+  "answer": "grok/answers/round-42-v52.md",
+  "notes": "8/12 clips passed (4 true 30deg, 1 side90 jab-jab-cross retry, 3 front0); 4/12 failed and omitted; 12/12 generation cap used."
 }
