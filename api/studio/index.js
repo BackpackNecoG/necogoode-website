@@ -45,6 +45,25 @@ module.exports = async function (context, req) {
     const method = String(req.method || 'GET').toUpperCase();
     const q = req.query || {};
 
+    if (parts[0] === 'live-stage' && method === 'GET') {
+      const cfg = await store.getLiveStageConfig();
+      if (!cfg || cfg.online !== true || !cfg.tunnel_url || !cfg.token) {
+        return json(context, 200, { online: false });
+      }
+      const tunnel = String(cfg.tunnel_url).replace(/\/+$/, '');
+      const iframePath = String(cfg.iframe_path || '/uiless.html');
+      const path = iframePath.startsWith('/') ? iframePath : '/' + iframePath;
+      const token = String(cfg.token);
+      return json(context, 200, {
+        online: true,
+        iframe_url: tunnel + path + '?token=' + encodeURIComponent(token) + '&AutoPlayVideo=true&AutoConnect=true',
+        command_url: tunnel + '/api/stage/command',
+        status_url: tunnel + '/api/stage/status',
+        token,
+        updated_at: cfg.updated_at || null,
+      });
+    }
+
     if (parts[0] === 'health' || parts.length === 0) {
       return json(context, 200, {
         ok: true,
@@ -103,7 +122,8 @@ module.exports = async function (context, req) {
 
     return json(context, 404, { error: 'unknown studio route' });
   } catch (e) {
-    context.log('[studio] ' + (e && e.message));
-    return json(context, 500, { error: e && e.message ? e.message : 'server' });
+    const msg = e && e.message ? String(e.message) : 'server';
+    context.log('[studio] ' + msg.replace(/token=[^&\s]+/gi, 'token=redacted'));
+    return json(context, 500, { error: 'server' });
   }
 };

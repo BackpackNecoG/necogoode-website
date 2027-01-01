@@ -1,5 +1,6 @@
 const assert = require('assert');
 const studio = require('../../api/studio/index');
+const store = require('../../api/shared/studio-blob');
 
 function principal(roles) {
   return Buffer.from(JSON.stringify({
@@ -31,7 +32,10 @@ async function call(method, path, body, roles) {
   delete process.env.STUDIO_DEV_OPEN;
   delete process.env.STUDIO_STORAGE_CONNECTION;
 
-  let res = await call('GET', 'health', null, null);
+  let res = await call('GET', 'live-stage', null, null);
+  assert.equal(res.status, 401);
+
+  res = await call('GET', 'health', null, null);
   assert.equal(res.status, 401);
 
   res = await call('GET', 'health', null, ['anonymous', 'authenticated']);
@@ -65,6 +69,33 @@ async function call(method, path, body, roles) {
   assert.equal(res.status, 200);
   assert.equal(res.body.item.status, 'queued');
   assert.equal(res.body.item.stage, 'approved');
+
+  store.setLiveStageConfigForTest(null);
+  res = await call('GET', 'live-stage', null, ['studio_owner']);
+  assert.equal(res.status, 200);
+  assert.equal(res.body.online, false);
+  assert.equal(res.body.token, undefined);
+
+  store.setLiveStageConfigForTest({
+    tunnel_url: 'https://example.trycloudflare.com',
+    token: 'SECRET',
+    iframe_path: '/uiless.html',
+    updated_at: '2027-01-01T00:00:00Z',
+    online: true,
+  });
+  res = await call('GET', 'live-stage', null, ['studio_owner']);
+  assert.equal(res.status, 200);
+  assert.equal(res.body.online, true);
+  assert.equal(res.body.iframe_url, 'https://example.trycloudflare.com/uiless.html?token=SECRET&AutoPlayVideo=true&AutoConnect=true');
+  assert.equal(res.body.command_url, 'https://example.trycloudflare.com/api/stage/command');
+  assert.equal(res.body.status_url, 'https://example.trycloudflare.com/api/stage/status');
+  assert.equal(res.body.token, 'SECRET');
+
+  store.setLiveStageConfigForTest({ online: false, tunnel_url: 'https://example.trycloudflare.com', token: 'SECRET' });
+  res = await call('GET', 'live-stage', null, ['studio_owner']);
+  assert.equal(res.body.online, false);
+  assert.equal(res.body.token, undefined);
+  store.setLiveStageConfigForTest(null);
 
   console.log('studio api tests passed');
 })().catch((e) => {

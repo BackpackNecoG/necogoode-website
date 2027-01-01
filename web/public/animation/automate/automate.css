@@ -28,8 +28,24 @@ h1 { margin: 0; font-size: 1.35rem; }
 h2 { margin: 0.8rem 0 0.4rem; font-size: 0.95rem; color: var(--muted); font-weight: 650; }
 .top-actions { display: flex; gap: 8px; }
 .layout { display: flex; flex-direction: column; }
-.preview-pane { background: #0a0e13; }
-.viewport-wrap { position: relative; height: 42dvh; min-height: 240px; }
+.preview-pane { background: #0a0e13; padding: 10px 10px 12px; }
+.live-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.live-head h2 { margin: 0 0 6px; color: var(--ink); }
+.stage-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #05070a; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+#stageView { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.stage-offline {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 16px; text-align: center; background: #0a0e13;
+}
+.stage-offline[hidden], #stageView[hidden] { display: none; }
+.stage-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.stage-meta { margin: 6px 0 0; }
+.skeleton-fallback { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.skeleton-fallback summary { cursor: pointer; color: var(--muted); }
+.viewport-wrap { position: relative; height: 36dvh; min-height: 220px; margin-top: 8px; }
 #view { width: 100%; height: 100%; display: block; touch-action: none; }
 .beat-label {
   position: absolute; left: 10px; bottom: 10px; right: 10px;
@@ -72,8 +88,16 @@ textarea, input[type=search] {
 .facts { padding-left: 1.1rem; }
 code { color: #f0d7a2; }
 .file input { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .top { padding: 6px 10px 4px; }
+  .preview-pane { padding: 6px 8px 8px; }
+  .stage-frame { max-height: 42dvh; width: min(100%, calc(42dvh * 16 / 9)); margin: 0 auto; }
+  .stage-controls { margin-top: 6px; }
+  .stage-controls button { padding: 0.35rem 0.6rem; }
+}
 @media (min-width: 900px) {
   .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr); min-height: calc(100dvh - 64px); }
-  .viewport-wrap { height: calc(100dvh - 130px); }
+  .preview-pane { overflow: auto; max-height: calc(100dvh - 64px); }
+  .viewport-wrap { height: 42dvh; }
   .work-pane { border-left: 1px solid var(--line); overflow: auto; max-height: calc(100dvh - 64px); }
 }

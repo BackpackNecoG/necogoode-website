@@ -1,6 +1,6 @@
 # Fight Studio (`/animation/automate/`)
 
-Phone-friendly browser previewer for Neco Goode's anime fight engine. AI may write a script later; **v1 motion comes only from the move library plus deterministic chaining**. Unreal does the final render from coordinates. There is no AI video in this page.
+Phone-friendly browser studio for Neco Goode's anime fight engine. The main preview is the live Unreal Pixel Streaming stage from the laptop. The three.js mannequin view is only a collapsed skeleton fallback. AI may write a script later; motion comes from the move library, deterministic chaining, and the Unreal stage. There is no AI video in this page.
 
 Live URL (after deploy + role grant): [https://www.necogoode.com/animation/automate/](https://www.necogoode.com/animation/automate/)
 
@@ -8,10 +8,13 @@ Live URL (after deploy + role grant): [https://www.necogoode.com/animation/autom
 
 1. Open `/animation/` and tap **Fight Studio**, or go straight to `/animation/automate/`.
 2. Sign in with GitHub. The page and `/api/studio/*` require the Static Web Apps role `studio_owner`.
-3. **Library**: search/filter every move, tap one to preview it on two generic mannequins.
-4. **Draft**: type or speak beats such as `Dark jabs, Shadow slips, Shadow knees Dark in the face`. Resolve builds a chain, crossfades joins, and marks contact frames.
-5. Tap a chain row to swap in another compatible move.
-6. Save **input**, **in_progress**, or **Approve → Unreal**.
+3. Start the laptop stage with `start_live_stage.bat`. The studio reads `config/live_stage.json` through `/api/studio/live-stage` and embeds the tunnel iframe.
+4. **Draft**: type or speak beats such as `Dark jabs, Shadow slips, Shadow knees Dark in the face`. **Preview** resolves the chain and sends `load_scene` to the live stage. Play, Pause, Restart, and camera buttons control the stream.
+5. **Library**: search/filter every move. The collapsed **Quick skeleton preview** can still play a single clip on generic mannequins.
+6. Tap a chain row to swap in another compatible move.
+7. Save **input**, **in_progress**, or **Approve → Unreal**.
+
+If the stage is offline, the page says: `Live stage offline. Run start_live_stage.bat on the laptop.`
 
 The mannequins are a simple capsule rig built from library joint/bone data. They are not Epic's UE Mannequin mesh.
 

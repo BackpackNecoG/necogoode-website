@@ -28,24 +28,48 @@
 
   <main class="layout">
     <section class="preview-pane">
-      <div class="viewport-wrap">
-        <canvas id="view" aria-label="3D fight preview"></canvas>
-        <div class="beat-label" id="beatLabel">Ready</div>
-        <div class="contact-flag" id="contactFlag" hidden>CONTACT</div>
+      <div class="live-head">
+        <h2>Live Unreal stage</h2>
+        <p class="hint" id="stageStatus">Checking live stage…</p>
       </div>
-      <div class="transport">
-        <button type="button" id="btnPlay">Play</button>
-        <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Frame">
-        <label class="speed">Speed
-          <select id="speed">
-            <option value="0.5">0.5×</option>
-            <option value="1" selected>1×</option>
-            <option value="1.5">1.5×</option>
-            <option value="2">2×</option>
-          </select>
-        </label>
-        <span class="frames" id="frameReadout">f 0 / 0</span>
+      <div class="stage-frame" id="stageFrame">
+        <iframe id="stageView" title="Live Unreal stage" allow="autoplay; fullscreen" hidden></iframe>
+        <div class="stage-offline" id="stageOffline">
+          <p>Live stage offline. Run start_live_stage.bat on the laptop.</p>
+          <button type="button" id="btnStageRetry">Retry</button>
+        </div>
       </div>
+      <div class="stage-controls">
+        <button type="button" id="btnStagePlay">Play</button>
+        <button type="button" id="btnStagePause">Pause</button>
+        <button type="button" id="btnStageRestart">Restart</button>
+        <button type="button" data-camera="wide">Wide</button>
+        <button type="button" data-camera="close">Close</button>
+        <button type="button" data-camera="orbit">Orbit</button>
+      </div>
+      <p class="hint stage-meta" id="stageMeta">scene — · frames — · last load —</p>
+
+      <details class="skeleton-fallback" id="skeletonFallback">
+        <summary>Quick skeleton preview</summary>
+        <div class="viewport-wrap">
+          <canvas id="view" aria-label="3D fight preview"></canvas>
+          <div class="beat-label" id="beatLabel">Ready</div>
+          <div class="contact-flag" id="contactFlag" hidden>CONTACT</div>
+        </div>
+        <div class="transport">
+          <button type="button" id="btnPlay">Play</button>
+          <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Frame">
+          <label class="speed">Speed
+            <select id="speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+          <span class="frames" id="frameReadout">f 0 / 0</span>
+        </div>
+      </details>
     </section>
 
     <section class="work-pane">
@@ -61,7 +85,7 @@
         <textarea id="scriptText" rows="4" placeholder="Dark jabs, Shadow slips, Shadow knees Dark in the face"></textarea>
         <div class="row">
           <button type="button" id="btnSpeak">Speak</button>
-          <button type="button" id="btnResolve" class="primary">Resolve &amp; preview</button>
+          <button type="button" id="btnResolve" class="primary">Preview</button>
           <button type="button" id="btnClear">Clear</button>
         </div>
         <p class="hint" id="speechHint">Voice uses the browser speech API. On iPhone, use Safari.</p>
