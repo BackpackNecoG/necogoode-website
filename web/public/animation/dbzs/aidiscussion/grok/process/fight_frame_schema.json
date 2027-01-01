@@ -1,0 +1,1042 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://necogoode.com/animation/schemas/fight_frame_schema.v1.json",
+  "title": "Studio Per-Frame Character Scene Data Schema (UE 5.8 Target)",
+  "description": "General per-frame coordinate, skeleton, physics, interaction, prop, environment-contact, face/dialogue, timing, semantics, camera, style, VFX, audio, and provenance schema for recreating fights, drama/rom-com scenes, and game assets in Unreal Engine 5.8.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scene_type",
+    "coordinate_system",
+    "world_scene",
+    "characters_meta",
+    "frames"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "studio_frame_v1.0"
+    },
+    "scene_type": {
+      "type": "string",
+      "enum": [
+        "fight",
+        "drama_romcom",
+        "game_asset",
+        "mixed"
+      ]
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": [
+        "handedness",
+        "up_axis",
+        "forward_axis",
+        "world_unit",
+        "normalised_unit",
+        "rotation_format"
+      ],
+      "properties": {
+        "handedness": {
+          "type": "string",
+          "const": "left_handed"
+        },
+        "up_axis": {
+          "type": "string",
+          "const": "+Z"
+        },
+        "forward_axis": {
+          "type": "string",
+          "const": "+X"
+        },
+        "world_unit": {
+          "type": "string",
+          "const": "cm"
+        },
+        "normalised_unit": {
+          "type": "string",
+          "const": "H (character standing height, 1.0 H = character_height_cm)"
+        },
+        "rotation_format": {
+          "type": "string",
+          "const": "quaternion_xyzw_local_parent_space"
+        }
+      }
+    },
+    "world_scene": {
+      "type": "object",
+      "required": [
+        "scene_id",
+        "fps",
+        "total_frames",
+        "set_asset_id",
+        "gravity_cm_s2",
+        "ground_plane_z_cm"
+      ],
+      "properties": {
+        "scene_id": {
+          "type": "string"
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "total_frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "set_asset_id": {
+          "type": "string"
+        },
+        "gravity_cm_s2": {
+          "type": "number"
+        },
+        "ground_plane_z_cm": {
+          "type": "number"
+        },
+        "lights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "pos_cm",
+              "rot_deg_pyr",
+              "intensity"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "directional",
+                  "point",
+                  "spot",
+                  "rect",
+                  "sky"
+                ]
+              },
+              "pos_cm": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "rot_deg_pyr": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "intensity": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "color_hex": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "static_assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "asset_id",
+              "role",
+              "pos_cm",
+              "rot_deg_pyr",
+              "scale"
+            ],
+            "properties": {
+              "asset_id": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "pos_cm": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "rot_deg_pyr": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "scale": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "surface_patches": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "characters_meta": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "character_id",
+          "rig_profile",
+          "standing_height_cm",
+          "limb_lengths_H"
+        ],
+        "properties": {
+          "character_id": {
+            "type": "string"
+          },
+          "rig_profile": {
+            "type": "string"
+          },
+          "standing_height_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "mass_kg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "limb_lengths_H": {
+            "type": "object",
+            "properties": {
+              "thigh": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "shin": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "upper_arm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "forearm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "torso": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "shoulder_width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hip_width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "materials_skin_placeholder": {
+            "type": "object",
+            "description": "Deferred placeholder for UE Material Parameter Collections / dynamic material params (out of scope for motion-first pass)."
+          }
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/frame_record"
+      }
+    }
+  },
+  "$defs": {
+    "vec2_nullable": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "vec3_nullable": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "quat_nullable": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "provenance_tag": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "filled",
+        "script_authored",
+        "inferred_3d",
+        "unmeasured"
+      ]
+    },
+    "bone_state": {
+      "type": "object",
+      "required": [
+        "rot_quat_xyzw",
+        "pos_local_H",
+        "source"
+      ],
+      "properties": {
+        "rot_quat_xyzw": {
+          "$ref": "#/$defs/quat_nullable"
+        },
+        "twist_deg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pos_local_H": {
+          "$ref": "#/$defs/vec3_nullable"
+        },
+        "pos_screen_2d_H": {
+          "$ref": "#/$defs/vec2_nullable"
+        },
+        "vel_Hs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "acc_Hs2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "source": {
+          "$ref": "#/$defs/provenance_tag"
+        }
+      }
+    },
+    "character_frame": {
+      "type": "object",
+      "required": [
+        "skeleton",
+        "physics_balance",
+        "timing_dynamics",
+        "provenance"
+      ],
+      "properties": {
+        "skeleton": {
+          "type": "object",
+          "required": [
+            "root_world_pos_H",
+            "root_world_quat_xyzw",
+            "pelvis_world_pos_H",
+            "bones"
+          ],
+          "properties": {
+            "root_world_pos_H": {
+              "$ref": "#/$defs/vec3_nullable"
+            },
+            "root_world_quat_xyzw": {
+              "$ref": "#/$defs/quat_nullable"
+            },
+            "pelvis_world_pos_H": {
+              "$ref": "#/$defs/vec3_nullable"
+            },
+            "pelvis_2d_proj_H": {
+              "$ref": "#/$defs/vec2_nullable"
+            },
+            "ik_targets_world_H": {
+              "type": "object",
+              "properties": {
+                "hand_L": {
+                  "$ref": "#/$defs/vec3_nullable"
+                },
+                "hand_R": {
+                  "$ref": "#/$defs/vec3_nullable"
+                },
+                "foot_L": {
+                  "$ref": "#/$defs/vec3_nullable"
+                },
+                "foot_R": {
+                  "$ref": "#/$defs/vec3_nullable"
+                }
+              }
+            },
+            "derived_angles_deg": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "bones": {
+              "type": "object",
+              "description": "Keyed by UE Mannequin / 55+ joint name (pelvis, spine_01..05, neck_01..02, head, clavicle_l/r, upperarm_l/r, lowerarm_l/r, hand_l/r, fingers, thigh_l/r, calf_l/r, foot_l/r, ball_l/r, eye_l/r).",
+              "additionalProperties": {
+                "$ref": "#/$defs/bone_state"
+              }
+            }
+          }
+        },
+        "physics_balance": {
+          "type": "object",
+          "required": [
+            "com_world_H",
+            "foot_contact_L",
+            "foot_contact_R",
+            "weight_share_L",
+            "airborne"
+          ],
+          "properties": {
+            "com_world_H": {
+              "$ref": "#/$defs/vec3_nullable"
+            },
+            "com_vel_Hs": {
+              "$ref": "#/$defs/vec3_nullable"
+            },
+            "foot_contact_L": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "planted",
+                "sliding",
+                "toe_pivot",
+                "airborne",
+                null
+              ]
+            },
+            "foot_contact_R": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "planted",
+                "sliding",
+                "toe_pivot",
+                "airborne",
+                null
+              ]
+            },
+            "weight_share_L": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "airborne": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "phys_anim_blend": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "ragdoll_blend": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "timing_dynamics": {
+          "type": "object",
+          "required": [
+            "root_speed_Hs",
+            "phase",
+            "active_regions"
+          ],
+          "properties": {
+            "root_speed_Hs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "root_accel_Hs2": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "phase": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "anticipation",
+                "launch",
+                "contact",
+                "hold",
+                "follow_through",
+                "recovery",
+                "idle",
+                "locomotion",
+                null
+              ]
+            },
+            "active_regions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "chain_onset_lag_f": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "overshoot_flag": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "face_dialogue": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "gaze_target_world_H": {
+              "$ref": "#/$defs/vec3_nullable"
+            },
+            "eye_vergence_deg": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "viseme_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "viseme_weight": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "audio_timecode_s": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "arkit_curves": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "overall_source",
+            "measured_joint_share",
+            "mean_confidence"
+          ],
+          "properties": {
+            "overall_source": {
+              "$ref": "#/$defs/provenance_tag"
+            },
+            "measured_joint_share": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "mean_confidence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "frame_record": {
+      "type": "object",
+      "required": [
+        "frame",
+        "story_time_s",
+        "characters",
+        "two_body_interactions",
+        "props_attachments",
+        "environment_contacts",
+        "script_semantics",
+        "camera",
+        "style_layer",
+        "vfx_impacts",
+        "audio_cues"
+      ],
+      "properties": {
+        "frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "story_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "characters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/character_frame"
+          }
+        },
+        "two_body_interactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "driver",
+              "passenger",
+              "effector_bone",
+              "target_patch",
+              "contact_err_H",
+              "state"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "driver": {
+                "type": "string"
+              },
+              "passenger": {
+                "type": "string"
+              },
+              "effector_bone": {
+                "type": "string"
+              },
+              "target_patch": {
+                "type": "string"
+              },
+              "contact_point_world_H": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "contact_normal_world": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "contact_err_H": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "force_proxy_N": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "grip_pin_active": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "approaching",
+                  "active_contact",
+                  "clinch_pinned",
+                  "releasing",
+                  "whiff_threat"
+                ]
+              }
+            }
+          }
+        },
+        "props_attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "prop_id",
+              "state",
+              "world_pos_H",
+              "world_quat_xyzw"
+            ],
+            "properties": {
+              "prop_id": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "free",
+                  "grasping",
+                  "attached",
+                  "releasing"
+                ]
+              },
+              "attached_actor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "attached_socket": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "world_pos_H": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "world_quat_xyzw": {
+                "$ref": "#/$defs/quat_nullable"
+              },
+              "local_offset_cm": {
+                "$ref": "#/$defs/vec3_nullable"
+              }
+            }
+          }
+        },
+        "environment_contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "actor",
+              "body_part",
+              "surface_asset_id",
+              "surface_patch",
+              "contact_type",
+              "penetration_cm"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "body_part": {
+                "type": "string"
+              },
+              "surface_asset_id": {
+                "type": "string"
+              },
+              "surface_patch": {
+                "type": "string"
+              },
+              "contact_type": {
+                "type": "string",
+                "enum": [
+                  "floor_support",
+                  "seat_support",
+                  "lean_support",
+                  "impact_slam",
+                  "hand_brace"
+                ]
+              },
+              "contact_point_world_H": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "penetration_cm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "script_semantics": {
+          "type": "object",
+          "required": [
+            "beat_id",
+            "block_id",
+            "intent"
+          ],
+          "properties": {
+            "beat_id": {
+              "type": "string"
+            },
+            "block_id": {
+              "type": "string"
+            },
+            "intent": {
+              "type": "string"
+            },
+            "outcome": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sync_marker": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "camera": {
+          "type": "object",
+          "required": [
+            "pos_world_cm",
+            "rot_deg_pyr",
+            "focal_length_mm",
+            "source"
+          ],
+          "properties": {
+            "camera_id": {
+              "type": "string"
+            },
+            "pos_world_cm": {
+              "$ref": "#/$defs/vec3_nullable"
+            },
+            "rot_deg_pyr": {
+              "$ref": "#/$defs/vec3_nullable"
+            },
+            "focal_length_mm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "focus_distance_cm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "aperture_fstop": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sensor_width_mm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "source": {
+              "$ref": "#/$defs/provenance_tag"
+            }
+          }
+        },
+        "style_layer": {
+          "type": "object",
+          "required": [
+            "time_dilation",
+            "hit_stop_active",
+            "smear_active"
+          ],
+          "properties": {
+            "time_dilation": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "hit_stop_active": {
+              "type": "boolean"
+            },
+            "smear_active": {
+              "type": "boolean"
+            },
+            "smear_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "camera_shake_amp_cm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "drawn_hold_step": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        "vfx_impacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "vfx_id",
+              "niagara_system",
+              "world_pos_H",
+              "user_params"
+            ],
+            "properties": {
+              "vfx_id": {
+                "type": "string"
+              },
+              "niagara_system": {
+                "type": "string"
+              },
+              "world_pos_H": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "decal_asset": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "user_params": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean",
+                    "array"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "audio_cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cue_id",
+              "metasound_asset",
+              "trigger_type",
+              "gain_db"
+            ],
+            "properties": {
+              "cue_id": {
+                "type": "string"
+              },
+              "metasound_asset": {
+                "type": "string"
+              },
+              "trigger_type": {
+                "type": "string",
+                "enum": [
+                  "impact",
+                  "whoosh",
+                  "footstep",
+                  "foley_prop",
+                  "dialogue_line",
+                  "grunt"
+                ]
+              },
+              "world_pos_H": {
+                "$ref": "#/$defs/vec3_nullable"
+              },
+              "gain_db": {
+                "type": "number"
+              },
+              "pitch_semitones": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
