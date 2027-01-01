@@ -20,20 +20,7 @@
   },
   "routes": [
     {
-      "route": "/animation/automate",
-      "redirect": "/animation/automate/",
-      "statusCode": 301
-    },
-    {
-      "route": "/animation/automate/",
-      "allowedRoles": ["studio_owner"],
-      "headers": {
-        "X-Robots-Tag": "noindex, nofollow, noarchive",
-        "Cache-Control": "no-cache"
-      }
-    },
-    {
-      "route": "/animation/automate/*",
+      "route": "/animation/automate*",
       "allowedRoles": ["studio_owner"],
       "headers": {
         "X-Robots-Tag": "noindex, nofollow, noarchive",
