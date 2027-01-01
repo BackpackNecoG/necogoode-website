@@ -1,0 +1,80 @@
+{
+ "schema_version": "scene_script_v0.1",
+ "scene_id": "scene.dark_shadow_trade_punches_cross_face_stagger",
+ "description": "Dark and Shadow trade punches, Shadow lands a cross to the face, Dark staggers. Filler action is inserted between beats by the planner.",
+ "fps": 24,
+ "cast": {
+  "Dark": {
+   "side": "left",
+   "start": "guard"
+  },
+  "Shadow": {
+   "side": "right",
+   "start": "guard"
+  }
+ },
+ "filler_policy": {
+  "pool_id": "filler.fight_default",
+  "max_fillers_per_gap": 2,
+  "no_repeat_window": 3
+ },
+ "beats": [
+  {
+   "beat_id": "b0",
+   "text": "Dark and Shadow face off in guard",
+   "actor": "both",
+   "kind": "filler",
+   "intent": {
+    "action": "idle"
+   }
+  },
+  {
+   "beat_id": "b1",
+   "text": "They trade punches",
+   "actor": "both",
+   "kind": "exchange",
+   "intent": {
+    "action": "strike",
+    "strike_type": "punch"
+   },
+   "outcome": "mixed",
+   "filler_before": 1
+  },
+  {
+   "beat_id": "b2",
+   "text": "Shadow lands a cross to the face",
+   "actor": "Shadow",
+   "target_actor": "Dark",
+   "kind": "beat",
+   "intent": {
+    "action": "strike",
+    "strike_type": "cross",
+    "target": "head",
+    "direction": "straight"
+   },
+   "outcome": "hit",
+   "filler_before": 1
+  },
+  {
+   "beat_id": "b3",
+   "text": "Dark staggers",
+   "actor": "Dark",
+   "kind": "reaction",
+   "intent": {
+    "action": "reaction",
+    "direction": "backward"
+   },
+   "filler_before": 0
+  },
+  {
+   "beat_id": "b4",
+   "text": "Both reset to guard",
+   "actor": "both",
+   "kind": "filler",
+   "intent": {
+    "action": "idle"
+   },
+   "filler_before": 1
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "schema_version": "named_sequence_v0.1",
+ "sequence_id": "seq.jab_cross_clinch_knee",
+ "names": [
+  "jab cross clinch knee",
+  "the clinch combo",
+  "clinch combo from the left"
+ ],
+ "description": "Saved combo: lead jab, rear cross, then the clinch rising knee proven in the UE 5.8 round-trip test.",
+ "steps": [
+  {
+   "move_id": "move.strike.lead_jab_layer_v1",
+   "actor": "attacker",
+   "partner_move_id": null,
+   "start_offset_frames": 0,
+   "blend_in_frames": 0,
+   "blend_out_frames": 4
+  },
+  {
+   "move_id": "move.strike.rear_cross_layer_v1",
+   "actor": "attacker",
+   "partner_move_id": null,
+   "start_offset_frames": 0,
+   "blend_in_frames": 3,
+   "blend_out_frames": 4
+  },
+  {
+   "move_id": "move.clinch.rising_knee_roundtrip_v1",
+   "actor": "attacker",
+   "partner_move_id": null,
+   "start_offset_frames": 0,
+   "blend_in_frames": 3,
+   "blend_out_frames": 4
+  }
+ ]
+}

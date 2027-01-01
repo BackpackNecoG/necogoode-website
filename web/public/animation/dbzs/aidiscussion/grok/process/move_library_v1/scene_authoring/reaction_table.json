@@ -1,0 +1,31 @@
+{
+ "description": "Defender reaction chosen by target region group and force class; the reaction starts on the attacker's contact frame.",
+ "force_classes": {
+  "light": "effector speed < 2.0 H/s at contact",
+  "medium": "2.0-4.0 H/s",
+  "heavy": ">= 4.0 H/s",
+  "unknown_speed": "medium"
+ },
+ "table": {
+  "head": {
+   "light": "move.mocap.kimodo_flinch_head_s1",
+   "medium": "move.mocap.kimodo_hit_react_head_s1",
+   "heavy": "move.mocap.kimodo_heavy_stagger_s1"
+  },
+  "body": {
+   "light": "move.mocap.kimodo_flinch_body_s1",
+   "medium": "move.mocap.kimodo_hit_react_body_s1",
+   "heavy": "move.mocap.kimodo_stagger_s1"
+  },
+  "legs": {
+   "light": "move.mocap.kimodo_hit_react_legs_s3",
+   "medium": "move.mocap.kimodo_hit_react_legs_s3",
+   "heavy": "move.mocap.keyframes_proc_react_fall_swept_down"
+  },
+  "block": {
+   "light": "move.mocap.kimodo_block_high_s1",
+   "medium": "move.mocap.kimodo_block_high_s1",
+   "heavy": "move.mocap.kimodo_block_high_s2"
+  }
+ }
+}

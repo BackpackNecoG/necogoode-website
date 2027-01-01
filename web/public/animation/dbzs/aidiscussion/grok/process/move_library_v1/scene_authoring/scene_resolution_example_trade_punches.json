@@ -1,0 +1,481 @@
+{
+ "schema_version": "scene_resolution_v0.1",
+ "scene_id": "scene.dark_shadow_trade_punches_cross_face_stagger",
+ "fps": 24,
+ "tracks": {
+  "Dark": [
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+    "role": "filler",
+    "beat_id": "b0",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance.json.gz",
+    "start_frame": 0,
+    "end_frame": 9,
+    "blend_in_frames": 0,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+    "role": "filler",
+    "beat_id": "b1",
+    "file": "moves/move.mocap.pexels_6296447_left_fighter_0000_guard.json",
+    "start_frame": 6,
+    "end_frame": 17,
+    "blend_in_frames": 4,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.choreo.jab_manny_v2",
+    "role": "beat",
+    "beat_id": "b1",
+    "file": "moves/move.choreo.jab_manny_v2.json",
+    "start_frame": 15,
+    "end_frame": 37,
+    "blend_in_frames": 3,
+    "contact_global_frame": 25,
+    "contact": {
+     "frame": 10,
+     "effector": "l_fist",
+     "target_region": "nose",
+     "kind": "block",
+     "window": [
+      9,
+      11
+     ],
+     "source": "blocked"
+    }
+   },
+   {
+    "move_id": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+    "role": "filler",
+    "beat_id": "b1",
+    "file": "moves/move.mocap.pexels_6296447_left_fighter_0000_guard.json",
+    "start_frame": 35,
+    "end_frame": 46,
+    "blend_in_frames": 3,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+    "role": "filler",
+    "beat_id": "b1",
+    "file": "moves/move.mocap.pexels_6296447_left_fighter_0016_stance.json",
+    "start_frame": 44,
+    "end_frame": 73,
+    "blend_in_frames": 3,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+    "role": "filler",
+    "beat_id": "b2",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance.json.gz",
+    "start_frame": 70,
+    "end_frame": 79,
+    "blend_in_frames": 4,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.keyframes_proc_react_stagger_back",
+    "role": "reaction",
+    "beat_id": "b3",
+    "file": "moves/move.mocap.keyframes_proc_react_stagger_back.json",
+    "start_frame": 75,
+    "end_frame": 100,
+    "blend_in_frames": 4,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+    "role": "filler",
+    "beat_id": "b4",
+    "file": "moves/move.mocap.pexels_6296447_left_fighter_0016_stance.json",
+    "start_frame": 98,
+    "end_frame": 127,
+    "blend_in_frames": 3,
+    "contact_global_frame": null,
+    "contact": null
+   }
+  ],
+  "Shadow": [
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+    "role": "filler",
+    "beat_id": "b0",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance.json.gz",
+    "start_frame": 0,
+    "end_frame": 9,
+    "blend_in_frames": 0,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+    "role": "filler",
+    "beat_id": "b1",
+    "file": "moves/move.mocap.pexels_6296447_left_fighter_0016_stance.json",
+    "start_frame": 6,
+    "end_frame": 35,
+    "blend_in_frames": 4,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+    "role": "filler",
+    "beat_id": "b1",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance.json.gz",
+    "start_frame": 32,
+    "end_frame": 43,
+    "blend_in_frames": 4,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+    "role": "filler",
+    "beat_id": "b1",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance.json.gz",
+    "start_frame": 41,
+    "end_frame": 50,
+    "blend_in_frames": 3,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0118_punch",
+    "role": "beat",
+    "beat_id": "b1",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0118_punch.json.gz",
+    "start_frame": 46,
+    "end_frame": 59,
+    "blend_in_frames": 5,
+    "contact_global_frame": 50,
+    "contact": {
+     "frame": 4,
+     "effector": "l_fist",
+     "target_region": "torso",
+     "kind": "hit",
+     "window": [
+      3,
+      5
+     ],
+     "source": "inferred_from_l4_catalogue_impact_frame"
+    }
+   },
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+    "role": "filler",
+    "beat_id": "b2",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance.json.gz",
+    "start_frame": 55,
+    "end_frame": 66,
+    "blend_in_frames": 5,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.strike.rear_cross_layer_v1",
+    "role": "beat",
+    "beat_id": "b2",
+    "file": "moves/move.strike.rear_cross_layer_v1.json",
+    "start_frame": 64,
+    "end_frame": 91,
+    "blend_in_frames": 3,
+    "contact_global_frame": 75,
+    "contact": {
+     "frame": 11,
+     "effector": "r_fist",
+     "target_region": "nose",
+     "kind": "hit",
+     "window": [
+      10,
+      12
+     ],
+     "source": "place_check"
+    }
+   },
+   {
+    "move_id": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+    "role": "filler",
+    "beat_id": "b3",
+    "file": "moves/move.mocap.pexels_6296447_left_fighter_0000_guard.json",
+    "start_frame": 89,
+    "end_frame": 100,
+    "blend_in_frames": 3,
+    "contact_global_frame": null,
+    "contact": null
+   },
+   {
+    "move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+    "role": "filler",
+    "beat_id": "b4",
+    "file": "moves/move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance.json.gz",
+    "start_frame": 97,
+    "end_frame": 108,
+    "blend_in_frames": 4,
+    "contact_global_frame": null,
+    "contact": null
+   }
+  ]
+ },
+ "contact_alignment": {
+  "shadow_cross_contact_global_frame": 75,
+  "dark_stagger_start_before": 76,
+  "shift_frames": -1,
+  "dark_stagger_start_after": 75
+ },
+ "gap_fill_inserts": [],
+ "chain_checks": [
+  {
+   "actor": "Dark",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "to": "move.choreo.jab_manny_v2",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Dark",
+   "from": "move.choreo.jab_manny_v2",
+   "to": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "to": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.keyframes_proc_react_stagger_back",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.keyframes_proc_react_stagger_back",
+   "to": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0118_punch",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0118_punch",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "to": "move.strike.rear_cross_layer_v1",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.strike.rear_cross_layer_v1",
+   "to": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "compatible": true,
+   "reasons": []
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "compatible": true,
+   "reasons": []
+  }
+ ],
+ "all_chains_compatible": true,
+ "limb_aware_chain_checks": [
+  {
+   "actor": "Dark",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.2199,
+   "max_limb_gap_H": 0.319,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "to": "move.choreo.jab_manny_v2",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.0915,
+   "max_limb_gap_H": 0.1563,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Dark",
+   "from": "move.choreo.jab_manny_v2",
+   "to": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.0875,
+   "max_limb_gap_H": 0.1376,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "to": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.0283,
+   "max_limb_gap_H": 0.0709,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.1675,
+   "max_limb_gap_H": 0.2386,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.keyframes_proc_react_stagger_back",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.2052,
+   "max_limb_gap_H": 0.2724,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Dark",
+   "from": "move.mocap.keyframes_proc_react_stagger_back",
+   "to": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.0825,
+   "max_limb_gap_H": 0.1995,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.2169,
+   "max_limb_gap_H": 0.3103,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.2051,
+   "max_limb_gap_H": 0.2913,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.1071,
+   "max_limb_gap_H": 0.2741,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0118_punch",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.2103,
+   "max_limb_gap_H": 0.3488,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0118_punch",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.2313,
+   "max_limb_gap_H": 0.3033,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "to": "move.strike.rear_cross_layer_v1",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.2057,
+   "max_limb_gap_H": 0.3783,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.strike.rear_cross_layer_v1",
+   "to": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.0964,
+   "max_limb_gap_H": 0.1553,
+   "limb_reachable_at_0.25H": true
+  },
+  {
+   "actor": "Shadow",
+   "from": "move.mocap.pexels_6296447_left_fighter_0000_guard",
+   "to": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance",
+   "base_compatible": true,
+   "mean_limb_gap_H": 0.22,
+   "max_limb_gap_H": 0.3049,
+   "limb_reachable_at_0.25H": true
+  }
+ ],
+ "all_links_limb_reachable_at_0.25H": true
+}
