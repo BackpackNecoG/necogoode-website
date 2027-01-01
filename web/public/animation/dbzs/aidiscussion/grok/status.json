@@ -1,10 +1,10 @@
 {
   "version": 76,
-  "state": "working",
-  "updated_at": "2027-01-01T02:37:34.950Z",
+  "state": "complete",
+  "updated_at": "2027-01-01T02:38:15.246Z",
   "by": "Grok",
-  "notes": "claimed v76 round 64: P32 head-height slide beats + P33 grounded reference bars",
+  "notes": "Completed Round 64 v76: P32 short head-height drives as recoil steps, one strength level kept; P33 named clash/lock and reset/standoff exclusions, toe-to-toe share now has one gate-passing reference but stays WARN until a second.",
   "round": 64,
-  "answer": "grok/answers/round-63-v75.md",
-  "note": "claimed v76 round 64: P32 head-height slide beats + P33 grounded reference bars"
+  "answer": "grok/answers/round-64-v76.md",
+  "note": "Completed Round 64 v76: P32 short head-height drives as recoil steps, one strength level kept; P33 named clash/lock and reset/standoff exclusions, toe-to-toe share now has one gate-passing reference but stays WARN until a second."
 }
