@@ -18,3 +18,4 @@ if (Test-Path $pidsPath) {
 } else {
   Write-Output "No pids.json found."
 }
+& (Join-Path $psDir "publish_live_stage_blob.ps1") -Online $false -Redact

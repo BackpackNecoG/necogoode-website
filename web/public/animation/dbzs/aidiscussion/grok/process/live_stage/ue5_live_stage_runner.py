@@ -1,23 +1,41 @@
 r"""
 Grok Live Fight Stage Runner for UE 5.8 Editor + Pixel Streaming 2.
-Runs inside UnrealEditor.exe via -ExecCmds="py ...".
-- Waits 3s for Editor viewport to finish initializing
-- Suppresses screen messages, locks viewport to Engine_StageCam in Game View
-- Hot-reloads scene_compiled.json in-place (<2s) and loops Level Sequence playback
-- Polls stage_cmd.json for play/pause/restart and camera (wide/close/orbit)
+Default stage is the styled CanyonDBZ stage (/Game/GrokEngineScene/L_StyledStage)
+with Dark/Shadow library_showcase fighters. The old Quinn stage
+(/Game/GrokEngineScene/L_EngineStage) stays available when
+C:\AI\Tools\anim-studio\pixelstream\stage_mode.txt contains "engine".
+
+Styled hot-reload: scene_compiled.json changes -> retarget_to_styled.py ->
+ue5_load_styled_scene.load_styled_scene(..., in_place=True), including palm-blast FX.
+Playback starts at frame 1 so the frame-0 T-pose is skipped.
 """
-import json, math, os, sys, time
+import json, math, os, subprocess, sys, time
 import unreal
 
 ENGINE_DIR = r"C:\AI\Tools\anim-studio\grok_engine"
 PS_DIR = r"C:\AI\Tools\anim-studio\pixelstream"
 if ENGINE_DIR not in sys.path:
     sys.path.insert(0, ENGINE_DIR)
-import ue5_load_scene
 
 WATCH_SCENE = os.environ.get("GROK_SCENE_JSON", os.path.join(ENGINE_DIR, "scene_compiled.json"))
+STYLED_SCENE = os.path.join(ENGINE_DIR, "scene_compiled_styled.json")
 WATCH_CMD = os.path.join(PS_DIR, "stage_cmd.json")
 STATUS_PATH = os.path.join(PS_DIR, "stage_status.json")
+MODE_PATH = os.path.join(PS_DIR, "stage_mode.txt")
+RETARGET_PY = os.path.join(ENGINE_DIR, "retarget_to_styled.py")
+QUINN_SKEL = os.path.join(ENGINE_DIR, "skeleton_info.json")
+STYLED_SKEL = os.path.join(ENGINE_DIR, "styled_skeleton_info.json")
+PYTHON_EXE = r"C:\Python314\python.exe"
+START_FRAME = 1
+
+def _read_mode():
+    try:
+        mode = open(MODE_PATH, encoding="utf-8").read().strip().lower()
+    except Exception:
+        mode = "styled"
+    return "engine" if mode == "engine" else "styled"
+
+MODE = _read_mode()
 
 _state = {
     "boot_time": time.time(),
@@ -36,6 +54,8 @@ _state = {
     "fps": 30,
     "scene_id": "init",
     "last_load_s": 0.0,
+    "last_retarget_s": 0.0,
+    "mode": MODE,
 }
 
 def _log(msg):
@@ -43,14 +63,15 @@ def _log(msg):
 
 def _write_status():
     try:
-        os.makedirs(PS_DIR, exist_ok=True)
         payload = {
             "scene_id": _state["scene_id"],
             "n_frames": _state["n_frames"],
             "fps": _state["fps"],
             "last_load_s": _state["last_load_s"],
+            "last_retarget_s": _state["last_retarget_s"],
             "playing": _state["playing"],
             "camera_mode": _state["camera_mode"],
+            "stage_mode": _state["mode"],
             "updated_at": time.time(),
         }
         tmp = STATUS_PATH + ".tmp"
@@ -60,21 +81,56 @@ def _write_status():
     except Exception as e:
         unreal.log_warning(f"[GrokLiveStage] status write error: {e}")
 
-def _find_camera():
+def _editor_world():
+    try:
+        ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+        return ues.get_editor_world() if ues else None
+    except Exception:
+        return None
+
+def _hide_screen_messages():
+    try:
+        unreal.SystemLibrary.execute_console_command(_editor_world(), "DisableAllScreenMessages")
+    except Exception as e:
+        _log(f"DisableAllScreenMessages note: {e}")
+
+def _all_actors():
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    actors = eas.get_all_level_actors() if eas else unreal.EditorLevelLibrary.get_all_level_actors()
+    if eas:
+        return list(eas.get_all_level_actors())
+    return list(unreal.EditorLevelLibrary.get_all_level_actors())
+
+def _find_camera():
+    wanted = "Engine_StyledCam" if MODE == "styled" else "Engine_StageCam"
+    actors = _all_actors()
+    for a in actors:
+        if a.get_actor_label() == wanted:
+            return a
     for a in actors:
         cls = a.get_class().get_name()
         if "CineCamera" in cls or "CameraActor" in cls:
             return a
     return None
 
-def _pilot_camera():
-    # Suppress on-screen red warnings (e.g. LIGHTING NEEDS TO BE REBUILT)
+def _set_seq_frame(lsbl, frame):
     try:
-        ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
-        w = ues.get_editor_world() if ues else None
-        unreal.SystemLibrary.execute_console_command(w, "DisableAllScreenMessages")
+        lsbl.set_current_time(int(frame))
+        return
+    except Exception:
+        pass
+    try:
+        params = unreal.MovieSceneSequencePlaybackParams()
+        params.set_editor_property("frame", unreal.FrameTime(unreal.FrameNumber(int(frame))))
+        lsbl.set_current_time(params)
+    except Exception as e:
+        _log(f"set_current_time note: {e}")
+
+def _pilot_camera():
+    _hide_screen_messages()
+    try:
+        eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+        if eas:
+            eas.set_selected_level_actors([])
     except Exception:
         pass
     cam = _find_camera()
@@ -96,10 +152,6 @@ def _pilot_camera():
     except Exception as e:
         _log(f"Pilot camera note: {e}")
     try:
-        unreal.EditorLevelLibrary.set_level_viewport_camera_info(cam.get_actor_location(), cam.get_actor_rotation())
-    except Exception:
-        pass
-    try:
         if hasattr(unreal, "LevelSequenceEditorBlueprintLibrary"):
             unreal.LevelSequenceEditorBlueprintLibrary.set_lock_camera_cut_to_viewport(True)
     except Exception:
@@ -113,22 +165,15 @@ def _apply_camera_mode(mode):
     bx, by, bz = _state["base_cam_loc"]
     bp, byaw, br = _state["base_cam_rot"]
     if mode == "wide":
-        loc = unreal.Vector(bx, by, bz)
-        rot = unreal.Rotator(pitch=bp, yaw=byaw, roll=br)
-        cam.set_actor_location(loc, False, False)
-        cam.set_actor_rotation(rot, False)
+        cam.set_actor_location(unreal.Vector(bx, by, bz), False, False)
+        cam.set_actor_rotation(unreal.Rotator(pitch=bp, yaw=byaw, roll=br), False)
     elif mode == "close":
         cx, cy, cz = 0.0, 0.0, 100.0
-        loc = unreal.Vector(cx + (bx - cx) * 0.65, cy + (by - cy) * 0.65, cz + (bz - cz) * 0.78)
-        rot = unreal.Rotator(pitch=bp, yaw=byaw, roll=br)
-        cam.set_actor_location(loc, False, False)
-        cam.set_actor_rotation(rot, False)
+        cam.set_actor_location(unreal.Vector(cx + (bx - cx) * 0.65, cy + (by - cy) * 0.65, cz + (bz - cz) * 0.78), False, False)
+        cam.set_actor_rotation(unreal.Rotator(pitch=bp, yaw=byaw, roll=br), False)
     elif mode == "orbit":
         _state["orbit_angle"] = math.atan2(by, bx)
-    try:
-        unreal.EditorLevelLibrary.set_level_viewport_camera_info(cam.get_actor_location(), cam.get_actor_rotation())
-    except Exception:
-        pass
+    _pilot_camera()
     _write_status()
 
 def _step_orbit(dt):
@@ -144,35 +189,55 @@ def _step_orbit(dt):
     look = unreal.MathLibrary.find_look_at_rotation(loc, unreal.Vector(0.0, 0.0, 95.0))
     cam.set_actor_location(loc, False, False)
     cam.set_actor_rotation(look, False)
+
+def _retarget_styled(compiled_path):
+    t0 = time.time()
+    cmd = [
+        PYTHON_EXE, RETARGET_PY,
+        "--in-compiled", compiled_path,
+        "--quinn-skel", QUINN_SKEL,
+        "--styled-skel", STYLED_SKEL,
+        "--out-compiled", STYLED_SCENE,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    elapsed = round(time.time() - t0, 3)
+    _state["last_retarget_s"] = elapsed
+    if proc.returncode != 0:
+        raise RuntimeError("retarget_to_styled.py failed: " + (proc.stderr or proc.stdout)[-800:])
+    _log(f"Retargeted styled in {elapsed}s")
+    return elapsed
+
+def _play_from_start(seq):
+    lsbl = unreal.LevelSequenceEditorBlueprintLibrary
+    lsbl.open_level_sequence(seq)
     try:
-        unreal.EditorLevelLibrary.set_level_viewport_camera_info(loc, look)
+        lsbl.set_lock_camera_cut_to_viewport(True)
     except Exception:
         pass
+    _set_seq_frame(lsbl, START_FRAME)
+    _state["playing"] = True
+    lsbl.play()
 
 def _reload_scene(path):
     try:
-        timing = ue5_load_scene.load_scene(path, in_place=True)
+        if MODE == "styled":
+            import ue5_load_styled_scene
+            _retarget_styled(path)
+            timing = ue5_load_styled_scene.load_styled_scene(STYLED_SCENE, in_place=True)
+        else:
+            import ue5_load_scene
+            _state["last_retarget_s"] = 0.0
+            timing = ue5_load_scene.load_scene(path, in_place=True)
         _state["scene_id"] = timing.get("scene_id", "unknown")
         _state["n_frames"] = int(timing.get("n_frames", 150))
         _state["fps"] = int(timing.get("fps", 30))
         _state["last_load_s"] = float(timing.get("total_ue_python_s", 0.0))
         seq = unreal.EditorAssetLibrary.load_asset(timing["seq_path"])
         if seq and hasattr(unreal, "LevelSequenceEditorBlueprintLibrary"):
-            lsbl = unreal.LevelSequenceEditorBlueprintLibrary
-            lsbl.open_level_sequence(seq)
-            try:
-                lsbl.set_lock_camera_cut_to_viewport(True)
-            except Exception:
-                pass
-            try:
-                lsbl.set_current_time(0)
-            except Exception:
-                pass
-            _state["playing"] = True
-            lsbl.play()
+            _play_from_start(seq)
         _pilot_camera()
         _write_status()
-        _log(f"Hot-reloaded {_state['scene_id']} ({_state['n_frames']}f) in {_state['last_load_s']}s")
+        _log(f"Hot-reloaded {_state['scene_id']} ({_state['n_frames']}f) mode={MODE} load={_state['last_load_s']}s retarget={_state['last_retarget_s']}s")
     except Exception:
         import traceback
         unreal.log_error("[GrokLiveStage] Reload failed: " + traceback.format_exc())
@@ -193,10 +258,7 @@ def _handle_cmd(cmd):
     elif ctype == "restart":
         _state["playing"] = True
         if lsbl:
-            try:
-                lsbl.set_current_time(0)
-            except Exception:
-                pass
+            _set_seq_frame(lsbl, START_FRAME)
             lsbl.play()
         _write_status()
     elif ctype == "camera":
@@ -204,6 +266,19 @@ def _handle_cmd(cmd):
         if mode in ("wide", "close", "orbit"):
             _apply_camera_mode(mode)
     _log(f"Applied command: {cmd}")
+
+def _current_frame(lsbl):
+    try:
+        cur = lsbl.get_current_time()
+        if isinstance(cur, (int, float)):
+            return float(cur)
+        frame = getattr(cur, "frame", None)
+        if frame is not None:
+            num = getattr(frame, "value", frame)
+            return float(num)
+    except Exception:
+        pass
+    return None
 
 def _tick(delta_seconds):
     now = time.time()
@@ -217,7 +292,7 @@ def _tick(delta_seconds):
             _reload_scene(WATCH_SCENE)
         if os.path.exists(WATCH_CMD):
             _state["cmd_mtime"] = os.path.getmtime(WATCH_CMD)
-        _log("Initialized live stage after boot delay")
+        _log(f"Initialized live stage mode={MODE}")
         return
 
     _step_orbit(delta_seconds)
@@ -229,12 +304,12 @@ def _tick(delta_seconds):
         try:
             lsbl = unreal.LevelSequenceEditorBlueprintLibrary
             if not lsbl.is_playing():
-                lsbl.set_current_time(0)
+                _set_seq_frame(lsbl, START_FRAME)
                 lsbl.play()
             else:
-                cur = lsbl.get_current_time()
-                if cur >= max(1, _state["n_frames"] - 2):
-                    lsbl.set_current_time(0)
+                cur = _current_frame(lsbl)
+                if cur is not None and cur >= max(START_FRAME + 1, _state["n_frames"] - 2):
+                    _set_seq_frame(lsbl, START_FRAME)
                     lsbl.play()
         except Exception:
             pass
@@ -260,6 +335,6 @@ def start():
     if _state["handle"] is not None:
         unreal.unregister_slate_post_tick_callback(_state["handle"])
     _state["handle"] = unreal.register_slate_post_tick_callback(_tick)
-    _log("Registered live stage tick callback (will init in 3s)")
+    _log(f"Registered live stage tick callback mode={MODE} (will init in 3s)")
 
 start()
