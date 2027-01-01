@@ -1,0 +1,174 @@
+{
+ "format": "impulse-audit/2",
+ "model": "contact_law/impulse.py (P19 v71 + review corrections 1,2,4)",
+ "hypothesis": true,
+ "rows": [
+  {
+   "seg": "seg2",
+   "beat": "s_drv1",
+   "strike": "D lead hook",
+   "sheet": "slide 0.20 m",
+   "striker": "fist",
+   "v_mps": 9.1,
+   "level_range": [
+    4.15,
+    5.7
+   ],
+   "first_level_of": {
+    "none/absorbed": 0.0,
+    "push/stagger": 3.5,
+    "push/slide": 4.4,
+    "knock_down/topple": 5.9
+   },
+   "old_level": 5.44
+  },
+  {
+   "seg": "seg2",
+   "beat": "d_drv1",
+   "strike": "S rear uppercut",
+   "sheet": "slide 0.20 m",
+   "striker": "fist",
+   "v_mps": 9.1,
+   "level_range": [
+    4.15,
+    5.7
+   ],
+   "first_level_of": {
+    "none/absorbed": 0.0,
+    "push/stagger": 3.5,
+    "push/slide": 4.4,
+    "knock_down/topple": 5.9
+   },
+   "old_level": 5.44
+  },
+  {
+   "seg": "seg2",
+   "beat": "d_reel",
+   "strike": "S cross (double counter)",
+   "sheet": "slide 0.45 m",
+   "striker": "fist",
+   "v_mps": 9.1,
+   "level_range": [
+    5.7,
+    5.85
+   ],
+   "first_level_of": {
+    "none/absorbed": 0.0,
+    "push/stagger": 3.5,
+    "push/slide": 4.4,
+    "knock_down/topple": 5.9
+   },
+   "old_level": 5.79
+  },
+  {
+   "seg": "seg2",
+   "beat": "s_reel",
+   "strike": "D cross (double counter)",
+   "sheet": "slide 0.45 m",
+   "striker": "fist",
+   "v_mps": 9.1,
+   "level_range": [
+    5.7,
+    5.85
+   ],
+   "first_level_of": {
+    "none/absorbed": 0.0,
+    "push/stagger": 3.5,
+    "push/slide": 4.4,
+    "knock_down/topple": 5.9
+   },
+   "old_level": 5.79
+  },
+  {
+   "seg": "seg3",
+   "beat": "d_drv1",
+   "strike": "S rear cross",
+   "sheet": "slide 0.30 m",
+   "striker": "fist",
+   "v_mps": 9.1,
+   "level_range": [
+    5.45,
+    5.8
+   ],
+   "first_level_of": {
+    "none/absorbed": 0.0,
+    "push/stagger": 3.5,
+    "push/slide": 4.4,
+    "knock_down/topple": 5.9
+   },
+   "old_level": 5.62
+  },
+  {
+   "seg": "seg3",
+   "beat": "d_slide1",
+   "strike": "S front push kick (s_kk1)",
+   "sheet": "slide 1.00 m",
+   "striker": "push",
+   "v_mps": 5.0,
+   "level_range": null,
+   "first_level_of": {
+    "push/stagger": 0.0,
+    "push/slide": 2.9000000000000004,
+    "knock_down/topple": 4.0
+   },
+   "old_level": 4.34
+  },
+  {
+   "seg": "seg3",
+   "beat": "d_drv2",
+   "strike": "S lead hook",
+   "sheet": "slide 0.30 m",
+   "striker": "fist",
+   "v_mps": 9.1,
+   "level_range": [
+    5.45,
+    5.8
+   ],
+   "first_level_of": {
+    "none/absorbed": 0.0,
+    "push/stagger": 3.5,
+    "push/slide": 4.4,
+    "knock_down/topple": 5.9
+   },
+   "old_level": 5.62
+  },
+  {
+   "seg": "seg3",
+   "beat": "d_slide2",
+   "strike": "S rear cross",
+   "sheet": "slide 0.40 m",
+   "striker": "fist",
+   "v_mps": 9.1,
+   "level_range": [
+    5.65,
+    5.85
+   ],
+   "first_level_of": {
+    "none/absorbed": 0.0,
+    "push/stagger": 3.5,
+    "push/slide": 4.4,
+    "knock_down/topple": 5.9
+   },
+   "old_level": 5.74
+  },
+  {
+   "seg": "seg3",
+   "beat": "d_launch",
+   "strike": "S front push kick (s_wk)",
+   "sheet": "launch ~7 m through the wall (15.3 m/s)",
+   "striker": "push",
+   "v_mps": 5.0,
+   "level_range": null,
+   "first_level_of": {
+    "push/stagger": 0.0,
+    "push/slide": 2.9000000000000004,
+    "knock_down/topple": 4.0
+   },
+   "old_level": 5.95
+  }
+ ],
+ "common_level": [
+  5.7,
+  5.7
+ ]
+}
