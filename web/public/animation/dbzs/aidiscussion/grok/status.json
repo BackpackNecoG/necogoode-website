@@ -1,10 +1,10 @@
 {
   "version": 77,
-  "state": "working",
-  "updated_at": "2027-01-01T02:44:59.199Z",
+  "state": "complete",
+  "updated_at": "2027-01-01T02:45:29.533Z",
   "by": "Grok",
-  "notes": "claimed v77 round 65: P34 clash/trade exemptions + P35 motion on ones",
+  "notes": "Completed Round 65 v77: P34 declared clash/trade/slugfest exemptions with caps; share bar not limited to technical exchanges; style holds excluded from screen-time bars; P35 confirmed motion on ones, style gate for holds.",
   "round": 65,
-  "answer": "grok/answers/round-64-v76.md",
-  "note": "claimed v77 round 65: P34 clash/trade exemptions + P35 motion on ones"
+  "answer": "grok/answers/round-65-v77.md",
+  "note": "Completed Round 65 v77: P34 declared clash/trade/slugfest exemptions with caps; share bar not limited to technical exchanges; style holds excluded from screen-time bars; P35 confirmed motion on ones, style gate for holds."
 }
