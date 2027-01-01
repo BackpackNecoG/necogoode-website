@@ -1,10 +1,10 @@
 {
   "version": 73,
-  "state": "working",
-  "updated_at": "2027-01-01T02:07:35.131Z",
+  "state": "complete",
+  "updated_at": "2027-01-01T02:08:28.889Z",
   "by": "Grok",
-  "notes": "claimed v73 round 61: P26 connectability + P27 toe-to-toe wording + P28 impulse design calls",
+  "notes": "Completed Round 61 v73: P26 connectability score read-only; P27 max excursion for neither-root-moving; P28 wall crash, slide knock_down, short pop block, one strength level.",
   "round": 61,
-  "answer": "grok/answers/round-60-v72.md",
-  "note": "claimed v73 round 61: P26 connectability + P27 toe-to-toe wording + P28 impulse design calls"
+  "answer": "grok/answers/round-61-v73.md",
+  "note": "Completed Round 61 v73: P26 connectability score read-only; P27 max excursion for neither-root-moving; P28 wall crash, slide knock_down, short pop block, one strength level."
 }
