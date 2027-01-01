@@ -1,0 +1,269 @@
+{
+ "label": "HAND ANNOTATION OF RECORD, AI REFERENCE, NOT ENGINE OUTPUT; PENDING NECO (not a target until 26_target/STATUS.md reads APPROVED)",
+ "method": "hand annotation by the action reviewer at 6 samples/s (every 4th frame), contact sheets frame-numbered; ranges half-open [a, b) screen frames; identity by HAIR VALUE (Dark near-white, Shadow dark grey-violet) and screen side",
+ "resolution": "1/6 s (±4 f); 'borderline' range = pelvises about 0.65 H apart by eye (the toe-to-toe range); roots 'untestable' where the legs are out of frame",
+ "hair_assist_crosscheck": "not run (the masks assist is a cross-check only; hair identity was unambiguous by eye except inside the f64-84 clash glow in s1c1)",
+ "clip": "s1c2",
+ "file": "seg1/26_target/seg1_anime_clip2_AI_REFERENCE_NOT_ENGINE_OUTPUT.mp4",
+ "frames": 217,
+ "script": "seg1 I5-I10 (Grok)",
+ "ranges": [
+  [
+   0,
+   12,
+   "both",
+   "borderline",
+   "planted",
+   "wide",
+   "guard face-off"
+  ],
+  [
+   12,
+   24,
+   "both",
+   "yes",
+   "moving",
+   "wide",
+   "Shadow lunges low with the body cross; Dark crosses her arms low"
+  ],
+  [
+   24,
+   36,
+   "both",
+   "yes",
+   "moving",
+   "wide",
+   "contact spark on Dark's low block; press"
+  ],
+  [
+   36,
+   52,
+   "both",
+   "yes",
+   "untestable",
+   "medium",
+   "Dark's crossed guard; Shadow's jab f40"
+  ],
+  [
+   52,
+   96,
+   "both",
+   "yes",
+   "untestable",
+   "medium",
+   "Dark's smear combo (hair long and flowing: Grok's noted deviation), punches both ways, slips"
+  ],
+  [
+   96,
+   132,
+   "both",
+   "yes",
+   "untestable",
+   "medium",
+   "Dark's rear cross LANDS on Shadow's chin f100-104 (hit spark), impact held warm-graded to f128"
+  ],
+  [
+   132,
+   136,
+   "both",
+   "yes",
+   "untestable",
+   "medium",
+   "reset"
+  ],
+  [
+   136,
+   156,
+   "both",
+   "yes",
+   "moving",
+   "wide",
+   "Shadow's front push kick at Dark; REVERSE-ANGLE CUT f144->f148 (both flip screen sides mid-kick, same pose)"
+  ],
+  [
+   156,
+   172,
+   "both",
+   "no",
+   "moving",
+   "wide",
+   "Dark hops back out of range (airborne f160-168)"
+  ],
+  [
+   172,
+   184,
+   "both",
+   "no",
+   "planted",
+   "wide",
+   "both in guard at distance (out of range): a distance reset"
+  ],
+  [
+   184,
+   217,
+   "both",
+   "yes",
+   "planted",
+   "wide",
+   "trade from planted stances: sparks f184/192/204, Shadow's hook to Dark's chin f212-216"
+  ]
+ ],
+ "strikes": [
+  [
+   12,
+   "S",
+   "body cross",
+   "stomach",
+   "block (low)",
+   true,
+   true
+  ],
+  [
+   40,
+   "S",
+   "jab",
+   "head",
+   "guarded",
+   true,
+   true
+  ],
+  [
+   52,
+   "D",
+   "straight",
+   "head",
+   "guarded",
+   true,
+   true
+  ],
+  [
+   56,
+   "D",
+   "straight",
+   "head",
+   "miss (S slips)",
+   true,
+   true
+  ],
+  [
+   60,
+   "S",
+   "straight",
+   "head",
+   "guarded",
+   true,
+   true
+  ],
+  [
+   64,
+   "D",
+   "straight",
+   "head",
+   "guarded",
+   true,
+   true
+  ],
+  [
+   72,
+   "D",
+   "straight",
+   "head",
+   "guarded",
+   true,
+   true
+  ],
+  [
+   92,
+   "S",
+   "straight",
+   "head",
+   "guarded",
+   true,
+   true
+  ],
+  [
+   100,
+   "D",
+   "rear cross",
+   "chin",
+   "LAND (clean)",
+   true,
+   true
+  ],
+  [
+   136,
+   "S",
+   "front push kick",
+   "body",
+   "miss (D hops back)",
+   true,
+   true
+  ],
+  [
+   184,
+   "D",
+   "straight",
+   "head",
+   "land (spark)",
+   true,
+   true
+  ],
+  [
+   192,
+   "S",
+   "straight",
+   "head",
+   "land (spark)",
+   true,
+   true
+  ],
+  [
+   196,
+   "S",
+   "straight",
+   "head",
+   "guarded",
+   true,
+   true
+  ],
+  [
+   204,
+   "D",
+   "straight",
+   "head",
+   "land (spark)",
+   true,
+   true
+  ],
+  [
+   212,
+   "S",
+   "hook",
+   "chin",
+   "LAND (clean)",
+   true,
+   true
+  ]
+ ],
+ "deviations": [
+  "Dark's bob becomes long flowing hair f58-144 (Grok; identity drift)",
+  "the 'I7 side swap' reads as a REVERSE-ANGLE CUT at f144->f148 (both flip sides in 4 f, the kick pose unchanged): a camera line-cross, not a swap in the world",
+  "the closing trade f184-216 is thrown from PLANTED stances (toe-to-toe)"
+ ],
+ "metrics": {
+  "samples": 55,
+  "engaged_share_borderline_in": 0.873,
+  "engaged_share_strict_range": 0.818,
+  "longest_disengaged_f": 28,
+  "toe_to_toe_testable_share": 0.545,
+  "toe_to_toe_share_of_testable": 0.4,
+  "toe_to_toe_gate": "RUN",
+  "longest_toe_to_toe_f_(ranges_chained,_untestable_skipped)": 33,
+  "strikes": 15,
+  "strikes_facing_away": 0,
+  "strikes_aimed_at_opponent": 15,
+  "landed": 5,
+  "facing_toward_share": 1.0
+ },
+ "metrics_for_R2": null
+}
