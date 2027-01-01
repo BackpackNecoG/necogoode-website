@@ -5,8 +5,8 @@
   "converter_tool": "grok/process/move_library_v1/tools/convert_l4_to_move_clip.py",
   "excluded_log": "grok/process/move_library_v1/excluded_mocap.json",
   "summary": {
-    "migrated_total": 226,
-    "migrated_class_A": 161,
+    "migrated_total": 227,
+    "migrated_class_A": 162,
     "migrated_class_B": 65,
     "mocap_l4_batch_v1_1": {
       "catalogue_total": 1269,
@@ -22,15 +22,15 @@
       "catalogue_rejected": 392
     },
     "jsonschema_validation": {
-      "pass": 226,
+      "pass": 227,
       "fail": 0,
       "backward_compat_scenes_pass": 3,
       "backward_compat_scenes_total": 3
     },
     "chaining_check": {
-      "ordered_pairs_checked": 50850,
-      "compatible_pairs": 42346,
-      "incompatible_pairs": 8504,
+      "ordered_pairs_checked": 51302,
+      "compatible_pairs": 42558,
+      "incompatible_pairs": 8744,
       "sample_chains": [
         {
           "chain": [
@@ -250,6 +250,21 @@
           "move.mocap.pexels_7777386_left_fighter_0048_dash",
           "move.mocap.pexels_7780185_left_fighter_0050_dash"
         ]
+      }
+    },
+    "capture_followup": {
+      "added": [
+        "move.capture.clinch_break_push_v1"
+      ],
+      "chain_checks": {
+        "entry_then_break": true,
+        "break_then_jab": true,
+        "knockdown_getup_jab": true
+      },
+      "not_added": {
+        "punch.lead_hook_v1": "all 4 takes are straight punches, not hooks",
+        "guard.block_low_v1": "defender does not drop to a low body block",
+        "react.knockdown_airborne_back_v1": "best take camera shift 2.701 px exceeds 2 px; take 2 has an impact flash and 15 px shift"
       }
     }
   },
@@ -5512,6 +5527,29 @@
         "two_actor",
         "locomotion_pair",
         "walk_side_by_side"
+      ]
+    },
+    {
+      "move_id": "move.capture.clinch_break_push_v1",
+      "file": "moves/move.capture.clinch_break_push_v1.json",
+      "display_name": "Clinch Break by Push (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 73,
+      "target_region": "chest",
+      "start_posture": "clinch",
+      "end_posture": "standing",
+      "lookup_phrase": "break out of a collar-tie clinch by pushing the opponent away and reset to standing guard",
+      "tags": [
+        "clinch",
+        "clinch.break_push_v1",
+        "clinch_break",
+        "push_off",
+        "clinch_to_standing",
+        "two_person",
+        "roundtrip_capture"
       ]
     }
   ]

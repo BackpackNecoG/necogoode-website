@@ -44,3 +44,12 @@ Because `kimodo` (611), `yt` (70), `momask` (50), and `anime` (18) are `private_
 4. **`clinch.entry_v1` & `clinch.break_v1`** (bridges striking range to clinch-knee).
 5. **`punch.lead_hook_v1`** (completes commercial-OK 4-punch boxing set alongside jab, cross, and the 9 new uppercuts).
 6. **`react.knockdown_airborne_back_v1`** (true anime launch-back reaction).
+
+## Capture follow-up
+
+- Library moves now: **227** (Class A 162, Class B 65).
+- Schema validation: **227 PASS / 0 FAIL**.
+- Chaining: **42558 compatible / 51302 checked**.
+- Added this step: move.capture.clinch_break_push_v1.
+- Not added: punch.lead_hook_v1 (takes are straight punches), guard.block_low_v1 (no low block), react.knockdown_airborne_back_v1 (camera shift 2.701 px, plus an inverted tumble).
+- Chain checks: {"entry_then_break": true, "break_then_jab": true, "knockdown_getup_jab": true}
