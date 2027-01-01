@@ -1,55 +1,91 @@
-# Move Library v1.1 — Studio Audit, License Filter & Conversational Readiness
+# Move Library v1.2 — Full Catalogue Conversion, Scene Authoring Schema & Limb-Aware Chaining
 
-- **Updated (UTC):** `2027-01-01T20:38:32Z`
-- **Converter Tool:** `grok/process/move_library_v1/tools/convert_l4_to_move_clip.py` (23 L4 bones -> UE 5.8 Mannequin names, height-H normalized, 4-decimal normalized quat_xyzw, commercial-OK license filter)
-- **Excluded Clips Manifest:** `grok/process/move_library_v1/excluded_mocap.json` (lists all 749 `private_only` clips + 392 catalogue-rejected clips with exact reasons)
+- **Updated (UTC):** `2027-01-01T21:33:01Z`
+- **Converter Tool:** `grok/process/move_library_v1/tools/convert_l4_to_move_clip.py` (23 L4 bones -> UE 5.8 Mannequin names, height-H normalized, 4-decimal normalized quat_xyzw). Each clip records a neutral `source` {dataset, path} for reconversion.
+- **Failures Log:** `grok/process/move_library_v1/excluded_mocap.json` (only genuine conversion/validation failures; currently 0).
 
-## 1. Exact Counts (v1.1)
+## 1. Library Totals
 
 | Category | Count | Details |
 |---|---:|---|
-| **Migrated Class A (Dense Per-Frame)** | **161** | 27 v1.0 clips + **128** newly converted `commercial_ok` L4 mocap clips (112 `pexels` + 16 `keyframes` L4-rotated procedural upgrades) |
-| **Migrated Class B (Partial / Parametric / Templates)** | **65** | 55 live `block_registry.json` engine/prototype/golden blocks + 5 `pose_solver/templates` + 5 `grok/library_proposals/strikes_v51` |
-| **Total Validated Moves in Library** | **226** | **226 PASS / 0 FAIL** (`jsonschema` Draft 2020-12); **50,850** chaining pairs (**42,346** compatible, **8,504** incompatible) |
-| **Excluded Usable Mocap (`private_only`)** | **749** | Strictly excluded per commercial-OK policy: `kimodo` (611), `yt` (70), `momask` (50), `anime` (18) — includes all 38 `getup` and 74 `dodge` clips |
-| **Catalogue-Rejected Mocap** | **392** | `type_not_used` (122), `too_short` (103), `no_clear_impact` (74), `trunk_teleport` (56), `pose_pop_one_frame_glitch` (28), `no_l4_on_base_humanoid` (9) |
+| **Total moves in library** | **1370** | 1370 PASS / 0 FAIL (jsonschema Draft 2020-12) |
+| Class A (dense per-frame) | 1305 | |
+| Class B (partial / parametric / templates) | 65 | No dense limb data; limb states unavailable, chaining falls back to the base rule |
+| Earlier library + captured moves | 229 | Includes the round-trip captures added on main (get-ups, slips/sway, clinch entry, clinch break, high block, airborne knockdown) |
+| Converted from catalogue usable batch | 749 | anime 18, kimodo 611, momask 50, yt 70 |
+| Converted from catalogue-rejected | 392 | All 392 passed validation; each carries `quality: "catalogue_rejected"` plus the catalogue reason: no_clear_impact 74, no_l4_on_base_humanoid 9, pose_pop_one_frame_glitch 28, too_short 103, trunk_teleport 56, type_not_used 122 |
 
-## 2. Specific Gap Check After v1.1 Commercial-OK Mocap Batch
+By dataset: anime 37, block_registry 55, choreographer 8, grok_library_proposals 5, grok_roundtrip_test1 1, interaction_templates 5, keyframes 16, kimodo 794, momask 60, pexels 214, procedural_moves 16, strike_layers 2, studio 9, yt 148.
 
-| Requested Gap | Status After v1.1 | Commercial-OK Clip IDs Filling It (or Why Still Open) |
-|---|---|---|
-| **1. `react.get_up` (supine/prone -> standing)** | **STILL OPEN** | 0 commercial-OK (all 38 mocap `getup` clips in catalogue are `private_only`). |
-| **2. Fight-bounce guard idle** | **FILLED (37 clips)** | 17 `guard` + 20 `stance` clips, e.g. `move.mocap.pexels_6296447_left_fighter_0000_guard`, `move.mocap.pexels_6296447_left_fighter_0016_stance`, `move.mocap.pexels_6296447_left_fighter_0046_guard` (base full-body clips; still need an additive bounce layer for overlays). |
-| **3. High and low blocks** | **PARTIAL (Chibi only — 4 clips)** | `move.mocap.keyframes_proc_chibi_block_high`, `move.mocap.keyframes_proc_chibi_block_mid`, `move.mocap.keyframes_proc_chibi_cover_tuck`, `move.mocap.keyframes_proc_chibi_parry_palm`; 0 adult commercial-OK blocks (89 adult mocap blocks are `private_only`). |
-| **4. Clinch entry and break** | **STILL OPEN** | 0 commercial-OK clinch entry/break clips (we gained 4 `knee_strike` clips: `move.mocap.pexels_7777386_left_fighter_0075_knee_strike, move.mocap.pexels_7777387_left_fighter_0092_knee_strike, move.mocap.pexels_7777387_right_fighter_0077_knee_strike, move.mocap.pexels_7777758_left_fighter_0081_knee_strike`, plus UE 5.8-proven `move.clinch.rising_knee_roundtrip_v1`). |
-| **5. Lead hook & rear uppercut** | **PARTIAL (Uppercut FILLED — 9 clips; Hook OPEN)** | Uppercut filled by 9 `pexels` clips: `move.mocap.pexels_7777386_right_fighter_0044_uppercut, move.mocap.pexels_7777386_right_fighter_0073_uppercut, move.mocap.pexels_7777386_right_fighter_0079_uppercut, move.mocap.pexels_7777386_right_fighter_0129_uppercut, move.mocap.pexels_7777386_right_fighter_0134_uppercut` (+4 more). Lead hook has 0 commercial-OK mocap clips (still Class B `move.reg.punch_lead_hook_v1`). |
-| **6. Round body kick & side kick** | **PARTIAL (19 adult kicks)** | 12 `kick` + 5 `high_kick` + `tornado_kick` + `low_sweep`, e.g. `move.mocap.keyframes_proc_low_sweep, move.mocap.keyframes_proc_tornado_kick, move.mocap.pexels_6296447_left_fighter_0366_kick, move.mocap.pexels_7777386_left_fighter_0071_kick, move.mocap.pexels_7777386_left_fighter_0075_knee_strike` (catalogue labels are generic `kick`/`high_kick` rather than explicit `round_body`/`side`). |
-| **7. Slips and sways** | **STILL OPEN** | 0 commercial-OK (all 74 mocap `dodge` clips in catalogue are `private_only`; still Class B `move.reg.dodge_sway_slip_vs_jab_v1`, `head_slip_L/R`). |
-| **8. Airborne knockback** | **PARTIAL (Grounded knockdowns + airborne jumps)** | 3 L4-rotated knockdowns (`keyframes_proc_react_fall_back`, `keyframes_proc_react_fall_back_down`, `keyframes_proc_react_fall_swept_down`) + 2 `pexels` airborne acrobatic clips (`move.mocap.pexels_6296447_left_fighter_0354_airborne, move.mocap.pexels_7780185_left_fighter_0037_airborne`); 43 other knockdowns are `private_only`. |
+Storage: newly converted clips are stored as `.json.gz` (gzip minified JSON); earlier clips and captures stay plain `.json`.
 
-## 3. What You Can Script RIGHT NOW (Expanded 11-Beat Exchange)
+## 2. Scene-Authoring Schema (move_clip_v1.1)
 
-With **155 Class A dense per-frame moves** (including 128 newly converted UE 5.8 Mannequin-mapped commercial-OK mocap clips) + **65 Class B engine/template moves**, we can now script a full **11-beat Dark vs. Shadow anime exchange** where every single transition passes our pose-chaining validator:
+Every clip is `move_clip_v1.1`; v1.0 clips remain valid.
 
-> **Scene:** Dark opens in a live mocap fighting guard (`move.mocap.pexels_6296447_left_fighter_0000_guard`), circles Shadow (`move.reg.footwork_circle_v2`), snaps a layered lead jab (`move.strike.lead_jab_layer_v1`) and rear cross (`move.strike.rear_cross_layer_v1`), then rips a commercial-OK mocap uppercut (`move.mocap.pexels_7777386_right_fighter_0044_uppercut`) into a close-range mocap knee (`move.mocap.pexels_7777386_left_fighter_0075_knee_strike`) and our UE 5.8-proven 145-frame Muay Thai clinch rising knee (`move.clinch.rising_knee_roundtrip_v1`). Shadow staggers backward (`move.proc.react_stagger_back_v1`), Dark explodes forward with a mocap dash (`move.mocap.pexels_7777386_left_fighter_0048_dash`) into a high kick (`move.mocap.pexels_7777386_left_fighter_0081_high_kick`), sending Shadow flat onto his back (`move.mocap.keyframes_proc_react_fall_back_down`).
+- `entry_state` / `exit_state`: posture, stance, guard, facing, range, lead foot, root velocity, plus `limb_state`: for each hand, elbow, foot and knee, position relative to the pelvis in H and velocity, plus `weight_side`. Computed for 1305 clips; unavailable for 65 Class B clips.
+- `scene_role`: beat / filler / transition / reaction. Counts: beat 790, filler 319, reaction 106, transition 155.
+- `intent`: action, target (head/body/legs/none), strike_type, direction, side, keywords.
+- `contact`: contact frame + effector + target region.
+- `phases`: windup, travel, contact (frame + effector + target region), follow_through, recovery, with frame ranges.
+- `cancel_windows`: frames during recovery where the next move may begin early.
+- `interaction_events`: paired attacker/defender records on 441 clips. The defender reaction is chosen by target region and force class (`scene_authoring/reaction_table.json`) and starts on the contact frame, so both characters change on the same frame.
+- Scene objects: `filler_pool_v0.1`, `named_sequence_v0.1`, `scene_script_v0.1`, `scene_resolution_v0.1`.
 
-*(Alternative finisher: Dark throws the L4-rotated `move.mocap.keyframes_proc_low_sweep` -> Shadow swept onto his back `move.mocap.keyframes_proc_react_fall_swept_down` — all 4/4 transitions PASS.)*
+## 3. How Moves Tie Together
 
-## 4. Remaining Priority Gaps (Commercial-OK)
+1. Each move records entry and exit state, including limb positions. Two moves chain when the first exit matches the second entry under the base rule (posture, stance, pelvis height, facing, distance) and the next move's starting limb positions are reachable.
+2. A script names key beats; the planner maps each beat's intent to a move and aligns the contact frame.
+3. Gaps are filled from the filler pool, and saved combos (`named_sequence`) can be called by name.
 
-Because `kimodo` (611), `yt` (70), `momask` (50), and `anime` (18) are `private_only`, these **6 high-frequency gaps** still need commercial-OK capture or procedural/engine baking:
-1. **`react.get_up_v1`** (supine/prone -> standing) — #1 blocker for multi-knockdown scenes.
-2. **Adult `guard.block_high_v1` & `guard.block_low_v1`** (reusable overlay layers).
-3. **Adult `dodge.sway_slip_vs_jab_v1` / `head.slip_L/R`** (0 commercial-OK dodges).
-4. **`clinch.entry_v1` & `clinch.break_v1`** (bridges striking range to clinch-knee).
-5. **`punch.lead_hook_v1`** (completes commercial-OK 4-punch boxing set alongside jab, cross, and the 9 new uppercuts).
-6. **`react.knockdown_airborne_back_v1`** (true anime launch-back reaction).
+## 4. Chaining Matrix (full library, 1370 moves)
 
-## Capture follow-up
+| Check | Ordered pairs | Compatible |
+|---|---:|---:|
+| Base rule (posture/stance/pelvis/yaw/distance) | 1,875,530 | 1,613,956 |
+| Limb-aware, mean limb gap <= 0.15 H | 1,875,530 | 541,625 |
+| Limb-aware, mean limb gap <= 0.25 H | 1,875,530 | 1,274,268 |
 
-- Library moves now: **229** (Class A 164, Class B 65).
-- Schema validation: **229 PASS / 0 FAIL**.
-- Chaining: **43175 compatible / 52212 checked**.
-- Added this step: move.capture.react_knockdown_airborne_back_v1 (retry take 3).
-- Not added: punch.lead_hook_v1 (retry elbow angles at contact 171.5, 177.1, 178.6 deg, outside 70-110), guard.block_low_v1 (retry takes are not a low body block).
-- Chain checks: {"entry_then_break": true, "break_then_jab": true, "jab_then_high_block": true, "knockdown_getup_jab": true, "airborne_knockdown_then_supine_getup": true, "airborne_knockdown_then_getup_then_jab": true}
+At 0.25 H, base-compatible pairs rejected by the limb check: 339,688. Pairs without limb data keep the base decision: 154,204.
+
+Limb-aware compatible pairs by threshold: 0.08 H -> 226,331, 0.1 H -> 279,857, 0.12 H -> 360,034, 0.15 H -> 541,625, 0.2 H -> 956,916, 0.25 H -> 1,274,268, 0.3 H -> 1,455,361.
+
+The scene planner currently uses 0.25 H.
+
+## 5. Worked Example Scene
+
+Script: "Dark and Shadow face off in guard. They trade punches. Shadow lands a cross to the face. Dark staggers. Both reset to guard." (`scene_authoring/scene_script_example_trade_punches.json`)
+
+**Dark**
+
+| Frames | Role | Beat | Move | Contact (global frame) |
+|---|---|---|---|---|
+| 0-9 | filler | b0 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance` |  |
+| 6-17 | filler | b1 | `move.mocap.pexels_6296447_left_fighter_0000_guard` |  |
+| 15-37 | beat | b1 | `move.choreo.jab_manny_v2` | 25 |
+| 35-46 | filler | b1 | `move.mocap.pexels_6296447_left_fighter_0000_guard` |  |
+| 44-73 | filler | b1 | `move.mocap.pexels_6296447_left_fighter_0016_stance` |  |
+| 70-79 | filler | b2 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance` |  |
+| 75-100 | reaction | b3 | `move.mocap.keyframes_proc_react_stagger_back` |  |
+| 98-127 | filler | b4 | `move.mocap.pexels_6296447_left_fighter_0016_stance` |  |
+
+**Shadow**
+
+| Frames | Role | Beat | Move | Contact (global frame) |
+|---|---|---|---|---|
+| 0-9 | filler | b0 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance` |  |
+| 6-35 | filler | b1 | `move.mocap.pexels_6296447_left_fighter_0016_stance` |  |
+| 32-43 | filler | b1 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance` |  |
+| 41-50 | filler | b1 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0157_stance` |  |
+| 46-59 | beat | b1 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_a_0118_punch` | 50 |
+| 55-66 | filler | b2 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance` |  |
+| 64-91 | beat | b2 | `move.strike.rear_cross_layer_v1` | 75 |
+| 89-100 | filler | b3 | `move.mocap.pexels_6296447_left_fighter_0000_guard` |  |
+| 97-108 | filler | b4 | `move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0343_stance` |  |
+
+Shadow's cross contacts on global frame 75, and Dark's stagger starts on frame 75. All 15 links pass the base rule and the limb-aware rule at 0.25 H. At 0.15 H, 9 of 15 links have a mean limb gap above the threshold. Resolution: `scene_authoring/scene_resolution_example_trade_punches.json`.
+
+## 6. Hook and Low Body Block Check
+
+- Bent-arm lead hook (lead elbow 70-110 degrees at contact, horizontal arc at head height): best candidate `move.mocap.pexels_7777386_right_fighter_0073_uppercut` (quality ok). Lead left elbow is 84.3 degrees at contact frame 11; during the swing the left hand travels outward across the body at head height (about 0.17 H above the shoulder) with little vertical change. It is labelled uppercut and its contact effector is recorded as l_elbow. The three named hook clips (`move.choreo.hook_manny_v2`, `move.choreo.hook_quinn_v2`, `move.choreo.hook_shadow_v1.7e`) have lead elbow angles of 115.2, 134.4 and 129.7 degrees at contact, outside 70-110. `move.reg.punch_lead_hook_v1` is a parametric placeholder with no bone data.
+- Low body block (forearm dropped to the ribs): best candidate `move.mocap.momask_block_low_s2` (quality ok). From about frame 33 to 39 both forearm midpoints sit about 0.12-0.14 H above the pelvis, roughly halfway from pelvis to shoulder (shoulder about 0.25 H above pelvis). Alternates: `move.mocap.momask_block_low_s1` and `move.mocap.momask_block_low_s3`.
