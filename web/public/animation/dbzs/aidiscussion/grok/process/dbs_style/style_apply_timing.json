@@ -1,0 +1,20 @@
+{
+  "style_apply_in_ue_s": 19.433,
+  "dst_map": "/Game/GrokEngineScene/DBS/L_DBSStage",
+  "styled_counts": {
+    "character": 2,
+    "character_outline": 2,
+    "environment_canyon": 23,
+    "buildings_props": 44,
+    "sky": 1,
+    "fx": 32
+  },
+  "materials_created": [
+    "/Game/GrokEngineScene/DBS/Materials/MPC_DBS",
+    "/Game/GrokEngineScene/DBS/Materials/M_DBS_ImpactFrame",
+    "/Game/GrokEngineScene/DBS/Materials/M_DBS_SpeedLines",
+    "/Game/GrokEngineScene/DBS/Materials/M_DBS_AuraFlame",
+    "/Game/GrokEngineScene/DBS/Materials/M_DBS_LimbSmear",
+    "/Game/GrokEngineScene/DBS/Materials/M_DBS_EnergyBlast"
+  ]
+}

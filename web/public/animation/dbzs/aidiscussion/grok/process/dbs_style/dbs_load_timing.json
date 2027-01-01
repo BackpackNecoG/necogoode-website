@@ -1,0 +1,18 @@
+{
+  "scene_id": "dbs_style_scene2",
+  "mode": "full",
+  "frame_range": [
+    1,
+    282
+  ],
+  "n_render_frames": 281,
+  "fps": 30,
+  "map_path": "/Game/GrokEngineScene/DBS/L_DBSStage",
+  "seq_path": "/Game/GrokEngineScene/DBS/Seq/LS_dbs_style_scene2",
+  "mrq_path": "/Game/GrokEngineScene/DBS/Seq/MRQ_dbs_style_scene2",
+  "output_dir": "C:\\AI\\Tools\\anim-studio\\unreal_target_dev\\FightStage\\Saved\\MovieRenders\\dbs_style_scene2",
+  "map_load_s": 4.184,
+  "anim_write_s": 0.122,
+  "fx_seq_build_s": 0.525,
+  "total_in_ue_s": 5.508
+}

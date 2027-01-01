@@ -1,0 +1,72 @@
+[
+    {
+        "name":  "baseline_145_205",
+        "mode":  "baseline",
+        "range":  "145,205",
+        "frames":  60,
+        "mrq_wall_s":  20.511,
+        "gpu_span_s":  2.371,
+        "ms_per_frame":  40.18,
+        "fps":  24.89
+    },
+    {
+        "name":  "no_pp_145_205",
+        "mode":  "no_pp",
+        "range":  "145,205",
+        "frames":  70,
+        "mrq_wall_s":  21.027,
+        "gpu_span_s":  2.632,
+        "ms_per_frame":  38.15,
+        "fps":  26.21
+    },
+    {
+        "name":  "no_blast_145_205",
+        "mode":  "no_blast",
+        "range":  "145,205",
+        "frames":  70,
+        "mrq_wall_s":  22.024,
+        "gpu_span_s":  2.936,
+        "ms_per_frame":  42.55,
+        "fps":  23.5
+    },
+    {
+        "name":  "no_smear_dust_145_205",
+        "mode":  "no_smear_dust",
+        "range":  "145,205",
+        "frames":  70,
+        "mrq_wall_s":  21.546,
+        "gpu_span_s":  2.83,
+        "ms_per_frame":  41.02,
+        "fps":  24.38
+    },
+    {
+        "name":  "full_145_205",
+        "mode":  "full",
+        "range":  "145,205",
+        "frames":  70,
+        "mrq_wall_s":  21.528,
+        "gpu_span_s":  2.872,
+        "ms_per_frame":  41.62,
+        "fps":  24.03
+    },
+    {
+        "name":  "no_aura_1_45",
+        "mode":  "no_aura",
+        "range":  "1,45",
+        "frames":  44,
+        "mrq_wall_s":  20.035,
+        "gpu_span_s":  1.796,
+        "ms_per_frame":  41.78,
+        "fps":  23.94
+    },
+    {
+        "name":  "full_1_45",
+        "mode":  "full",
+        "range":  "1,45",
+        "frames":  44,
+        "mrq_wall_s":  20.025,
+        "gpu_span_s":  1.788,
+        "ms_per_frame":  41.58,
+        "fps":  24.05
+    }
+]

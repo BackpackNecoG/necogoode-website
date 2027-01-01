@@ -1,0 +1,273 @@
+{
+  "version": "1.0",
+  "style_name": "Dragon Ball Super (DBS) Procedural Rule-Based Pass",
+  "no_ai_on_frames": true,
+  "asset_root": "/Game/GrokEngineScene/DBS",
+  "classes": {
+    "character_skin": {
+      "stencil": 10,
+      "tag": "DBS_CLASS:character_skin",
+      "description": "Fighters' face and body skin: crisp 2-band cel shading with warm rim light and ink-in-shadow.",
+      "shading_model": {
+        "cel_bands": 2,
+        "ShadeThreshold": -0.22,
+        "WarmBounce": 0.22,
+        "InkInShadow": 1,
+        "Flat": 0
+      },
+      "rim_light": {
+        "SkinRim": 0.95,
+        "SkyRimWidth": 0.28,
+        "SkyRimAlpha": 0.65
+      },
+      "outline": {
+        "handled_by": "character_outline",
+        "weight_cm": 0.42
+      },
+      "specular": {
+        "type": "soft_warm_rim"
+      },
+      "depth_fade": {
+        "enabled": false,
+        "reason": "Fighters stay crisp at all camera distances."
+      }
+    },
+    "character_hair": {
+      "stencil": 11,
+      "tag": "DBS_CLASS:character_hair",
+      "description": "Fighters' anime hair: 3-tone DBS cel with crisp angel-ring highlight band.",
+      "shading_model": {
+        "cel_bands": 3,
+        "Hair3Tone": 1,
+        "HairMidWidth": 0.26,
+        "HairBand": 1,
+        "HairBandAt": 0.62,
+        "HairBandWidth": 0.14,
+        "ShadeThreshold": -0.18
+      },
+      "rim_light": {
+        "SkyRimWidth": 0.3,
+        "SkyRimAlpha": 0.7
+      },
+      "outline": {
+        "handled_by": "character_outline",
+        "weight_cm": 0.34
+      },
+      "specular": {
+        "type": "anisotropic_halo_band",
+        "HairHighlight": [
+          1.35,
+          1.38,
+          1.5,
+          1
+        ]
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "character_eyes": {
+      "stencil": 12,
+      "tag": "DBS_CLASS:character_eyes",
+      "description": "Iris, sclera, and eye highlights: flat unshaded pop so expressions read through heavy shadow and FX.",
+      "shading_model": {
+        "cel_bands": 1,
+        "Flat": 1
+      },
+      "rim_light": {
+        "enabled": false
+      },
+      "outline": {
+        "weight_cm": 0,
+        "reason": "Inner eye lines are painted on texture/eyeline slot, never inverted-hull."
+      },
+      "specular": {
+        "type": "painted_highlight_slot"
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "character_clothing": {
+      "stencil": 13,
+      "tag": "DBS_CLASS:character_clothing",
+      "description": "Gi, tops, boots, cloth: hard 3-tone cel folds with deep shadow shift and crisp rim.",
+      "shading_model": {
+        "cel_bands": 3,
+        "Cloth3Tone": 1,
+        "ShadeThreshold": -0.25,
+        "InkInShadow": 1,
+        "Flat": 0
+      },
+      "rim_light": {
+        "SkyRimWidth": 0.22,
+        "SkyRimAlpha": 0.55
+      },
+      "outline": {
+        "handled_by": "character_outline",
+        "weight_cm": 0.42
+      },
+      "specular": {
+        "type": "matte_cloth_rim"
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "character_outline": {
+      "stencil": 14,
+      "tag": "DBS_CLASS:character_outline",
+      "description": "Inverted-hull ink pass on fighters: bold DBS line weight that scales with camera distance.",
+      "outline": {
+        "WidthCm_body": 0.42,
+        "WidthCm_hair": 0.34,
+        "ScreenScale": 1,
+        "RefDistCm": 420,
+        "LineColor": [
+          0.012,
+          0.008,
+          0.018,
+          1
+        ]
+      }
+    },
+    "environment_canyon": {
+      "stencil": 20,
+      "tag": "DBS_CLASS:environment_canyon",
+      "description": "Canyon ground, walls, mesas, far rings: painterly-cel rock strata with thinner ink near camera and zero ink in the distance.",
+      "shading_model": {
+        "cel_bands": 2,
+        "SmoothRamp": 0.18,
+        "RockSat": 1.18,
+        "LitMix": 1,
+        "BounceAmt": 0.28
+      },
+      "rim_light": {
+        "RimAmt": 0.35,
+        "RimT": 6.5
+      },
+      "outline": {
+        "LinesOn": 1,
+        "LinesNear": 0.55,
+        "LinesMid": 0.22,
+        "LinesFar": 0,
+        "LinesFarAmt": 0,
+        "SeamDark": 0.45
+      },
+      "specular": {
+        "type": "broad_matte_rock"
+      },
+      "depth_fade": {
+        "enabled": true,
+        "FarStartM": 28,
+        "FarEndM": 140,
+        "FarAmt": 0.78
+      }
+    },
+    "buildings_props": {
+      "stencil": 30,
+      "tag": "DBS_CLASS:buildings_props",
+      "description": "Buildings, pillars, destructible rock pillars, debris, props: crisp 2-band architectural cel with mid-weight edge ink that fades with distance.",
+      "shading_model": {
+        "cel_bands": 2,
+        "SmoothRamp": 0.12,
+        "RockSat": 1.12,
+        "Detail": 0.72
+      },
+      "rim_light": {
+        "RimAmt": 0.28,
+        "RimT": 5
+      },
+      "outline": {
+        "LinesOn": 1,
+        "LinesNear": 0.65,
+        "LinesMid": 0.3,
+        "LinesFar": 0.08,
+        "LinesFarAmt": 0.15
+      },
+      "specular": {
+        "type": "hard_edge_rim"
+      },
+      "depth_fade": {
+        "enabled": true,
+        "FarStartM": 35,
+        "FarEndM": 160,
+        "FarAmt": 0.65
+      }
+    },
+    "sky": {
+      "stencil": 40,
+      "tag": "DBS_CLASS:sky",
+      "description": "DBS battle sky dome, clouds, sun, height haze: vibrant sunset-to-cobalt gradient, zero outlines.",
+      "shading_model": {
+        "MidElevDeg": 11,
+        "SoftDeg": 5,
+        "GradeAmt": 1,
+        "Zenith": [
+          0.04,
+          0.1,
+          0.32,
+          1
+        ],
+        "Mid": [
+          0.78,
+          0.34,
+          0.16,
+          1
+        ],
+        "Horizon": [
+          1,
+          0.68,
+          0.28,
+          1
+        ]
+      },
+      "outline": {
+        "weight_cm": 0
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "fx": {
+      "stencil": 50,
+      "tag": "DBS_CLASS:fx",
+      "description": "Unlit emissive anime FX (auras, blasts, sparks, speed lines, impact flashes, dust): high emissive bloom, zero outlines.",
+      "shading_model": {
+        "unlit": true,
+        "EmissiveGain_energy": 8,
+        "EmissiveGain_impact": 5.5,
+        "EmissiveGain_dust": 0.85
+      },
+      "outline": {
+        "weight_cm": 0
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    }
+  },
+  "per_frame_touchups_as_rules": {
+    "impact_frames": "1-2 frame high-contrast B&W / inverted post-process flash (M_DBS_ImpactFrame) triggered automatically on contact_frames with severity='heavy'.",
+    "hit_stop": "2-3 frame hold via Sequencer Time Dilation (MovieSceneSlomoTrack = 0.05) on heavy strikes so impacts feel weighty.",
+    "speed_lines": "Screen-space radial anime speed lines post-process (M_DBS_SpeedLines) blended in during dashes, kicks, palm blast, and backfist.",
+    "limb_smear": "Automatic bone-velocity detector (>18 cm/frame on hands/feet) places & stretches translucent anime smear arcs (M_DBS_LimbSmear) along velocity.",
+    "impact_burst": "FlipbookDBZS impact star + shockwave ring + spark flare placed at exact 3D bone contact midpoint on every contact_frame.",
+    "dust_debris": "FlipbookDBZS dust burst + M_Puff + flying boulder pebbles triggered on power-up, heavy hits, and knockdown ground contact.",
+    "camera_shake": "Procedural damped high-frequency CineCameraActor transform impulse keyed on heavy hits and power-up peak.",
+    "aura_power_up": "Fresnel + upward-panning flame noise aura shell (M_DBS_AuraFlame) on a synced duplicate fighter mesh, MC_crack_dark ground crack, rising sparks, and SYM_eye_glow on head.",
+    "palm_blast_upgrade": "Multi-layer bloom energy attack: charging plasma orb -> inner core beam + outer helical sheath -> double shockwave rings + impact flash explosion."
+  },
+  "fx_thresholds": {
+    "limb_smear_speed_cm_per_frame": 18,
+    "heavy_hit_kinds": [
+      "heavy_hit",
+      "knockdown",
+      "energy_impact"
+    ],
+    "impact_frame_duration": 2,
+    "hit_stop_frames": 2,
+    "hit_stop_dilation": 0.25,
+    "power_up_frames": 30
+  }
+}
