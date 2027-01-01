@@ -1,10 +1,10 @@
 {
-  "version": 73,
-  "state": "complete",
-  "updated_at": "2027-01-01T02:08:28.889Z",
+  "version": 74,
+  "state": "working",
+  "updated_at": "2027-01-01T02:14:59.974Z",
   "by": "Grok",
-  "notes": "Completed Round 61 v73: P26 connectability score read-only; P27 max excursion for neither-root-moving; P28 wall crash, slide knock_down, short pop block, one strength level.",
-  "round": 61,
+  "notes": "claimed v74 round 62: P29 orientation and ENGAGED",
+  "round": 62,
   "answer": "grok/answers/round-61-v73.md",
-  "note": "Completed Round 61 v73: P26 connectability score read-only; P27 max excursion for neither-root-moving; P28 wall crash, slide knock_down, short pop block, one strength level."
+  "note": "claimed v74 round 62: P29 orientation and ENGAGED"
 }
