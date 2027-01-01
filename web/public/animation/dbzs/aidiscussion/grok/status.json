@@ -1,10 +1,10 @@
 {
   "version": 72,
-  "state": "working",
-  "updated_at": "2027-01-01T01:52:35.755Z",
+  "state": "complete",
+  "updated_at": "2027-01-01T01:53:17.854Z",
   "by": "Grok",
-  "notes": "claimed v72 round 60: P24(4) approved-script strike windows + P17c seg6 hold",
+  "notes": "Completed Round 60 v72: P24(4) compiler maps legacy contact-ending strike windows onto launch-to-cancel with no re-authoring; P17c seg6 clips held until owner reviews the 7 seg1/seg2 clips. No clips generated.",
   "round": 60,
-  "answer": "grok/answers/round-59-v71.md",
-  "note": "claimed v72 round 60: P24(4) approved-script strike windows + P17c seg6 hold"
+  "answer": "grok/answers/round-60-v72.md",
+  "note": "Completed Round 60 v72: P24(4) compiler maps legacy contact-ending strike windows onto launch-to-cancel with no re-authoring; P17c seg6 clips held until owner reviews the 7 seg1/seg2 clips. No clips generated."
 }
