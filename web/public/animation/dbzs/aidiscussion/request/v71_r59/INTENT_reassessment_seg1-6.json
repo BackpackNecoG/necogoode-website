@@ -1,0 +1,271 @@
+{
+ "seg1": {
+  "hash": "a34426ff9cd60dd1",
+  "threat": {
+   "threat_rate": 1.0,
+   "clean_threat_rate": 1.0,
+   "jammed_count": 0,
+   "jammed": [],
+   "in_reach_share": 1.0,
+   "aimed_share": 1.0,
+   "on_line_share": 1.0,
+   "strikes": 20,
+   "feints_declared": 0,
+   "distance_at_strike_H": {
+    "p10": 0.28,
+    "median": 0.33,
+    "p90": 0.39
+   },
+   "wasted": []
+  },
+  "purpose": {
+   "NONE_share": 0.017,
+   "NONE_share_excluding_buildups": 0.018,
+   "NONE_frames": 16,
+   "shares": {
+    "NONE": 0.017,
+    "build-up (declared)": 0.051,
+    "close-for-a-threat": 0.407,
+    "evade-a-threat": 0.424,
+    "reset-after-contact": 0.017,
+    "take-an-angle": 0.085
+   },
+   "beats": 59,
+   "purposeless": [
+    "d_ci3 (footwork.shuffle_v2, f356-372)"
+   ]
+  }
+ },
+ "seg2": {
+  "hash": "d0b63c65ad58ba38",
+  "threat": {
+   "threat_rate": 1.0,
+   "clean_threat_rate": 0.952,
+   "jammed_count": 1,
+   "jammed": [
+    "s_a3 (S, f186): gap 0.57 m vs range 0.95 m"
+   ],
+   "in_reach_share": 1.0,
+   "aimed_share": 1.0,
+   "on_line_share": 1.0,
+   "strikes": 21,
+   "feints_declared": 0,
+   "distance_at_strike_H": {
+    "p10": 0.27,
+    "median": 0.34,
+    "p90": 0.38
+   },
+   "wasted": []
+  },
+  "purpose": {
+   "NONE_share": 0.0,
+   "NONE_share_excluding_buildups": 0.0,
+   "NONE_frames": 0,
+   "shares": {
+    "build-up (declared)": 0.046,
+    "close-for-a-threat": 0.4,
+    "evade-a-threat": 0.431,
+    "reset-after-contact": 0.092,
+    "take-an-angle": 0.031
+   },
+   "beats": 65,
+   "purposeless": []
+  }
+ },
+ "seg3": {
+  "hash": "f7f67271e353ccca",
+  "threat": {
+   "threat_rate": 0.947,
+   "clean_threat_rate": 0.737,
+   "jammed_count": 4,
+   "jammed": [
+    "s_kk1 (S, f124): gap 0.19 m vs range 0.95 m",
+    "d_cr2 (D, f232): gap 0.17 m vs range 0.68 m",
+    "s_bd2 (S, f244): gap 0.32 m vs range 0.68 m",
+    "s_j2 (S, f258): gap 0.12 m vs range 0.57 m"
+   ],
+   "in_reach_share": 0.947,
+   "aimed_share": 1.0,
+   "on_line_share": 1.0,
+   "strikes": 19,
+   "feints_declared": 0,
+   "distance_at_strike_H": {
+    "p10": 0.11,
+    "median": 0.31,
+    "p90": 0.4
+   },
+   "wasted": [
+    "d_hk1 (D, f40): out of range (gap 0.62 m > range 0.52 m)"
+   ]
+  },
+  "purpose": {
+   "NONE_share": 0.034,
+   "NONE_share_excluding_buildups": 0.036,
+   "NONE_frames": 48,
+   "shares": {
+    "NONE": 0.034,
+    "build-up (declared)": 0.051,
+    "close-for-a-threat": 0.475,
+    "evade-a-threat": 0.39,
+    "reset-after-contact": 0.034,
+    "take-an-angle": 0.017
+   },
+   "beats": 59,
+   "purposeless": [
+    "s_dash2 (locomotion.dash_v5, f268-280)",
+    "s_walk (locomotion.walk_v1, f348-384)"
+   ]
+  }
+ },
+ "seg4": {
+  "hash": "843e0d1e4c198057",
+  "threat": {
+   "threat_rate": 0.889,
+   "clean_threat_rate": 0.833,
+   "jammed_count": 1,
+   "jammed": [
+    "d_j2 (D, f246): gap 0.30 m vs range 0.68 m"
+   ],
+   "in_reach_share": 0.889,
+   "aimed_share": 1.0,
+   "on_line_share": 1.0,
+   "strikes": 18,
+   "feints_declared": 0,
+   "distance_at_strike_H": {
+    "p10": 0.24,
+    "median": 0.32,
+    "p90": 0.43
+   },
+   "wasted": [
+    "d_kk1 (D, f154): out of range (gap 1.04 m > range 0.95 m)",
+    "d_up2 (D, f206): out of range (gap 0.59 m > range 0.50 m)"
+   ]
+  },
+  "purpose": {
+   "NONE_share": 0.073,
+   "NONE_share_excluding_buildups": 0.078,
+   "NONE_frames": 66,
+   "shares": {
+    "NONE": 0.073,
+    "build-up (declared)": 0.073,
+    "close-for-a-threat": 0.327,
+    "evade-a-threat": 0.418,
+    "reset-after-contact": 0.091,
+    "take-an-angle": 0.018
+   },
+   "beats": 55,
+   "purposeless": [
+    "s_st1 (footwork.shuffle_v2, f0-14)",
+    "s_ci0 (footwork.shuffle_v2, f14-30)",
+    "d_follow (locomotion.dash_v5, f366-378)",
+    "d_set (footwork.shuffle_v2, f378-402)"
+   ]
+  }
+ },
+ "seg5": {
+  "hash": "75f3ababb2cd6233",
+  "threat": {
+   "threat_rate": 1.0,
+   "clean_threat_rate": 1.0,
+   "jammed_count": 0,
+   "jammed": [],
+   "in_reach_share": 1.0,
+   "aimed_share": 1.0,
+   "on_line_share": 1.0,
+   "strikes": 15,
+   "feints_declared": 0,
+   "distance_at_strike_H": {
+    "p10": 0.26,
+    "median": 0.32,
+    "p90": 0.34
+   },
+   "wasted": []
+  },
+  "purpose": {
+   "NONE_share": 0.0,
+   "NONE_share_excluding_buildups": 0.0,
+   "NONE_frames": 0,
+   "shares": {
+    "build-up (declared)": 0.095,
+    "close-for-a-threat": 0.452,
+    "evade-a-threat": 0.405,
+    "reset-after-contact": 0.048
+   },
+   "beats": 42,
+   "purposeless": []
+  }
+ },
+ "seg6": {
+  "hash": "6ab2975dcb42b958",
+  "threat": {
+   "threat_rate": 1.0,
+   "clean_threat_rate": 1.0,
+   "jammed_count": 0,
+   "jammed": [],
+   "in_reach_share": 1.0,
+   "aimed_share": 1.0,
+   "on_line_share": 1.0,
+   "strikes": 15,
+   "feints_declared": 1,
+   "distance_at_strike_H": {
+    "p10": 0.29,
+    "median": 0.33,
+    "p90": 0.44
+   },
+   "wasted": []
+  },
+  "purpose": {
+   "NONE_share": 0.05,
+   "NONE_share_excluding_buildups": 0.053,
+   "NONE_frames": 36,
+   "shares": {
+    "NONE": 0.05,
+    "build-up (declared)": 0.05,
+    "close-for-a-threat": 0.45,
+    "evade-a-threat": 0.35,
+    "reset-after-contact": 0.075,
+    "take-an-angle": 0.025
+   },
+   "beats": 40,
+   "purposeless": [
+    "d_ci1 (footwork.circle_v2, f176-194)",
+    "d_over (footwork.shuffle_v2, f250-268)"
+   ]
+  }
+ },
+ "BASELINE_dense_seg2": {
+  "threat": {
+   "threat_rate": 0.68,
+   "in_reach_share": 0.68,
+   "aimed_share": 1.0,
+   "on_line_share": 1.0,
+   "strikes": 25,
+   "distance_at_strike_H": {
+    "p10": 0.34,
+    "median": 0.36,
+    "p90": 0.36
+   },
+   "wasted": [
+    "d_hk1 (D, f34): out of range (gap 0.62 m > range 0.52 m)",
+    "s_hk1 (S, f54): out of range (gap 0.62 m > range 0.52 m)",
+    "d_up1 (D, f64): out of range (gap 0.62 m > range 0.50 m)",
+    "d_s1 (D, f78): out of range (gap 0.62 m > range 0.52 m)",
+    "s_s2 (S, f94): out of range (gap 0.62 m > range 0.52 m)",
+    "d_s2 (D, f94): out of range (gap 0.62 m > range 0.50 m)",
+    "s_s3 (S, f108): out of range (gap 0.62 m > range 0.52 m)",
+    "s_up1 (S, f124): out of range (gap 0.62 m > range 0.50 m)"
+   ]
+  },
+  "purpose": {
+   "NONE_share": 0.0,
+   "NONE_share_excluding_buildups": 0.0,
+   "shares": {
+    "close-for-a-threat": 0.28,
+    "evade-a-threat": 0.48,
+    "reset-after-contact": 0.12,
+    "take-an-angle": 0.12
+   },
+   "purposeless": []
+  }
+ }
+}
