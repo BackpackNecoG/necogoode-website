@@ -88,7 +88,36 @@ function setCors(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Stage-Token, Authorization");
 }
 
+function runWorker(scriptObj) {
+  return new Promise((resolve, reject) => {
+    const sock = net.connect({ host: "127.0.0.1", port: 18765 });
+    let buf = "";
+    const timer = setTimeout(() => { sock.destroy(); reject(new Error("stage worker timeout")); }, 120000);
+    sock.on("connect", () => {
+      sock.write(JSON.stringify({ scene_script: scriptObj }) + "\n");
+    });
+    sock.on("data", d => { buf += d.toString("utf8"); });
+    sock.on("error", err => { clearTimeout(timer); reject(err); });
+    sock.on("close", () => {
+      clearTimeout(timer);
+      if (!buf.trim()) { reject(new Error("stage worker closed without a response")); return; }
+      try {
+        const resp = JSON.parse(buf.trim().split("\n").pop());
+        if (!resp.ok) reject(new Error(resp.error || "stage worker failed"));
+        else resolve(resp);
+      } catch (e) { reject(e); }
+    });
+  });
+}
+
 function runCompile(scriptObj) {
+  return runWorker(scriptObj).catch(err => {
+    console.error("[stage] warm worker unavailable, falling back to python:", err && err.message || err);
+    return runCompileSpawn(scriptObj);
+  });
+}
+
+function runCompileSpawn(scriptObj) {
   return new Promise((resolve, reject) => {
     const t0 = Date.now();
     fs.writeFileSync(INCOMING_SCRIPT, JSON.stringify(scriptObj, null, 2), "utf8");

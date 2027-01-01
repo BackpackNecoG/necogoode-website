@@ -9,7 +9,7 @@ Styled hot-reload: scene_compiled.json changes -> retarget_to_styled.py ->
 ue5_load_styled_scene.load_styled_scene(..., in_place=True), including palm-blast FX.
 Playback starts at frame 1 so the frame-0 T-pose is skipped.
 """
-import json, math, os, subprocess, sys, time
+import hashlib, json, math, os, subprocess, sys, time
 import unreal
 
 ENGINE_DIR = r"C:\AI\Tools\anim-studio\grok_engine"
@@ -17,7 +17,7 @@ PS_DIR = r"C:\AI\Tools\anim-studio\pixelstream"
 if ENGINE_DIR not in sys.path:
     sys.path.insert(0, ENGINE_DIR)
 
-WATCH_SCENE = os.environ.get("GROK_SCENE_JSON", os.path.join(ENGINE_DIR, "scene_compiled.json"))
+COMPILED_SCENE = os.environ.get("GROK_SCENE_JSON", os.path.join(ENGINE_DIR, "scene_compiled.json"))
 STYLED_SCENE = os.path.join(ENGINE_DIR, "scene_compiled_styled.json")
 WATCH_CMD = os.path.join(PS_DIR, "stage_cmd.json")
 STATUS_PATH = os.path.join(PS_DIR, "stage_status.json")
@@ -36,11 +36,16 @@ def _read_mode():
     return "engine" if mode == "engine" else "styled"
 
 MODE = _read_mode()
+# Styled worker publishes the already-retargeted file once. Watch that file so
+# the compiled write cannot trigger a second reload.
+WATCH_SCENE = STYLED_SCENE if MODE == "styled" else COMPILED_SCENE
 
 _state = {
     "boot_time": time.time(),
     "initialized": False,
     "scene_mtime": 0.0,
+    "scene_hash": "",
+    "reload_count": 0,
     "cmd_mtime": 0.0,
     "last_poll": 0.0,
     "handle": None,
@@ -69,6 +74,7 @@ def _write_status():
             "fps": _state["fps"],
             "last_load_s": _state["last_load_s"],
             "last_retarget_s": _state["last_retarget_s"],
+            "reload_count": _state.get("reload_count", 0),
             "playing": _state["playing"],
             "camera_mode": _state["camera_mode"],
             "stage_mode": _state["mode"],
@@ -190,6 +196,99 @@ def _step_orbit(dt):
     cam.set_actor_location(loc, False, False)
     cam.set_actor_rotation(look, False)
 
+
+def _file_hash(path):
+    try:
+        h = hashlib.sha1()
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    except Exception:
+        return ""
+
+def _prepare_view():
+    """Hide editor chrome and ask the level viewport for a 1920x1080 picture."""
+    world = _editor_world()
+    for cmd in (
+        "DisableAllScreenMessages",
+        "r.SetRes 1920x1080w",
+    ):
+        try:
+            unreal.SystemLibrary.execute_console_command(world, cmd)
+        except Exception as e:
+            _log(f"console {cmd} note: {e}")
+    try:
+        settings_cls = unreal.load_class(None, "/Script/UnrealEd.LevelEditorViewportSettings")
+        settings = unreal.get_default_object(settings_cls)
+        for prop in ("show_actor_editor_context", "b_show_actor_editor_context"):
+            try:
+                settings.set_editor_property(prop, False)
+                _log(f"Disabled viewport setting {prop}")
+                break
+            except Exception:
+                pass
+    except Exception as e:
+        _log(f"Actor editor context note: {e}")
+    try:
+        les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+        if les and hasattr(les, "editor_set_game_view"):
+            les.editor_set_game_view(True)
+    except Exception as e:
+        _log(f"game view note: {e}")
+
+
+def _setup_rt_stream():
+    """Stream Engine_StyledCam through a 1920x1080 scene capture render target."""
+    try:
+        world = _editor_world()
+        cam = _find_camera()
+        if not cam:
+            _log("RT stream: no camera")
+            return
+        rt = unreal.RenderingLibrary.create_render_target2d(world, 1920, 1080, unreal.TextureRenderTargetFormat.RTF_RGBA8)
+        _state["rt"] = rt
+        cap = None
+        for a in _all_actors():
+            if a.get_actor_label() == "Grok_RTCapture":
+                cap = a
+                break
+        if cap is None:
+            eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+            cap = eas.spawn_actor_from_class(unreal.SceneCapture2D, cam.get_actor_location(), cam.get_actor_rotation())
+            cap.set_actor_label("Grok_RTCapture")
+        cap.set_actor_location(cam.get_actor_location(), False, False)
+        cap.set_actor_rotation(cam.get_actor_rotation(), False)
+        comp = cap.capture_component2d
+        comp.set_editor_property("texture_target", rt)
+        comp.set_editor_property("capture_every_frame", True)
+        comp.set_editor_property("capture_on_movement", True)
+        try:
+            cam_comp = cam.get_component_by_class(unreal.CameraComponent)
+            if cam_comp:
+                comp.set_editor_property("fov_angle", cam_comp.get_editor_property("field_of_view"))
+                _log(f"RT capture fov {cam_comp.get_editor_property('field_of_view')}")
+        except Exception as e:
+            _log(f"RT fov note: {e}")
+        try:
+            cap.attach_to_actor(cam, "", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_WORLD, False)
+        except Exception as e:
+            _log(f"RT attach note: {e}")
+        prod_cls = unreal.load_class(None, "/Script/PixelStreaming2.PixelStreaming2VideoProducerRenderTarget")
+        prod = unreal.new_object(prod_cls)
+        prod.set_editor_property("target", rt)
+        comp_cls = unreal.load_class(None, "/Script/PixelStreaming2.PixelStreaming2StreamerComponent")
+        stream_comp = unreal.new_object(comp_cls, cap)
+        stream_comp.set_editor_property("streamer_id", "FightStage")
+        stream_comp.set_editor_property("signalling_server_url", "ws://127.0.0.1:8888")
+        stream_comp.set_editor_property("video_producer", prod)
+        stream_comp.start_streaming()
+        _state["rt_streamer"] = stream_comp
+        _log("RT stream started FightStage 1920x1080")
+    except Exception:
+        import traceback
+        unreal.log_error("[GrokLiveStage] RT stream failed: " + traceback.format_exc())
+
 def _retarget_styled(compiled_path):
     t0 = time.time()
     cmd = [
@@ -222,8 +321,9 @@ def _reload_scene(path):
     try:
         if MODE == "styled":
             import ue5_load_styled_scene
-            _retarget_styled(path)
-            timing = ue5_load_styled_scene.load_styled_scene(STYLED_SCENE, in_place=True)
+            # The warm worker already retargets and publishes scene_compiled_styled.json once.
+            styled_path = path
+            timing = ue5_load_styled_scene.load_styled_scene(styled_path, in_place=True, configure_mrq=False, save_assets=False)
         else:
             import ue5_load_scene
             _state["last_retarget_s"] = 0.0
@@ -236,6 +336,7 @@ def _reload_scene(path):
         if seq and hasattr(unreal, "LevelSequenceEditorBlueprintLibrary"):
             _play_from_start(seq)
         _pilot_camera()
+        _state["reload_count"] = int(_state.get("reload_count", 0)) + 1
         _write_status()
         _log(f"Hot-reloaded {_state['scene_id']} ({_state['n_frames']}f) mode={MODE} load={_state['last_load_s']}s retarget={_state['last_retarget_s']}s")
     except Exception:
@@ -261,6 +362,8 @@ def _handle_cmd(cmd):
             _set_seq_frame(lsbl, START_FRAME)
             lsbl.play()
         _write_status()
+    elif ctype == "rt_stream":
+        _setup_rt_stream()
     elif ctype == "camera":
         mode = str(cmd.get("mode", "wide")).lower()
         if mode in ("wide", "close", "orbit"):
@@ -287,8 +390,11 @@ def _tick(delta_seconds):
             return
         _state["initialized"] = True
         _pilot_camera()
+        _prepare_view()
+        _setup_rt_stream()
         if os.path.exists(WATCH_SCENE):
             _state["scene_mtime"] = os.path.getmtime(WATCH_SCENE)
+            _state["scene_hash"] = _file_hash(WATCH_SCENE)
             _reload_scene(WATCH_SCENE)
         if os.path.exists(WATCH_CMD):
             _state["cmd_mtime"] = os.path.getmtime(WATCH_CMD)
@@ -317,8 +423,13 @@ def _tick(delta_seconds):
     if os.path.exists(WATCH_SCENE):
         mt = os.path.getmtime(WATCH_SCENE)
         if mt > _state["scene_mtime"]:
+            digest = _file_hash(WATCH_SCENE)
             _state["scene_mtime"] = mt
-            _reload_scene(WATCH_SCENE)
+            if digest and digest == _state.get("scene_hash"):
+                _log("Scene mtime changed but content hash is unchanged; skip reload")
+            else:
+                _state["scene_hash"] = digest
+                _reload_scene(WATCH_SCENE)
 
     if os.path.exists(WATCH_CMD):
         cmt = os.path.getmtime(WATCH_CMD)

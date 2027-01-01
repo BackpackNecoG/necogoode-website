@@ -3,7 +3,7 @@ $psDir = "C:\AI\Tools\anim-studio\pixelstream"
 $pidsPath = Join-Path $psDir "pids.json"
 if (Test-Path $pidsPath) {
   $pids = Get-Content $pidsPath -Raw | ConvertFrom-Json
-  foreach ($k in @("cloudflared", "proxy", "sws", "ue")) {
+  foreach ($k in @("cloudflared", "proxy", "worker", "sws", "ue")) {
     $id = $pids.$k
     if ($id) {
       $p = Get-Process -Id $id -ErrorAction SilentlyContinue

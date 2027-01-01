@@ -32,6 +32,10 @@ $swsProc = Start-Process -FilePath "node" -ArgumentList $swsArgs -WorkingDirecto
 $pids.sws = $swsProc.Id
 Write-Output ("Started SignallingWebServer (PID " + $swsProc.Id + ")")
 
+$workerProc = Start-Process -FilePath "C:\Python314\python.exe" -ArgumentList @((Join-Path $psDir "stage_worker.py")) -WorkingDirectory $psDir -RedirectStandardOutput (Join-Path $logsDir "worker_out.log") -RedirectStandardError (Join-Path $logsDir "worker_err.log") -WindowStyle Hidden -PassThru
+$pids.worker = $workerProc.Id
+Write-Output ("Started warm stage worker (PID " + $workerProc.Id + ")")
+
 $proxyProc = Start-Process -FilePath "node" -ArgumentList @((Join-Path $psDir "stage_proxy.mjs")) -WorkingDirectory $psDir -RedirectStandardOutput (Join-Path $logsDir "proxy_out.log") -RedirectStandardError (Join-Path $logsDir "proxy_err.log") -WindowStyle Hidden -PassThru
 $pids.proxy = $proxyProc.Id
 Write-Output ("Started stage_proxy (PID " + $proxyProc.Id + ")")
@@ -42,7 +46,7 @@ $uproj = "C:\AI\Tools\anim-studio\unreal_target_dev\FightStage\FightStage.uproje
 $runnerPy = Join-Path $psDir "ue5_live_stage_runner.py"
 $q = [char]34
 $execCmds = "py $runnerPy"
-$ueArgStr = "$q$uproj$q $map -PixelStreamingConnectionURL=ws://127.0.0.1:8888 -PixelStreamingID=FightStage -PixelStreamingEditorStartOnLaunch -PixelStreamingEditorUseRemoteSignallingServer -PixelStreamingEditorSource=LevelEditorViewport -PixelStreamingEncoderCodec=H264 -PixelStreamingWebRTCFps=30 -ResX=1280 -ResY=720 -Windowed -RenderOffscreen -Unattended -NoSplash -NoScreenMessages -ExecCmds=$q$execCmds$q"
+$ueArgStr = "$q$uproj$q $map -PixelStreamingEncoderCodec=H264 -PixelStreamingWebRTCFps=30 -ResX=1920 -ResY=1080 -WinX=-32000 -WinY=-32000 -Windowed -Unattended -NoSplash -NoScreenMessages -ExecCmds=$q$execCmds$q"
 $ueProc = Start-Process -FilePath $ueExe -ArgumentList $ueArgStr -WindowStyle Hidden -PassThru
 try { $ueProc.PriorityClass = "BelowNormal" } catch {}
 $pids.ue = $ueProc.Id
@@ -66,7 +70,7 @@ for ($i = 0; $i -lt 50; $i++) {
   Start-Sleep -Milliseconds 500
   if (Test-Path $cfLog) {
     $txt = Get-Content $cfLog -Raw -ErrorAction SilentlyContinue
-    if ($txt -match "(https://[a-z0-9-]+\.trycloudflare\.com)") {
+    if ($txt -match "(https://[a-z0-9.-]+\.trycloudflare\.com)") {
       $tunnelUrl = $Matches[1]
       break
     }
