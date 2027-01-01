@@ -1,0 +1,107 @@
+{
+  "scene_id": "engine_scene_test1",
+  "fps": 30,
+  "H_cm": 172,
+  "cast": [
+    {
+      "id": "dark",
+      "slot": "A",
+      "body": "quinn",
+      "skin": "dark_v1"
+    },
+    {
+      "id": "shadow",
+      "slot": "B",
+      "body": "quinn",
+      "skin": "shadow_v1"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b1_guard_shift",
+      "label": "1. Guard & Shift",
+      "move_id": "move.capture.dodge_slip_L_v1",
+      "src_start": 0,
+      "src_end": 12,
+      "target_frames": 15,
+      "swap_roles": false,
+      "blend_frames": 0,
+      "contact_label": null,
+      "sep_scale": 0.78
+    },
+    {
+      "beat_id": "b2a_jab_slip",
+      "label": "2a. Dark Jab / Shadow Slip",
+      "move_id": "move.capture.dodge_slip_L_v1",
+      "src_start": 14,
+      "src_end": 44,
+      "target_frames": 22,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "EVADE: SLIP",
+      "sep_scale": 0.74,
+      "contact_src_frame": 22
+    },
+    {
+      "beat_id": "b2b_cross_high_block",
+      "label": "2b. Dark Cross / Shadow High Block",
+      "move_id": "move.capture.guard_block_high_v1",
+      "src_start": 12,
+      "src_end": 44,
+      "target_frames": 24,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: HIGH BLOCK",
+      "sep_scale": 0.75
+    },
+    {
+      "beat_id": "b3a_clinch_entry",
+      "label": "3a. Shadow Clinch Entry",
+      "move_id": "move.capture.clinch_entry_collar_tie_v1",
+      "src_start": 16,
+      "src_end": 58,
+      "target_frames": 22,
+      "swap_roles": true,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: COLLAR TIE",
+      "sep_scale": 0.9
+    },
+    {
+      "beat_id": "b3b_clinch_rising_knee",
+      "label": "3b. Shadow Rising Clinch Knee",
+      "move_id": "move.clinch.rising_knee_roundtrip_v1",
+      "src_start": 44,
+      "src_end": 90,
+      "target_frames": 30,
+      "swap_roles": true,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: CLINCH KNEE",
+      "sep_scale": 0.95
+    },
+    {
+      "beat_id": "b4_clinch_break_stagger",
+      "label": "4. Shadow Clinch Break / Dark Stagger",
+      "move_id": "move.capture.clinch_break_push_v1",
+      "src_start": 12,
+      "src_end": 56,
+      "target_frames": 24,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: CLINCH PUSH",
+      "sep_scale": 0.82
+    },
+    {
+      "beat_id": "b5_chest_strike_knockdown",
+      "label": "5. Shadow Chest Strike -> Dark Airborne Knockdown",
+      "move_id": "move.capture.react_knockdown_airborne_back_v1",
+      "src_start": 6,
+      "src_end": 78,
+      "target_frames": 42,
+      "swap_roles": true,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: KNOCKDOWN",
+      "sep_scale": 0.76,
+      "contact_src_frame": 14
+    }
+  ]
+}
