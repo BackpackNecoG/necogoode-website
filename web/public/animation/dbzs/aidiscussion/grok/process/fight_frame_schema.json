@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://necogoode.com/animation/schemas/fight_frame_schema.v1.json",
   "title": "Studio Per-Frame Scene & Move-Library Schema (UE 5.8 Target)",
-  "description": "General per-frame coordinate, skeleton, physics, interaction, prop, environment-contact, face/dialogue, timing, semantics, camera, style, VFX, audio, and provenance schema for recreating fights, drama/rom-com scenes, and game assets in Unreal Engine 5.8. Extended backward-compatibly with move_clip_v1.0 for reusable per-move library clips, pose chaining, and conversational move lookup.",
+  "description": "General per-frame coordinate, skeleton, physics, interaction, prop, environment-contact, face/dialogue, timing, semantics, camera, style, VFX, audio, and provenance schema for recreating fights, drama/rom-com scenes, and game assets in Unreal Engine 5.8. Extended backward-compatibly with move_clip_v1.0 for reusable per-move library clips, pose chaining, and conversational move lookup. Compact storage note (v1.1): batch-converted mocap clips may use minified JSON, 4-decimal normalized quat_xyzw (<=0.006 deg error), UE 5.8 Mannequin 23-bone naming, and stature-H normalized root_pos_m (flagged via parametric_spec.root_pos_units=height_H_normalized).",
   "oneOf": [
     {
       "$ref": "#/$defs/scene_v1_0"
