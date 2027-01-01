@@ -36,15 +36,17 @@ $proxyProc = Start-Process -FilePath "node" -ArgumentList @((Join-Path $psDir "s
 $pids.proxy = $proxyProc.Id
 Write-Output ("Started stage_proxy (PID " + $proxyProc.Id + ")")
 
+# Editor is required for Python hot-reload. Launch hidden and offscreen so it does not steal focus.
 $ueExe = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
 $uproj = "C:\AI\Tools\anim-studio\unreal_target_dev\FightStage\FightStage.uproject"
 $runnerPy = Join-Path $psDir "ue5_live_stage_runner.py"
 $q = [char]34
 $execCmds = "py $runnerPy"
-$ueArgStr = "$q$uproj$q $map -PixelStreamingConnectionURL=ws://127.0.0.1:8888 -PixelStreamingID=FightStage -PixelStreamingEditorStartOnLaunch -PixelStreamingEditorUseRemoteSignallingServer -PixelStreamingEditorSource=LevelEditorViewport -PixelStreamingEncoderCodec=H264 -PixelStreamingWebRTCFps=30 -ResX=1280 -ResY=720 -Windowed -NoSplash -NoScreenMessages -ExecCmds=$q$execCmds$q"
-$ueProc = Start-Process -FilePath $ueExe -ArgumentList $ueArgStr -PassThru
+$ueArgStr = "$q$uproj$q $map -PixelStreamingConnectionURL=ws://127.0.0.1:8888 -PixelStreamingID=FightStage -PixelStreamingEditorStartOnLaunch -PixelStreamingEditorUseRemoteSignallingServer -PixelStreamingEditorSource=LevelEditorViewport -PixelStreamingEncoderCodec=H264 -PixelStreamingWebRTCFps=30 -ResX=1280 -ResY=720 -Windowed -RenderOffscreen -Unattended -NoSplash -NoScreenMessages -ExecCmds=$q$execCmds$q"
+$ueProc = Start-Process -FilePath $ueExe -ArgumentList $ueArgStr -WindowStyle Hidden -PassThru
+try { $ueProc.PriorityClass = "BelowNormal" } catch {}
 $pids.ue = $ueProc.Id
-Write-Output ("Started UnrealEditor (PID " + $ueProc.Id + ") stage=" + $Stage + " map=" + $map)
+Write-Output ("Started UnrealEditor hidden (PID " + $ueProc.Id + ") stage=" + $Stage + " map=" + $map)
 
 $cfLog = Join-Path $logsDir "cloudflared.log"
 if (Test-Path $cfLog) { Remove-Item $cfLog -Force }
@@ -54,6 +56,10 @@ $pids.cloudflared = $cfProc.Id
 Write-Output ("Started cloudflared (PID " + $cfProc.Id + ")")
 
 $pids | ConvertTo-Json | Set-Content -Path (Join-Path $psDir "pids.json") -Encoding UTF8
+
+# UE can show its editor window after startup. Hide it without activating it.
+$hideScript = Join-Path $psDir "hide_live_stage_windows.ps1"
+Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", $hideScript, "-UePid", "$($ueProc.Id)") -WindowStyle Hidden | Out-Null
 
 $tunnelUrl = ""
 for ($i = 0; $i -lt 50; $i++) {

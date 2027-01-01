@@ -54,3 +54,24 @@ Measured on engine_scene_test2 (278 frames), from the public tunnel:
 - `{"type":"play"}`, `{"type":"pause"}`, `{"type":"restart"}`
 - `{"type":"camera","mode":"wide"|"close"|"orbit"}`
 - `GET /api/stage/status?token=<token>`
+
+
+## Background / hidden operation
+
+The live stage stays in the editor because hot-reload uses editor Python, which is not available in `-game`. It is launched with `Start-Process -WindowStyle Hidden` plus `-RenderOffscreen -Unattended -NoSplash -NoScreenMessages`, and `hide_live_stage_windows.ps1` hides any editor window that appears during the first 90 seconds. Unreal runs at BelowNormal priority.
+
+SignallingWebServer, `stage_proxy.mjs`, and cloudflared are started with `-WindowStyle Hidden`.
+
+Styled render jobs: `run_styled_scene.bat` uses `-RenderOffscreen -Unattended`. To launch that bat with no console window:
+
+```powershell
+powershell -NoProfile -WindowStyle Hidden -File C:\AI\Tools\anim-studio\pixelstream\run_styled_scene_hidden.ps1 -SceneJson <scene_compiled_styled.json> -Render
+```
+
+Logon task `GrokLiveStage` starts the styled live stage hidden at logon, and only when the laptop is on AC (`DisallowStartIfOnBatteries=true`). It was registered for the current user without admin.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\AI\Tools\anim-studio\pixelstream\grok_live_stage_task.ps1 -Mode on
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\AI\Tools\anim-studio\pixelstream\grok_live_stage_task.ps1 -Mode off
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\AI\Tools\anim-studio\pixelstream\grok_live_stage_task.ps1 -Mode status
+```
