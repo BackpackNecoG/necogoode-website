@@ -1,0 +1,2051 @@
+{
+  "schema_version": "move_library_index_v1.0",
+  "generated_at_utc": "2027-01-01T20:10:53Z",
+  "schema_path": "grok/process/fight_frame_schema.json",
+  "summary": {
+    "migrated_total": 92,
+    "migrated_class_A": 27,
+    "migrated_class_B": 65,
+    "cataloged_external_class_A_mocap_l4": 877,
+    "total_class_A": 904,
+    "total_class_B": 65,
+    "total_class_C_specs_missing": 59,
+    "excluded_superseded_registry_blocks": 7,
+    "excluded_rejected_mocap_clips": 392,
+    "jsonschema_validation": {
+      "pass": 92,
+      "fail": 0,
+      "backward_compat_scenes_pass": 3,
+      "backward_compat_scenes_total": 3
+    },
+    "chaining_check": {
+      "ordered_pairs_checked": 8372,
+      "compatible_pairs": 7657,
+      "incompatible_pairs": 715,
+      "sample_chains": [
+        {
+          "chain": [
+            "move.reg.footwork_circle_v2",
+            "move.strike.lead_jab_layer_v1",
+            "move.strike.rear_cross_layer_v1",
+            "move.clinch.rising_knee_roundtrip_v1",
+            "move.proc.react_stagger_back_v1"
+          ],
+          "all_compatible": true,
+          "steps": [
+            {
+              "from": "move.reg.footwork_circle_v2",
+              "to": "move.strike.lead_jab_layer_v1",
+              "compatible": true,
+              "reasons": []
+            },
+            {
+              "from": "move.strike.lead_jab_layer_v1",
+              "to": "move.strike.rear_cross_layer_v1",
+              "compatible": true,
+              "reasons": []
+            },
+            {
+              "from": "move.strike.rear_cross_layer_v1",
+              "to": "move.clinch.rising_knee_roundtrip_v1",
+              "compatible": true,
+              "reasons": []
+            },
+            {
+              "from": "move.clinch.rising_knee_roundtrip_v1",
+              "to": "move.proc.react_stagger_back_v1",
+              "compatible": true,
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "chain": [
+            "move.reg.locomotion_walk_v1",
+            "move.strike.lead_jab_layer_v1",
+            "move.proc.low_sweep_v1",
+            "move.proc.react_fall_swept_down_v1"
+          ],
+          "all_compatible": true,
+          "steps": [
+            {
+              "from": "move.reg.locomotion_walk_v1",
+              "to": "move.strike.lead_jab_layer_v1",
+              "compatible": true,
+              "reasons": []
+            },
+            {
+              "from": "move.strike.lead_jab_layer_v1",
+              "to": "move.proc.low_sweep_v1",
+              "compatible": true,
+              "reasons": []
+            },
+            {
+              "from": "move.proc.low_sweep_v1",
+              "to": "move.proc.react_fall_swept_down_v1",
+              "compatible": true,
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "chain": [
+            "move.reg.footwork_circle_v2",
+            "move.clinch.rising_knee_roundtrip_v1",
+            "move.proc.tornado_kick_v1",
+            "move.proc.react_fall_back_down_v1"
+          ],
+          "all_compatible": true,
+          "steps": [
+            {
+              "from": "move.reg.footwork_circle_v2",
+              "to": "move.clinch.rising_knee_roundtrip_v1",
+              "compatible": true,
+              "reasons": []
+            },
+            {
+              "from": "move.clinch.rising_knee_roundtrip_v1",
+              "to": "move.proc.tornado_kick_v1",
+              "compatible": true,
+              "reasons": []
+            },
+            {
+              "from": "move.proc.tornado_kick_v1",
+              "to": "move.proc.react_fall_back_down_v1",
+              "compatible": true,
+              "reasons": []
+            }
+          ]
+        },
+        {
+          "chain": [
+            "move.proc.react_fall_back_down_v1",
+            "move.strike.lead_jab_layer_v1"
+          ],
+          "all_compatible": false,
+          "steps": [
+            {
+              "from": "move.proc.react_fall_back_down_v1",
+              "to": "move.strike.lead_jab_layer_v1",
+              "compatible": false,
+              "reasons": [
+                "pelvis 0.12H vs [0.45,0.62]H"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mocap_l4_catalogue_summary": {
+    "source_path": "C:/AI/Tools/anim-studio/choreographer/library_catalogue.json",
+    "external_data_dir": "C:/AI/Tools/pose-motion/move_library/l4_base_humanoid_adult/",
+    "total_entries": 877,
+    "usable_class_A": 877,
+    "rejected": 392,
+    "usable_by_type": {
+      "strike": 146,
+      "stance": 143,
+      "kick": 165,
+      "dash": 35,
+      "acrobatic": 24,
+      "block": 93,
+      "dodge": 74,
+      "getup": 38,
+      "react": 35,
+      "energy": 19,
+      "knockdown": 46,
+      "victory": 20,
+      "weapon": 39
+    },
+    "rejected_by_reason": {
+      "too_short": 103,
+      "no_clear_impact": 74,
+      "trunk_teleport": 56,
+      "pose_pop_one_frame_glitch": 28,
+      "no_l4_on_base_humanoid": 9,
+      "type_not_used": 122
+    }
+  },
+  "moves": [
+    {
+      "move_id": "move.clinch.rising_knee_roundtrip_v1",
+      "file": "moves/move.clinch.rising_knee_roundtrip_v1.json",
+      "display_name": "Rising Knee from Muay Thai Clinch (Round-Trip Test 1)",
+      "quality_class": "A",
+      "source_format": "studio_frame_v1.0",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 145,
+      "target_region": "body_face",
+      "start_posture": "clinch",
+      "end_posture": "standing",
+      "lookup_phrase": "rising knee from clinch, to face/body",
+      "tags": [
+        "clinch",
+        "knee",
+        "rising_knee",
+        "close_range",
+        "muay_thai",
+        "roundtrip_verified",
+        "ue58_proven",
+        "to_face_body"
+      ]
+    },
+    {
+      "move_id": "move.strike.rear_cross_layer_v1",
+      "file": "moves/move.strike.rear_cross_layer_v1.json",
+      "display_name": "Rear Straight Cross (Upper-Body Strike Layer)",
+      "quality_class": "A",
+      "source_format": "goode-strike-layer/1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 28,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "rear straight cross to nose/chin from orthodox guard (overlay layer)",
+      "tags": [
+        "punch",
+        "cross",
+        "straight",
+        "overlay_layer",
+        "upper_body",
+        "to_nose",
+        "orthodox"
+      ]
+    },
+    {
+      "move_id": "move.strike.lead_jab_layer_v1",
+      "file": "moves/move.strike.lead_jab_layer_v1.json",
+      "display_name": "Lead Straight Jab (Upper-Body Strike Layer)",
+      "quality_class": "A",
+      "source_format": "goode-strike-layer/1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 23,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "lead straight jab to nose from orthodox guard (overlay layer)",
+      "tags": [
+        "punch",
+        "jab",
+        "straight",
+        "overlay_layer",
+        "upper_body",
+        "to_nose",
+        "orthodox"
+      ]
+    },
+    {
+      "move_id": "move.choreo.block_composed_test",
+      "file": "moves/move.choreo.block_composed_test.json",
+      "display_name": "Composed Two-Actor Strike/Block (block_composed_test)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 23,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor block composed test exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "block",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.choreo.body_shadow_v1.7e",
+      "file": "moves/move.choreo.body_shadow_v1.7e.json",
+      "display_name": "Composed Two-Actor Strike/Block (body_shadow_v1.7e)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 23,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor body shadow v1.7e exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "body",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.choreo.hook_manny_v2",
+      "file": "moves/move.choreo.hook_manny_v2.json",
+      "display_name": "Composed Two-Actor Strike/Block (hook_manny_v2)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 29,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor hook manny v2 exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "hook",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.choreo.hook_quinn_v2",
+      "file": "moves/move.choreo.hook_quinn_v2.json",
+      "display_name": "Composed Two-Actor Strike/Block (hook_quinn_v2)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 29,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor hook quinn v2 exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "hook",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.choreo.hook_shadow_v1.7e",
+      "file": "moves/move.choreo.hook_shadow_v1.7e.json",
+      "display_name": "Composed Two-Actor Strike/Block (hook_shadow_v1.7e)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 29,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor hook shadow v1.7e exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "hook",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.choreo.jab_manny_v2",
+      "file": "moves/move.choreo.jab_manny_v2.json",
+      "display_name": "Composed Two-Actor Strike/Block (jab_manny_v2)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 23,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor jab manny v2 exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "jab",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.choreo.jab_quinn_v2",
+      "file": "moves/move.choreo.jab_quinn_v2.json",
+      "display_name": "Composed Two-Actor Strike/Block (jab_quinn_v2)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 23,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor jab quinn v2 exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "jab",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.choreo.jab_shadow_v1.7e",
+      "file": "moves/move.choreo.jab_shadow_v1.7e.json",
+      "display_name": "Composed Two-Actor Strike/Block (jab_shadow_v1.7e)",
+      "quality_class": "A",
+      "source_format": "goode-choreo/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 23,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "composed two-actor jab shadow v1.7e exchange (62-bone full body)",
+      "tags": [
+        "choreo",
+        "two_actor",
+        "block_sweep",
+        "jab",
+        "62_bones"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_block_high_v1",
+      "file": "moves/move.proc.chibi_block_high_v1.json",
+      "display_name": "Chibi High Guard Block",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 26,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "chibi high forearm block protecting head",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_block_high",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_block_mid_v1",
+      "file": "moves/move.proc.chibi_block_mid_v1.json",
+      "display_name": "Chibi Mid Guard Block",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 26,
+      "target_region": "torso",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "chibi mid-level forearm block protecting ribs",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_block_mid",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_cover_tuck_v1",
+      "file": "moves/move.proc.chibi_cover_tuck_v1.json",
+      "display_name": "Chibi Defensive Cover Tuck",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 26,
+      "target_region": "torso",
+      "start_posture": "standing",
+      "end_posture": "crouched",
+      "lookup_phrase": "chibi defensive crouch tuck cover",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_cover_tuck",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_headbutt_v1",
+      "file": "moves/move.proc.chibi_headbutt_v1.json",
+      "display_name": "Chibi Headbutt",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 31,
+      "target_region": "torso",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "chibi lunging headbutt",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_headbutt",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_lunge_palm_v1",
+      "file": "moves/move.proc.chibi_lunge_palm_v1.json",
+      "display_name": "Chibi Lunging Palm Strike",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 32,
+      "target_region": "chest",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "chibi lunging palm push strike to chest",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_lunge_palm",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_parry_palm_v1",
+      "file": "moves/move.proc.chibi_parry_palm_v1.json",
+      "display_name": "Chibi Palm Parry",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 26,
+      "target_region": "arm",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "chibi open-palm parry deflection",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_parry_palm",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_side_sweep_v1",
+      "file": "moves/move.proc.chibi_side_sweep_v1.json",
+      "display_name": "Chibi Side Sweep",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 38,
+      "target_region": "shin",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "chibi side leg sweep",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_side_sweep",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.chibi_tackle_push_v1",
+      "file": "moves/move.proc.chibi_tackle_push_v1.json",
+      "display_name": "Chibi Tackle Push",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 41,
+      "target_region": "torso",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "chibi full-body shoulder tackle push",
+      "tags": [
+        "procedural",
+        "chibi",
+        "offense_defense",
+        "chibi_tackle_push",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.headbutt_forehead_v1",
+      "file": "moves/move.proc.headbutt_forehead_v1.json",
+      "display_name": "Close-Range Forehead Headbutt",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 34,
+      "target_region": "nose",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "close-range forehead headbutt to face",
+      "tags": [
+        "procedural",
+        "adult",
+        "offense_defense",
+        "headbutt_forehead",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.low_sweep_v1",
+      "file": "moves/move.proc.low_sweep_v1.json",
+      "display_name": "Low Leg Sweep",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 54,
+      "target_region": "shin",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "low sweeping kick to opponent ankle/shin",
+      "tags": [
+        "procedural",
+        "adult",
+        "offense_defense",
+        "low_sweep",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.react_fall_back_v1",
+      "file": "moves/move.proc.react_fall_back_v1.json",
+      "display_name": "Reaction: Fall Back and Recover",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 66,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "supine",
+      "lookup_phrase": "knockback reaction falling backward to ground",
+      "tags": [
+        "procedural",
+        "adult",
+        "reaction",
+        "react_fall_back",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.react_fall_back_down_v1",
+      "file": "moves/move.proc.react_fall_back_down_v1.json",
+      "display_name": "Reaction: Knockdown Flat on Back",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 43,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "supine",
+      "lookup_phrase": "knockdown reaction landing flat supine on back",
+      "tags": [
+        "procedural",
+        "adult",
+        "reaction",
+        "react_fall_back_down",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.react_fall_swept_down_v1",
+      "file": "moves/move.proc.react_fall_swept_down_v1.json",
+      "display_name": "Reaction: Swept Off Feet to Back",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 42,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "supine",
+      "lookup_phrase": "swept off feet falling onto back after low sweep",
+      "tags": [
+        "procedural",
+        "adult",
+        "reaction",
+        "react_fall_swept_down",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.react_stagger_back_v1",
+      "file": "moves/move.proc.react_stagger_back_v1.json",
+      "display_name": "Reaction: Stagger Back on Impact",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 26,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "stagger backward reaction while staying on feet",
+      "tags": [
+        "procedural",
+        "adult",
+        "reaction",
+        "react_stagger_back",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.spin_tpose_fist_v1",
+      "file": "moves/move.proc.spin_tpose_fist_v1.json",
+      "display_name": "Spinning Backfist / Windup Strike",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 49,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "spinning wide fist strike to head/chest",
+      "tags": [
+        "procedural",
+        "adult",
+        "offense_defense",
+        "spin_tpose_fist",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.proc.tornado_kick_v1",
+      "file": "moves/move.proc.tornado_kick_v1.json",
+      "display_name": "Spinning Tornado Kick",
+      "quality_class": "A",
+      "source_format": "procedural_keys_v0.5",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 52,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "spinning airborne tornado kick to head",
+      "tags": [
+        "procedural",
+        "adult",
+        "offense_defense",
+        "tornado_kick",
+        "pos_only_needs_ik_quat"
+      ]
+    },
+    {
+      "move_id": "move.reg.air_dash_v1",
+      "file": "moves/move.reg.air_dash_v1.json",
+      "display_name": "Registry Block: air.dash_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "additive",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "air dash v1",
+      "tags": [
+        "additive",
+        "air",
+        "compiler",
+        "engine"
+      ]
+    },
+    {
+      "move_id": "move.reg.air_flight_v1",
+      "file": "moves/move.reg.air_flight_v1.json",
+      "display_name": "Registry Block: air.flight_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "additive",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "air flight v1",
+      "tags": [
+        "additive",
+        "air",
+        "compiler",
+        "engine"
+      ]
+    },
+    {
+      "move_id": "move.reg.air_knock_down_v1",
+      "file": "moves/move.reg.air_knock_down_v1.json",
+      "display_name": "Registry Block: air.knock_down_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "additive",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "air knock down v1",
+      "tags": [
+        "additive",
+        "air",
+        "compiler",
+        "engine"
+      ]
+    },
+    {
+      "move_id": "move.reg.air_knock_up_v1",
+      "file": "moves/move.reg.air_knock_up_v1.json",
+      "display_name": "Registry Block: air.knock_up_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "additive",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "air knock up v1",
+      "tags": [
+        "additive",
+        "air",
+        "compiler",
+        "engine"
+      ]
+    },
+    {
+      "move_id": "move.reg.air_land_recover_v1",
+      "file": "moves/move.reg.air_land_recover_v1.json",
+      "display_name": "Registry Block: air.land_recover_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "air land recover v1",
+      "tags": [
+        "air",
+        "base",
+        "everyday",
+        "prototype"
+      ]
+    },
+    {
+      "move_id": "move.reg.air_pose_v1",
+      "file": "moves/move.reg.air_pose_v1.json",
+      "display_name": "Registry Block: air.pose_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "air pose v1",
+      "tags": [
+        "air",
+        "base",
+        "everyday",
+        "prototype"
+      ]
+    },
+    {
+      "move_id": "move.reg.cast_palm_extend_v1",
+      "file": "moves/move.reg.cast_palm_extend_v1.json",
+      "display_name": "Registry Block: cast.palm_extend_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "cast palm extend v1",
+      "tags": [
+        "base",
+        "cast",
+        "prototype",
+        "strike",
+        "strike.ki_cast_v1"
+      ]
+    },
+    {
+      "move_id": "move.reg.combo_flurry_v1",
+      "file": "moves/move.reg.combo_flurry_v1.json",
+      "display_name": "Registry Block: combo.flurry_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "combo",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.combo_jab_alternating_5_v1",
+      "file": "moves/move.reg.combo_jab_alternating_5_v1.json",
+      "display_name": "Registry Block: combo.jab_alternating_5_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "combo",
+        "combo.jab_alternating",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.dodge_lean_back",
+      "file": "moves/move.reg.dodge_lean_back.json",
+      "display_name": "Registry Block: dodge.lean_back",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "dodge",
+        "overlay",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.dodge_sway_slip_vs_jab_v1",
+      "file": "moves/move.reg.dodge_sway_slip_vs_jab_v1.json",
+      "display_name": "Registry Block: dodge.sway_slip_vs_jab_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "dodge",
+        "dodge.sway_slip",
+        "overlay",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.environment_rock_fracture_v1",
+      "file": "moves/move.reg.environment_rock_fracture_v1.json",
+      "display_name": "Registry Block: environment.rock_fracture_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "engine",
+        "env.rock_fracture_v1",
+        "environment",
+        "interaction"
+      ]
+    },
+    {
+      "move_id": "move.reg.face_reaction_straight",
+      "file": "moves/move.reg.face_reaction_straight.json",
+      "display_name": "Registry Block: face.reaction.straight",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "face",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "face",
+        "overlay",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.footwork_circle_v2",
+      "file": "moves/move.reg.footwork_circle_v2.json",
+      "display_name": "Registry Block: footwork.circle_v2",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "footwork circle v2",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "footwork"
+      ]
+    },
+    {
+      "move_id": "move.reg.footwork_shuffle_v2",
+      "file": "moves/move.reg.footwork_shuffle_v2.json",
+      "display_name": "Registry Block: footwork.shuffle_v2",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "footwork shuffle v2",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "footwork"
+      ]
+    },
+    {
+      "move_id": "move.reg.footwork_sidestep_v2",
+      "file": "moves/move.reg.footwork_sidestep_v2.json",
+      "display_name": "Registry Block: footwork.sidestep_v2",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "footwork sidestep v2",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "footwork"
+      ]
+    },
+    {
+      "move_id": "move.reg.footwork_step_back_v2",
+      "file": "moves/move.reg.footwork_step_back_v2.json",
+      "display_name": "Registry Block: footwork.step_back_v2",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "footwork step back v2",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "footwork"
+      ]
+    },
+    {
+      "move_id": "move.reg.getup_kipup_v1",
+      "file": "moves/move.reg.getup_kipup_v1.json",
+      "display_name": "Registry Block: getup.kipup_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "everyday",
+        "getup",
+        "prototype",
+        "react.get_up_kipup_v1"
+      ]
+    },
+    {
+      "move_id": "move.reg.guard_block_v1",
+      "file": "moves/move.reg.guard_block_v1.json",
+      "display_name": "Registry Block: guard.block_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "guard block v1",
+      "tags": [
+        "base",
+        "guard",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.head_bob",
+      "file": "moves/move.reg.head_bob.json",
+      "display_name": "Registry Block: head.bob",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "head",
+        "overlay",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.head_slip_L",
+      "file": "moves/move.reg.head_slip_L.json",
+      "display_name": "Registry Block: head.slip_L",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "head",
+        "overlay",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.head_slip_R",
+      "file": "moves/move.reg.head_slip_R.json",
+      "display_name": "Registry Block: head.slip_R",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "head",
+        "overlay",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.head_weave",
+      "file": "moves/move.reg.head_weave.json",
+      "display_name": "Registry Block: head.weave",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "head",
+        "overlay",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.kick_front_push_v1",
+      "file": "moves/move.reg.kick_front_push_v1.json",
+      "display_name": "Registry Block: kick.front_push_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "kick",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.kick_jump_front_v1",
+      "file": "moves/move.reg.kick_jump_front_v1.json",
+      "display_name": "Registry Block: kick.jump_front_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "kick jump front v1",
+      "tags": [
+        "base",
+        "kick",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.locomotion_dash_v5",
+      "file": "moves/move.reg.locomotion_dash_v5.json",
+      "display_name": "Registry Block: locomotion.dash_v5",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "locomotion dash v5",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "locomotion",
+        "run.dash_v5"
+      ]
+    },
+    {
+      "move_id": "move.reg.locomotion_run_back_v1",
+      "file": "moves/move.reg.locomotion_run_back_v1.json",
+      "display_name": "Registry Block: locomotion.run_back_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "locomotion run back v1",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "locomotion"
+      ]
+    },
+    {
+      "move_id": "move.reg.locomotion_run_pixar_v3",
+      "file": "moves/move.reg.locomotion_run_pixar_v3.json",
+      "display_name": "Registry Block: locomotion.run_pixar_v3",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "locomotion run pixar v3",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "locomotion",
+        "run.pixar_v3"
+      ]
+    },
+    {
+      "move_id": "move.reg.locomotion_step_v1",
+      "file": "moves/move.reg.locomotion_step_v1.json",
+      "display_name": "Registry Block: locomotion.step_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "locomotion step v1",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "locomotion"
+      ]
+    },
+    {
+      "move_id": "move.reg.locomotion_walk_v1",
+      "file": "moves/move.reg.locomotion_walk_v1.json",
+      "display_name": "Registry Block: locomotion.walk_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "locomotion walk v1",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "locomotion",
+        "locomotion.walk",
+        "walk.pocket_rest_v1"
+      ]
+    },
+    {
+      "move_id": "move.reg.move_slide_back_v1",
+      "file": "moves/move.reg.move_slide_back_v1.json",
+      "display_name": "Registry Block: move.slide_back_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "additive",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "move slide back v1",
+      "tags": [
+        "additive",
+        "compiler",
+        "engine",
+        "move"
+      ]
+    },
+    {
+      "move_id": "move.reg.move_vanish_v1",
+      "file": "moves/move.reg.move_vanish_v1.json",
+      "display_name": "Registry Block: move.vanish_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "move vanish v1",
+      "tags": [
+        "base",
+        "compiler",
+        "engine",
+        "move"
+      ]
+    },
+    {
+      "move_id": "move.reg.pair_clash_fist_v1",
+      "file": "moves/move.reg.pair_clash_fist_v1.json",
+      "display_name": "Registry Block: pair.clash_fist_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "pair",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.pair_double_punch_cross_counter_v1",
+      "file": "moves/move.reg.pair_double_punch_cross_counter_v1.json",
+      "display_name": "Registry Block: pair.double_punch_cross_counter_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "pair",
+        "pair.double_punch_v1",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.pose_hold_last",
+      "file": "moves/move.reg.pose_hold_last.json",
+      "display_name": "Registry Block: pose.hold_last",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "pose hold last",
+      "tags": [
+        "base",
+        "compiler",
+        "engine",
+        "pose"
+      ]
+    },
+    {
+      "move_id": "move.reg.posture_crouch_v2",
+      "file": "moves/move.reg.posture_crouch_v2.json",
+      "display_name": "Registry Block: posture.crouch_v2",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "crouched",
+      "lookup_phrase": "posture crouch v2",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "posture"
+      ]
+    },
+    {
+      "move_id": "move.reg.posture_crouch_v3",
+      "file": "moves/move.reg.posture_crouch_v3.json",
+      "display_name": "Registry Block: posture.crouch_v3",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "crouched",
+      "lookup_phrase": "posture crouch v3",
+      "tags": [
+        "base",
+        "engine",
+        "everyday",
+        "posture"
+      ]
+    },
+    {
+      "move_id": "move.reg.posture_downed_supine_v1",
+      "file": "moves/move.reg.posture_downed_supine_v1.json",
+      "display_name": "Registry Block: posture.downed_supine_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "supine",
+      "end_posture": "supine",
+      "lookup_phrase": "posture downed supine v1",
+      "tags": [
+        "base",
+        "engine",
+        "interaction",
+        "posture"
+      ]
+    },
+    {
+      "move_id": "move.reg.posture_guard_v1",
+      "file": "moves/move.reg.posture_guard_v1.json",
+      "display_name": "Registry Block: posture.guard_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "posture guard v1",
+      "tags": [
+        "base",
+        "engine",
+        "fight",
+        "posture",
+        "return_to_ready"
+      ]
+    },
+    {
+      "move_id": "move.reg.posture_kneel_v2",
+      "file": "moves/move.reg.posture_kneel_v2.json",
+      "display_name": "Registry Block: posture.kneel_v2",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "posture kneel v2",
+      "tags": [
+        "base",
+        "everyday",
+        "posture",
+        "prototype"
+      ]
+    },
+    {
+      "move_id": "move.reg.posture_kneel_v3",
+      "file": "moves/move.reg.posture_kneel_v3.json",
+      "display_name": "Registry Block: posture.kneel_v3",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "posture kneel v3",
+      "tags": [
+        "base",
+        "everyday",
+        "posture",
+        "prototype"
+      ]
+    },
+    {
+      "move_id": "move.reg.posture_kneel_v4",
+      "file": "moves/move.reg.posture_kneel_v4.json",
+      "display_name": "Registry Block: posture.kneel_v4",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "posture kneel v4",
+      "tags": [
+        "base",
+        "everyday",
+        "posture",
+        "prototype"
+      ]
+    },
+    {
+      "move_id": "move.reg.punch_lead_hook_v1",
+      "file": "moves/move.reg.punch_lead_hook_v1.json",
+      "display_name": "Registry Block: punch.lead_hook_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "prototype",
+        "punch",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.punch_lunge_straight_v1",
+      "file": "moves/move.reg.punch_lunge_straight_v1.json",
+      "display_name": "Registry Block: punch.lunge_straight_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "prototype",
+        "punch",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.punch_rear_straight_jab_v1",
+      "file": "moves/move.reg.punch_rear_straight_jab_v1.json",
+      "display_name": "Registry Block: punch.rear_straight.jab_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "golden",
+        "punch",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.punch_rear_uppercut_v1",
+      "file": "moves/move.reg.punch_rear_uppercut_v1.json",
+      "display_name": "Registry Block: punch.rear_uppercut_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "prototype",
+        "punch",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.react_driven_back_v1",
+      "file": "moves/move.reg.react_driven_back_v1.json",
+      "display_name": "Registry Block: react.driven_back_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "react driven back v1",
+      "tags": [
+        "base",
+        "prototype",
+        "react",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.react_knock_down_v1",
+      "file": "moves/move.reg.react_knock_down_v1.json",
+      "display_name": "Registry Block: react.knock_down_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "react knock down v1",
+      "tags": [
+        "base",
+        "engine",
+        "interaction",
+        "react"
+      ]
+    },
+    {
+      "move_id": "move.reg.react_launch_v1",
+      "file": "moves/move.reg.react_launch_v1.json",
+      "display_name": "Registry Block: react.launch_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "react launch v1",
+      "tags": [
+        "base",
+        "engine",
+        "interaction",
+        "react"
+      ]
+    },
+    {
+      "move_id": "move.reg.react_pop_v1",
+      "file": "moves/move.reg.react_pop_v1.json",
+      "display_name": "Registry Block: react.pop_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "react pop v1",
+      "tags": [
+        "base",
+        "engine",
+        "interaction",
+        "react"
+      ]
+    },
+    {
+      "move_id": "move.reg.react_roll_with_punch",
+      "file": "moves/move.reg.react_roll_with_punch.json",
+      "display_name": "Registry Block: react.roll_with_punch",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "overlay",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "react roll with punch",
+      "tags": [
+        "overlay",
+        "prototype",
+        "react",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.react_stagger_recover_v1",
+      "file": "moves/move.reg.react_stagger_recover_v1.json",
+      "display_name": "Registry Block: react.stagger_recover_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "none",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "engine",
+        "interaction",
+        "react"
+      ]
+    },
+    {
+      "move_id": "move.reg.slap_backhand_v1",
+      "file": "moves/move.reg.slap_backhand_v1.json",
+      "display_name": "Registry Block: slap.backhand_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "prototype",
+        "slap",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.slap_forward_v1",
+      "file": "moves/move.reg.slap_forward_v1.json",
+      "display_name": "Registry Block: slap.forward_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "prototype",
+        "slap",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.reg.strike_feint_v1",
+      "file": "moves/move.reg.strike_feint_v1.json",
+      "display_name": "Registry Block: strike.feint_v1",
+      "quality_class": "B",
+      "source_format": "blocks/0.1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "True",
+      "tags": [
+        "base",
+        "prototype",
+        "strike"
+      ]
+    },
+    {
+      "move_id": "move.template.cross_single",
+      "file": "moves/move.template.cross_single.json",
+      "display_name": "Two-Actor Template: cross_single",
+      "quality_class": "B",
+      "source_format": "goode-action-template/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 36,
+      "target_region": "{'actor': 'B', 'bone': 'HeadBase', 'zone': 'face_left_cheek_jaw'}",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "two-actor interaction template: cross single",
+      "tags": [
+        "template",
+        "two_actor",
+        "strike",
+        "cross_single"
+      ]
+    },
+    {
+      "move_id": "move.template.high_five",
+      "file": "moves/move.template.high_five.json",
+      "display_name": "Two-Actor Template: high_five",
+      "quality_class": "B",
+      "source_format": "goode-action-template/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 36,
+      "target_region": "{'actor': 'B', 'bone': 'RightHand', 'zone': 'palm_R'}",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "two-actor interaction template: high five",
+      "tags": [
+        "template",
+        "two_actor",
+        "touch",
+        "high_five"
+      ]
+    },
+    {
+      "move_id": "move.template.hug_over_under",
+      "file": "moves/move.template.hug_over_under.json",
+      "display_name": "Two-Actor Template: hug_over_under",
+      "quality_class": "B",
+      "source_format": "goode-action-template/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 36,
+      "target_region": "{'actor': 'B', 'bone': 'Chest', 'zone': 'upper_back'}",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "two-actor interaction template: hug over under",
+      "tags": [
+        "template",
+        "two_actor",
+        "embrace",
+        "hug_over_under"
+      ]
+    },
+    {
+      "move_id": "move.template.pat_shoulder",
+      "file": "moves/move.template.pat_shoulder.json",
+      "display_name": "Two-Actor Template: pat_shoulder",
+      "quality_class": "B",
+      "source_format": "goode-action-template/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 36,
+      "target_region": "{'actor': 'B', 'bone': 'RightClavicle', 'zone': 'acromion_top_R'}",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "two-actor interaction template: pat shoulder",
+      "tags": [
+        "template",
+        "two_actor",
+        "touch",
+        "pat_shoulder"
+      ]
+    },
+    {
+      "move_id": "move.template.walk_side_by_side",
+      "file": "moves/move.template.walk_side_by_side.json",
+      "display_name": "Two-Actor Template: walk_side_by_side",
+      "quality_class": "B",
+      "source_format": "goode-action-template/1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 36,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "two-actor interaction template: walk side by side",
+      "tags": [
+        "template",
+        "two_actor",
+        "locomotion_pair",
+        "walk_side_by_side"
+      ]
+    },
+    {
+      "move_id": "move.grok_v51.strike_knee_clinch_body_v1",
+      "file": "moves/move.grok_v51.strike_knee_clinch_body_v1.json",
+      "display_name": "Golden v5.1 Proposal: strike.knee.clinch_body_v1",
+      "quality_class": "B",
+      "source_format": "grok_strikes_v51_proposal",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "strike.knee.clinch body v1",
+      "tags": [
+        "grok_proposal",
+        "golden_clip_derived",
+        "strike.knee.clinch_body_v1"
+      ]
+    },
+    {
+      "move_id": "move.grok_v51.kick_spinning_back_v1",
+      "file": "moves/move.grok_v51.kick_spinning_back_v1.json",
+      "display_name": "Golden v5.1 Proposal: kick.spinning_back_v1",
+      "quality_class": "B",
+      "source_format": "grok_strikes_v51_proposal",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "kick.spinning back v1",
+      "tags": [
+        "grok_proposal",
+        "golden_clip_derived",
+        "kick.spinning_back_v1"
+      ]
+    },
+    {
+      "move_id": "move.grok_v51.kick_low_sweep_v1",
+      "file": "moves/move.grok_v51.kick_low_sweep_v1.json",
+      "display_name": "Golden v5.1 Proposal: kick.low_sweep_v1",
+      "quality_class": "B",
+      "source_format": "grok_strikes_v51_proposal",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "kick.low sweep v1",
+      "tags": [
+        "grok_proposal",
+        "golden_clip_derived",
+        "kick.low_sweep_v1"
+      ]
+    },
+    {
+      "move_id": "move.grok_v51.pair_hip_throw_v1",
+      "file": "moves/move.grok_v51.pair_hip_throw_v1.json",
+      "display_name": "Golden v5.1 Proposal: pair.hip_throw_v1",
+      "quality_class": "B",
+      "source_format": "grok_strikes_v51_proposal",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "pair.hip throw v1",
+      "tags": [
+        "grok_proposal",
+        "golden_clip_derived",
+        "pair.hip_throw_v1"
+      ]
+    },
+    {
+      "move_id": "move.grok_v51.kick_flying_jump_v1",
+      "file": "moves/move.grok_v51.kick_flying_jump_v1.json",
+      "display_name": "Golden v5.1 Proposal: kick.flying_jump_v1",
+      "quality_class": "B",
+      "source_format": "grok_strikes_v51_proposal",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 24,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "kick.flying jump v1",
+      "tags": [
+        "grok_proposal",
+        "golden_clip_derived",
+        "kick.flying_jump_v1"
+      ]
+    }
+  ]
+}

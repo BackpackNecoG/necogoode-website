@@ -1,0 +1,177 @@
+{
+  "schema_version": "move_clip_v1.0",
+  "move_id": "move.reg.air_land_recover_v1",
+  "display_name": "Registry Block: air.land_recover_v1",
+  "quality_class": "B",
+  "source_store": "laptop:engine/runtime/block_registry.json",
+  "source_path": "C:/AI/Tools/anim-studio/engine/runtime/block_registry.json",
+  "source_format": "blocks/0.1",
+  "registry_status": "prototype",
+  "adapter": "everyday",
+  "fps": 24.0,
+  "frame_count": 24,
+  "layer_mode": "base",
+  "owns_parts": [
+    "root",
+    "lower",
+    "trunk"
+  ],
+  "attacker_role": {
+    "role_id": "actor_a",
+    "actor_slot": "A",
+    "body_archetype": "adult_humanoid"
+  },
+  "defender_role": null,
+  "start_relative_pose": {
+    "posture": "standing",
+    "stance": "orthodox",
+    "pelvis_height_H": 0.53,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": null,
+    "guard_height": "high",
+    "pelvis_offset_m": null
+  },
+  "end_relative_pose": {
+    "posture": "standing",
+    "stance": "orthodox",
+    "pelvis_height_H": 0.53,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": null,
+    "guard_height": "high",
+    "pelvis_offset_m": null
+  },
+  "bones_per_frame": [
+    {
+      "frame": 0,
+      "t_s": 0.0,
+      "sample_kind": "parametric_placeholder",
+      "phase": "entry",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.0,
+            0.901
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "t_s": 0.5,
+      "sample_kind": "parametric_placeholder",
+      "phase": "apex",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.0,
+            0.901
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    },
+    {
+      "frame": 24,
+      "t_s": 1.0,
+      "sample_kind": "parametric_placeholder",
+      "phase": "exit",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.0,
+            0.901
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    }
+  ],
+  "contact_windows": [],
+  "target_region": "none",
+  "entry_conditions": {
+    "postures": [
+      "standing"
+    ],
+    "stances": [
+      "orthodox",
+      "southpaw",
+      "neutral",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.41,
+      0.65
+    ],
+    "distance_range_H": [
+      0.2,
+      2.0
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "exit_conditions": {
+    "postures": [
+      "standing"
+    ],
+    "stances": [
+      "orthodox",
+      "southpaw",
+      "neutral",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.41,
+      0.65
+    ],
+    "distance_range_H": [
+      0.2,
+      2.0
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "tags": [
+    "air",
+    "base",
+    "everyday",
+    "prototype"
+  ],
+  "lookup_phrase": "air land recover v1",
+  "parametric_spec": {
+    "params": {
+      "required": [],
+      "optional": [
+        "from",
+        "v_in",
+        "dip_H",
+        "accel_up_g",
+        "brake_g",
+        "pitch_deg",
+        "lead",
+        "around"
+      ]
+    },
+    "outcomes": [
+      "none"
+    ],
+    "note": "D21: frame 0 = touchdown, feet planted in the guard stance at the mark, pelvis at guard height moving down at v_in (pass the flight's touchdown speed); dip + rise to guard in 9-12 f; acceptance 3/6 (Manny foot skin 0.50 cm band edge, Dark knockdown ball skin -1.3 cm)"
+  },
+  "migration_notes": "Class B parametric/engine block (prototype) from live blocks/0.1 registry; requires engine bake into dense bones_per_frame.",
+  "provenance": {
+    "migrated_at_utc": "2027-01-01T20:10:53Z",
+    "migrated_by": "grok_aidiscussion",
+    "source_license": "studio_original",
+    "needs_curve_fill": true,
+    "needs_retiming": false
+  }
+}

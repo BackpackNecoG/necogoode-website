@@ -1,0 +1,3943 @@
+{
+  "schema_version": "move_clip_v1.0",
+  "move_id": "move.proc.chibi_parry_palm_v1",
+  "display_name": "Chibi Palm Parry",
+  "quality_class": "A",
+  "source_store": "laptop:procedural_moves/library_export",
+  "source_path": "C:/AI/Tools/anim-studio/procedural_moves/library_export/proc_chibi_parry_palm.keys.json",
+  "source_format": "procedural_keys_v0.5",
+  "registry_status": "engine",
+  "adapter": "fight",
+  "fps": 24.0,
+  "frame_count": 26,
+  "layer_mode": "base",
+  "owns_parts": [
+    "whole_body"
+  ],
+  "attacker_role": {
+    "role_id": "attacker",
+    "actor_slot": "A",
+    "body_archetype": "chibi_humanoid"
+  },
+  "defender_role": {
+    "role_id": "defender",
+    "actor_slot": "B",
+    "body_archetype": "chibi_humanoid"
+  },
+  "start_relative_pose": {
+    "posture": "standing",
+    "stance": "orthodox",
+    "pelvis_height_H": 0.48,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": 0.65,
+    "guard_height": "high",
+    "pelvis_offset_m": null
+  },
+  "end_relative_pose": {
+    "posture": "standing",
+    "stance": "orthodox",
+    "pelvis_height_H": 0.48,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": 0.7,
+    "guard_height": "high",
+    "pelvis_offset_m": null
+  },
+  "bones_per_frame": [
+    {
+      "frame": 0,
+      "t_s": 0.0,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "t_s": 0.0417,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 2,
+      "t_s": 0.0833,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "t_s": 0.125,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 4,
+      "t_s": 0.1667,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "t_s": 0.2083,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 6,
+      "t_s": 0.25,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 7,
+      "t_s": 0.2917,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36516,
+                1.10738,
+                0.1815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14581,
+                1.23178,
+                0.22261
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 8,
+      "t_s": 0.3333,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.34798,
+                1.10982,
+                0.1961
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.16043,
+                1.28279,
+                0.20973
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 9,
+      "t_s": 0.375,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00256,
+            0.94528,
+            -0.0036
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00256,
+                0.94528,
+                -0.0036
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08983,
+                0.90196,
+                -0.00426
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08426,
+                0.88415,
+                -0.00454
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.1231,
+                0.49943,
+                0.07323
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10126,
+                0.47698,
+                0.05091
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13355,
+                0.06903,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02078,
+                1.13688,
+                -0.0002
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03733,
+                1.38123,
+                0.00623
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.0995,
+                1.71469,
+                0.08913
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18653,
+                1.40437,
+                -0.01356
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26226,
+                1.37554,
+                0.02651
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38498,
+                1.15286,
+                0.044
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.18122,
+                1.22403,
+                0.30296
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18923,
+                1.25844,
+                0.16977
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.09282,
+                1.42384,
+                0.17053
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 10,
+      "t_s": 0.4167,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00376,
+            0.94528,
+            -0.0037
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00376,
+                0.94528,
+                -0.0037
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08863,
+                0.90196,
+                -0.00436
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08546,
+                0.88415,
+                -0.00463
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12248,
+                0.49949,
+                0.07318
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10184,
+                0.47696,
+                0.05081
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13354,
+                0.06911,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02198,
+                1.13688,
+                -0.00029
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03852,
+                1.38123,
+                0.00614
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.1007,
+                1.71469,
+                0.08903
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18533,
+                1.40437,
+                -0.01365
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26346,
+                1.37554,
+                0.02642
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38378,
+                1.15286,
+                0.04391
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.1415,
+                1.28731,
+                0.31502
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18803,
+                1.25844,
+                0.16968
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.06863,
+                1.47486,
+                0.15756
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 11,
+      "t_s": 0.4583,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00376,
+            0.94528,
+            -0.0037
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00376,
+                0.94528,
+                -0.0037
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08863,
+                0.90196,
+                -0.00436
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08546,
+                0.88415,
+                -0.00463
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12248,
+                0.49949,
+                0.07318
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10184,
+                0.47696,
+                0.05081
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13354,
+                0.06911,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02198,
+                1.13688,
+                -0.00029
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03852,
+                1.38123,
+                0.00614
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.1007,
+                1.71469,
+                0.08903
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18533,
+                1.40437,
+                -0.01365
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26346,
+                1.37554,
+                0.02642
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38378,
+                1.15286,
+                0.04391
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.1415,
+                1.28731,
+                0.31502
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18803,
+                1.25844,
+                0.16968
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.06863,
+                1.47486,
+                0.15756
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "t_s": 0.5,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00376,
+            0.94528,
+            -0.0037
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00376,
+                0.94528,
+                -0.0037
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08863,
+                0.90196,
+                -0.00436
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08546,
+                0.88415,
+                -0.00463
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12248,
+                0.49949,
+                0.07318
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10184,
+                0.47696,
+                0.05081
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13354,
+                0.06911,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02198,
+                1.13688,
+                -0.00029
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03852,
+                1.38123,
+                0.00614
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.1007,
+                1.71469,
+                0.08903
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18533,
+                1.40437,
+                -0.01365
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26346,
+                1.37554,
+                0.02642
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38378,
+                1.15286,
+                0.04391
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.1415,
+                1.28731,
+                0.31502
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18803,
+                1.25844,
+                0.16968
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.06863,
+                1.47486,
+                0.15756
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 13,
+      "t_s": 0.5417,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00376,
+            0.94528,
+            -0.0037
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00376,
+                0.94528,
+                -0.0037
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08863,
+                0.90196,
+                -0.00436
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08546,
+                0.88415,
+                -0.00463
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12248,
+                0.49949,
+                0.07318
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10184,
+                0.47696,
+                0.05081
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13354,
+                0.06911,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02198,
+                1.13688,
+                -0.00029
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03852,
+                1.38123,
+                0.00614
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.1007,
+                1.71469,
+                0.08903
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18533,
+                1.40437,
+                -0.01365
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26346,
+                1.37554,
+                0.02642
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38378,
+                1.15286,
+                0.04391
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.1415,
+                1.28731,
+                0.31502
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18803,
+                1.25844,
+                0.16968
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.06863,
+                1.47486,
+                0.15756
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 14,
+      "t_s": 0.5833,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00376,
+            0.94528,
+            -0.0037
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00376,
+                0.94528,
+                -0.0037
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08863,
+                0.90196,
+                -0.00436
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08546,
+                0.88415,
+                -0.00463
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12248,
+                0.49949,
+                0.07318
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10184,
+                0.47696,
+                0.05081
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13354,
+                0.06911,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02198,
+                1.13688,
+                -0.00029
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03852,
+                1.38123,
+                0.00614
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.1007,
+                1.71469,
+                0.08903
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18533,
+                1.40437,
+                -0.01365
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26346,
+                1.37554,
+                0.02642
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38378,
+                1.15286,
+                0.04391
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.1415,
+                1.28731,
+                0.31502
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18803,
+                1.25844,
+                0.16968
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.06863,
+                1.47486,
+                0.15756
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "t_s": 0.625,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00364,
+            0.94528,
+            -0.0037
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00364,
+                0.94528,
+                -0.0037
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08875,
+                0.90196,
+                -0.00436
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08534,
+                0.88415,
+                -0.00463
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12254,
+                0.49948,
+                0.07318
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10178,
+                0.47696,
+                0.05082
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13354,
+                0.0691,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02187,
+                1.13688,
+                -0.0003
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03841,
+                1.38123,
+                0.00614
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.10059,
+                1.71469,
+                0.08903
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18545,
+                1.40437,
+                -0.01365
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26334,
+                1.37554,
+                0.02641
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38389,
+                1.15286,
+                0.04391
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.14509,
+                1.28021,
+                0.3143
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18815,
+                1.25844,
+                0.16967
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.07133,
+                1.4692,
+                0.15898
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 16,
+      "t_s": 0.6667,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00297,
+            0.94528,
+            -0.00367
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00297,
+                0.94528,
+                -0.00367
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.08942,
+                0.90196,
+                -0.00433
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08467,
+                0.88415,
+                -0.0046
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12288,
+                0.49945,
+                0.0732
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10146,
+                0.47698,
+                0.05087
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13355,
+                0.06906,
+                0.07235
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.02119,
+                1.13688,
+                -0.00026
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03774,
+                1.38123,
+                0.00617
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09992,
+                1.71469,
+                0.08907
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18612,
+                1.40437,
+                -0.01362
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26267,
+                1.37554,
+                0.02645
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38456,
+                1.15286,
+                0.04394
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.16709,
+                1.24341,
+                0.30815
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.18882,
+                1.25844,
+                0.16971
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.08535,
+                1.43968,
+                0.16647
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 17,
+      "t_s": 0.7083,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            -0.00143,
+            0.94528,
+            -0.00332
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                -0.00143,
+                0.94528,
+                -0.00332
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09097,
+                0.90196,
+                -0.00398
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.08312,
+                0.88415,
+                -0.00425
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12369,
+                0.49936,
+                0.07338
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.10069,
+                0.47699,
+                0.05106
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13355,
+                0.06895,
+                0.07236
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01965,
+                1.13688,
+                9e-05
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03619,
+                1.38123,
+                0.00652
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09837,
+                1.71469,
+                0.08941
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18766,
+                1.40437,
+                -0.01327
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.26113,
+                1.37554,
+                0.0268
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38611,
+                1.15286,
+                0.04429
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.22183,
+                1.17988,
+                0.28394
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19036,
+                1.25844,
+                0.17006
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.11079,
+                1.38543,
+                0.18051
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 18,
+      "t_s": 0.75,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.3021,
+                1.12561,
+                0.23429
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.14132,
+                1.3212,
+                0.20004
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 19,
+      "t_s": 0.7917,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.94528,
+            -0.0
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.0,
+                0.94528,
+                -0.0
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09239,
+                0.90196,
+                -0.00066
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.0817,
+                0.88415,
+                -0.00093
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12444,
+                0.499,
+                0.07511
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09981,
+                0.47672,
+                0.05216
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01822,
+                1.13688,
+                0.0034
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03477,
+                1.38123,
+                0.00984
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09694,
+                1.71469,
+                0.09273
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.18909,
+                1.40437,
+                -0.00995
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.2597,
+                1.37554,
+                0.03012
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.38754,
+                1.15286,
+                0.04761
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.36454,
+                1.10669,
+                0.18071
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19179,
+                1.25844,
+                0.17337
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.16831,
+                1.26695,
+                0.21373
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 20,
+      "t_s": 0.8333,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.00315,
+            0.94528,
+            -0.00096
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.00315,
+                0.94528,
+                -0.00096
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09554,
+                0.90196,
+                -0.00162
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.07855,
+                0.88415,
+                -0.0019
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12615,
+                0.49904,
+                0.07492
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09833,
+                0.4769,
+                0.052
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01508,
+                1.13688,
+                0.00244
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03162,
+                1.38123,
+                0.00887
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.0938,
+                1.71469,
+                0.09177
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.19224,
+                1.40437,
+                -0.01092
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.25655,
+                1.37554,
+                0.02915
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.39068,
+                1.15286,
+                0.04664
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.38771,
+                1.10475,
+                0.15334
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19494,
+                1.25844,
+                0.17241
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.17985,
+                1.23743,
+                0.22022
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 21,
+      "t_s": 0.875,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.00328,
+            0.94528,
+            -0.00088
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.00328,
+                0.94528,
+                -0.00088
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09567,
+                0.90196,
+                -0.00154
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.07842,
+                0.88415,
+                -0.00182
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12624,
+                0.49904,
+                0.07502
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09826,
+                0.4769,
+                0.05203
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01495,
+                1.13688,
+                0.00252
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03149,
+                1.38123,
+                0.00895
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09367,
+                1.71469,
+                0.09185
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.19237,
+                1.40437,
+                -0.01084
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.25643,
+                1.37554,
+                0.02923
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.39081,
+                1.15286,
+                0.04672
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.39193,
+                1.10482,
+                0.14881
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19506,
+                1.25844,
+                0.17249
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.18254,
+                1.23178,
+                0.22172
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 22,
+      "t_s": 0.9167,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.00328,
+            0.94528,
+            -0.00088
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.00328,
+                0.94528,
+                -0.00088
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09567,
+                0.90196,
+                -0.00154
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.07842,
+                0.88415,
+                -0.00182
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12624,
+                0.49904,
+                0.07502
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09826,
+                0.4769,
+                0.05203
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01495,
+                1.13688,
+                0.00252
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03149,
+                1.38123,
+                0.00895
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09367,
+                1.71469,
+                0.09185
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.19237,
+                1.40437,
+                -0.01084
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.25643,
+                1.37554,
+                0.02923
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.39081,
+                1.15286,
+                0.04672
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.39193,
+                1.10482,
+                0.14881
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19506,
+                1.25844,
+                0.17249
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.18254,
+                1.23178,
+                0.22172
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 23,
+      "t_s": 0.9583,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.00328,
+            0.94528,
+            -0.00088
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.00328,
+                0.94528,
+                -0.00088
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09567,
+                0.90196,
+                -0.00154
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.07842,
+                0.88415,
+                -0.00182
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12624,
+                0.49904,
+                0.07502
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09826,
+                0.4769,
+                0.05203
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01495,
+                1.13688,
+                0.00252
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03149,
+                1.38123,
+                0.00895
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09367,
+                1.71469,
+                0.09185
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.19237,
+                1.40437,
+                -0.01084
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.25643,
+                1.37554,
+                0.02923
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.39081,
+                1.15286,
+                0.04672
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.39193,
+                1.10482,
+                0.14881
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19506,
+                1.25844,
+                0.17249
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.18254,
+                1.23178,
+                0.22172
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 24,
+      "t_s": 1.0,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.00328,
+            0.94528,
+            -0.00088
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.00328,
+                0.94528,
+                -0.00088
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09567,
+                0.90196,
+                -0.00154
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.07842,
+                0.88415,
+                -0.00182
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12624,
+                0.49904,
+                0.07502
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09826,
+                0.4769,
+                0.05203
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01495,
+                1.13688,
+                0.00252
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03149,
+                1.38123,
+                0.00895
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09367,
+                1.71469,
+                0.09185
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.19237,
+                1.40437,
+                -0.01084
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.25643,
+                1.37554,
+                0.02923
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.39081,
+                1.15286,
+                0.04672
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.39193,
+                1.10482,
+                0.14881
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19506,
+                1.25844,
+                0.17249
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.18254,
+                1.23178,
+                0.22172
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 25,
+      "t_s": 1.0417,
+      "sample_kind": "dense_frame",
+      "phase": null,
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.00328,
+            0.94528,
+            -0.00088
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {
+            "LowerTorso": {
+              "pos_m": [
+                0.00328,
+                0.94528,
+                -0.00088
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperLeg": {
+              "pos_m": [
+                0.09567,
+                0.90196,
+                -0.00154
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperLeg": {
+              "pos_m": [
+                -0.07842,
+                0.88415,
+                -0.00182
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerLeg": {
+              "pos_m": [
+                0.12624,
+                0.49904,
+                0.07502
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerLeg": {
+              "pos_m": [
+                -0.09826,
+                0.4769,
+                0.05203
+              ],
+              "quat_xyzw": null
+            },
+            "LeftFoot": {
+              "pos_m": [
+                0.13357,
+                0.06859,
+                0.07239
+              ],
+              "quat_xyzw": null
+            },
+            "RightFoot": {
+              "pos_m": [
+                -0.06244,
+                0.06858,
+                -0.07968
+              ],
+              "quat_xyzw": null
+            },
+            "Spine": {
+              "pos_m": [
+                -0.01495,
+                1.13688,
+                0.00252
+              ],
+              "quat_xyzw": null
+            },
+            "Head": {
+              "pos_m": [
+                -0.03149,
+                1.38123,
+                0.00895
+              ],
+              "quat_xyzw": null
+            },
+            "HeadBase": {
+              "pos_m": [
+                -0.09367,
+                1.71469,
+                0.09185
+              ],
+              "quat_xyzw": null
+            },
+            "LeftUpperArm": {
+              "pos_m": [
+                0.19237,
+                1.40437,
+                -0.01084
+              ],
+              "quat_xyzw": null
+            },
+            "RightUpperArm": {
+              "pos_m": [
+                -0.25643,
+                1.37554,
+                0.02923
+              ],
+              "quat_xyzw": null
+            },
+            "LeftLowerArm": {
+              "pos_m": [
+                0.39081,
+                1.15286,
+                0.04672
+              ],
+              "quat_xyzw": null
+            },
+            "RightLowerArm": {
+              "pos_m": [
+                -0.39193,
+                1.10482,
+                0.14881
+              ],
+              "quat_xyzw": null
+            },
+            "LeftHand": {
+              "pos_m": [
+                0.19506,
+                1.25844,
+                0.17249
+              ],
+              "quat_xyzw": null
+            },
+            "RightHand": {
+              "pos_m": [
+                -0.18254,
+                1.23178,
+                0.22172
+              ],
+              "quat_xyzw": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "contact_windows": [
+    {
+      "start_frame": 11,
+      "peak_frame": 13,
+      "end_frame": 15,
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "r_palm",
+      "target_region": "arm",
+      "kind": "parry",
+      "gap_cm": null,
+      "measure": "estimated_mid_window_from_keys"
+    }
+  ],
+  "target_region": "arm",
+  "entry_conditions": {
+    "postures": [
+      "standing"
+    ],
+    "stances": [
+      "orthodox",
+      "southpaw",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.36,
+      0.6
+    ],
+    "distance_range_H": [
+      0.3,
+      1.1
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "exit_conditions": {
+    "postures": [
+      "standing"
+    ],
+    "stances": [
+      "orthodox",
+      "southpaw",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.36,
+      0.6
+    ],
+    "distance_range_H": [
+      0.3,
+      1.3
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "tags": [
+    "procedural",
+    "chibi",
+    "offense_defense",
+    "chibi_parry_palm",
+    "pos_only_needs_ik_quat"
+  ],
+  "lookup_phrase": "chibi open-palm parry deflection",
+  "parametric_spec": {
+    "original_source_note": "procedural_moves proc_build.py v0.5.3 (step-in law, stance fit stop, sweep arm counter-swing in arm lengths) grammar_v2.json move chibi_parry_palm (base humanoid); every frame is a key"
+  },
+  "migration_notes": "Converted from legacy procedural_moves *.keys.json (16 world-space 3D joint positions per frame, no quaternions; needs IK/bone-aim pass for UE5 local rotations).",
+  "provenance": {
+    "migrated_at_utc": "2027-01-01T20:10:53Z",
+    "migrated_by": "grok_aidiscussion",
+    "source_license": "studio_original",
+    "needs_curve_fill": false,
+    "needs_retiming": false
+  }
+}

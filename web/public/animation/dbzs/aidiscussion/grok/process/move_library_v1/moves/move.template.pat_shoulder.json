@@ -1,0 +1,223 @@
+{
+  "schema_version": "move_clip_v1.0",
+  "move_id": "move.template.pat_shoulder",
+  "display_name": "Two-Actor Template: pat_shoulder",
+  "quality_class": "B",
+  "source_store": "laptop:pose_solver/templates",
+  "source_path": "C:/AI/Tools/anim-studio/pose_solver/templates/pat_shoulder.json",
+  "source_format": "goode-action-template/1",
+  "registry_status": "prototype",
+  "adapter": "interaction",
+  "fps": 24.0,
+  "frame_count": 36,
+  "layer_mode": "base",
+  "owns_parts": [
+    "whole_body"
+  ],
+  "attacker_role": {
+    "role_id": "initiator",
+    "actor_slot": "A",
+    "body_archetype": "adult_humanoid"
+  },
+  "defender_role": {
+    "role_id": "partner",
+    "actor_slot": "B",
+    "body_archetype": "adult_humanoid"
+  },
+  "start_relative_pose": {
+    "posture": "standing",
+    "stance": "neutral",
+    "pelvis_height_H": 0.53,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": 0.9,
+    "guard_height": "open",
+    "pelvis_offset_m": null
+  },
+  "end_relative_pose": {
+    "posture": "standing",
+    "stance": "neutral",
+    "pelvis_height_H": 0.53,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": 0.9,
+    "guard_height": "open",
+    "pelvis_offset_m": null
+  },
+  "bones_per_frame": [
+    {
+      "frame": 0,
+      "t_s": 0.0,
+      "sample_kind": "keypose",
+      "phase": "approach",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.0,
+            0.9
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    },
+    {
+      "frame": 14,
+      "t_s": 0.5833,
+      "sample_kind": "keypose",
+      "phase": "contact",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.3,
+            0.0,
+            0.9
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    },
+    {
+      "frame": 35,
+      "t_s": 1.4583,
+      "sample_kind": "keypose",
+      "phase": "exit",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.0,
+            0.9
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    }
+  ],
+  "contact_windows": [
+    {
+      "start_frame": 10,
+      "peak_frame": 14,
+      "end_frame": 18,
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "{'actor': 'A', 'bone': 'RightHand', 'point': 'palm', 'hand_shape': 'cupped_pat'}",
+      "target_region": "{'actor': 'B', 'bone': 'RightClavicle', 'zone': 'acromion_top_R'}",
+      "kind": "touch",
+      "gap_cm": null,
+      "measure": "template_contact_spec"
+    }
+  ],
+  "target_region": "{'actor': 'B', 'bone': 'RightClavicle', 'zone': 'acromion_top_R'}",
+  "entry_conditions": {
+    "postures": [
+      "standing"
+    ],
+    "stances": [
+      "neutral",
+      "orthodox",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.45,
+      0.62
+    ],
+    "distance_range_H": [
+      0.35,
+      2.0
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "exit_conditions": {
+    "postures": [
+      "standing"
+    ],
+    "stances": [
+      "neutral",
+      "orthodox",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.45,
+      0.62
+    ],
+    "distance_range_H": [
+      0.35,
+      2.0
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "tags": [
+    "template",
+    "two_actor",
+    "touch",
+    "pat_shoulder"
+  ],
+  "lookup_phrase": "two-actor interaction template: pat shoulder",
+  "parametric_spec": {
+    "approach": {
+      "stance_fn": "pat_stance",
+      "reach_frac": [
+        0.7,
+        0.86
+      ],
+      "anchor": "B_planted",
+      "feasibility": {
+        "test": "bone_chain_reach_and_capsules",
+        "include": [
+          "reach",
+          "rom",
+          "self_clearance",
+          "partner_clearance",
+          "garment",
+          "floor"
+        ]
+      },
+      "fallbacks": [
+        "step_in",
+        "lean",
+        "target_fallback"
+      ]
+    },
+    "timing": {
+      "phases": [
+        {
+          "id": "approach",
+          "timing_class": "held_2s"
+        },
+        {
+          "id": "reach",
+          "timing_class": "ease",
+          "ready": "support_planted_4f"
+        },
+        {
+          "id": "pats",
+          "timing_class": "held_2s",
+          "min_f": 24
+        },
+        {
+          "id": "release",
+          "timing_class": "ease"
+        }
+      ]
+    },
+    "exit": {
+      "to": "ready",
+      "carry_state": true
+    }
+  },
+  "migration_notes": "Class B two-actor contact/approach/timing template from pose_solver/templates/; needs pose-solver bake.",
+  "provenance": {
+    "migrated_at_utc": "2027-01-01T20:10:53Z",
+    "migrated_by": "grok_aidiscussion",
+    "source_license": "studio_original",
+    "needs_curve_fill": true,
+    "needs_retiming": false
+  }
+}

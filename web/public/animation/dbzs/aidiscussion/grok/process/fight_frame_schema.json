@@ -1,272 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://necogoode.com/animation/schemas/fight_frame_schema.v1.json",
-  "title": "Studio Per-Frame Character Scene Data Schema (UE 5.8 Target)",
-  "description": "General per-frame coordinate, skeleton, physics, interaction, prop, environment-contact, face/dialogue, timing, semantics, camera, style, VFX, audio, and provenance schema for recreating fights, drama/rom-com scenes, and game assets in Unreal Engine 5.8.",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "scene_type",
-    "coordinate_system",
-    "world_scene",
-    "characters_meta",
-    "frames"
-  ],
-  "properties": {
-    "schema_version": {
-      "type": "string",
-      "const": "studio_frame_v1.0"
+  "title": "Studio Per-Frame Scene & Move-Library Schema (UE 5.8 Target)",
+  "description": "General per-frame coordinate, skeleton, physics, interaction, prop, environment-contact, face/dialogue, timing, semantics, camera, style, VFX, audio, and provenance schema for recreating fights, drama/rom-com scenes, and game assets in Unreal Engine 5.8. Extended backward-compatibly with move_clip_v1.0 for reusable per-move library clips, pose chaining, and conversational move lookup.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/scene_v1_0"
     },
-    "scene_type": {
-      "type": "string",
-      "enum": [
-        "fight",
-        "drama_romcom",
-        "game_asset",
-        "mixed"
-      ]
-    },
-    "coordinate_system": {
-      "type": "object",
-      "required": [
-        "handedness",
-        "up_axis",
-        "forward_axis",
-        "world_unit",
-        "normalised_unit",
-        "rotation_format"
-      ],
-      "properties": {
-        "handedness": {
-          "type": "string",
-          "const": "left_handed"
-        },
-        "up_axis": {
-          "type": "string",
-          "const": "+Z"
-        },
-        "forward_axis": {
-          "type": "string",
-          "const": "+X"
-        },
-        "world_unit": {
-          "type": "string",
-          "const": "cm"
-        },
-        "normalised_unit": {
-          "type": "string",
-          "const": "H (character standing height, 1.0 H = character_height_cm)"
-        },
-        "rotation_format": {
-          "type": "string",
-          "const": "quaternion_xyzw_local_parent_space"
-        }
-      }
-    },
-    "world_scene": {
-      "type": "object",
-      "required": [
-        "scene_id",
-        "fps",
-        "total_frames",
-        "set_asset_id",
-        "gravity_cm_s2",
-        "ground_plane_z_cm"
-      ],
-      "properties": {
-        "scene_id": {
-          "type": "string"
-        },
-        "fps": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "total_frames": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "set_asset_id": {
-          "type": "string"
-        },
-        "gravity_cm_s2": {
-          "type": "number"
-        },
-        "ground_plane_z_cm": {
-          "type": "number"
-        },
-        "lights": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "id",
-              "type",
-              "pos_cm",
-              "rot_deg_pyr",
-              "intensity"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "type": {
-                "type": "string",
-                "enum": [
-                  "directional",
-                  "point",
-                  "spot",
-                  "rect",
-                  "sky"
-                ]
-              },
-              "pos_cm": {
-                "$ref": "#/$defs/vec3_nullable"
-              },
-              "rot_deg_pyr": {
-                "$ref": "#/$defs/vec3_nullable"
-              },
-              "intensity": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "color_hex": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            }
-          }
-        },
-        "static_assets": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "asset_id",
-              "role",
-              "pos_cm",
-              "rot_deg_pyr",
-              "scale"
-            ],
-            "properties": {
-              "asset_id": {
-                "type": "string"
-              },
-              "role": {
-                "type": "string"
-              },
-              "pos_cm": {
-                "$ref": "#/$defs/vec3_nullable"
-              },
-              "rot_deg_pyr": {
-                "$ref": "#/$defs/vec3_nullable"
-              },
-              "scale": {
-                "$ref": "#/$defs/vec3_nullable"
-              },
-              "surface_patches": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "characters_meta": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "required": [
-          "character_id",
-          "rig_profile",
-          "standing_height_cm",
-          "limb_lengths_H"
-        ],
-        "properties": {
-          "character_id": {
-            "type": "string"
-          },
-          "rig_profile": {
-            "type": "string"
-          },
-          "standing_height_cm": {
-            "type": "number",
-            "exclusiveMinimum": 0
-          },
-          "mass_kg": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "limb_lengths_H": {
-            "type": "object",
-            "properties": {
-              "thigh": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "shin": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "upper_arm": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "forearm": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "torso": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "shoulder_width": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "hip_width": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              }
-            }
-          },
-          "materials_skin_placeholder": {
-            "type": "object",
-            "description": "Deferred placeholder for UE Material Parameter Collections / dynamic material params (out of scope for motion-first pass)."
-          }
-        }
-      }
-    },
-    "frames": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/frame_record"
-      }
+    {
+      "$ref": "#/$defs/move_clip_v1_0"
     }
-  },
+  ],
   "$defs": {
     "vec2_nullable": {
       "type": [
@@ -1034,6 +778,754 @@
                 ]
               }
             }
+          }
+        }
+      }
+    },
+    "scene_v1_0": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "scene_type",
+        "coordinate_system",
+        "world_scene",
+        "characters_meta",
+        "frames"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "studio_frame_v1.0"
+        },
+        "scene_type": {
+          "type": "string",
+          "enum": [
+            "fight",
+            "drama_romcom",
+            "game_asset",
+            "mixed"
+          ]
+        },
+        "coordinate_system": {
+          "type": "object",
+          "required": [
+            "handedness",
+            "up_axis",
+            "forward_axis",
+            "world_unit",
+            "normalised_unit",
+            "rotation_format"
+          ],
+          "properties": {
+            "handedness": {
+              "type": "string",
+              "const": "left_handed"
+            },
+            "up_axis": {
+              "type": "string",
+              "const": "+Z"
+            },
+            "forward_axis": {
+              "type": "string",
+              "const": "+X"
+            },
+            "world_unit": {
+              "type": "string",
+              "const": "cm"
+            },
+            "normalised_unit": {
+              "type": "string",
+              "const": "H (character standing height, 1.0 H = character_height_cm)"
+            },
+            "rotation_format": {
+              "type": "string",
+              "const": "quaternion_xyzw_local_parent_space"
+            }
+          }
+        },
+        "world_scene": {
+          "type": "object",
+          "required": [
+            "scene_id",
+            "fps",
+            "total_frames",
+            "set_asset_id",
+            "gravity_cm_s2",
+            "ground_plane_z_cm"
+          ],
+          "properties": {
+            "scene_id": {
+              "type": "string"
+            },
+            "fps": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "total_frames": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "set_asset_id": {
+              "type": "string"
+            },
+            "gravity_cm_s2": {
+              "type": "number"
+            },
+            "ground_plane_z_cm": {
+              "type": "number"
+            },
+            "lights": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "type",
+                  "pos_cm",
+                  "rot_deg_pyr",
+                  "intensity"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "directional",
+                      "point",
+                      "spot",
+                      "rect",
+                      "sky"
+                    ]
+                  },
+                  "pos_cm": {
+                    "$ref": "#/$defs/vec3_nullable"
+                  },
+                  "rot_deg_pyr": {
+                    "$ref": "#/$defs/vec3_nullable"
+                  },
+                  "intensity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "color_hex": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "static_assets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "asset_id",
+                  "role",
+                  "pos_cm",
+                  "rot_deg_pyr",
+                  "scale"
+                ],
+                "properties": {
+                  "asset_id": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "pos_cm": {
+                    "$ref": "#/$defs/vec3_nullable"
+                  },
+                  "rot_deg_pyr": {
+                    "$ref": "#/$defs/vec3_nullable"
+                  },
+                  "scale": {
+                    "$ref": "#/$defs/vec3_nullable"
+                  },
+                  "surface_patches": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "characters_meta": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "character_id",
+              "rig_profile",
+              "standing_height_cm",
+              "limb_lengths_H"
+            ],
+            "properties": {
+              "character_id": {
+                "type": "string"
+              },
+              "rig_profile": {
+                "type": "string"
+              },
+              "standing_height_cm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "mass_kg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "limb_lengths_H": {
+                "type": "object",
+                "properties": {
+                  "thigh": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "shin": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "upper_arm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "forearm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "torso": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "shoulder_width": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "hip_width": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "materials_skin_placeholder": {
+                "type": "object",
+                "description": "Deferred placeholder for UE Material Parameter Collections / dynamic material params (out of scope for motion-first pass)."
+              }
+            }
+          }
+        },
+        "frames": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/frame_record"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "move_clip_v1_0": {
+      "type": "object",
+      "description": "Reusable per-move clip form (move_clip_v1.0) for text/voice-driven move lookup, pose chaining, and UE 5.8 FBX/JSON compilation.",
+      "required": [
+        "schema_version",
+        "move_id",
+        "display_name",
+        "quality_class",
+        "source_store",
+        "source_format",
+        "fps",
+        "frame_count",
+        "layer_mode",
+        "owns_parts",
+        "attacker_role",
+        "defender_role",
+        "start_relative_pose",
+        "end_relative_pose",
+        "bones_per_frame",
+        "contact_windows",
+        "target_region",
+        "entry_conditions",
+        "exit_conditions",
+        "tags",
+        "lookup_phrase",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "move_clip_v1.0"
+        },
+        "move_id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality_class": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "source_store": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "source_format": {
+          "type": "string"
+        },
+        "registry_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adapter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "layer_mode": {
+          "type": "string",
+          "enum": [
+            "base",
+            "overlay",
+            "additive"
+          ]
+        },
+        "owns_parts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attacker_role": {
+          "type": "object",
+          "required": [
+            "role_id",
+            "actor_slot",
+            "body_archetype"
+          ],
+          "properties": {
+            "role_id": {
+              "type": "string"
+            },
+            "actor_slot": {
+              "type": "string"
+            },
+            "body_archetype": {
+              "type": "string"
+            }
+          }
+        },
+        "defender_role": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "role_id",
+            "actor_slot",
+            "body_archetype"
+          ],
+          "properties": {
+            "role_id": {
+              "type": "string"
+            },
+            "actor_slot": {
+              "type": "string"
+            },
+            "body_archetype": {
+              "type": "string"
+            }
+          }
+        },
+        "start_relative_pose": {
+          "$ref": "#/$defs/relative_pose"
+        },
+        "end_relative_pose": {
+          "$ref": "#/$defs/relative_pose"
+        },
+        "bones_per_frame": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "frame",
+              "t_s",
+              "sample_kind",
+              "actors"
+            ],
+            "properties": {
+              "frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "t_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "sample_kind": {
+                "type": "string",
+                "enum": [
+                  "dense_frame",
+                  "keypose",
+                  "parametric_placeholder"
+                ]
+              },
+              "phase": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "actors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "root_pos_m": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "pelvis_delta": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "arm_target_pelvis_m": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "bones": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "pos_m": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "items": {
+                              "type": "number"
+                            }
+                          },
+                          "quat_xyzw": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "contact_windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "start_frame",
+              "peak_frame",
+              "end_frame",
+              "effector",
+              "target_region",
+              "kind"
+            ],
+            "properties": {
+              "start_frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "peak_frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "attacker_slot": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "defender_slot": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "effector": {
+                "type": "string"
+              },
+              "target_region": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "gap_cm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "measure": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "target_region": {
+          "type": "string"
+        },
+        "entry_conditions": {
+          "$ref": "#/$defs/chaining_contract"
+        },
+        "exit_conditions": {
+          "$ref": "#/$defs/chaining_contract"
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "lookup_phrase": {
+          "type": "string",
+          "minLength": 3
+        },
+        "parametric_spec": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "migration_notes": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "migrated_at_utc",
+            "migrated_by",
+            "source_license",
+            "needs_curve_fill",
+            "needs_retiming"
+          ],
+          "properties": {
+            "migrated_at_utc": {
+              "type": "string"
+            },
+            "migrated_by": {
+              "type": "string"
+            },
+            "source_license": {
+              "type": "string"
+            },
+            "needs_curve_fill": {
+              "type": "boolean"
+            },
+            "needs_retiming": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "relative_pose": {
+      "type": "object",
+      "required": [
+        "posture",
+        "stance",
+        "pelvis_height_H",
+        "torso_yaw_deg",
+        "opponent_distance_H",
+        "guard_height"
+      ],
+      "properties": {
+        "posture": {
+          "type": "string",
+          "enum": [
+            "standing",
+            "crouched",
+            "clinch",
+            "airborne",
+            "kneeling",
+            "prone",
+            "supine",
+            "seated"
+          ]
+        },
+        "stance": {
+          "type": "string"
+        },
+        "pelvis_height_H": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.5
+        },
+        "torso_yaw_deg": {
+          "type": "number",
+          "minimum": -180.0,
+          "maximum": 180.0
+        },
+        "opponent_distance_H": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 20.0
+        },
+        "guard_height": {
+          "type": "string",
+          "enum": [
+            "high",
+            "mid",
+            "low",
+            "open",
+            "clinch",
+            "none"
+          ]
+        },
+        "pelvis_offset_m": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "chaining_contract": {
+      "type": "object",
+      "required": [
+        "postures",
+        "stances",
+        "pelvis_height_range_H",
+        "distance_range_H",
+        "max_yaw_delta_deg",
+        "can_layer_over"
+      ],
+      "properties": {
+        "postures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "stances": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "pelvis_height_range_H": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "distance_range_H": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "max_yaw_delta_deg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "can_layer_over": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         }
       }

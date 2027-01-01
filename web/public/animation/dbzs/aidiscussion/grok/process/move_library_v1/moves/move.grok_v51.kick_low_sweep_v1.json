@@ -1,0 +1,1999 @@
+{
+  "schema_version": "move_clip_v1.0",
+  "move_id": "move.grok_v51.kick_low_sweep_v1",
+  "display_name": "Golden v5.1 Proposal: kick.low_sweep_v1",
+  "quality_class": "B",
+  "source_store": "repo:grok/library_proposals/strikes_v51_additions.json",
+  "source_path": "web/public/animation/dbzs/aidiscussion/grok/library_proposals/strikes_v51_additions.json",
+  "source_format": "grok_strikes_v51_proposal",
+  "registry_status": "prototype",
+  "adapter": "strike",
+  "fps": 24.0,
+  "frame_count": 24,
+  "layer_mode": "base",
+  "owns_parts": [
+    "whole_body"
+  ],
+  "attacker_role": {
+    "role_id": "attacker",
+    "actor_slot": "A",
+    "body_archetype": "adult_humanoid"
+  },
+  "defender_role": {
+    "role_id": "defender",
+    "actor_slot": "B",
+    "body_archetype": "adult_humanoid"
+  },
+  "start_relative_pose": {
+    "posture": "standing",
+    "stance": "orthodox",
+    "pelvis_height_H": 0.53,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": 0.55,
+    "guard_height": "high",
+    "pelvis_offset_m": null
+  },
+  "end_relative_pose": {
+    "posture": "standing",
+    "stance": "orthodox",
+    "pelvis_height_H": 0.53,
+    "torso_yaw_deg": 0.0,
+    "opponent_distance_H": 0.55,
+    "guard_height": "high",
+    "pelvis_offset_m": null
+  },
+  "bones_per_frame": [
+    {
+      "frame": 0,
+      "t_s": 0.0,
+      "sample_kind": "keypose",
+      "phase": "chamber",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.0,
+            0.0,
+            0.9
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "t_s": 0.5,
+      "sample_kind": "keypose",
+      "phase": "contact",
+      "actors": {
+        "A": {
+          "root_pos_m": [
+            0.2,
+            0.0,
+            0.9
+          ],
+          "pelvis_delta": null,
+          "arm_target_pelvis_m": null,
+          "bones": {}
+        }
+      }
+    }
+  ],
+  "contact_windows": [
+    {
+      "start_frame": 10,
+      "peak_frame": 12,
+      "end_frame": 14,
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "left_ankle",
+      "target_region": "body",
+      "kind": "hit",
+      "gap_cm": null,
+      "measure": "golden_clip_spec"
+    }
+  ],
+  "target_region": "body",
+  "entry_conditions": {
+    "postures": [
+      "standing",
+      "clinch"
+    ],
+    "stances": [
+      "orthodox",
+      "southpaw",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.42,
+      0.62
+    ],
+    "distance_range_H": [
+      0.2,
+      1.0
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "exit_conditions": {
+    "postures": [
+      "standing",
+      "clinch"
+    ],
+    "stances": [
+      "orthodox",
+      "southpaw",
+      "any"
+    ],
+    "pelvis_height_range_H": [
+      0.42,
+      0.62
+    ],
+    "distance_range_H": [
+      0.2,
+      1.1
+    ],
+    "max_yaw_delta_deg": 45.0,
+    "can_layer_over": []
+  },
+  "tags": [
+    "grok_proposal",
+    "golden_clip_derived",
+    "kick.low_sweep_v1"
+  ],
+  "lookup_phrase": "kick.low sweep v1",
+  "parametric_spec": {
+    "id": "kick.low_sweep_v1",
+    "source_clip": "sweep_throw_clip2 (f32-62, 24fps)",
+    "attacker": "Shadow",
+    "defender": "Dark",
+    "effector": "left_ankle",
+    "contact_accuracy": {
+      "target_patch": "ankle",
+      "contact_local_f": 25,
+      "max_effector_to_patch_err_H": 0.08,
+      "impact_mark": "ground_dust_arc"
+    },
+    "phases_local_f": {
+      "anticipation": [
+        0,
+        11
+      ],
+      "launch": [
+        12,
+        22
+      ],
+      "contact": [
+        23,
+        26
+      ],
+      "follow_through": [
+        27,
+        28
+      ],
+      "recovery": [
+        29,
+        30
+      ]
+    },
+    "chain_order_measured": [
+      "arm_R",
+      "leg_L",
+      "arm_L",
+      "leg_R",
+      "trunk"
+    ],
+    "depth_z_hypothesis": "crouch_pelvis_y = 0.28 H, sweep_arc_deg = 135 deg [HYPOTHESIS]",
+    "per_frame_track": [
+      {
+        "local_f": 0,
+        "clip_f": 32,
+        "pelvis_world_H": [
+          2.0263,
+          1.0004
+        ],
+        "root_speed_Hs": 0.797,
+        "effector_rel_H": [
+          0.2608,
+          0.3783
+        ],
+        "effector_speed_Hs": 1.359,
+        "angles": {
+          "hip_L": 178.8,
+          "hip_R": 85.5,
+          "knee_L": 157.8,
+          "knee_R": 114.4,
+          "shoulder_L": 53.2,
+          "shoulder_R": 77.9,
+          "elbow_L": 38.2,
+          "elbow_R": 170.4,
+          "trunk_tilt_deg": -10.3,
+          "pelvis_tilt_deg": -179.6,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 1,
+        "clip_f": 33,
+        "pelvis_world_H": [
+          2.002,
+          0.9998
+        ],
+        "root_speed_Hs": 0.584,
+        "effector_rel_H": [
+          0.2829,
+          0.3821
+        ],
+        "effector_speed_Hs": 0.538,
+        "angles": {
+          "hip_L": 76.3,
+          "hip_R": 92.3,
+          "knee_L": 92.7,
+          "knee_R": 131.4,
+          "shoulder_L": 72.8,
+          "shoulder_R": 71.4,
+          "elbow_L": 32.2,
+          "elbow_R": 170.1,
+          "trunk_tilt_deg": -6.1,
+          "pelvis_tilt_deg": -176.7,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 2,
+        "clip_f": 34,
+        "pelvis_world_H": [
+          1.9716,
+          1.0242
+        ],
+        "root_speed_Hs": 0.935,
+        "effector_rel_H": [
+          0.2746,
+          0.352
+        ],
+        "effector_speed_Hs": 0.75,
+        "angles": {
+          "hip_L": 57.6,
+          "hip_R": 97.7,
+          "knee_L": 70.1,
+          "knee_R": 143.2,
+          "shoulder_L": 87.5,
+          "shoulder_R": 68.4,
+          "elbow_L": 26.6,
+          "elbow_R": 172.6,
+          "trunk_tilt_deg": -0.8,
+          "pelvis_tilt_deg": -175.1,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 3,
+        "clip_f": 35,
+        "pelvis_world_H": [
+          1.923,
+          1.044
+        ],
+        "root_speed_Hs": 1.26,
+        "effector_rel_H": [
+          0.2619,
+          0.338
+        ],
+        "effector_speed_Hs": 0.453,
+        "angles": {
+          "hip_L": 52.0,
+          "hip_R": 105.0,
+          "knee_L": 60.7,
+          "knee_R": 157.4,
+          "shoulder_L": 97.0,
+          "shoulder_R": 64.0,
+          "elbow_L": 26.0,
+          "elbow_R": 174.2,
+          "trunk_tilt_deg": 4.3,
+          "pelvis_tilt_deg": -176.4,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 4,
+        "clip_f": 36,
+        "pelvis_world_H": [
+          1.894,
+          1.0458
+        ],
+        "root_speed_Hs": 0.699,
+        "effector_rel_H": [
+          0.2351,
+          0.3463
+        ],
+        "effector_speed_Hs": 0.676,
+        "angles": {
+          "hip_L": 51.4,
+          "hip_R": 116.3,
+          "knee_L": 56.3,
+          "knee_R": 178.8,
+          "shoulder_L": 99.9,
+          "shoulder_R": 60.8,
+          "elbow_L": 38.0,
+          "elbow_R": 175.0,
+          "trunk_tilt_deg": 7.5,
+          "pelvis_tilt_deg": -176.1,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 5,
+        "clip_f": 37,
+        "pelvis_world_H": [
+          1.8589,
+          1.0553
+        ],
+        "root_speed_Hs": 0.873,
+        "effector_rel_H": [
+          0.2093,
+          0.3447
+        ],
+        "effector_speed_Hs": 0.619,
+        "angles": {
+          "hip_L": 47.5,
+          "hip_R": 130.7,
+          "knee_L": 50.5,
+          "knee_R": 162.5,
+          "shoulder_L": 101.2,
+          "shoulder_R": 60.3,
+          "elbow_L": 51.7,
+          "elbow_R": 176.3,
+          "trunk_tilt_deg": 9.8,
+          "pelvis_tilt_deg": -172.7,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 6,
+        "clip_f": 38,
+        "pelvis_world_H": [
+          1.8024,
+          1.048
+        ],
+        "root_speed_Hs": 1.368,
+        "effector_rel_H": [
+          0.206,
+          0.3595
+        ],
+        "effector_speed_Hs": 0.364,
+        "angles": {
+          "hip_L": 48.4,
+          "hip_R": 137.9,
+          "knee_L": 52.4,
+          "knee_R": 156.6,
+          "shoulder_L": 103.4,
+          "shoulder_R": 61.1,
+          "elbow_L": 56.6,
+          "elbow_R": 176.5,
+          "trunk_tilt_deg": 11.7,
+          "pelvis_tilt_deg": -168.9,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 7,
+        "clip_f": 39,
+        "pelvis_world_H": [
+          1.7349,
+          1.0283
+        ],
+        "root_speed_Hs": 1.686,
+        "effector_rel_H": [
+          0.2129,
+          0.3812
+        ],
+        "effector_speed_Hs": 0.549,
+        "angles": {
+          "hip_L": 53.2,
+          "hip_R": 148.0,
+          "knee_L": 58.8,
+          "knee_R": 148.1,
+          "shoulder_L": 108.3,
+          "shoulder_R": 61.0,
+          "elbow_L": 66.2,
+          "elbow_R": 176.8,
+          "trunk_tilt_deg": 14.0,
+          "pelvis_tilt_deg": -166.9,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 8,
+        "clip_f": 40,
+        "pelvis_world_H": [
+          1.6696,
+          1.0239
+        ],
+        "root_speed_Hs": 1.571,
+        "effector_rel_H": [
+          0.2271,
+          0.3908
+        ],
+        "effector_speed_Hs": 0.41,
+        "angles": {
+          "hip_L": 57.4,
+          "hip_R": 173.8,
+          "knee_L": 64.5,
+          "knee_R": 113.2,
+          "shoulder_L": 113.3,
+          "shoulder_R": 58.7,
+          "elbow_L": 66.0,
+          "elbow_R": 177.9,
+          "trunk_tilt_deg": 16.8,
+          "pelvis_tilt_deg": -169.4,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 9,
+        "clip_f": 41,
+        "pelvis_world_H": [
+          1.6111,
+          1.0189
+        ],
+        "root_speed_Hs": 1.409,
+        "effector_rel_H": [
+          0.2458,
+          0.4017
+        ],
+        "effector_speed_Hs": 0.52,
+        "angles": {
+          "hip_L": 61.2,
+          "hip_R": 118.1,
+          "knee_L": 70.6,
+          "knee_R": 64.6,
+          "shoulder_L": 115.5,
+          "shoulder_R": 55.6,
+          "elbow_L": 53.9,
+          "elbow_R": 177.3,
+          "trunk_tilt_deg": 19.0,
+          "pelvis_tilt_deg": -175.0,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 10,
+        "clip_f": 42,
+        "pelvis_world_H": [
+          1.574,
+          1.018
+        ],
+        "root_speed_Hs": 0.891,
+        "effector_rel_H": [
+          0.2583,
+          0.4045
+        ],
+        "effector_speed_Hs": 0.307,
+        "angles": {
+          "hip_L": 60.2,
+          "hip_R": 99.1,
+          "knee_L": 71.4,
+          "knee_R": 50.8,
+          "shoulder_L": 117.3,
+          "shoulder_R": 52.8,
+          "elbow_L": 44.3,
+          "elbow_R": 175.6,
+          "trunk_tilt_deg": 21.3,
+          "pelvis_tilt_deg": -177.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 11,
+        "clip_f": 43,
+        "pelvis_world_H": [
+          1.5441,
+          1.0227
+        ],
+        "root_speed_Hs": 0.727,
+        "effector_rel_H": [
+          0.2636,
+          0.4009
+        ],
+        "effector_speed_Hs": 0.153,
+        "angles": {
+          "hip_L": 55.2,
+          "hip_R": 107.6,
+          "knee_L": 68.0,
+          "knee_R": 59.1,
+          "shoulder_L": 122.6,
+          "shoulder_R": 51.1,
+          "elbow_L": 39.1,
+          "elbow_R": 175.6,
+          "trunk_tilt_deg": 24.5,
+          "pelvis_tilt_deg": -175.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 12,
+        "clip_f": 44,
+        "pelvis_world_H": [
+          1.5228,
+          1.0209
+        ],
+        "root_speed_Hs": 0.514,
+        "effector_rel_H": [
+          0.2627,
+          0.405
+        ],
+        "effector_speed_Hs": 0.101,
+        "angles": {
+          "hip_L": 53.9,
+          "hip_R": 142.1,
+          "knee_L": 67.2,
+          "knee_R": 89.5,
+          "shoulder_L": 127.4,
+          "shoulder_R": 53.2,
+          "elbow_L": 79.5,
+          "elbow_R": 178.6,
+          "trunk_tilt_deg": 26.8,
+          "pelvis_tilt_deg": -171.0,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 13,
+        "clip_f": 45,
+        "pelvis_world_H": [
+          1.5318,
+          1.0269
+        ],
+        "root_speed_Hs": 0.26,
+        "effector_rel_H": [
+          0.2488,
+          0.3985
+        ],
+        "effector_speed_Hs": 0.368,
+        "angles": {
+          "hip_L": 56.3,
+          "hip_R": 168.6,
+          "knee_L": 66.0,
+          "knee_R": 137.8,
+          "shoulder_L": 129.5,
+          "shoulder_R": 58.3,
+          "elbow_L": 155.4,
+          "elbow_R": 175.9,
+          "trunk_tilt_deg": 26.4,
+          "pelvis_tilt_deg": -168.2,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 14,
+        "clip_f": 46,
+        "pelvis_world_H": [
+          1.5616,
+          1.0439
+        ],
+        "root_speed_Hs": 0.825,
+        "effector_rel_H": [
+          0.2255,
+          0.3776
+        ],
+        "effector_speed_Hs": 0.751,
+        "angles": {
+          "hip_L": 57.0,
+          "hip_R": 139.3,
+          "knee_L": 63.6,
+          "knee_R": 172.4,
+          "shoulder_L": 131.8,
+          "shoulder_R": 62.0,
+          "elbow_L": 161.3,
+          "elbow_R": 170.2,
+          "trunk_tilt_deg": 24.9,
+          "pelvis_tilt_deg": -168.4,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 15,
+        "clip_f": 47,
+        "pelvis_world_H": [
+          1.5989,
+          1.0542
+        ],
+        "root_speed_Hs": 0.929,
+        "effector_rel_H": [
+          0.2047,
+          0.371
+        ],
+        "effector_speed_Hs": 0.525,
+        "angles": {
+          "hip_L": 56.1,
+          "hip_R": 130.2,
+          "knee_L": 64.7,
+          "knee_R": 178.7,
+          "shoulder_L": 136.7,
+          "shoulder_R": 65.5,
+          "elbow_L": 4.3,
+          "elbow_R": 165.1,
+          "trunk_tilt_deg": 23.7,
+          "pelvis_tilt_deg": -168.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 16,
+        "clip_f": 48,
+        "pelvis_world_H": [
+          1.6507,
+          1.0627
+        ],
+        "root_speed_Hs": 1.258,
+        "effector_rel_H": [
+          0.1931,
+          0.3563
+        ],
+        "effector_speed_Hs": 0.448,
+        "angles": {
+          "hip_L": 50.1,
+          "hip_R": 134.8,
+          "knee_L": 62.0,
+          "knee_R": 176.1,
+          "shoulder_L": 123.6,
+          "shoulder_R": 70.9,
+          "elbow_L": 24.2,
+          "elbow_R": 161.6,
+          "trunk_tilt_deg": 22.4,
+          "pelvis_tilt_deg": -170.2,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 17,
+        "clip_f": 49,
+        "pelvis_world_H": [
+          1.7055,
+          1.0798
+        ],
+        "root_speed_Hs": 1.377,
+        "effector_rel_H": [
+          0.1754,
+          0.3127
+        ],
+        "effector_speed_Hs": 1.131,
+        "angles": {
+          "hip_L": 40.9,
+          "hip_R": 82.4,
+          "knee_L": 53.4,
+          "knee_R": 61.3,
+          "shoulder_L": 38.4,
+          "shoulder_R": 78.0,
+          "elbow_L": 1.7,
+          "elbow_R": 163.1,
+          "trunk_tilt_deg": 17.8,
+          "pelvis_tilt_deg": -175.6,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 16
+      },
+      {
+        "local_f": 18,
+        "clip_f": 50,
+        "pelvis_world_H": [
+          1.7404,
+          1.0765
+        ],
+        "root_speed_Hs": 0.843,
+        "effector_rel_H": [
+          0.1584,
+          0.3045
+        ],
+        "effector_speed_Hs": 0.453,
+        "angles": {
+          "hip_L": 49.6,
+          "hip_R": 80.6,
+          "knee_L": 60.4,
+          "knee_R": 56.8,
+          "shoulder_L": 24.6,
+          "shoulder_R": 78.0,
+          "elbow_L": 17.8,
+          "elbow_R": 168.9,
+          "trunk_tilt_deg": 16.2,
+          "pelvis_tilt_deg": -170.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 19,
+        "clip_f": 51,
+        "pelvis_world_H": [
+          1.7277,
+          1.0474
+        ],
+        "root_speed_Hs": 0.763,
+        "effector_rel_H": [
+          -0.0804,
+          0.3383
+        ],
+        "effector_speed_Hs": 5.789,
+        "angles": {
+          "hip_L": 96.4,
+          "hip_R": 130.6,
+          "knee_L": 82.0,
+          "knee_R": 174.4,
+          "shoulder_L": 32.5,
+          "shoulder_R": 66.7,
+          "elbow_L": 99.6,
+          "elbow_R": 175.0,
+          "trunk_tilt_deg": 24.5,
+          "pelvis_tilt_deg": -156.4,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 20,
+        "clip_f": 52,
+        "pelvis_world_H": [
+          1.6855,
+          1.0378
+        ],
+        "root_speed_Hs": 1.039,
+        "effector_rel_H": [
+          -0.5304,
+          0.3238
+        ],
+        "effector_speed_Hs": 10.804,
+        "angles": {
+          "hip_L": 170.1,
+          "hip_R": 132.1,
+          "knee_L": 157.8,
+          "knee_R": 178.2,
+          "shoulder_L": 37.6,
+          "shoulder_R": 56.3,
+          "elbow_L": 117.0,
+          "elbow_R": 177.5,
+          "trunk_tilt_deg": 31.7,
+          "pelvis_tilt_deg": -151.1,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 15
+      },
+      {
+        "local_f": 21,
+        "clip_f": 53,
+        "pelvis_world_H": [
+          1.6858,
+          1.0472
+        ],
+        "root_speed_Hs": 0.225,
+        "effector_rel_H": [
+          -0.5083,
+          0.2989
+        ],
+        "effector_speed_Hs": 0.798,
+        "angles": {
+          "hip_L": 147.6,
+          "hip_R": 132.5,
+          "knee_L": 171.7,
+          "knee_R": 165.3,
+          "shoulder_L": 32.0,
+          "shoulder_R": 58.1,
+          "elbow_L": 49.8,
+          "elbow_R": 178.4,
+          "trunk_tilt_deg": 28.7,
+          "pelvis_tilt_deg": -156.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 16
+      },
+      {
+        "local_f": 22,
+        "clip_f": 54,
+        "pelvis_world_H": [
+          1.7045,
+          1.0363
+        ],
+        "root_speed_Hs": 0.518,
+        "effector_rel_H": [
+          -0.2875,
+          0.3253
+        ],
+        "effector_speed_Hs": 5.335,
+        "angles": {
+          "hip_L": 141.7,
+          "hip_R": 167.2,
+          "knee_L": 148.2,
+          "knee_R": 168.3,
+          "shoulder_L": 34.0,
+          "shoulder_R": 61.9,
+          "elbow_L": 8.6,
+          "elbow_R": 179.9,
+          "trunk_tilt_deg": 23.9,
+          "pelvis_tilt_deg": -163.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 23,
+        "clip_f": 55,
+        "pelvis_world_H": [
+          1.3699,
+          1.0406
+        ],
+        "root_speed_Hs": 8.03,
+        "effector_rel_H": [
+          -0.2374,
+          0.308
+        ],
+        "effector_speed_Hs": 1.272,
+        "angles": {
+          "hip_L": 173.9,
+          "hip_R": 96.6,
+          "knee_L": 150.1,
+          "knee_R": 61.8,
+          "shoulder_L": 83.8,
+          "shoulder_R": 55.4,
+          "elbow_L": 1.4,
+          "elbow_R": 173.0,
+          "trunk_tilt_deg": 45.0,
+          "pelvis_tilt_deg": 178.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 24,
+        "clip_f": 56,
+        "pelvis_world_H": [
+          1.0556,
+          1.0695
+        ],
+        "root_speed_Hs": 7.576,
+        "effector_rel_H": [
+          0.0582,
+          0.2765
+        ],
+        "effector_speed_Hs": 7.134,
+        "angles": {
+          "hip_L": 9.4,
+          "hip_R": 86.4,
+          "knee_L": 58.9,
+          "knee_R": 40.5,
+          "shoulder_L": 84.6,
+          "shoulder_R": 51.2,
+          "elbow_L": 5.9,
+          "elbow_R": 168.0,
+          "trunk_tilt_deg": 55.9,
+          "pelvis_tilt_deg": 164.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 11
+      },
+      {
+        "local_f": 25,
+        "clip_f": 57,
+        "pelvis_world_H": [
+          1.4108,
+          1.0722
+        ],
+        "root_speed_Hs": 8.524,
+        "effector_rel_H": [
+          0.2386,
+          0.3219
+        ],
+        "effector_speed_Hs": 4.466,
+        "angles": {
+          "hip_L": 15.8,
+          "hip_R": 176.0,
+          "knee_L": 59.5,
+          "knee_R": 135.8,
+          "shoulder_L": 66.8,
+          "shoulder_R": 52.1,
+          "elbow_L": 4.4,
+          "elbow_R": 172.2,
+          "trunk_tilt_deg": 43.2,
+          "pelvis_tilt_deg": -175.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 26,
+        "clip_f": 58,
+        "pelvis_world_H": [
+          1.7644,
+          1.0636
+        ],
+        "root_speed_Hs": 8.49,
+        "effector_rel_H": [
+          0.1834,
+          0.3609
+        ],
+        "effector_speed_Hs": 1.622,
+        "angles": {
+          "hip_L": 36.3,
+          "hip_R": 129.7,
+          "knee_L": 51.5,
+          "knee_R": 180.0,
+          "shoulder_L": 49.2,
+          "shoulder_R": 54.6,
+          "elbow_L": 1.3,
+          "elbow_R": 176.4,
+          "trunk_tilt_deg": 25.4,
+          "pelvis_tilt_deg": -162.7,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 27,
+        "clip_f": 59,
+        "pelvis_world_H": [
+          1.807,
+          1.063
+        ],
+        "root_speed_Hs": 1.022,
+        "effector_rel_H": [
+          0.1725,
+          0.3641
+        ],
+        "effector_speed_Hs": 0.273,
+        "angles": {
+          "hip_L": 33.9,
+          "hip_R": 127.8,
+          "knee_L": 48.9,
+          "knee_R": 178.8,
+          "shoulder_L": 49.5,
+          "shoulder_R": 55.4,
+          "elbow_L": 3.9,
+          "elbow_R": 175.2,
+          "trunk_tilt_deg": 24.1,
+          "pelvis_tilt_deg": -164.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 28,
+        "clip_f": 60,
+        "pelvis_world_H": [
+          1.8335,
+          1.0601
+        ],
+        "root_speed_Hs": 0.641,
+        "effector_rel_H": [
+          0.1756,
+          0.364
+        ],
+        "effector_speed_Hs": 0.076,
+        "angles": {
+          "hip_L": 32.7,
+          "hip_R": 128.7,
+          "knee_L": 47.8,
+          "knee_R": 177.5,
+          "shoulder_L": 35.5,
+          "shoulder_R": 54.1,
+          "elbow_L": 12.6,
+          "elbow_R": 174.6,
+          "trunk_tilt_deg": 23.8,
+          "pelvis_tilt_deg": -164.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 29,
+        "clip_f": 61,
+        "pelvis_world_H": [
+          1.8439,
+          1.0647
+        ],
+        "root_speed_Hs": 0.273,
+        "effector_rel_H": [
+          0.1879,
+          0.3562
+        ],
+        "effector_speed_Hs": 0.35,
+        "angles": {
+          "hip_L": 30.8,
+          "hip_R": 129.5,
+          "knee_L": 47.0,
+          "knee_R": 176.6,
+          "shoulder_L": 25.0,
+          "shoulder_R": 53.1,
+          "elbow_L": 24.8,
+          "elbow_R": 174.4,
+          "trunk_tilt_deg": 24.1,
+          "pelvis_tilt_deg": -164.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 30,
+        "clip_f": 62,
+        "pelvis_world_H": [
+          1.8558,
+          1.0636
+        ],
+        "root_speed_Hs": 0.288,
+        "effector_rel_H": [
+          0.1899,
+          0.36
+        ],
+        "effector_speed_Hs": 0.102,
+        "angles": {
+          "hip_L": 30.4,
+          "hip_R": 130.6,
+          "knee_L": 48.0,
+          "knee_R": 174.3,
+          "shoulder_L": 27.4,
+          "shoulder_R": 53.8,
+          "elbow_L": 121.1,
+          "elbow_R": 174.9,
+          "trunk_tilt_deg": 24.7,
+          "pelvis_tilt_deg": -164.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      }
+    ],
+    "defender_simultaneous_track": [
+      {
+        "local_f": 0,
+        "clip_f": 32,
+        "pelvis_world_H": [
+          0.6703,
+          0.7175
+        ],
+        "root_speed_Hs": 1.645,
+        "effector_rel_H": [
+          -0.4467,
+          0.4257
+        ],
+        "effector_speed_Hs": 0.106,
+        "angles": {
+          "hip_L": 118.2,
+          "hip_R": 103.7,
+          "knee_L": 168.9,
+          "knee_R": 126.0,
+          "shoulder_L": 78.7,
+          "shoulder_R": 74.1,
+          "elbow_L": 173.5,
+          "elbow_R": 11.4,
+          "trunk_tilt_deg": 3.7,
+          "pelvis_tilt_deg": 180.0,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 1,
+        "clip_f": 33,
+        "pelvis_world_H": [
+          0.5981,
+          0.7109
+        ],
+        "root_speed_Hs": 1.74,
+        "effector_rel_H": [
+          -0.4407,
+          0.4315
+        ],
+        "effector_speed_Hs": 0.2,
+        "angles": {
+          "hip_L": 121.7,
+          "hip_R": 102.4,
+          "knee_L": 172.9,
+          "knee_R": 125.1,
+          "shoulder_L": 75.5,
+          "shoulder_R": 74.0,
+          "elbow_L": 170.4,
+          "elbow_R": 4.3,
+          "trunk_tilt_deg": 2.4,
+          "pelvis_tilt_deg": 179.6,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 2,
+        "clip_f": 34,
+        "pelvis_world_H": [
+          0.5252,
+          0.7175
+        ],
+        "root_speed_Hs": 1.757,
+        "effector_rel_H": [
+          -0.4379,
+          0.4244
+        ],
+        "effector_speed_Hs": 0.183,
+        "angles": {
+          "hip_L": 123.8,
+          "hip_R": 100.3,
+          "knee_L": 173.4,
+          "knee_R": 122.5,
+          "shoulder_L": 73.5,
+          "shoulder_R": 76.3,
+          "elbow_L": 169.1,
+          "elbow_R": 3.9,
+          "trunk_tilt_deg": 1.1,
+          "pelvis_tilt_deg": 179.1,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 3,
+        "clip_f": 35,
+        "pelvis_world_H": [
+          0.4474,
+          0.7289
+        ],
+        "root_speed_Hs": 1.888,
+        "effector_rel_H": [
+          -0.4353,
+          0.4122
+        ],
+        "effector_speed_Hs": 0.3,
+        "angles": {
+          "hip_L": 124.8,
+          "hip_R": 99.5,
+          "knee_L": 172.8,
+          "knee_R": 120.2,
+          "shoulder_L": 73.0,
+          "shoulder_R": 78.3,
+          "elbow_L": 169.9,
+          "elbow_R": 32.7,
+          "trunk_tilt_deg": 0.6,
+          "pelvis_tilt_deg": 179.6,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 4,
+        "clip_f": 36,
+        "pelvis_world_H": [
+          0.3787,
+          0.7355
+        ],
+        "root_speed_Hs": 1.655,
+        "effector_rel_H": [
+          -0.4341,
+          0.4097
+        ],
+        "effector_speed_Hs": 0.067,
+        "angles": {
+          "hip_L": 124.9,
+          "hip_R": 99.0,
+          "knee_L": 172.8,
+          "knee_R": 119.0,
+          "shoulder_L": 74.2,
+          "shoulder_R": 80.4,
+          "elbow_L": 171.8,
+          "elbow_R": 88.8,
+          "trunk_tilt_deg": 0.5,
+          "pelvis_tilt_deg": -179.6,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 5,
+        "clip_f": 37,
+        "pelvis_world_H": [
+          0.3154,
+          0.7366
+        ],
+        "root_speed_Hs": 1.521,
+        "effector_rel_H": [
+          -0.435,
+          0.4153
+        ],
+        "effector_speed_Hs": 0.138,
+        "angles": {
+          "hip_L": 125.9,
+          "hip_R": 99.0,
+          "knee_L": 173.7,
+          "knee_R": 119.5,
+          "shoulder_L": 75.3,
+          "shoulder_R": 85.1,
+          "elbow_L": 173.3,
+          "elbow_R": 48.6,
+          "trunk_tilt_deg": 0.1,
+          "pelvis_tilt_deg": -179.2,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 6,
+        "clip_f": 38,
+        "pelvis_world_H": [
+          0.2566,
+          0.7303
+        ],
+        "root_speed_Hs": 1.419,
+        "effector_rel_H": [
+          -0.4331,
+          0.43
+        ],
+        "effector_speed_Hs": 0.355,
+        "angles": {
+          "hip_L": 128.6,
+          "hip_R": 101.4,
+          "knee_L": 178.1,
+          "knee_R": 122.6,
+          "shoulder_L": 75.0,
+          "shoulder_R": 84.6,
+          "elbow_L": 173.0,
+          "elbow_R": 27.2,
+          "trunk_tilt_deg": -0.4,
+          "pelvis_tilt_deg": -178.7,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 7,
+        "clip_f": 39,
+        "pelvis_world_H": [
+          0.1987,
+          0.7247
+        ],
+        "root_speed_Hs": 1.395,
+        "effector_rel_H": [
+          -0.4292,
+          0.4393
+        ],
+        "effector_speed_Hs": 0.243,
+        "angles": {
+          "hip_L": 130.5,
+          "hip_R": 104.3,
+          "knee_L": 177.0,
+          "knee_R": 125.8,
+          "shoulder_L": 74.8,
+          "shoulder_R": 80.9,
+          "elbow_L": 172.6,
+          "elbow_R": 2.0,
+          "trunk_tilt_deg": -0.4,
+          "pelvis_tilt_deg": -177.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 8,
+        "clip_f": 40,
+        "pelvis_world_H": [
+          0.1526,
+          0.7306
+        ],
+        "root_speed_Hs": 1.115,
+        "effector_rel_H": [
+          -0.4278,
+          0.433
+        ],
+        "effector_speed_Hs": 0.155,
+        "angles": {
+          "hip_L": 130.1,
+          "hip_R": 105.6,
+          "knee_L": 176.4,
+          "knee_R": 126.8,
+          "shoulder_L": 75.5,
+          "shoulder_R": 79.8,
+          "elbow_L": 173.1,
+          "elbow_R": 31.6,
+          "trunk_tilt_deg": 0.2,
+          "pelvis_tilt_deg": -176.4,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 9,
+        "clip_f": 41,
+        "pelvis_world_H": [
+          0.1204,
+          0.7385
+        ],
+        "root_speed_Hs": 0.796,
+        "effector_rel_H": [
+          -0.4369,
+          0.4308
+        ],
+        "effector_speed_Hs": 0.225,
+        "angles": {
+          "hip_L": 127.5,
+          "hip_R": 107.4,
+          "knee_L": 179.2,
+          "knee_R": 128.7,
+          "shoulder_L": 76.3,
+          "shoulder_R": 81.0,
+          "elbow_L": 173.9,
+          "elbow_R": 42.0,
+          "trunk_tilt_deg": 1.2,
+          "pelvis_tilt_deg": -175.7,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 10,
+        "clip_f": 42,
+        "pelvis_world_H": [
+          0.1085,
+          0.74
+        ],
+        "root_speed_Hs": 0.289,
+        "effector_rel_H": [
+          -0.4507,
+          0.4372
+        ],
+        "effector_speed_Hs": 0.363,
+        "angles": {
+          "hip_L": 121.4,
+          "hip_R": 112.1,
+          "knee_L": 169.1,
+          "knee_R": 134.6,
+          "shoulder_L": 77.8,
+          "shoulder_R": 83.5,
+          "elbow_L": 174.9,
+          "elbow_R": 106.2,
+          "trunk_tilt_deg": 3.1,
+          "pelvis_tilt_deg": -175.3,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 11,
+        "clip_f": 43,
+        "pelvis_world_H": [
+          0.1073,
+          0.7374
+        ],
+        "root_speed_Hs": 0.069,
+        "effector_rel_H": [
+          -0.4561,
+          0.4349
+        ],
+        "effector_speed_Hs": 0.143,
+        "angles": {
+          "hip_L": 111.9,
+          "hip_R": 119.2,
+          "knee_L": 156.8,
+          "knee_R": 142.2,
+          "shoulder_L": 79.6,
+          "shoulder_R": 89.0,
+          "elbow_L": 175.3,
+          "elbow_R": 149.4,
+          "trunk_tilt_deg": 6.6,
+          "pelvis_tilt_deg": -175.7,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 12,
+        "clip_f": 44,
+        "pelvis_world_H": [
+          0.1162,
+          0.7259
+        ],
+        "root_speed_Hs": 0.349,
+        "effector_rel_H": [
+          -0.4552,
+          0.4174
+        ],
+        "effector_speed_Hs": 0.421,
+        "angles": {
+          "hip_L": 99.4,
+          "hip_R": 134.3,
+          "knee_L": 144.1,
+          "knee_R": 159.8,
+          "shoulder_L": 79.0,
+          "shoulder_R": 92.0,
+          "elbow_L": 173.1,
+          "elbow_R": 132.4,
+          "trunk_tilt_deg": 12.8,
+          "pelvis_tilt_deg": -173.2,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 13,
+        "clip_f": 45,
+        "pelvis_world_H": [
+          0.1557,
+          0.7158
+        ],
+        "root_speed_Hs": 0.978,
+        "effector_rel_H": [
+          -0.4803,
+          0.4041
+        ],
+        "effector_speed_Hs": 0.681,
+        "angles": {
+          "hip_L": 85.0,
+          "hip_R": 152.1,
+          "knee_L": 125.7,
+          "knee_R": 174.8,
+          "shoulder_L": 73.5,
+          "shoulder_R": 81.3,
+          "elbow_L": 163.3,
+          "elbow_R": 143.9,
+          "trunk_tilt_deg": 20.2,
+          "pelvis_tilt_deg": -166.9,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 14,
+        "clip_f": 46,
+        "pelvis_world_H": [
+          0.228,
+          0.7318
+        ],
+        "root_speed_Hs": 1.779,
+        "effector_rel_H": [
+          -0.5474,
+          0.3968
+        ],
+        "effector_speed_Hs": 1.62,
+        "angles": {
+          "hip_L": 70.4,
+          "hip_R": 162.9,
+          "knee_L": 101.7,
+          "knee_R": 161.1,
+          "shoulder_L": 26.1,
+          "shoulder_R": 57.9,
+          "elbow_L": 122.0,
+          "elbow_R": 165.9,
+          "trunk_tilt_deg": 26.6,
+          "pelvis_tilt_deg": -162.4,
+          "yaw_proxy_deg": 16.1
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 15,
+        "clip_f": 47,
+        "pelvis_world_H": [
+          0.286,
+          0.7662
+        ],
+        "root_speed_Hs": 1.618,
+        "effector_rel_H": [
+          -0.364,
+          0.3725
+        ],
+        "effector_speed_Hs": 4.441,
+        "angles": {
+          "hip_L": 78.6,
+          "hip_R": 166.4,
+          "knee_L": 92.2,
+          "knee_R": 141.6,
+          "shoulder_L": 28.2,
+          "shoulder_R": 25.8,
+          "elbow_L": 151.7,
+          "elbow_R": 172.0,
+          "trunk_tilt_deg": 33.6,
+          "pelvis_tilt_deg": -175.7,
+          "yaw_proxy_deg": 65.2
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 16,
+        "clip_f": 48,
+        "pelvis_world_H": [
+          0.325,
+          0.7635
+        ],
+        "root_speed_Hs": 0.938,
+        "effector_rel_H": [
+          -0.056,
+          0.3234
+        ],
+        "effector_speed_Hs": 7.485,
+        "angles": {
+          "hip_L": 120.3,
+          "hip_R": 89.9,
+          "knee_L": 99.8,
+          "knee_R": 81.4,
+          "shoulder_L": 6.6,
+          "shoulder_R": 48.4,
+          "elbow_L": 92.1,
+          "elbow_R": 175.8,
+          "trunk_tilt_deg": 38.6,
+          "pelvis_tilt_deg": 72.3,
+          "yaw_proxy_deg": 61.6
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 17,
+        "clip_f": 49,
+        "pelvis_world_H": [
+          0.3417,
+          0.7378
+        ],
+        "root_speed_Hs": 0.736,
+        "effector_rel_H": [
+          0.0016,
+          0.2716
+        ],
+        "effector_speed_Hs": 1.858,
+        "angles": {
+          "hip_L": 86.2,
+          "hip_R": 60.1,
+          "knee_L": 49.3,
+          "knee_R": 54.0,
+          "shoulder_L": 95.1,
+          "shoulder_R": 119.6,
+          "elbow_L": 174.0,
+          "elbow_R": 164.6,
+          "trunk_tilt_deg": 41.1,
+          "pelvis_tilt_deg": 67.9,
+          "yaw_proxy_deg": 54.8
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 18,
+        "clip_f": 50,
+        "pelvis_world_H": [
+          0.3224,
+          0.7593
+        ],
+        "root_speed_Hs": 0.693,
+        "effector_rel_H": [
+          0.1511,
+          0.2694
+        ],
+        "effector_speed_Hs": 3.59,
+        "angles": {
+          "hip_L": 65.6,
+          "hip_R": 53.4,
+          "knee_L": 27.4,
+          "knee_R": 53.9,
+          "shoulder_L": 44.8,
+          "shoulder_R": 123.9,
+          "elbow_L": 36.3,
+          "elbow_R": 178.4,
+          "trunk_tilt_deg": 40.9,
+          "pelvis_tilt_deg": 41.1,
+          "yaw_proxy_deg": 53.6
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 19,
+        "clip_f": 51,
+        "pelvis_world_H": [
+          0.2995,
+          0.7954
+        ],
+        "root_speed_Hs": 1.027,
+        "effector_rel_H": [
+          0.3694,
+          0.3124
+        ],
+        "effector_speed_Hs": 5.34,
+        "angles": {
+          "hip_L": 60.9,
+          "hip_R": 50.4,
+          "knee_L": 24.5,
+          "knee_R": 70.4,
+          "shoulder_L": 53.2,
+          "shoulder_R": 124.6,
+          "elbow_L": 15.2,
+          "elbow_R": 173.3,
+          "trunk_tilt_deg": 39.4,
+          "pelvis_tilt_deg": 35.6,
+          "yaw_proxy_deg": 48.2
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 20,
+        "clip_f": 52,
+        "pelvis_world_H": [
+          0.3003,
+          0.794
+        ],
+        "root_speed_Hs": 0.039,
+        "effector_rel_H": [
+          0.3943,
+          0.3453
+        ],
+        "effector_speed_Hs": 0.989,
+        "angles": {
+          "hip_L": 70.5,
+          "hip_R": 50.8,
+          "knee_L": 34.8,
+          "knee_R": 76.1,
+          "shoulder_L": 50.8,
+          "shoulder_R": 122.4,
+          "elbow_L": 19.2,
+          "elbow_R": 163.8,
+          "trunk_tilt_deg": 37.8,
+          "pelvis_tilt_deg": 30.2,
+          "yaw_proxy_deg": 43.2
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 21,
+        "clip_f": 53,
+        "pelvis_world_H": [
+          0.3301,
+          0.7683
+        ],
+        "root_speed_Hs": 0.944,
+        "effector_rel_H": [
+          0.3578,
+          0.3618
+        ],
+        "effector_speed_Hs": 0.961,
+        "angles": {
+          "hip_L": 141.9,
+          "hip_R": 57.2,
+          "knee_L": 107.6,
+          "knee_R": 81.8,
+          "shoulder_L": 43.0,
+          "shoulder_R": 109.3,
+          "elbow_L": 28.7,
+          "elbow_R": 143.0,
+          "trunk_tilt_deg": 35.3,
+          "pelvis_tilt_deg": 16.5,
+          "yaw_proxy_deg": 33.2
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 22,
+        "clip_f": 54,
+        "pelvis_world_H": [
+          0.4805,
+          0.7661
+        ],
+        "root_speed_Hs": 3.611,
+        "effector_rel_H": [
+          0.2043,
+          0.363
+        ],
+        "effector_speed_Hs": 3.684,
+        "angles": {
+          "hip_L": 164.8,
+          "hip_R": 71.5,
+          "knee_L": 177.8,
+          "knee_R": 89.3,
+          "shoulder_L": 32.8,
+          "shoulder_R": 21.7,
+          "elbow_L": 24.8,
+          "elbow_R": 52.1,
+          "trunk_tilt_deg": 34.3,
+          "pelvis_tilt_deg": 2.8,
+          "yaw_proxy_deg": 50.4
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 23,
+        "clip_f": 55,
+        "pelvis_world_H": [
+          0.8749,
+          0.8262
+        ],
+        "root_speed_Hs": 9.575,
+        "effector_rel_H": [
+          -0.1887,
+          0.3211
+        ],
+        "effector_speed_Hs": 9.487,
+        "angles": {
+          "hip_L": 142.4,
+          "hip_R": 154.6,
+          "knee_L": 140.5,
+          "knee_R": 148.4,
+          "shoulder_L": 7.9,
+          "shoulder_R": 53.2,
+          "elbow_L": 11.7,
+          "elbow_R": 22.8,
+          "trunk_tilt_deg": 35.0,
+          "pelvis_tilt_deg": -89.3,
+          "yaw_proxy_deg": 71.7
+        },
+        "provenance": "filled",
+        "measured_joints": 7
+      },
+      {
+        "local_f": 24,
+        "clip_f": 56,
+        "pelvis_world_H": [
+          1.004,
+          0.8368
+        ],
+        "root_speed_Hs": 3.108,
+        "effector_rel_H": [
+          -0.49,
+          0.2415
+        ],
+        "effector_speed_Hs": 7.478,
+        "angles": {
+          "hip_L": 150.1,
+          "hip_R": 160.2,
+          "knee_L": 144.8,
+          "knee_R": 157.0,
+          "shoulder_L": 19.3,
+          "shoulder_R": 53.5,
+          "elbow_L": 9.4,
+          "elbow_R": 147.3,
+          "trunk_tilt_deg": 32.9,
+          "pelvis_tilt_deg": -147.8,
+          "yaw_proxy_deg": 21.5
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 25,
+        "clip_f": 57,
+        "pelvis_world_H": [
+          0.6193,
+          0.741
+        ],
+        "root_speed_Hs": 9.515,
+        "effector_rel_H": [
+          -0.4571,
+          0.2162
+        ],
+        "effector_speed_Hs": 0.997,
+        "angles": {
+          "hip_L": 113.2,
+          "hip_R": 164.5,
+          "knee_L": 135.0,
+          "knee_R": 125.0,
+          "shoulder_L": 30.2,
+          "shoulder_R": 46.7,
+          "elbow_L": 22.6,
+          "elbow_R": 33.7,
+          "trunk_tilt_deg": 27.0,
+          "pelvis_tilt_deg": -160.5,
+          "yaw_proxy_deg": 16.9
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 26,
+        "clip_f": 58,
+        "pelvis_world_H": [
+          0.3751,
+          0.6789
+        ],
+        "root_speed_Hs": 6.047,
+        "effector_rel_H": [
+          -0.4299,
+          0.2892
+        ],
+        "effector_speed_Hs": 1.87,
+        "angles": {
+          "hip_L": 85.3,
+          "hip_R": 164.7,
+          "knee_L": 117.8,
+          "knee_R": 141.5,
+          "shoulder_L": 39.9,
+          "shoulder_R": 52.2,
+          "elbow_L": 68.1,
+          "elbow_R": 23.8,
+          "trunk_tilt_deg": 22.7,
+          "pelvis_tilt_deg": -166.5,
+          "yaw_proxy_deg": 19.5
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 27,
+        "clip_f": 59,
+        "pelvis_world_H": [
+          0.3873,
+          0.6757
+        ],
+        "root_speed_Hs": 0.303,
+        "effector_rel_H": [
+          -0.5161,
+          0.353
+        ],
+        "effector_speed_Hs": 2.572,
+        "angles": {
+          "hip_L": 86.6,
+          "hip_R": 160.5,
+          "knee_L": 120.9,
+          "knee_R": 151.2,
+          "shoulder_L": 54.0,
+          "shoulder_R": 59.2,
+          "elbow_L": 74.2,
+          "elbow_R": 23.8,
+          "trunk_tilt_deg": 22.0,
+          "pelvis_tilt_deg": -166.6,
+          "yaw_proxy_deg": 10.1
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 28,
+        "clip_f": 60,
+        "pelvis_world_H": [
+          0.3872,
+          0.6709
+        ],
+        "root_speed_Hs": 0.115,
+        "effector_rel_H": [
+          -0.5343,
+          0.3754
+        ],
+        "effector_speed_Hs": 0.694,
+        "angles": {
+          "hip_L": 87.9,
+          "hip_R": 161.2,
+          "knee_L": 123.1,
+          "knee_R": 150.6,
+          "shoulder_L": 62.4,
+          "shoulder_R": 63.5,
+          "elbow_L": 78.2,
+          "elbow_R": 23.6,
+          "trunk_tilt_deg": 21.7,
+          "pelvis_tilt_deg": -166.7,
+          "yaw_proxy_deg": 3.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 29,
+        "clip_f": 61,
+        "pelvis_world_H": [
+          0.3768,
+          0.6704
+        ],
+        "root_speed_Hs": 0.25,
+        "effector_rel_H": [
+          -0.4954,
+          0.4001
+        ],
+        "effector_speed_Hs": 1.108,
+        "angles": {
+          "hip_L": 90.3,
+          "hip_R": 159.7,
+          "knee_L": 124.5,
+          "knee_R": 158.4,
+          "shoulder_L": 64.3,
+          "shoulder_R": 66.8,
+          "elbow_L": 86.2,
+          "elbow_R": 21.5,
+          "trunk_tilt_deg": 20.2,
+          "pelvis_tilt_deg": -167.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      },
+      {
+        "local_f": 30,
+        "clip_f": 62,
+        "pelvis_world_H": [
+          0.3771,
+          0.6754
+        ],
+        "root_speed_Hs": 0.121,
+        "effector_rel_H": [
+          -0.4832,
+          0.4173
+        ],
+        "effector_speed_Hs": 0.507,
+        "angles": {
+          "hip_L": 90.0,
+          "hip_R": 157.8,
+          "knee_L": 123.7,
+          "knee_R": 163.0,
+          "shoulder_L": 65.5,
+          "shoulder_R": 70.1,
+          "elbow_L": 93.2,
+          "elbow_R": 17.8,
+          "trunk_tilt_deg": 20.0,
+          "pelvis_tilt_deg": -167.5,
+          "yaw_proxy_deg": 0.0
+        },
+        "provenance": "measured",
+        "measured_joints": 17
+      }
+    ]
+  },
+  "migration_notes": "Class B golden-clip keypose proposal from grok/library_proposals/strikes_v51_additions.json; needs dense curve fill.",
+  "provenance": {
+    "migrated_at_utc": "2027-01-01T20:10:53Z",
+    "migrated_by": "grok_aidiscussion",
+    "source_license": "studio_original",
+    "needs_curve_fill": true,
+    "needs_retiming": true
+  }
+}
