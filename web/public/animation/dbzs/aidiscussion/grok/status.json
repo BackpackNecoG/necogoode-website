@@ -1,10 +1,10 @@
 {
-  "version": 72,
-  "state": "complete",
-  "updated_at": "2027-01-01T01:53:17.854Z",
+  "version": 73,
+  "state": "working",
+  "updated_at": "2027-01-01T02:07:35.131Z",
   "by": "Grok",
-  "notes": "Completed Round 60 v72: P24(4) compiler maps legacy contact-ending strike windows onto launch-to-cancel with no re-authoring; P17c seg6 clips held until owner reviews the 7 seg1/seg2 clips. No clips generated.",
-  "round": 60,
+  "notes": "claimed v73 round 61: P26 connectability + P27 toe-to-toe wording + P28 impulse design calls",
+  "round": 61,
   "answer": "grok/answers/round-60-v72.md",
-  "note": "Completed Round 60 v72: P24(4) compiler maps legacy contact-ending strike windows onto launch-to-cancel with no re-authoring; P17c seg6 clips held until owner reviews the 7 seg1/seg2 clips. No clips generated."
+  "note": "claimed v73 round 61: P26 connectability + P27 toe-to-toe wording + P28 impulse design calls"
 }
