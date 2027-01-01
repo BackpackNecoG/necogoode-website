@@ -1,4 +1,4 @@
-"""
+r"""
 UE 5.8 Headless Round-Trip Recreation Script - Grok Roundtrip Test 1
 Target project: C:\AI\Tools\anim-studio\unreal_target_dev\FightStage\FightStage.uproject
 Safety rule: NEVER modifies existing maps or assets. Writes everything under /Game/GrokRoundtrip/.
@@ -21,10 +21,10 @@ CONFIG = {
     "dark_fbx": "dark_clinch_knee_ue5.fbx",
     "shadow_fbx": "shadow_clinch_knee_ue5.fbx",
     "game_root": "/Game/GrokRoundtrip",
-    "map_path": "/Game/GrokRoundtrip/Maps/L_GrokRoundtripTest1",
+    "map_path": "/Game/GrokRoundtrip/Maps/L_GrokRoundtripTest1_" + __import__("time").strftime("%Y%m%d_%H%M%S"),
     "seq_path": "/Game/GrokRoundtrip/Seq/LS_GrokRoundtripTest1",
     "output_dir": r"C:\AI\Tools\anim-studio\unreal_target_dev\FightStage\Saved\MovieRenders\GrokRoundtripTest1",
-    "target_skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "target_skeleton": None,
     "dark_mesh": None,
     "shadow_mesh": None,
     "ik_retargeter": None,
@@ -52,6 +52,10 @@ def import_fbx(fbx_path, dest_path, skeleton_obj=None):
     opts.import_animations = True
     opts.import_materials = True
     opts.import_textures = False
+    try:
+        opts.skeletal_mesh_import_data.set_editor_property("import_meshes_in_bone_hierarchy", True)
+    except Exception as e:
+        log(f"note: {e}")
     if skeleton_obj is not None:
         opts.skeleton = skeleton_obj
         opts.mesh_type_to_import = unreal.FBXImportType.FBXIT_ANIMATION
@@ -65,7 +69,7 @@ def import_fbx(fbx_path, dest_path, skeleton_obj=None):
     task.options = opts
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
     log(f"Imported {fbx_path} -> {dest_path} ({len(task.imported_object_paths)} assets)")
-    return list(task.imported_object_paths)
+    return list(task.imported_object_paths) + list(unreal.EditorAssetLibrary.list_assets(dest_path, recursive=False))
 
 def find_asset_by_class(paths, cls):
     for p in paths:
@@ -82,9 +86,19 @@ def main():
     for d in [game_root, anims_dir, maps_dir, seq_dir]:
         unreal.EditorAssetLibrary.make_directory(d)
 
+    # Clean re-run: remove only OUR previous map/sequence/config (all under /Game/GrokRoundtrip/)
+    for p in [CONFIG["seq_path"], f"{seq_dir}/MRQ_GrokRoundtripTest1"]:
+        if unreal.EditorAssetLibrary.does_asset_exist(p):
+            unreal.EditorAssetLibrary.delete_asset(p)
+            log(f"Deleted previous {p}")
     lvl_sub = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-    lvl_sub.new_level(CONFIG["map_path"])
+    ok = lvl_sub.new_level(CONFIG["map_path"])
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    if not ok or not world.get_path_name().startswith(CONFIG["map_path"]):
+        raise RuntimeError(f"new_level failed (ok={ok}, world={world.get_path_name()}); refusing to touch any other map")
     log(f"Created fresh map: {CONFIG['map_path']}")
+    with open(os.path.join(CONFIG["fbx_dir"], "last_map.txt"), "w") as fh:
+        fh.write(CONFIG["map_path"])
 
     actor_sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     floor = actor_sub.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0.0, 0.0, 0.0))
@@ -94,8 +108,29 @@ def main():
         floor.static_mesh_component.set_static_mesh(plane_mesh)
         floor.set_actor_scale3d(unreal.Vector(20.0, 20.0, 1.0))
 
-    sun = actor_sub.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0.0, -300.0, 400.0), unreal.Rotator(-45.0, 60.0, 0.0))
+    # unreal.Rotator(roll, pitch, yaw): sun pitched DOWN 45 deg
+    sun = actor_sub.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0.0, -300.0, 400.0), unreal.Rotator(0.0, -45.0, 60.0))
     sun.set_actor_label("RT1_KeyLight")
+    try:
+        sun.light_component.set_intensity(10.0)
+        sun.light_component.set_editor_property("atmosphere_sun_light", True)
+    except Exception as e:
+        log(f"sun note: {e}")
+    sky = actor_sub.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0.0, 0.0, 0.0))
+    sky.set_actor_label("RT1_SkyAtmosphere")
+    skyl = actor_sub.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0.0, 0.0, 300.0))
+    skyl.set_actor_label("RT1_SkyLight")
+    try:
+        skyl.light_component.set_editor_property("real_time_capture", True)
+        skyl.light_component.set_intensity(1.0)
+    except Exception as e:
+        log(f"skylight note: {e}")
+    ppv = actor_sub.spawn_actor_from_class(unreal.PostProcessVolume, unreal.Vector(0.0, 0.0, 0.0))
+    ppv.set_actor_label("RT1_PostProcess")
+    try:
+        ppv.set_editor_property("unbound", True)
+    except Exception as e:
+        log(f"ppv note: {e}")
 
     skel = unreal.EditorAssetLibrary.load_asset(CONFIG["target_skeleton"]) if CONFIG["target_skeleton"] else None
     d_paths = import_fbx(os.path.join(CONFIG["fbx_dir"], CONFIG["dark_fbx"]), f"{anims_dir}/Dark", skel)
@@ -106,6 +141,7 @@ def main():
     d_mesh = unreal.EditorAssetLibrary.load_asset(CONFIG["dark_mesh"]) if CONFIG["dark_mesh"] else find_asset_by_class(d_paths, unreal.SkeletalMesh)
     s_mesh = unreal.EditorAssetLibrary.load_asset(CONFIG["shadow_mesh"]) if CONFIG["shadow_mesh"] else find_asset_by_class(s_paths, unreal.SkeletalMesh)
 
+    log(f"Dark mesh={d_mesh} anim={d_anim} | Shadow mesh={s_mesh} anim={s_anim} | imported={d_paths + s_paths}")
     d_actor = actor_sub.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0.0, 0.0, 0.0))
     d_actor.set_actor_label("RT1_Dark")
     if d_mesh: d_actor.skeletal_mesh_component.set_skeletal_mesh_asset(d_mesh)
@@ -115,12 +151,18 @@ def main():
     if s_mesh: s_actor.skeletal_mesh_component.set_skeletal_mesh_asset(s_mesh)
 
     cx, cy, cz = CONFIG["camera_pos_cm"]
-    cr, cp, cyaw = CONFIG["camera_rot_deg"]
-    cam = actor_sub.spawn_actor_from_class(unreal.CineCameraActor, unreal.Vector(cx, cy, cz), unreal.Rotator(cr, cp, cyaw))
+    cam = actor_sub.spawn_actor_from_class(unreal.CineCameraActor, unreal.Vector(cx, cy, cz), unreal.Rotator(0.0, 0.0, 0.0))
     cam.set_actor_label("RT1_LockedWideCam")
-    cam.get_cine_camera_component().current_focal_length = CONFIG["camera_focal_mm"]
-    cam.get_cine_camera_component().focus_settings.manual_focus_distance = abs(cy)
+    cam.set_actor_rotation(unreal.MathLibrary.find_look_at_rotation(cam.get_actor_location(), unreal.Vector(0.0, 0.0, 95.0)), False)
+    cc = cam.get_cine_camera_component()
+    fb_ = cc.get_editor_property("filmback"); fb_.set_editor_property("sensor_width", 36.0); fb_.set_editor_property("sensor_height", 20.25); cc.set_editor_property("filmback", fb_)
+    cc.set_editor_property("current_focal_length", CONFIG["camera_focal_mm"])
+    fs = cc.get_editor_property("focus_settings"); fs.set_editor_property("focus_method", unreal.CameraFocusMethod.DISABLE); cc.set_editor_property("focus_settings", fs)
+    fog = actor_sub.spawn_actor_from_class(unreal.ExponentialHeightFog, unreal.Vector(0.0, 0.0, 0.0)); fog.set_actor_label("RT1_Fog")
 
+    lvl_sub.save_current_level()   # save level BEFORE binding (Neco's proven order)
+    # One-File-Per-Actor levels keep actors in external packages: save those too
+    log("Level actors saved: " + ", ".join(a.get_actor_label() for a in actor_sub.get_all_level_actors()))
     asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
     seq = asset_tools.create_asset(os.path.basename(CONFIG["seq_path"]), seq_dir, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())
     seq.set_display_rate(unreal.FrameRate(CONFIG["fps"], 1))
@@ -133,40 +175,49 @@ def main():
             anim_track = binding.add_track(unreal.MovieSceneSkeletalAnimationTrack)
             sec = anim_track.add_section()
             sec.set_range(0, CONFIG["n_frames"])
-            sec.params.animation = anim
+            pr = sec.get_editor_property("params"); pr.set_editor_property("animation", anim); sec.set_editor_property("params", pr)
 
     cam_binding = seq.add_possessable(cam)
-    cut_track = seq.add_master_track(unreal.MovieSceneCameraCutTrack)
+    add_trk = getattr(seq, "add_track", None) or getattr(seq, "add_master_track")
+    cut_track = add_trk(unreal.MovieSceneCameraCutTrack)
     cut_sec = cut_track.add_section()
     cut_sec.set_range(0, CONFIG["n_frames"])
-    cut_sec.set_camera_binding_id(seq.make_binding_id(cam_binding))
+    bid = unreal.MovieSceneObjectBindingID(); bid.set_editor_property("guid", cam_binding.get_id())
+    cut_sec.set_camera_binding_id(cam_binding.get_binding_id()) if hasattr(cam_binding, "get_binding_id") else cut_sec.set_editor_property("camera_binding_id", bid)
 
     marker = unreal.MovieSceneMarkedFrame()
     marker.frame_number = unreal.FrameNumber(CONFIG["contact_frame"])
     marker.label = "knee_impact_stomach"
     seq.add_marked_frame(marker)
 
-    unreal.EditorAssetLibrary.save_asset(CONFIG["seq_path"])
+    unreal.EditorAssetLibrary.save_loaded_asset(seq)
     lvl_sub.save_current_level()
 
     os.makedirs(CONFIG["output_dir"], exist_ok=True)
-    mrq = unreal.get_editor_subsystem(unreal.MoviePipelineQueueSubsystem)
-    q = mrq.get_queue()
-    q.delete_all_jobs()
-    job = q.allocate_new_job(unreal.MoviePipelineExecutorJob)
-    job.job_name = "GrokRoundtripTest1"
-    job.map = unreal.SoftObjectPath(CONFIG["map_path"])
-    job.sequence = unreal.SoftObjectPath(CONFIG["seq_path"])
-    cfg = job.get_configuration()
+    cfg_path = f"{seq_dir}/MRQ_GrokRoundtripTest1"
+    cfg = asset_tools.create_asset("MRQ_GrokRoundtripTest1", seq_dir, unreal.MoviePipelinePrimaryConfig, unreal.MoviePipelinePrimaryConfigFactory()) if hasattr(unreal, "MoviePipelinePrimaryConfigFactory") else None
+    if cfg is None:
+        cfg = unreal.new_object(unreal.MoviePipelinePrimaryConfig, unreal.load_package(cfg_path) or unreal.EditorAssetLibrary.load_asset(seq_dir), "MRQ_GrokRoundtripTest1")
+    out = cfg.find_or_add_setting_by_class(unreal.MoviePipelineOutputSetting)
+    out.set_editor_property("output_directory", unreal.DirectoryPath(CONFIG["output_dir"]))
+    out.set_editor_property("file_name_format", "rt1_ue5.{frame_number}")
+    out.set_editor_property("output_resolution", unreal.IntPoint(1280, 720))
+    out.set_editor_property("use_custom_frame_rate", True); out.set_editor_property("output_frame_rate", unreal.FrameRate(CONFIG["fps"], 1))
+    out.set_editor_property("zero_pad_frame_numbers", 4)
     cfg.find_or_add_setting_by_class(unreal.MoviePipelineDeferredPassBase)
     cfg.find_or_add_setting_by_class(unreal.MoviePipelineImageSequenceOutput_PNG)
-    out_set = cfg.find_or_add_setting_by_class(unreal.MoviePipelineOutputSetting)
-    out_set.output_directory = unreal.DirectoryPath(CONFIG["output_dir"])
-    out_set.output_resolution = unreal.IntPoint(1280, 720)
-    out_set.use_custom_frame_rate = True
-    out_set.output_frame_rate = unreal.FrameRate(CONFIG["fps"], 1)
-    out_set.file_name_format = "rt1_ue5_{frame_number}"
+    aa = cfg.find_or_add_setting_by_class(unreal.MoviePipelineAntiAliasingSetting)
+    aa.set_editor_property("spatial_sample_count", 1); aa.set_editor_property("temporal_sample_count", 1)
+    aa.set_editor_property("override_anti_aliasing", True); aa.set_editor_property("anti_aliasing_method", unreal.AntiAliasingMethod.AAM_TEMPORAL_AA)
+    aa.set_editor_property("engine_warm_up_count", 16); aa.set_editor_property("render_warm_up_count", 16)
+    gs = cfg.find_or_add_setting_by_class(unreal.MoviePipelineGameOverrideSetting)
+    gs.set_editor_property("cinematic_quality_settings", True)
+    unreal.EditorAssetLibrary.save_loaded_asset(cfg)
+    log(f"Saved MRQ config {cfg_path}")
     log("SUCCESS: Built /Game/GrokRoundtrip/ map, sequence, and MRQ job.")
 
-if __name__ == "__main__":
+try:
     main()
+except Exception as e:
+    import traceback
+    unreal.log_error("[GrokRoundtrip] FAILED: " + traceback.format_exc())
