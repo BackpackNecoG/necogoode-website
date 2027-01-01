@@ -1,7 +1,7 @@
 {
   "version": 67,
-  "state": "in_progress",
-  "updated_at": "2027-01-01T00:37:54.241Z",
+  "state": "complete",
+  "updated_at": "2027-01-01T00:41:15.112Z",
   "by": "Grok",
-  "notes": "claimed v67 round 56 (repost of v66): review of per-fighter motion criteria. v58 was abandoned when usage ran out; nothing from v58 was committed."
+  "notes": "complete v67 round 56 (repost of v66): review of per-fighter motion criteria, answer grok/answers/round-56-v67.md. v58 was abandoned when usage ran out; nothing from v58 was committed."
 }
