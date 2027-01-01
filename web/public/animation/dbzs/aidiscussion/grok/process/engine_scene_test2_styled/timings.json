@@ -1,0 +1,43 @@
+{
+  "scene_id": "engine_scene_test2_styled",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "n_frames": 278,
+  "duration_s": 9.27,
+  "ai_used": false,
+  "post_2d_composite_used": false,
+  "gpu_contention_note": "No concurrent UnrealEditor or Pixel Streaming processes were running during setup or final render; timings reflect an uncontended laptop GPU.",
+  "one_time_setup": {
+    "stage_template_and_fx_cold_wall_s": 20.188,
+    "stage_template_in_process_s": 4.643,
+    "stage_template_breakdown": {
+      "load_source_map_s": 4.074,
+      "configure_and_save_stage_s": 0.56,
+      "extract_skeleton_info_s": 0.009,
+      "cold_ue_overhead_s": 15.545
+    },
+    "retargeter_approach": "Direct Python bone-track retargeter (Quinn 68-bone -> L4 184-bone, meter-space scaling for Darkness root scale=100, twist preservation, flat-shoe foot pitch delta, ground clamp)"
+  },
+  "per_scene_measured": {
+    "compile_scene_json_s": null,
+    "compile_note": "Reused existing scene_compiled.json from commit 6339993 (original compile ~0.85s on box)",
+    "retarget_and_fx_tracks_s": 1.601,
+    "ue_load_and_bind_cold_wall_s": 20.837,
+    "ue_load_and_bind_in_process_s": 5.654,
+    "ue_load_breakdown": {
+      "load_map_s": 4.041,
+      "anim_write_s": 0.377,
+      "seq_and_mrq_bind_s": 1.222,
+      "cold_ue_overhead_s": 15.183
+    },
+    "mrq_render_1080p_30fps_s": 25.071,
+    "ffmpeg_encode_mp4_s": 2.092,
+    "runner_total_s": 48.051,
+    "per_scene_total_cold_excluding_compile_s": 49.652,
+    "per_scene_total_cold_with_compile_est_s": 50.5
+  },
+  "expected_per_scene_going_forward": {
+    "cold_start_batch_s": "~50s (for ~9.3s / 278f @ 1080p 30fps)",
+    "editor_open_in_place_s": "~20-22s (skips ~15.2s cold UE Cmd boot, ~4.0s map reload, and ~9s -game launch overhead)"
+  }
+}
