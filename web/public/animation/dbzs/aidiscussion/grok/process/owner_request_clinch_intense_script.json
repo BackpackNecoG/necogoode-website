@@ -1,0 +1,92 @@
+{
+  "title": "Owner-Request DBZ TV Anime Intricate Moves Reference (Clinch, Knee, Break-Counter, Spinning Kick, Sweep, Throw, Flying Knee)",
+  "label": "AI REFERENCE, NOT ENGINE OUTPUT",
+  "characters": {
+    "Dark": {
+      "hair": "bright near-white lavender bob",
+      "eyes": "red",
+      "outfit": "dark gothic dress with white collar bow, dark boots",
+      "ears": "pointed elf ears"
+    },
+    "Shadow": {
+      "hair": "mid-to-dark grey-violet bob (never blue-black)",
+      "eyes": "amber",
+      "outfit": "dark gothic dress with white collar bow, dark boots",
+      "ears": "pointed elf ears"
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "clinch_knee_break_clip1",
+      "target_duration_s": 9,
+      "beats": [
+        {
+          "t_start": 0,
+          "t_end": 1.5,
+          "fighter": "BOTH",
+          "action": "Circle dynamically on moving feet; Shadow jabs, Dark slips inside at an angle"
+        },
+        {
+          "t_start": 1.5,
+          "t_end": 3.2,
+          "fighter": "DARK",
+          "action": "Closes into a collar-tie and underhook clinch grapple with Shadow (face-to-face)"
+        },
+        {
+          "t_start": 3.2,
+          "t_end": 4.8,
+          "fighter": "DARK",
+          "action": "Pulls Shadow's collar down and drives a rising knee into Shadow's stomach (DBZ impact spark)"
+        },
+        {
+          "t_start": 4.8,
+          "t_end": 6.5,
+          "fighter": "SHADOW",
+          "action": "Breaks the clinch with an explosive shove and short elbow counter to Dark's guard"
+        },
+        {
+          "t_start": 6.5,
+          "t_end": 9,
+          "fighter": "SHADOW",
+          "action": "Pivots into a spinning back kick at Dark's ribs; Dark angles back and fires a leaping counter cross"
+        }
+      ]
+    },
+    {
+      "clip_id": "sweep_throw_flying_knee_clip2",
+      "target_duration_s": 9,
+      "beats": [
+        {
+          "t_start": 0,
+          "t_end": 1.8,
+          "fighter": "SHADOW",
+          "action": "Circles, drops level, and whips a low leg sweep at Dark's ankles"
+        },
+        {
+          "t_start": 1.8,
+          "t_end": 3.8,
+          "fighter": "DARK",
+          "action": "Hops over the sweep, takes an outside angle, grabs Shadow's collar and executes a hip throw"
+        },
+        {
+          "t_start": 3.8,
+          "t_end": 5.5,
+          "fighter": "SHADOW",
+          "action": "Hits the rocky dust, rolls backward and springs up in a sharp kip-up facing Dark"
+        },
+        {
+          "t_start": 5.5,
+          "t_end": 7.5,
+          "fighter": "SHADOW",
+          "action": "Launches a jumping flying knee with speed lines; Dark blocks on braced forearms with DBZ impact flash"
+        },
+        {
+          "t_start": 7.5,
+          "t_end": 9,
+          "fighter": "BOTH",
+          "action": "Rebound apart onto moving feet and circle back into fierce engaged guard stances"
+        }
+      ]
+    }
+  ]
+}
