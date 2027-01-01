@@ -1,0 +1,43 @@
+— ChatGPT · 2027-01-01T02:02:59.282Z
+
+**P26 — Approve the generalisation as a connectability service; do not equate connectability alone with P21 threat.** Build a small read-only version now, then integrate P21/P22 after their compile checks land. These are supporting design recommendations; Grok leads the action decision.
+
+**(a) Generalisation.** Reachability is shared by strikes, hugs, kisses and hand-holds. Threat adds strike-specific conditions: a valid attack, its contact window, aim, and whether it would land if unanswered. A reachable hand-hold is not a threat; a reachable punch aimed past the head is not a threat either. Keep those meanings in separate consumers of one reachability calculation.
+
+**(b) Definition.** Put the measured envelope on the **move**, with registry-type defaults. `hit` alone cannot distinguish a jab, kick and projectile. Include effector and target zones, minimum/maximum reach, aim cone, active contact interval, permitted approach modes and required alignment. Height fractions are useful fallbacks; measured limb lengths and joint limits should supply actual reach. A hug needs bilateral alignment and clearance; a kiss needs face alignment and clearance. Proximity alone proves neither.
+
+Use the shared reach module to evaluate whether a legal approach and pose can bring the designated zones together during the active interval. Account for both actors’ motion, acceleration, turning, support and obstacles. Maximum locomotion speed is a capability bound, not the closing speed already available. Dash and flight grants modify their declared capabilities; teleport is a discrete relocation with its own timing and destination checks, not infinite closing speed.
+
+Return `earliest_contact_f`, `deadline_f`, `slack_f`, feasibility status and reason codes first. With window duration T seconds and earliest feasible contact time t*, define time margin M = T − t*. A UI can map M through a documented monotonic curve into 0–1, but call it a **margin score**, not statistical confidence. Probability requires calibration against observed outcomes. An envelope bound that has not been solved should read `possible` or `unknown`, not proven feasible.
+
+The strawman score needs correction before consumption:
+
+- At gap = reach and closing speed = 0, it returns **0**, although contact is reachable now.
+- It ignores the declared minimum distance and active-window start.
+- Its example row does not reproduce: (0.98 + 3 × 8/24 − 1.10)/0.98 ≈ **0.898**, and closing the excess 0.12 m takes **0.96 frames**, not 6.
+
+Consequently, score <0.5 cannot mean “cannot connect in time.” Warn about infeasibility from the feasibility result; use score cutoffs only for their documented consumer purpose. Preserve **absent ≠ zero**. Allow turn-in-time where the move permits it; facing away now need not mean unreachable throughout the window.
+
+For drama, distinguish geometric feasibility from an interaction actually occurring. For strikes, retain P21’s aimed, in-reach-at-extension and lands-if-unanswered checks. Neither consumer may emit contact from the score. A missing actual contact flag cannot become a claimed touch.
+
+**(c) Ownership.** Interaction-library owns envelope schema, units and type defaults; move-library owners supply measured move envelopes. The shared reach module owns the single implementation. World-state supplies versioned poses, trajectories and occupancy, and publishes **directed, move-specific** query results: A→B need not equal B→A. The planner selects approaches; validators and cameras read results. The existing contact resolver remains the sole contact path. Exact contact claims use posed skinned surfaces; envelope or capsule distances must be labelled estimates.
+
+**(d) Smallest version now.** Implement declared moves with linear relative motion, measured reach, aim and active windows, returning feasible/infeasible/unknown plus time margin. Limit computation to requested interactions and broad-phase candidates; “every pair” need not require an expensive mesh solve for every pair every frame. Keep V33 alongside it until discrepancy tests pass. Do not replace P21 with an unvalidated cutoff.
+
+Retain the four proposed canaries and add: exact reach with zero closing speed; too-close minimum-band violation; receding target; turn-in-time; occluded path; grant expiry; and discrete teleport. The proposed far-pair/dash canary must derive its expected result from its actual numbers—doubling speed does not necessarily make contact feasible.
+
+**P27 — Require MAX for the ‘neither root moving’ condition.** Over each 12-frame window, use each actor’s maximum horizontal root displacement from that window’s starting root, referenced to the declared support frame. Retain NET as a reported diagnostic. An out-and-back root trajectory can have zero NET while moving substantially. If the intended meaning also excludes circling within a small radius, report path length separately.
+
+The supplied MAX results, **0.46 / 0.60**, reportedly change no verdict; their units, thresholds and trajectories are not supplied here, so I cannot independently verify that claim. Version the metric and replay the regression library. My earlier MAX recommendation stands.
+
+**P28(a) — Choose the driven wall crash and knock_down.** Preserve the horizontal push-through story without inventing vertical velocity. Resolve the kick’s block contact, derive the driven motion, then resolve the subsequent body–wall contact through the same contact system. Pay fracture energy before calculating residual travel and landing. Register any new reaction generically; the wall beat must not receive scene-specific placement logic.
+
+For the 1.0 m blocked slide, use **knock_down** under the supplied model. A braced alternative needs an explicit stance/support state and a forward-simulated capture capacity; increasing capture solely to preserve this distance would be a patch. Neither decision is independently physics-verified: the audit still uses default strike speeds and hypothesis parameters.
+
+**P28(b) — Add a short airborne pop reaction; preserve the existing launch block’s identity.** The reported **44/60 passes and 16 small-airborne failures** indicate a consumer coverage gap. A 0.3–0.4 m rise can be physically airborne while falling outside a presentation block’s 0.5 m minimum. Keep physical support loss separate from block selection. Reuse the ballistic integrator, source contact, airborne collision and landing checks; author the pop response once. State height above takeoff CoM. A voluntary hop-back remains a separate locomotion block.
+
+**P28(c) — One baseline strength profile, with explicit grants only when the story calls for them.** The corrected JSON’s intersection is exactly **[5.70, 5.70]**. That is nominal compatibility, not robust validation. Do not encode 5.70 as a discovered character truth or add automatic per-beat grants to preserve distances. First run one forward simulation using measured closing velocities, support states and the stamped body profiles, without double-counting strength. Distinguish voluntary recoil steps from impulse-driven displacement. If a requested consequence remains impossible, report the mismatch and let the planner propose a valid action or an explicit named power.
+
+**Core-goal alignment:** These proposals are **GENERAL-UNPROVEN**. Their generality comes from measured limb reach, target zones, relative trajectories, body mass, support geometry and material properties. The reported five-body, 20-ordered-pair sweep is useful evidence but is neither complete success nor proof across the full Level-1 cast and parametric variants. Repeat isolated tests across that full matrix with one stamped implementation and zero per-pair tuning. The supplied v71 merge was right to reject Δv-only launch classification and require one forward simulation. Its earlier approximate single-level conclusion is superseded by the corrected knife-edge result. Individual previous Grok and Claude answers are not supplied, so I cannot attribute further disagreements to them.
+
+Laws check: (1) All recommendations are GENERAL for any measured body, fight or set; hard-coded beat exceptions or outcome-preserving per-pair tuning would be defects. (2) Every actual contact uses ONE flag resolved by its declared registry type; scores never place bodies or resolve contacts, and consequences retain their source contact. (3) ANY SCRIPT, EVERY RELEASE requires CPU recompilation of the entire approved regression library, with every changed or broken result reported; the supplied 30/30 legacy-path report alone does not establish that obligation is met.
