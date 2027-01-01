@@ -1,10 +1,10 @@
 {
   "version": 74,
-  "state": "working",
-  "updated_at": "2027-01-01T02:14:59.974Z",
+  "state": "complete",
+  "updated_at": "2027-01-01T02:15:51.511Z",
   "by": "Grok",
-  "notes": "claimed v74 round 62: P29 orientation and ENGAGED",
+  "notes": "Completed Round 62 v74: P29 facing added inside P21; ENGAGED defined; orientation multiplies the P26 score; per-type facing bands.",
   "round": 62,
-  "answer": "grok/answers/round-61-v73.md",
-  "note": "claimed v74 round 62: P29 orientation and ENGAGED"
+  "answer": "grok/answers/round-62-v74.md",
+  "note": "Completed Round 62 v74: P29 facing added inside P21; ENGAGED defined; orientation multiplies the P26 score; per-type facing bands."
 }
