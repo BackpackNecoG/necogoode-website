@@ -1,0 +1,267 @@
+{
+  "schema_version": "beat_sheet/1",
+  "scene": {
+    "id": "golden_clip1_clinch_knee",
+    "title": "The two-person EXCHANGE (Dark vs Shadow, canyon r7)",
+    "set": "canyon_dbz_r7",
+    "fps": 24,
+    "duration": 217,
+    "screen_frames": 217,
+    "neco_words": "both characters trading punches back and forth\u2026 heads move\u2026 combinations\u2026 some evasiveness\u2026 a sequence that leverages\u2026 almost all the moves\u2026 starting to walk, run\u2026 the Pixar run for now, and then go into a battle right at that moment. I need explosions from rocks, I need punches, kicks, some of the down punches, maybe somebody's on the ground, now we're down punching them on the floor\u2026 high quality.",
+    "sources": [
+      "review/process/MERGED_EXCHANGE_beat_sheet_v60.md",
+      "review/roundtable/dbzs/round-50/chatgpt_v60.md \u00a73",
+      "review/process/EXCHANGE_shot_list_pace_map_v60.md (rev 2)"
+    ],
+    "status": "draft"
+  },
+  "actors": [
+    {
+      "id": "D",
+      "kind": "humanoid",
+      "profile": "darkness_v1.7e",
+      "role": "Dark (attacker in the finish)",
+      "screen_side": "left"
+    },
+    {
+      "id": "S",
+      "kind": "humanoid",
+      "profile": "shadow_v1.7e",
+      "role": "Shadow",
+      "screen_side": "right"
+    },
+    {
+      "id": "rock1",
+      "kind": "set_piece",
+      "profile": "canyon_r7_breakable_selected",
+      "role": "the breakable rock S is driven into"
+    }
+  ],
+  "beats": [
+    {
+      "id": "d_circle_in",
+      "block_id": "locomotion.circle_step_v1",
+      "actor": "D",
+      "t0": 0,
+      "frames": 44,
+      "target": {
+        "actor": "S",
+        "patch": "lane",
+        "intent": "region"
+      },
+      "substitute": {
+        "block_id": "locomotion.walk_v1",
+        "label": "SUBSTITUTE: walk_v1 until circle_step_v1 ships"
+      }
+    },
+    {
+      "id": "s_circle_in",
+      "block_id": "locomotion.circle_step_v1",
+      "actor": "S",
+      "t0": 0,
+      "frames": 44,
+      "target": {
+        "actor": "D",
+        "patch": "lane",
+        "intent": "region"
+      },
+      "substitute": {
+        "block_id": "locomotion.walk_v1",
+        "label": "SUBSTITUTE: walk_v1 until circle_step_v1 ships"
+      }
+    },
+    {
+      "id": "pair_clinch",
+      "block_id": "pair.clinch_collar_tie_v1",
+      "actor": "D+S",
+      "t0": 44,
+      "frames": 60,
+      "outcome": "land",
+      "target": {
+        "actor": "S",
+        "patch": "collar_neck",
+        "intent": "contact"
+      },
+      "substitute": {
+        "block_id": "posture.guard_v1",
+        "label": "SUBSTITUTE: guard_v1 until two-body clinch_attach constraint ships"
+      }
+    },
+    {
+      "id": "d_clinch_knee",
+      "block_id": "strike.knee.clinch_body_v1",
+      "actor": "D",
+      "t0": 104,
+      "frames": 34,
+      "outcome": "land",
+      "target": {
+        "actor": "S",
+        "patch": "stomach",
+        "intent": "contact"
+      },
+      "substitute": {
+        "block_id": "kick.front_push_v1",
+        "label": "SUBSTITUTE: kick.front_push_v1 until knee.clinch_body_v1 ships"
+      }
+    },
+    {
+      "id": "s_react_knee",
+      "block_id": "react.stagger_recover_v1",
+      "actor": "S",
+      "t0": 115,
+      "frames": 23,
+      "target": {
+        "actor": "D",
+        "patch": "lane",
+        "intent": "region"
+      },
+      "substitute": {
+        "block_id": "face.reaction.straight",
+        "label": "SUBSTITUTE: face.reaction.straight until stagger_recover_v1 ships"
+      }
+    },
+    {
+      "id": "pair_break",
+      "block_id": "pair.clinch_break_push_v1",
+      "actor": "D+S",
+      "t0": 138,
+      "frames": 6,
+      "outcome": "clash",
+      "target": {
+        "actor": "D",
+        "patch": "sternum",
+        "intent": "contact"
+      },
+      "substitute": {
+        "block_id": "punch.lead_straight.jab_v1",
+        "label": "SUBSTITUTE: lead jab push-off until clinch_release ships"
+      }
+    },
+    {
+      "id": "s_counter_cmb",
+      "block_id": "combo.jab_alternating_5_v1",
+      "actor": "S",
+      "t0": 144,
+      "frames": 32,
+      "outcome": "land",
+      "target": {
+        "actor": "D",
+        "patch": "sternum",
+        "intent": "contact"
+      },
+      "params": {
+        "pattern": "LRLRL"
+      }
+    },
+    {
+      "id": "d_guard_cnt",
+      "block_id": "posture.guard_v1",
+      "actor": "D",
+      "t0": 144,
+      "frames": 32,
+      "target": {
+        "actor": "S",
+        "patch": "own_guard",
+        "intent": "region"
+      }
+    },
+    {
+      "id": "s_spin_kick",
+      "block_id": "kick.spinning_back_v1",
+      "actor": "S",
+      "t0": 176,
+      "frames": 24,
+      "outcome": "miss",
+      "target": {
+        "actor": "D",
+        "patch": "sternum",
+        "intent": "contact"
+      },
+      "substitute": {
+        "block_id": "kick.front_push_v1",
+        "label": "SUBSTITUTE: kick.front_push_v1 until spinning_back_v1 ships"
+      }
+    },
+    {
+      "id": "d_evade_spin",
+      "block_id": "locomotion.circle_step_v1",
+      "actor": "D",
+      "t0": 176,
+      "frames": 24,
+      "target": {
+        "actor": "S",
+        "patch": "lane",
+        "intent": "region"
+      },
+      "substitute": {
+        "block_id": "locomotion.walk_v1",
+        "label": "SUBSTITUTE: walk_v1 until circle_step_v1 ships"
+      }
+    },
+    {
+      "id": "d_reset",
+      "block_id": "locomotion.circle_step_v1",
+      "actor": "D",
+      "t0": 200,
+      "frames": 17,
+      "target": {
+        "actor": "S",
+        "patch": "lane",
+        "intent": "region"
+      },
+      "substitute": {
+        "block_id": "locomotion.walk_v1",
+        "label": "SUBSTITUTE: walk_v1 until circle_step_v1 ships"
+      }
+    },
+    {
+      "id": "s_reset",
+      "block_id": "locomotion.circle_step_v1",
+      "actor": "S",
+      "t0": 200,
+      "frames": 17,
+      "target": {
+        "actor": "D",
+        "patch": "lane",
+        "intent": "region"
+      },
+      "substitute": {
+        "block_id": "locomotion.walk_v1",
+        "label": "SUBSTITUTE: walk_v1 until circle_step_v1 ships"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_clinch",
+      "kind": "anchor",
+      "beat": "pair_clinch",
+      "at": 60,
+      "note": "clinch_attach D->S.collar_neck max_err=0.10H"
+    },
+    {
+      "id": "ev_knee",
+      "kind": "contact",
+      "beat": "d_clinch_knee",
+      "at": 115,
+      "note": "hit_land D.right_knee->S.stomach max_err=0.08H mark=abdomen_crater_spark"
+    },
+    {
+      "id": "ev_break",
+      "kind": "release",
+      "beat": "pair_break",
+      "at": 143,
+      "note": "clinch_release S->D.sternum max_err=0.10H"
+    },
+    {
+      "id": "ev_spin",
+      "kind": "plant",
+      "beat": "s_spin_kick",
+      "at": 187,
+      "note": "whiff_threat S.right_ankle->D.sternum spin_through"
+    }
+  ],
+  "notes": [
+    "Golden Standard Clip 1 (clinch_knee_clip1_t2, 217f @ 24fps)."
+  ]
+}
