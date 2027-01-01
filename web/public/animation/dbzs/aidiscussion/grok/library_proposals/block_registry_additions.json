@@ -1,16 +1,52 @@
 {
-  "proposal_meta": {
-    "target_file": "engine/runtime/block_registry.json",
-    "based_on_snapshot": "web/public/animation/dbzs/aidiscussion/request/inputs/code/20261231_1319/engine/runtime/block_registry.json",
-    "status": "PROPOSAL (staged in grok/library_proposals/; zero edits outside grok/)",
-    "hypothesis": true,
-    "content_lock_impact": "None on existing approved sheets; content_lock hashes sheet content only."
-  },
-  "new_patches": [
+  "proposal_version": "golden_standard_v2",
+  "target_file": "engine/runtime/block_registry.json",
+  "content_lock_impact": "NONE \u2014 content_lock.py hashes only beat-sheet JSON; adding blocks/patches does not alter any locked sheet hash.",
+  "patches_add": [
     "collar_neck",
     "ankle"
   ],
-  "new_blocks": {
+  "blocks_add": {
+    "locomotion.circle_step_v1": {
+      "adapter": "everyday",
+      "status": "spec",
+      "owns": [
+        "root",
+        "lower",
+        "trunk",
+        "arm_L",
+        "arm_R",
+        "head"
+      ],
+      "mode": "base",
+      "outcomes": [
+        "none"
+      ],
+      "phrase": false,
+      "actors": 1,
+      "params": {
+        "required": [],
+        "optional": [
+          "arc_deg",
+          "dir",
+          "guard"
+        ]
+      },
+      "nearest": [
+        "locomotion.walk_v1",
+        "posture.guard_v1"
+      ],
+      "aliases": [
+        "circling_footwork"
+      ],
+      "measured_golden": {
+        "clip": "clip1_f0-43 & clip2_f0-31",
+        "duration_f": 32,
+        "pelvis_path_H": 0.48,
+        "M2_regions_active": 4.7,
+        "note": "Measured 2-D; 3-D arc radius 0.95H [HYPOTHESIS]"
+      }
+    },
     "pair.clinch_collar_tie_v1": {
       "adapter": "fight",
       "status": "spec",
@@ -24,128 +60,45 @@
       ],
       "mode": "base",
       "outcomes": [
-        "clinch_attach"
+        "land",
+        "clash"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 2,
       "params": {
         "required": [],
         "optional": [
-          "grip_style",
-          "duration_f"
+          "grip",
+          "hold_frames"
         ]
       },
-      "nearest": [],
-      "aliases": [
-        "clinch_collar_tie",
-        "clinch_underhook"
+      "nearest": [
+        "pair.clash_forearm_v1"
       ],
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -45,
-          45
-        ]
+      "aliases": [
+        "clinch_collar_tie"
+      ],
+      "hit_accuracy_band": {
+        "target_patch": "collar_neck",
+        "contact_frame_offset": 16,
+        "max_err_H": 0.1,
+        "measured_err_H": 0.05
       },
-      "connect_envelope": {
-        "reach_part": "hand",
-        "reach_frac_H": [
-          0.1,
-          0.35
+      "measured_golden": {
+        "clip": "clip1_f44-103",
+        "duration_f": 60,
+        "effector_arc_H": 1.59,
+        "peak_speed_Hs": 6.7,
+        "chain_order": [
+          "trunk",
+          "leg_R",
+          "leg_L",
+          "arm_R"
         ],
-        "window_f": 8,
-        "closing_mps_max": 3,
-        "needs_facing_deg": 60
-      },
-      "note": "[HYPOTHESIS] 2-actor persistent grapple state (collar tie + underhook); resolved via Law 2 grab/attach contact until clinch_release."
-    },
-    "pair.clinch_break_v1": {
-      "adapter": "fight",
-      "status": "spec",
-      "owns": [
-        "root",
-        "lower",
-        "trunk",
-        "arm_L",
-        "arm_R"
-      ],
-      "mode": "base",
-      "outcomes": [
-        "clinch_release"
-      ],
-      "phrase": true,
-      "actors": 2,
-      "params": {
-        "required": [],
-        "optional": [
-          "sep_dist_H"
-        ]
-      },
-      "nearest": [],
-      "aliases": [
-        "clinch_break"
-      ],
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
-        ]
-      },
-      "note": "[HYPOTHESIS] Breaks persistent clinch_attach state; default separation 0.35 H."
+        "note": "Close-up frames f65-103 partially filled (48.3% measured); 3-D chest sep 0.24H [HYPOTHESIS]"
+      }
     },
     "strike.knee.clinch_body_v1": {
-      "adapter": "strike",
-      "status": "spec",
-      "owns": [
-        "root",
-        "lower",
-        "trunk",
-        "arm_L",
-        "arm_R"
-      ],
-      "mode": "base",
-      "outcomes": [
-        "land",
-        "miss",
-        "block"
-      ],
-      "phrase": true,
-      "actors": 1,
-      "params": {
-        "required": [],
-        "optional": [
-          "side",
-          "from_clinch"
-        ]
-      },
-      "nearest": [],
-      "aliases": [
-        "clinch_knee",
-        "knee_body"
-      ],
-      "cancel_phase": 0.55,
-      "weight_dir": "center_pivot",
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
-        ]
-      },
-      "connect_envelope": {
-        "reach_part": "knee",
-        "reach_frac_H": [
-          0.08,
-          0.32
-        ],
-        "window_f": 8,
-        "closing_mps_max": 2,
-        "needs_facing_deg": 60
-      },
-      "note": "[HYPOTHESIS] Rising knee driven to stomach/solar_plexus while pulling collar_neck down; support leg plants, pelvis thrusts +0.06 H forward."
-    },
-    "strike.knee.flying_v1": {
       "adapter": "strike",
       "status": "spec",
       "owns": [
@@ -159,44 +112,91 @@
       "mode": "base",
       "outcomes": [
         "land",
-        "miss",
-        "block"
+        "block",
+        "miss"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 1,
       "params": {
         "required": [],
         "optional": [
-          "apex_H",
-          "dist_H"
+          "side",
+          "from_clinch"
         ]
       },
-      "nearest": [],
-      "aliases": [
-        "flying_knee"
+      "nearest": [
+        "kick.front_push_v1"
       ],
-      "cancel_phase": 0.5,
-      "weight_dir": "rear_to_lead",
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
+      "aliases": [
+        "clinch_knee_body"
+      ],
+      "hit_accuracy_band": {
+        "target_patch": "stomach",
+        "contact_frame_offset": 11,
+        "max_err_H": 0.08,
+        "measured_err_H": 0.19,
+        "impact_mark": "abdomen_crater_spark"
+      },
+      "measured_golden": {
+        "clip": "clip1_f104-137",
+        "duration_f": 34,
+        "contact_f_local": 11,
+        "effector_arc_H": 5.07,
+        "peak_speed_Hs": 14.2,
+        "chain_order": [
+          "trunk",
+          "arm_L",
+          "arm_R",
+          "leg_L"
+        ],
+        "note": "Knee flash f110-129 filled from hand anchors (26.5% measured); 3-D hip thrust z=0.22H [HYPOTHESIS]"
+      }
+    },
+    "pair.clinch_break_push_v1": {
+      "adapter": "fight",
+      "status": "spec",
+      "owns": [
+        "root",
+        "lower",
+        "trunk",
+        "arm_L",
+        "arm_R",
+        "head"
+      ],
+      "mode": "base",
+      "outcomes": [
+        "land",
+        "clash"
+      ],
+      "phrase": false,
+      "actors": 2,
+      "params": {
+        "required": [],
+        "optional": [
+          "push_dist_H"
         ]
       },
-      "connect_envelope": {
-        "reach_part": "knee",
-        "reach_frac_H": [
-          0.25,
-          0.85
-        ],
-        "window_f": 14,
-        "closing_mps_max": 5.5,
-        "needs_facing_deg": 60
+      "nearest": [
+        "pair.clash_forearm_v1"
+      ],
+      "aliases": [
+        "clinch_break_push"
+      ],
+      "hit_accuracy_band": {
+        "target_patch": "sternum",
+        "contact_frame_offset": 6,
+        "max_err_H": 0.1,
+        "impact_mark": "push_burst"
       },
-      "note": "[HYPOTHESIS] Leaping airborne knee; default apex 0.35 H, horizontal carry 0.65 H."
+      "measured_golden": {
+        "clip": "clip1_f138-175",
+        "duration_f": 38,
+        "effector_arc_H": 6.3,
+        "peak_speed_Hs": 22.1,
+        "note": "55.3% measured; separation delta 0.55H [HYPOTHESIS]"
+      }
     },
-    "strike.elbow.short_counter_v1": {
+    "strike.elbow.clinch_short_v1": {
       "adapter": "strike",
       "status": "spec",
       "owns": [
@@ -204,15 +204,16 @@
         "lower",
         "trunk",
         "arm_L",
-        "arm_R"
+        "arm_R",
+        "head"
       ],
       "mode": "base",
       "outcomes": [
         "land",
-        "miss",
-        "block"
+        "block",
+        "miss"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 1,
       "params": {
         "required": [],
@@ -221,32 +222,19 @@
         ]
       },
       "nearest": [
-        "punch.lead_hook_v1"
+        "strike.elbow.spinning_back_v1"
       ],
       "aliases": [
-        "clinch_elbow",
-        "short_elbow"
+        "short_elbow_counter"
       ],
-      "cancel_phase": 0.45,
-      "weight_dir": "center_pivot",
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
-        ]
+      "hit_accuracy_band": {
+        "target_patch": "jaw",
+        "contact_frame_offset": 7,
+        "max_err_H": 0.08
       },
-      "connect_envelope": {
-        "reach_part": "elbow",
-        "reach_frac_H": [
-          0.08,
-          0.3
-        ],
-        "window_f": 7,
-        "closing_mps_max": 2.5,
-        "needs_facing_deg": 60
-      },
-      "note": "[HYPOTHESIS] Close-range horizontal/diagonal elbow counter on clinch break."
+      "measured_golden": {
+        "note": "Scripted counter; Clip 1 rendered rapid straight punches instead \u2014 all kinematic params remain [HYPOTHESIS]"
+      }
     },
     "kick.spinning_back_v1": {
       "adapter": "strike",
@@ -263,44 +251,41 @@
       "outcomes": [
         "land",
         "miss",
-        "block",
-        "clash"
+        "block"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 1,
       "params": {
         "required": [],
         "optional": [
-          "target_height_H"
+          "side",
+          "orientation_rule"
         ]
       },
       "nearest": [
-        "kick.side_v1"
+        "kick.side_v1",
+        "kick.round_body_v1"
       ],
       "aliases": [
         "spinning_back_kick"
       ],
-      "cancel_phase": 0.65,
-      "weight_dir": "center_pivot",
-      "orientation": {
-        "rule": "back_spin",
-        "band_deg": [
-          120,
-          180
-        ]
+      "hit_accuracy_band": {
+        "target_patch": "sternum",
+        "contact_frame_offset": 11,
+        "max_err_H": 0.1,
+        "orientation_rule": "spin_through",
+        "note": "Clip 1 f187 was evaded whiff (1.07H post-evasion); threat measured vs pre-evasion lane"
       },
-      "connect_envelope": {
-        "reach_part": "foot",
-        "reach_frac_H": [
-          0.35,
-          0.65
-        ],
-        "window_f": 14,
-        "closing_mps_max": 3.5
-      },
-      "note": "[HYPOTHESIS] 360-deg spinning back kick; legal non-default facing band 120-180 deg at extension per v74 P29(d)."
+      "measured_golden": {
+        "clip": "clip1_f176-199",
+        "duration_f": 24,
+        "contact_f_local": 11,
+        "effector_arc_H": 2.3,
+        "peak_speed_Hs": 12.5,
+        "measured_share": 0.875
+      }
     },
-    "kick.flying_jump_v1": {
+    "kick.low_sweep_v1": {
       "adapter": "strike",
       "status": "spec",
       "owns": [
@@ -317,130 +302,38 @@
         "miss",
         "block"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 1,
       "params": {
         "required": [],
         "optional": [
-          "apex_H",
-          "dist_H"
+          "side",
+          "crouch_drop_H"
         ]
       },
       "nearest": [
-        "kick.front_push_v1"
+        "kick.round_body_v1",
+        "posture.crouch_v1"
       ],
       "aliases": [
-        "flying_kick",
-        "jump_kick"
+        "low_leg_sweep"
       ],
-      "cancel_phase": 0.5,
-      "weight_dir": "rear_to_lead",
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
-        ]
+      "hit_accuracy_band": {
+        "target_patch": "ankle",
+        "contact_frame_offset": 25,
+        "max_err_H": 0.08,
+        "note": "Clip 2 f57 swept under Dark's leap-over"
       },
-      "connect_envelope": {
-        "reach_part": "foot",
-        "reach_frac_H": [
-          0.4,
-          1.1
-        ],
-        "window_f": 16,
-        "closing_mps_max": 6,
-        "needs_facing_deg": 60
-      },
-      "note": "[HYPOTHESIS] Airborne flying jump kick (observed in Clip 2 f156-f180); pairs with guard.block_braced_v1."
+      "measured_golden": {
+        "clip": "clip2_f32-62",
+        "duration_f": 31,
+        "contact_f_local": 25,
+        "effector_arc_H": 1.96,
+        "peak_speed_Hs": 10.8,
+        "measured_share": 0.968
+      }
     },
-    "kick.sweep_low_v1": {
-      "adapter": "strike",
-      "status": "spec",
-      "owns": [
-        "root",
-        "lower",
-        "trunk",
-        "arm_L",
-        "arm_R"
-      ],
-      "mode": "base",
-      "outcomes": [
-        "sweep_trip",
-        "miss",
-        "block"
-      ],
-      "phrase": true,
-      "actors": 1,
-      "params": {
-        "required": [],
-        "optional": [
-          "dir"
-        ]
-      },
-      "nearest": [],
-      "aliases": [
-        "leg_sweep",
-        "low_sweep"
-      ],
-      "cancel_phase": 0.6,
-      "weight_dir": "center_pivot",
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -75,
-          75
-        ]
-      },
-      "connect_envelope": {
-        "reach_part": "foot",
-        "reach_frac_H": [
-          0.3,
-          0.62
-        ],
-        "window_f": 12,
-        "closing_mps_max": 3,
-        "needs_facing_deg": 75
-      },
-      "note": "[HYPOTHESIS] Crouching low sweep targeting ankle patch (pelvis drop >= 0.30 H); countered by dodge.leap_over_sweep_v1."
-    },
-    "dodge.leap_over_sweep_v1": {
-      "adapter": "fight",
-      "status": "spec",
-      "owns": [
-        "root",
-        "lower",
-        "trunk",
-        "arm_L",
-        "arm_R"
-      ],
-      "mode": "base",
-      "outcomes": [
-        "none"
-      ],
-      "phrase": true,
-      "actors": 1,
-      "params": {
-        "required": [],
-        "optional": [
-          "apex_H",
-          "angle_deg"
-        ]
-      },
-      "nearest": [],
-      "aliases": [
-        "leap_over_sweep"
-      ],
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
-        ]
-      },
-      "note": "[HYPOTHESIS] Vertical tuck hop clearing low sweep (foot clearance >= 0.25 H) while keeping chest engaged toward opponent."
-    },
-    "pair.throw_hip_v1": {
+    "evade.leap_over_sweep_v1": {
       "adapter": "fight",
       "status": "spec",
       "owns": [
@@ -453,36 +346,84 @@
       ],
       "mode": "base",
       "outcomes": [
-        "throw_release"
+        "none",
+        "land"
       ],
-      "phrase": true,
+      "phrase": false,
+      "actors": 1,
+      "params": {
+        "required": [],
+        "optional": [
+          "apex_H",
+          "grab_on_descent"
+        ]
+      },
+      "nearest": [
+        "dodge.lean_back"
+      ],
+      "aliases": [
+        "leap_over_sweep"
+      ],
+      "hit_accuracy_band": {
+        "target_patch": "collar_neck",
+        "contact_frame_offset": 13,
+        "max_err_H": 0.12,
+        "measured_err_H": 0.24
+      },
+      "measured_golden": {
+        "clip": "clip2_f63-91",
+        "duration_f": 29,
+        "effector_arc_H": 3.02,
+        "peak_speed_Hs": 6.4,
+        "measured_share": 0.621,
+        "note": "Whirlpool spin f82-90 filled"
+      }
+    },
+    "pair.hip_throw_v1": {
+      "adapter": "fight",
+      "status": "spec",
+      "owns": [
+        "root",
+        "lower",
+        "trunk",
+        "arm_L",
+        "arm_R",
+        "head"
+      ],
+      "mode": "base",
+      "outcomes": [
+        "land"
+      ],
+      "phrase": false,
       "actors": 2,
       "params": {
         "required": [],
         "optional": [
-          "throw_dist_H",
-          "spin_deg"
+          "side",
+          "slam_dist_H"
         ]
       },
-      "nearest": [],
-      "aliases": [
-        "hip_throw",
-        "shoulder_throw"
+      "nearest": [
+        "react.knockdown_airborne_back_v1"
       ],
-      "orientation": {
-        "rule": "any"
+      "aliases": [
+        "hip_throw"
+      ],
+      "hit_accuracy_band": {
+        "target_patch": "stomach",
+        "contact_frame_offset": 8,
+        "max_err_H": 0.12,
+        "measured_err_H": 0.26,
+        "impact_mark": "ground_crater_dust"
       },
-      "connect_envelope": {
-        "reach_part": "hand",
-        "reach_frac_H": [
-          0.1,
-          0.38
-        ],
-        "window_f": 10,
-        "closing_mps_max": 3,
-        "needs_facing_deg": 60
-      },
-      "note": "[HYPOTHESIS] 2-actor collar/hip throw; attach -> hip pivot -> release into airborne knockdown (Law 2 contact path)."
+      "measured_golden": {
+        "clip": "clip2_f92-125",
+        "duration_f": 34,
+        "apex_f_local": 8,
+        "slam_f_local": 23,
+        "measured_share": 0.412,
+        "note": "Apex f100 100% measured (17/17+16/17); supine slam f110-122 filled"
+      }
     },
     "react.scramble_up_v1": {
       "adapter": "fight",
@@ -499,28 +440,26 @@
       "outcomes": [
         "none"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 1,
       "params": {
         "required": [],
         "optional": [
-          "facing_actor"
+          "face_opponent"
         ]
       },
       "nearest": [
         "react.get_up_v1"
       ],
       "aliases": [
-        "scramble_up"
+        "ground_scramble_up"
       ],
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
-        ]
-      },
-      "note": "[HYPOTHESIS] Fast athletic ground recovery (16-24 f) keeping head & chest oriented toward opponent (observed in Clip 2 f125-f149)."
+      "measured_golden": {
+        "clip": "clip2_f126-149",
+        "duration_f": 24,
+        "measured_share": 1.0,
+        "note": "100% measured RTMPose; eyes stay locked on opponent"
+      }
     },
     "react.kip_up_v1": {
       "adapter": "fight",
@@ -537,68 +476,117 @@
       "outcomes": [
         "none"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 1,
       "params": {
         "required": [],
         "optional": [
-          "facing_actor"
+          "snap_frames"
         ]
       },
       "nearest": [
         "react.get_up_v1"
       ],
       "aliases": [
-        "kip_up"
+        "kip_up_recovery"
       ],
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -60,
-          60
-        ]
-      },
-      "note": "[HYPOTHESIS] Airborne spring-up ground recovery (14-20 f; also required by seg6 script)."
+      "measured_golden": {
+        "note": "Scripted variant; Clip 2 used scramble-up \u2014 timing 18f [HYPOTHESIS]"
+      }
     },
-    "guard.block_braced_v1": {
-      "adapter": "fight",
+    "kick.flying_jump_v1": {
+      "adapter": "strike",
       "status": "spec",
       "owns": [
         "root",
         "lower",
         "trunk",
         "arm_L",
-        "arm_R"
+        "arm_R",
+        "head"
       ],
       "mode": "base",
       "outcomes": [
-        "block"
+        "land",
+        "block",
+        "miss",
+        "clash"
       ],
       "phrase": false,
       "actors": 1,
       "params": {
         "required": [],
         "optional": [
-          "height_zone"
+          "side",
+          "apex_H"
         ]
       },
       "nearest": [
-        "posture.guard_v1"
+        "kick.front_push_v1",
+        "kick.side_v1"
       ],
       "aliases": [
-        "braced_guard",
-        "cross_arm_block"
+        "flying_jump_kick"
       ],
-      "orientation": {
-        "rule": "face",
-        "band_deg": [
-          -45,
-          45
+      "hit_accuracy_band": {
+        "target_patch": "forearm",
+        "contact_frame_offset": 22,
+        "max_err_H": 0.08,
+        "measured_err_H": 0.11,
+        "impact_mark": "shockwave_ring_forearm"
+      },
+      "measured_golden": {
+        "clip": "clip2_f150-197",
+        "duration_f": 48,
+        "contact_f_local": 22,
+        "effector_arc_H": 5.58,
+        "peak_speed_Hs": 10.1,
+        "measured_share": 0.5,
+        "note": "Launch f150-166 & follow-through f180-197 measured; flash f169-176 filled"
+      }
+    },
+    "strike.knee.flying_v1": {
+      "adapter": "strike",
+      "status": "spec",
+      "owns": [
+        "root",
+        "lower",
+        "trunk",
+        "arm_L",
+        "arm_R",
+        "head"
+      ],
+      "mode": "base",
+      "outcomes": [
+        "land",
+        "block",
+        "miss"
+      ],
+      "phrase": false,
+      "actors": 1,
+      "params": {
+        "required": [],
+        "optional": [
+          "side",
+          "apex_H"
         ]
       },
-      "note": "[HYPOTHESIS] Two-arm braced cross-guard against heavy kicks/flying strikes; activates P19 transfer_braced (0.75-0.85)."
+      "nearest": [
+        "kick.front_push_v1"
+      ],
+      "aliases": [
+        "flying_knee"
+      ],
+      "hit_accuracy_band": {
+        "target_patch": "sternum",
+        "contact_frame_offset": 18,
+        "max_err_H": 0.08
+      },
+      "measured_golden": {
+        "note": "Clip 2 chambered knee at f158 then extended to flying jump kick; knee-impact params [HYPOTHESIS]"
+      }
     },
-    "react.pop_hop_v1": {
+    "guard.braced_cross_arm_v1": {
       "adapter": "fight",
       "status": "spec",
       "owns": [
@@ -611,71 +599,36 @@
       ],
       "mode": "base",
       "outcomes": [
-        "none"
+        "block",
+        "clash"
       ],
-      "phrase": true,
+      "phrase": false,
       "actors": 1,
       "params": {
-        "required": [
-          "from_contact_event"
-        ],
+        "required": [],
         "optional": [
-          "dist_H"
+          "slide_back_H",
+          "hold_frames"
         ]
       },
       "nearest": [
-        "react.stagger_recover_v1"
+        "posture.guard_v1"
       ],
       "aliases": [
-        "pop_hop",
-        "short_pop"
+        "braced_cross_arm_guard"
       ],
-      "note": "[HYPOTHESIS] Short 0.10-0.28 H airborne hop-back reaction driven from from_contact_event; resolves v73 P28(b) 16/60 launch-floor fails."
-    }
-  },
-  "existing_entry_updates": {
-    "kick.front_push_v1": {
-      "add_fields": {
-        "cancel_phase": 0.65,
-        "cancel_phase_air": 0.5,
-        "weight_dir": "rear_to_lead",
-        "orientation": {
-          "rule": "face",
-          "band_deg": [
-            -60,
-            60
-          ]
-        },
-        "line_class": "push"
+      "hit_accuracy_band": {
+        "target_patch": "forearm",
+        "contact_frame_offset": 12,
+        "max_err_H": 0.08,
+        "measured_err_H": 0.11
       },
-      "hypothesis": true
-    },
-    "strike.elbow.spinning_back_v1": {
-      "add_fields": {
-        "cancel_phase": 0.5,
-        "weight_dir": "center_pivot",
-        "orientation": {
-          "rule": "back_spin",
-          "band_deg": [
-            120,
-            180
-          ]
-        }
-      },
-      "hypothesis": true
-    },
-    "react.get_up_v1": {
-      "add_fields": {
-        "orientation": {
-          "rule": "face",
-          "band_deg": [
-            -60,
-            60
-          ]
-        },
-        "note_append": "Must finish facing opponent per v74 ENGAGED rule."
-      },
-      "hypothesis": true
+      "measured_golden": {
+        "clip": "clip2_f160-195",
+        "duration_f": 36,
+        "hold_frames_measured": 18,
+        "note": "Measured 18f braced hold under flying kick impact"
+      }
     }
   }
 }

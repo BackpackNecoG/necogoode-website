@@ -1,0 +1,67 @@
+{
+  "spec_version": "styler_layer_golden_v1",
+  "rule": "v69 P4 / v77 P35: screen-time style events MUST remain strictly decoupled from story-time joint kinematics. Story-time stays continuous 24fps; styler applies holds, smears, flashes, and camera impulse at render time.",
+  "clip1_events": [
+    {
+      "f0": 13,
+      "f1": 15,
+      "type": "hit_spark",
+      "anchor": "D.right_wrist -> S.head",
+      "hit_stop_f": 2
+    },
+    {
+      "f0": 113,
+      "f1": 118,
+      "type": "impact_flash_radial",
+      "anchor": "D.right_knee -> S.stomach",
+      "hit_stop_f": 4,
+      "cam_zoom": 1.35
+    },
+    {
+      "f0": 143,
+      "f1": 146,
+      "type": "hit_spark_burst",
+      "anchor": "S.right_wrist -> D.sternum",
+      "hit_stop_f": 2
+    },
+    {
+      "f0": 184,
+      "f1": 191,
+      "type": "circular_speed_smear_360",
+      "anchor": "S.right_ankle",
+      "hit_stop_f": 0
+    }
+  ],
+  "clip2_events": [
+    {
+      "f0": 54,
+      "f1": 59,
+      "type": "arc_smear_and_dust",
+      "anchor": "S.left_ankle -> floor",
+      "hit_stop_f": 0
+    },
+    {
+      "f0": 83,
+      "f1": 89,
+      "type": "whirlpool_spin_smear",
+      "anchor": "pair_midpoint",
+      "hit_stop_f": 0
+    },
+    {
+      "f0": 113,
+      "f1": 119,
+      "type": "ground_impact_dust_burst",
+      "anchor": "S.back -> floor",
+      "hit_stop_f": 3,
+      "cam_shake_px": 8
+    },
+    {
+      "f0": 170,
+      "f1": 176,
+      "type": "shockwave_ring_golden",
+      "anchor": "S.right_ankle -> D.forearm",
+      "hit_stop_f": 5,
+      "cam_shake_px": 10
+    }
+  ]
+}

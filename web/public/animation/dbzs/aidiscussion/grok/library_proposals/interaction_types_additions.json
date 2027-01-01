@@ -1,40 +1,78 @@
 {
-  "proposal_meta": {
-    "target_file": "interactions/interaction_types.json",
-    "based_on_version": "v2.2 (per request/v73_r61/IMPULSE_PROPOSAL.md)",
-    "status": "PROPOSAL (staged in grok/library_proposals/)",
-    "hypothesis": true
-  },
-  "new_contact_types": {
-    "clinch_attach": {
-      "family": "persistent_grab",
-      "persistent": true,
-      "resolved_by": "clinch_release",
-      "transfer": 0,
-      "note": "[HYPOTHESIS] Collar-tie / underhook attachment; keeps both actors coupled through Law 2 single contact path until released."
+  "proposal_version": "golden_standard_v2",
+  "target_file": "interactions/interaction_types.json",
+  "interaction_types": [
+    {
+      "id": "clinch_attach",
+      "actors": 2,
+      "driver": "initiator",
+      "passenger": "target",
+      "constraint": "two_body_collar_tie_and_underhook",
+      "target_patches": [
+        "collar_neck",
+        "upper_torso"
+      ],
+      "measured_pair_sep_H": 0.28,
+      "max_contact_err_H": 0.1,
+      "spring_stiffness_hypothesis": "hand_to_collar_IK = hard_pin, chest_sep = [0.22H, 0.34H] [HYPOTHESIS]"
     },
-    "clinch_release": {
-      "family": "release",
-      "persistent": false,
-      "ends_state": "clinch_attach",
-      "transfer": 0.5,
-      "note": "[HYPOTHESIS] Ends clinch_attach; shove impulse separates actors."
+    {
+      "id": "clinch_release",
+      "actors": 2,
+      "driver": "breaker",
+      "passenger": "pushed",
+      "constraint": "release_pin_and_apply_radial_impulse",
+      "target_patches": [
+        "sternum",
+        "upper_torso"
+      ],
+      "measured_sep_delta_H": 0.55,
+      "max_contact_err_H": 0.1,
+      "window_f": 8
     },
-    "throw_release": {
-      "family": "release",
-      "persistent": false,
-      "ends_state": "clinch_attach",
-      "transfer": 1,
-      "default_consequence": "knock_down",
-      "note": "[HYPOTHESIS] Release apex of hip/shoulder throw; hands off velocity to react.knockdown_airborne_back_v1 via from_contact_event."
+    {
+      "id": "sweep_trip",
+      "actors": 2,
+      "driver": "sweeper",
+      "passenger": "target",
+      "constraint": "ankle_plane_sweep_with_evade_branch",
+      "target_patches": [
+        "ankle",
+        "shin"
+      ],
+      "max_contact_err_H": 0.08,
+      "evade_clearance_y_H": 0.32
     },
-    "sweep_trip": {
-      "family": "hit",
-      "persistent": false,
-      "transfer": 0.85,
-      "forces_support_loss": true,
-      "default_consequence": "knock_down",
-      "note": "[HYPOTHESIS] Ankle-height trip contact; removes foot support so defender topples without requiring vertical launch Δv."
+    {
+      "id": "throw_release",
+      "actors": 2,
+      "driver": "thrower",
+      "passenger": "thrown",
+      "constraint": "hip_fulcrum_pin_then_ballistic_supine_arc",
+      "target_patches": [
+        "collar_neck",
+        "stomach",
+        "floor"
+      ],
+      "apex_f_offset": 8,
+      "slam_f_offset": 23,
+      "max_fulcrum_err_H": 0.12,
+      "slam_impact_mark": "ground_crater_dust"
+    },
+    {
+      "id": "braced_guard_clash",
+      "actors": 2,
+      "driver": "attacker",
+      "passenger": "blocker",
+      "constraint": "effector_to_crossed_forearms_with_ground_slide",
+      "target_patches": [
+        "forearm",
+        "own_guard"
+      ],
+      "max_contact_err_H": 0.08,
+      "measured_2d_err_H": 0.11,
+      "blocker_hold_f": 18,
+      "impact_mark": "shockwave_ring_forearm"
     }
-  }
+  ]
 }
