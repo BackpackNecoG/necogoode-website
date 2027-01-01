@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fight Studio · Neco Goode</title>
+  <link rel="stylesheet" href="./automate.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="kicker">Neco Goode · animation</p>
+      <h1>Fight Studio</h1>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="/animation/">Animation</a>
+      <a class="ghost" href="/.auth/logout?post_logout_redirect_uri=/animation/">Sign out</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="preview-pane">
+      <div class="viewport-wrap">
+        <canvas id="view" aria-label="3D fight preview"></canvas>
+        <div class="beat-label" id="beatLabel">Ready</div>
+        <div class="contact-flag" id="contactFlag" hidden>CONTACT</div>
+      </div>
+      <div class="transport">
+        <button type="button" id="btnPlay">Play</button>
+        <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Frame">
+        <label class="speed">Speed
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <span class="frames" id="frameReadout">f 0 / 0</span>
+      </div>
+    </section>
+
+    <section class="work-pane">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab on" data-tab="draft">Draft</button>
+        <button type="button" class="tab" data-tab="library">Library</button>
+        <button type="button" class="tab" data-tab="scripts">Scripts</button>
+        <button type="button" class="tab" data-tab="storage">Storage</button>
+      </nav>
+
+      <div class="panel on" id="panel-draft">
+        <label class="lbl" for="scriptText">Speak or type beats</label>
+        <textarea id="scriptText" rows="4" placeholder="Dark jabs, Shadow slips, Shadow knees Dark in the face"></textarea>
+        <div class="row">
+          <button type="button" id="btnSpeak">Speak</button>
+          <button type="button" id="btnResolve" class="primary">Resolve &amp; preview</button>
+          <button type="button" id="btnClear">Clear</button>
+        </div>
+        <p class="hint" id="speechHint">Voice uses the browser speech API. On iPhone, use Safari.</p>
+        <h2>Resolved chain</h2>
+        <ol class="chain" id="chainList"></ol>
+        <div class="row wrap">
+          <button type="button" id="btnSaveInput">Save input</button>
+          <button type="button" id="btnSaveDraft">Save in-progress</button>
+          <button type="button" id="btnApprove" class="primary">Approve → Unreal</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-library">
+        <input type="search" id="libSearch" placeholder="Search moves, tags, lookup phrases">
+        <div class="filters">
+          <select id="libTag"><option value="">All tags</option></select>
+          <select id="libRole">
+            <option value="">All roles</option>
+            <option value="beat">beat</option>
+            <option value="filler">filler</option>
+            <option value="transition">transition</option>
+            <option value="reaction">reaction</option>
+          </select>
+          <select id="libActors">
+            <option value="">1–2 actors</option>
+            <option value="1">solo</option>
+            <option value="2">paired</option>
+          </select>
+          <select id="libQuality">
+            <option value="">A + B</option>
+            <option value="A">Class A</option>
+            <option value="B">Class B</option>
+          </select>
+        </div>
+        <p class="hint" id="libCount">Loading library…</p>
+        <ul class="movelist" id="moveList"></ul>
+      </div>
+
+      <div class="panel" id="panel-scripts">
+        <div class="stage-tabs" id="stageTabs">
+          <button type="button" class="chip on" data-stage="input">input</button>
+          <button type="button" class="chip" data-stage="in_progress">in_progress</button>
+          <button type="button" class="chip" data-stage="approved">approved</button>
+          <button type="button" class="chip" data-stage="renders">renders</button>
+        </div>
+        <ul class="scriptlist" id="scriptList"></ul>
+        <div class="row">
+          <button type="button" id="btnExport">Export JSON</button>
+          <label class="ghost file">Import JSON
+            <input type="file" id="importFile" accept="application/json">
+          </label>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-storage">
+        <h2>Where files are saved</h2>
+        <p>Private Azure Blob Storage, written only by the server. The browser never sees the connection string.</p>
+        <ul class="facts">
+          <li>Storage account: <code>stnecogoodestudio</code></li>
+          <li>Container: <code>studio</code></li>
+          <li>Raw spoken/typed scripts: <code>input/&lt;timestamp&gt;_&lt;slug&gt;.json</code></li>
+          <li>Resolved drafts: <code>in_progress/&lt;timestamp&gt;_&lt;slug&gt;.json</code></li>
+          <li>Approved for Unreal: <code>approved/&lt;timestamp&gt;_&lt;slug&gt;.json</code></li>
+          <li>Unreal videos and status: <code>renders/</code></li>
+        </ul>
+        <p>Access is GitHub login plus the Static Web Apps role <code>studio_owner</code>. Status on approved scripts is <code>queued</code>, <code>rendering</code>, or <code>done</code>, with <code>video_url</code> when a render lands.</p>
+        <p class="hint" id="storageHealth">Checking storage…</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./automate.js"></script>
+</body>
+</html>

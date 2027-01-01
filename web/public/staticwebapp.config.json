@@ -7,7 +7,8 @@
       "/assets/*",
       "/ByteSizedTraining/*",
       "/concepts/bytesized-lesson1/*",
-      "/*.{svg,png,jpg,jpeg,gif,webp,ico,css,js,json,txt,xml,woff,woff2,ttf,otf,eot,map}",
+      "/*.{svg,png,jpg,jpeg,gif,webp,ico,css,js,json,txt,xml,woff,woff2,ttf,otf,eot,map,gz}",
+      "/animation/*",
       "/pmoflow/*",
       "/districtai/*",
       "/janvacation/*",
@@ -19,8 +20,25 @@
   },
   "routes": [
     {
-      "route": "/.auth/login/github",
-      "statusCode": 404
+      "route": "/animation/automate",
+      "redirect": "/animation/automate/",
+      "statusCode": 301
+    },
+    {
+      "route": "/animation/automate/",
+      "allowedRoles": ["studio_owner"],
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/animation/automate/*",
+      "allowedRoles": ["studio_owner"],
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "no-cache"
+      }
     },
     {
       "route": "/janvacation",
@@ -172,6 +190,15 @@
       }
     },
     {
+      "route": "/api/studio/*",
+      "allowedRoles": [
+        "studio_owner"
+      ],
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    },
+    {
       "route": "/api/*",
       "allowedRoles": [
         "anonymous"
@@ -185,6 +212,7 @@
   },
   "mimeTypes": {
     ".json": "application/json",
+    ".gz": "application/gzip",
     ".svg": "image/svg+xml",
     ".yaml": "text/yaml",
     ".yml": "text/yaml",
