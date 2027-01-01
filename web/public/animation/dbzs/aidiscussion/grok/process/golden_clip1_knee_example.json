@@ -1,0 +1,3260 @@
+{
+  "schema_version": "studio_frame_v1.0",
+  "scene_type": "fight",
+  "coordinate_system": {
+    "handedness": "left_handed",
+    "up_axis": "+Z",
+    "forward_axis": "+X",
+    "world_unit": "cm",
+    "normalised_unit": "H (character standing height, 1.0 H = character_height_cm)",
+    "rotation_format": "quaternion_xyzw_local_parent_space"
+  },
+  "world_scene": {
+    "scene_id": "golden_clip1_rising_knee_excerpt",
+    "fps": 24,
+    "total_frames": 217,
+    "set_asset_id": "canyon_dbz_r7",
+    "gravity_cm_s2": -980.0,
+    "ground_plane_z_cm": 0.0,
+    "lights": [
+      {
+        "id": "sun_key",
+        "type": "directional",
+        "pos_cm": null,
+        "rot_deg_pyr": [
+          -35.0,
+          120.0,
+          0.0
+        ],
+        "intensity": 8.0,
+        "color_hex": "#DCE6F2"
+      }
+    ],
+    "static_assets": [
+      {
+        "asset_id": "wasteland_ground",
+        "role": "arena_floor",
+        "pos_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot_deg_pyr": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "surface_patches": [
+          "floor"
+        ]
+      }
+    ]
+  },
+  "characters_meta": {
+    "Dark": {
+      "character_id": "Dark",
+      "rig_profile": "UE5_Mannequin_55plus_Anime",
+      "standing_height_cm": 168.0,
+      "mass_kg": 54.0,
+      "limb_lengths_H": {
+        "thigh": 0.245,
+        "shin": 0.246,
+        "upper_arm": 0.186,
+        "forearm": 0.146,
+        "torso": 0.288,
+        "shoulder_width": 0.23,
+        "hip_width": 0.175
+      },
+      "materials_skin_placeholder": {
+        "note": "Deferred \u2014 MPC_AnimeSkin_Dark to be specified after motion pass."
+      }
+    },
+    "Shadow": {
+      "character_id": "Shadow",
+      "rig_profile": "UE5_Mannequin_55plus_Anime",
+      "standing_height_cm": 168.0,
+      "mass_kg": 54.0,
+      "limb_lengths_H": {
+        "thigh": 0.245,
+        "shin": 0.246,
+        "upper_arm": 0.186,
+        "forearm": 0.146,
+        "torso": 0.288,
+        "shoulder_width": 0.23,
+        "hip_width": 0.175
+      },
+      "materials_skin_placeholder": {
+        "note": "Deferred \u2014 MPC_AnimeSkin_Shadow to be specified after motion pass."
+      }
+    }
+  },
+  "frames": [
+    {
+      "frame": 104,
+      "story_time_s": 4.3333,
+      "characters": {
+        "Dark": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              0.3175,
+              1.6259
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 83.1,
+              "hip_R": 83.6,
+              "knee_L": 19.4,
+              "knee_R": 24.6,
+              "shoulder_L": 59.6,
+              "shoulder_R": 82.5,
+              "elbow_L": 81.8,
+              "elbow_R": 126.9,
+              "trunk_tilt_deg": 19.9,
+              "pelvis_tilt_deg": -172.7,
+              "yaw_proxy_deg": 56.2
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.5402,
+                  -0.8387
+                ],
+                "vel_Hs": 0.703,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2943,
+                  -0.6733
+                ],
+                "vel_Hs": 0.529,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2042,
+                  -0.7018
+                ],
+                "vel_Hs": 0.688,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.5969,
+                  -0.308
+                ],
+                "vel_Hs": 1.036,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.5688,
+                  -0.5131
+                ],
+                "vel_Hs": 0.952,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.9012,
+                  -0.644
+                ],
+                "vel_Hs": 1.299,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.8949,
+                  -0.6704
+                ],
+                "vel_Hs": 1.161,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.047,
+                  0.006
+                ],
+                "vel_Hs": 0.279,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.047,
+                  -0.006
+                ],
+                "vel_Hs": 0.279,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.4257,
+                  0.0944
+                ],
+                "vel_Hs": 0.99,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3938,
+                  0.0995
+                ],
+                "vel_Hs": 1.482,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1867,
+                  0.1207
+                ],
+                "vel_Hs": 1.162,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1629,
+                  0.1451
+                ],
+                "vel_Hs": 1.34,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "planted",
+            "foot_contact_R": "planted",
+            "weight_share_L": null,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 1.121,
+            "root_accel_Hs2": null,
+            "phase": "anticipation",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "measured",
+            "measured_joint_share": 0.765,
+            "mean_confidence": 0.72,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        },
+        "Shadow": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              1.2636,
+              1.6517
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 71.1,
+              "hip_R": 93.0,
+              "knee_L": 63.3,
+              "knee_R": 11.6,
+              "shoulder_L": 53.2,
+              "shoulder_R": 43.3,
+              "elbow_L": 61.6,
+              "elbow_R": 91.8,
+              "trunk_tilt_deg": -2.3,
+              "pelvis_tilt_deg": -178.1,
+              "yaw_proxy_deg": 35.6
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.2573,
+                  -0.8411
+                ],
+                "vel_Hs": 0.578,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0465,
+                  -0.6492
+                ],
+                "vel_Hs": 0.288,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0984,
+                  -0.6491
+                ],
+                "vel_Hs": 0.28,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.3155,
+                  -0.3527
+                ],
+                "vel_Hs": 0.328,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.3973,
+                  -0.3085
+                ],
+                "vel_Hs": 0.201,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.3944,
+                  -0.7628
+                ],
+                "vel_Hs": 0.36,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.5889,
+                  -0.466
+                ],
+                "vel_Hs": 0.405,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0755,
+                  0.0024
+                ],
+                "vel_Hs": 0.071,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0755,
+                  -0.0024
+                ],
+                "vel_Hs": 0.071,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0002,
+                  -0.0197
+                ],
+                "vel_Hs": 0.105,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.5181,
+                  0.0369
+                ],
+                "vel_Hs": 0.967,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.019,
+                  0.0838
+                ],
+                "vel_Hs": 0.127,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1052,
+                  0.0838
+                ],
+                "vel_Hs": 0.137,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "planted",
+            "foot_contact_R": "planted",
+            "weight_share_L": null,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.302,
+            "root_accel_Hs2": null,
+            "phase": "anticipation",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "measured",
+            "measured_joint_share": 0.706,
+            "mean_confidence": 0.72,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        }
+      },
+      "two_body_interactions": [
+        {
+          "type": "clinch_attach",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "hand_r",
+          "target_patch": "collar_neck",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": 0.05,
+          "force_proxy_N": null,
+          "grip_pin_active": true,
+          "state": "clinch_pinned"
+        },
+        {
+          "type": "strike_knee_body",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "calf_r",
+          "target_patch": "stomach",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": false,
+          "state": "approaching"
+        }
+      ],
+      "props_attachments": [],
+      "environment_contacts": [
+        {
+          "actor": "Dark",
+          "body_part": "foot_l",
+          "surface_asset_id": "wasteland_ground",
+          "surface_patch": "floor",
+          "contact_type": "floor_support",
+          "contact_point_world_H": null,
+          "penetration_cm": 0.0
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "d_clinch_knee",
+        "block_id": "strike.knee.clinch_body_v1",
+        "intent": "drive rising right knee from collar-tie clinch into Shadow stomach",
+        "outcome": "land",
+        "sync_marker": null
+      },
+      "camera": {
+        "camera_id": "cam_main",
+        "pos_world_cm": null,
+        "rot_deg_pyr": null,
+        "focal_length_mm": 50.0,
+        "focus_distance_cm": null,
+        "aperture_fstop": 2.8,
+        "sensor_width_mm": 36.0,
+        "source": "inferred_3d"
+      },
+      "style_layer": {
+        "time_dilation": 1.0,
+        "hit_stop_active": false,
+        "smear_active": false,
+        "smear_type": null,
+        "camera_shake_amp_cm": 0.0,
+        "drawn_hold_step": 1
+      },
+      "vfx_impacts": [],
+      "audio_cues": []
+    },
+    {
+      "frame": 110,
+      "story_time_s": 4.5833,
+      "characters": {
+        "Dark": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              0.9237,
+              1.5549
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 94.1,
+              "hip_R": 24.5,
+              "knee_L": 100.3,
+              "knee_R": 26.4,
+              "shoulder_L": 51.6,
+              "shoulder_R": 50.4,
+              "elbow_L": 9.8,
+              "elbow_R": 27.2,
+              "trunk_tilt_deg": 15.0,
+              "pelvis_tilt_deg": -176.1,
+              "yaw_proxy_deg": 0.0
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1351,
+                  -0.8623
+                ],
+                "vel_Hs": 1.003,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3217,
+                  -0.6533
+                ],
+                "vel_Hs": 0.609,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0397,
+                  -0.6947
+                ],
+                "vel_Hs": 0.685,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.004,
+                  -0.5512
+                ],
+                "vel_Hs": 0.576,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.017,
+                  -0.6617
+                ],
+                "vel_Hs": 0.828,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2584,
+                  -0.5872
+                ],
+                "vel_Hs": 1.425,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3721,
+                  -0.6818
+                ],
+                "vel_Hs": 0.842,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.075,
+                  0.0051
+                ],
+                "vel_Hs": 0.338,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.075,
+                  -0.0051
+                ],
+                "vel_Hs": 0.338,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.2803,
+                  -0.0998
+                ],
+                "vel_Hs": 1.681,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.2266,
+                  -0.568
+                ],
+                "vel_Hs": 3.71,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.355,
+                  0.0484
+                ],
+                "vel_Hs": 0.884,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.3493,
+                  0.0454
+                ],
+                "vel_Hs": 0.322,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "planted",
+            "foot_contact_R": "airborne",
+            "weight_share_L": 1.0,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 1.04,
+            "root_accel_Hs2": null,
+            "phase": "launch",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "measured",
+            "measured_joint_share": 0.765,
+            "mean_confidence": 0.72,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        },
+        "Shadow": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              1.1047,
+              1.5782
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 63.3,
+              "hip_R": 125.2,
+              "knee_L": 102.8,
+              "knee_R": 46.3,
+              "shoulder_L": 46.5,
+              "shoulder_R": 35.8,
+              "elbow_L": 108.6,
+              "elbow_R": 116.5,
+              "trunk_tilt_deg": 18.0,
+              "pelvis_tilt_deg": -177.7,
+              "yaw_proxy_deg": 0.0
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1137,
+                  -0.891
+                ],
+                "vel_Hs": 1.579,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3633,
+                  -0.6158
+                ],
+                "vel_Hs": 1.618,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0603,
+                  -0.6861
+                ],
+                "vel_Hs": 0.663,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0128,
+                  -0.4947
+                ],
+                "vel_Hs": 1.86,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.2036,
+                  -0.4445
+                ],
+                "vel_Hs": 1.355,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.2095,
+                  -0.7823
+                ],
+                "vel_Hs": 0.908,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.3091,
+                  -0.485
+                ],
+                "vel_Hs": 1.578,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0816,
+                  0.0032
+                ],
+                "vel_Hs": 0.057,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0816,
+                  -0.0032
+                ],
+                "vel_Hs": 0.057,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1355,
+                  0.0011
+                ],
+                "vel_Hs": 0.716,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1634,
+                  0.0323
+                ],
+                "vel_Hs": 1.586,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1676,
+                  0.1205
+                ],
+                "vel_Hs": 0.78,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.046,
+                  0.1205
+                ],
+                "vel_Hs": 0.79,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "planted",
+            "foot_contact_R": "planted",
+            "weight_share_L": null,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.951,
+            "root_accel_Hs2": null,
+            "phase": "launch",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "filled",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 0.15,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        }
+      },
+      "two_body_interactions": [
+        {
+          "type": "clinch_attach",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "hand_r",
+          "target_patch": "collar_neck",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": true,
+          "state": "clinch_pinned"
+        },
+        {
+          "type": "strike_knee_body",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "calf_r",
+          "target_patch": "stomach",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": false,
+          "state": "approaching"
+        }
+      ],
+      "props_attachments": [],
+      "environment_contacts": [
+        {
+          "actor": "Dark",
+          "body_part": "foot_l",
+          "surface_asset_id": "wasteland_ground",
+          "surface_patch": "floor",
+          "contact_type": "floor_support",
+          "contact_point_world_H": null,
+          "penetration_cm": 0.0
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "d_clinch_knee",
+        "block_id": "strike.knee.clinch_body_v1",
+        "intent": "drive rising right knee from collar-tie clinch into Shadow stomach",
+        "outcome": "land",
+        "sync_marker": null
+      },
+      "camera": {
+        "camera_id": "cam_main",
+        "pos_world_cm": null,
+        "rot_deg_pyr": null,
+        "focal_length_mm": 68.0,
+        "focus_distance_cm": null,
+        "aperture_fstop": 2.8,
+        "sensor_width_mm": 36.0,
+        "source": "inferred_3d"
+      },
+      "style_layer": {
+        "time_dilation": 1.0,
+        "hit_stop_active": false,
+        "smear_active": true,
+        "smear_type": "knee_up_blur",
+        "camera_shake_amp_cm": 0.0,
+        "drawn_hold_step": 1
+      },
+      "vfx_impacts": [],
+      "audio_cues": []
+    },
+    {
+      "frame": 115,
+      "story_time_s": 4.7917,
+      "characters": {
+        "Dark": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              0.6481,
+              1.2219
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 172.7,
+              "hip_R": 58.1,
+              "knee_L": 162.9,
+              "knee_R": 43.4,
+              "shoulder_L": 97.5,
+              "shoulder_R": 89.5,
+              "elbow_L": 159.3,
+              "elbow_R": 172.8,
+              "trunk_tilt_deg": 6.9,
+              "pelvis_tilt_deg": -4.0,
+              "yaw_proxy_deg": 43.0
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0869,
+                  -0.5577
+                ],
+                "vel_Hs": 4.232,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0149,
+                  -0.3726
+                ],
+                "vel_Hs": 2.458,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1104,
+                  -0.423
+                ],
+                "vel_Hs": 1.429,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2861,
+                  -0.3691
+                ],
+                "vel_Hs": 1.857,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3267,
+                  -0.3998
+                ],
+                "vel_Hs": 1.91,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3857,
+                  -0.4054
+                ],
+                "vel_Hs": 3.472,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.4723,
+                  -0.3652
+                ],
+                "vel_Hs": 3.23,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.069,
+                  0.0048
+                ],
+                "vel_Hs": 0.675,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.069,
+                  -0.0048
+                ],
+                "vel_Hs": 0.675,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0728,
+                  0.2543
+                ],
+                "vel_Hs": 3.617,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3065,
+                  -0.1218
+                ],
+                "vel_Hs": 2.791,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1236,
+                  0.411
+                ],
+                "vel_Hs": 3.683,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2014,
+                  0.1604
+                ],
+                "vel_Hs": 2.625,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "planted",
+            "foot_contact_R": "airborne",
+            "weight_share_L": 1.0,
+            "airborne": false,
+            "phys_anim_blend": 0.25,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 3.741,
+            "root_accel_Hs2": null,
+            "phase": "contact",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "filled",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 0.15,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        },
+        "Shadow": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              1.0827,
+              1.2889
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 143.0,
+              "hip_R": 155.9,
+              "knee_L": 179.6,
+              "knee_R": 169.7,
+              "shoulder_L": 40.1,
+              "shoulder_R": 82.6,
+              "elbow_L": 100.5,
+              "elbow_R": 120.6,
+              "trunk_tilt_deg": 15.0,
+              "pelvis_tilt_deg": -163.6,
+              "yaw_proxy_deg": 40.3
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0812,
+                  -0.6057
+                ],
+                "vel_Hs": 0.774,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1676,
+                  -0.3694
+                ],
+                "vel_Hs": 1.161,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.035,
+                  -0.3889
+                ],
+                "vel_Hs": 1.048,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0342,
+                  -0.2838
+                ],
+                "vel_Hs": 1.63,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.094,
+                  -0.4006
+                ],
+                "vel_Hs": 1.075,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1262,
+                  -0.4545
+                ],
+                "vel_Hs": 1.801,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1708,
+                  -0.2942
+                ],
+                "vel_Hs": 0.09,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0489,
+                  0.0143
+                ],
+                "vel_Hs": 0.324,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0489,
+                  -0.0143
+                ],
+                "vel_Hs": 0.324,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1177,
+                  0.2051
+                ],
+                "vel_Hs": 0.671,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0032,
+                  0.2112
+                ],
+                "vel_Hs": 0.663,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1647,
+                  0.3324
+                ],
+                "vel_Hs": 0.567,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0452,
+                  0.3324
+                ],
+                "vel_Hs": 0.566,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "toe_pivot",
+            "foot_contact_R": "planted",
+            "weight_share_L": null,
+            "airborne": false,
+            "phys_anim_blend": 0.25,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 1.766,
+            "root_accel_Hs2": null,
+            "phase": "contact",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "filled",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 0.15,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        }
+      },
+      "two_body_interactions": [
+        {
+          "type": "clinch_attach",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "hand_r",
+          "target_patch": "collar_neck",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": true,
+          "state": "clinch_pinned"
+        },
+        {
+          "type": "strike_knee_body",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "calf_r",
+          "target_patch": "stomach",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": 0.19,
+          "force_proxy_N": null,
+          "grip_pin_active": false,
+          "state": "active_contact"
+        }
+      ],
+      "props_attachments": [],
+      "environment_contacts": [
+        {
+          "actor": "Dark",
+          "body_part": "foot_l",
+          "surface_asset_id": "wasteland_ground",
+          "surface_patch": "floor",
+          "contact_type": "floor_support",
+          "contact_point_world_H": null,
+          "penetration_cm": 0.0
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "d_clinch_knee",
+        "block_id": "strike.knee.clinch_body_v1",
+        "intent": "drive rising right knee from collar-tie clinch into Shadow stomach",
+        "outcome": "land",
+        "sync_marker": "knee_impact"
+      },
+      "camera": {
+        "camera_id": "cam_main",
+        "pos_world_cm": null,
+        "rot_deg_pyr": null,
+        "focal_length_mm": 68.0,
+        "focus_distance_cm": null,
+        "aperture_fstop": 2.8,
+        "sensor_width_mm": 36.0,
+        "source": "inferred_3d"
+      },
+      "style_layer": {
+        "time_dilation": 0.15,
+        "hit_stop_active": true,
+        "smear_active": true,
+        "smear_type": "radial_impact_flash",
+        "camera_shake_amp_cm": 4.0,
+        "drawn_hold_step": 2
+      },
+      "vfx_impacts": [
+        {
+          "vfx_id": "vfx_knee_spark_115",
+          "niagara_system": "NS_DBZ_ImpactBurst_Gold",
+          "world_pos_H": null,
+          "decal_asset": "M_ImpactCrater_ClothRipple",
+          "user_params": {
+            "Scale": 1.4,
+            "BurstIntensity": 1.0,
+            "ColorTheme": "GoldOrange"
+          }
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue_id": "sfx_knee_hit_115",
+          "metasound_asset": "MS_HeavyBodyKneeImpact",
+          "trigger_type": "impact",
+          "world_pos_H": null,
+          "gain_db": 0.0,
+          "pitch_semitones": 0.0
+        }
+      ]
+    },
+    {
+      "frame": 122,
+      "story_time_s": 5.0833,
+      "characters": {
+        "Dark": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              0.9645,
+              1.5498
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 91.1,
+              "hip_R": 42.0,
+              "knee_L": 133.8,
+              "knee_R": 10.7,
+              "shoulder_L": 84.0,
+              "shoulder_R": 90.0,
+              "elbow_L": 11.5,
+              "elbow_R": 8.2,
+              "trunk_tilt_deg": 28.2,
+              "pelvis_tilt_deg": 169.6,
+              "yaw_proxy_deg": 60.6
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.413,
+                  -0.8846
+                ],
+                "vel_Hs": 0.059,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3494,
+                  -0.7157
+                ],
+                "vel_Hs": 2.681,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.4278,
+                  -0.7316
+                ],
+                "vel_Hs": 0.204,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.829,
+                  -0.4568
+                ],
+                "vel_Hs": 0.493,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.8312,
+                  -0.4663
+                ],
+                "vel_Hs": 0.55,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.5302,
+                  -0.7064
+                ],
+                "vel_Hs": 0.633,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2903,
+                  -0.7201
+                ],
+                "vel_Hs": 0.323,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0601,
+                  -0.0111
+                ],
+                "vel_Hs": 1.644,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0601,
+                  0.0111
+                ],
+                "vel_Hs": 1.644,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1,
+                  -0.0734
+                ],
+                "vel_Hs": 1.124,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1665,
+                  -0.6879
+                ],
+                "vel_Hs": 1.017,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.3815,
+                  0.0573
+                ],
+                "vel_Hs": 0.297,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1878,
+                  -0.0973
+                ],
+                "vel_Hs": 0.43,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "planted",
+            "foot_contact_R": "airborne",
+            "weight_share_L": 1.0,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.082,
+            "root_accel_Hs2": null,
+            "phase": "follow_through",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "filled",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 0.15,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        },
+        "Shadow": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              0.9426,
+              1.4317
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 115.8,
+              "hip_R": 84.7,
+              "knee_L": 133.5,
+              "knee_R": 122.5,
+              "shoulder_L": 94.4,
+              "shoulder_R": 74.7,
+              "elbow_L": 17.7,
+              "elbow_R": 11.9,
+              "trunk_tilt_deg": 26.9,
+              "pelvis_tilt_deg": -173.2,
+              "yaw_proxy_deg": 0.0
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3586,
+                  -0.8942
+                ],
+                "vel_Hs": 0.602,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.5278,
+                  -0.525
+                ],
+                "vel_Hs": 4.391,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1275,
+                  -0.764
+                ],
+                "vel_Hs": 0.97,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.8332,
+                  -0.3433
+                ],
+                "vel_Hs": 0.996,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.6603,
+                  -0.3852
+                ],
+                "vel_Hs": 0.782,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.558,
+                  -0.6535
+                ],
+                "vel_Hs": 0.61,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.3369,
+                  -0.82
+                ],
+                "vel_Hs": 2.047,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1454,
+                  0.0173
+                ],
+                "vel_Hs": 0.661,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1454,
+                  -0.0173
+                ],
+                "vel_Hs": 0.661,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2292,
+                  0.1685
+                ],
+                "vel_Hs": 1.311,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2025,
+                  0.0743
+                ],
+                "vel_Hs": 1.226,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.3649,
+                  0.2036
+                ],
+                "vel_Hs": 1.247,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2439,
+                  0.2036
+                ],
+                "vel_Hs": 1.242,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "toe_pivot",
+            "foot_contact_R": "planted",
+            "weight_share_L": null,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.96,
+            "root_accel_Hs2": null,
+            "phase": "follow_through",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "measured",
+            "measured_joint_share": 0.647,
+            "mean_confidence": 0.72,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        }
+      },
+      "two_body_interactions": [
+        {
+          "type": "clinch_attach",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "hand_r",
+          "target_patch": "collar_neck",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": true,
+          "state": "clinch_pinned"
+        },
+        {
+          "type": "strike_knee_body",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "calf_r",
+          "target_patch": "stomach",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": false,
+          "state": "releasing"
+        }
+      ],
+      "props_attachments": [],
+      "environment_contacts": [
+        {
+          "actor": "Dark",
+          "body_part": "foot_l",
+          "surface_asset_id": "wasteland_ground",
+          "surface_patch": "floor",
+          "contact_type": "floor_support",
+          "contact_point_world_H": null,
+          "penetration_cm": 0.0
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "d_clinch_knee",
+        "block_id": "strike.knee.clinch_body_v1",
+        "intent": "drive rising right knee from collar-tie clinch into Shadow stomach",
+        "outcome": "land",
+        "sync_marker": null
+      },
+      "camera": {
+        "camera_id": "cam_main",
+        "pos_world_cm": null,
+        "rot_deg_pyr": null,
+        "focal_length_mm": 68.0,
+        "focus_distance_cm": null,
+        "aperture_fstop": 2.8,
+        "sensor_width_mm": 36.0,
+        "source": "inferred_3d"
+      },
+      "style_layer": {
+        "time_dilation": 1.0,
+        "hit_stop_active": false,
+        "smear_active": false,
+        "smear_type": null,
+        "camera_shake_amp_cm": 0.0,
+        "drawn_hold_step": 1
+      },
+      "vfx_impacts": [],
+      "audio_cues": []
+    },
+    {
+      "frame": 129,
+      "story_time_s": 5.375,
+      "characters": {
+        "Dark": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              0.1713,
+              1.3444
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 23.5,
+              "hip_R": 27.7,
+              "knee_L": 16.2,
+              "knee_R": 51.2,
+              "shoulder_L": 132.8,
+              "shoulder_R": 96.0,
+              "elbow_L": 19.1,
+              "elbow_R": 177.1,
+              "trunk_tilt_deg": 48.8,
+              "pelvis_tilt_deg": -148.3,
+              "yaw_proxy_deg": 0.0
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  1.174,
+                  -0.765
+                ],
+                "vel_Hs": 3.573,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  1.2503,
+                  -0.3998
+                ],
+                "vel_Hs": 4.498,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1101,
+                  -0.7915
+                ],
+                "vel_Hs": 0.174,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  1.6763,
+                  -0.2132
+                ],
+                "vel_Hs": 0.106,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.6336,
+                  -0.6661
+                ],
+                "vel_Hs": 0.231,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  1.4004,
+                  -0.4683
+                ],
+                "vel_Hs": 0.239,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  1.0828,
+                  -0.5823
+                ],
+                "vel_Hs": 0.215,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1389,
+                  0.0856
+                ],
+                "vel_Hs": 0.365,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1389,
+                  -0.0856
+                ],
+                "vel_Hs": 0.365,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.9571,
+                  0.0839
+                ],
+                "vel_Hs": 0.469,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.5008,
+                  -0.6795
+                ],
+                "vel_Hs": 0.636,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.4856,
+                  0.2223
+                ],
+                "vel_Hs": 0.135,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.5536,
+                  0.0683
+                ],
+                "vel_Hs": 0.317,
+                "acc_Hs2": null,
+                "confidence": 0.75,
+                "source": "measured"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "planted",
+            "foot_contact_R": "airborne",
+            "weight_share_L": 1.0,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.196,
+            "root_accel_Hs2": null,
+            "phase": "follow_through",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": true
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "measured",
+            "measured_joint_share": 0.941,
+            "mean_confidence": 0.72,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        },
+        "Shadow": {
+          "skeleton": {
+            "root_world_pos_H": null,
+            "root_world_quat_xyzw": null,
+            "pelvis_world_pos_H": null,
+            "pelvis_2d_proj_H": [
+              1.2048,
+              1.2717
+            ],
+            "ik_targets_world_H": {
+              "hand_L": null,
+              "hand_R": null,
+              "foot_L": null,
+              "foot_R": null
+            },
+            "derived_angles_deg": {
+              "hip_L": 146.8,
+              "hip_R": 154.4,
+              "knee_L": 175.7,
+              "knee_R": 178.4,
+              "shoulder_L": 4.4,
+              "shoulder_R": 57.2,
+              "elbow_L": 67.2,
+              "elbow_R": 156.1,
+              "trunk_tilt_deg": 19.1,
+              "pelvis_tilt_deg": -174.1,
+              "yaw_proxy_deg": 17.7
+            },
+            "bones": {
+              "head": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0613,
+                  -0.5899
+                ],
+                "vel_Hs": 0.873,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.2268,
+                  -0.3672
+                ],
+                "vel_Hs": 0.584,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "upperarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0341,
+                  -0.3851
+                ],
+                "vel_Hs": 0.793,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1673,
+                  -0.1995
+                ],
+                "vel_Hs": 1.102,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "lowerarm_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0691,
+                  -0.3502
+                ],
+                "vel_Hs": 2.205,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0504,
+                  -0.3975
+                ],
+                "vel_Hs": 1.175,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "hand_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.1642,
+                  -0.2628
+                ],
+                "vel_Hs": 0.931,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0614,
+                  0.0064
+                ],
+                "vel_Hs": 0.117,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "thigh_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0614,
+                  -0.0064
+                ],
+                "vel_Hs": 0.117,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.0986,
+                  0.234
+                ],
+                "vel_Hs": 0.975,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "calf_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  -0.0112,
+                  0.2425
+                ],
+                "vel_Hs": 0.906,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_l": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.1317,
+                  0.3704
+                ],
+                "vel_Hs": 1.418,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "foot_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": [
+                  0.011,
+                  0.3714
+                ],
+                "vel_Hs": 1.377,
+                "acc_Hs2": null,
+                "confidence": 0.0,
+                "source": "filled"
+              },
+              "spine_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "spine_03": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "hand_r_index_01": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              },
+              "ball_r": {
+                "rot_quat_xyzw": null,
+                "twist_deg": null,
+                "pos_local_H": null,
+                "pos_screen_2d_H": null,
+                "vel_Hs": null,
+                "acc_Hs2": null,
+                "confidence": null,
+                "source": "unmeasured"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": null,
+            "com_vel_Hs": null,
+            "foot_contact_L": "toe_pivot",
+            "foot_contact_R": "planted",
+            "weight_share_L": null,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.633,
+            "root_accel_Hs2": null,
+            "phase": "follow_through",
+            "active_regions": [
+              "trunk",
+              "arm_L",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_L": 1,
+              "arm_R": 1,
+              "leg_L": 2,
+              "leg_R": 3
+            },
+            "overshoot_flag": true
+          },
+          "face_dialogue": null,
+          "provenance": {
+            "overall_source": "filled",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 0.15,
+            "notes": "2-D RTMPose + hand-anchor fill on flash/close-up; 3-D bone quats/twist/z-depth are null pending 3-D capture."
+          }
+        }
+      },
+      "two_body_interactions": [
+        {
+          "type": "clinch_attach",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "hand_r",
+          "target_patch": "collar_neck",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": true,
+          "state": "clinch_pinned"
+        },
+        {
+          "type": "strike_knee_body",
+          "driver": "Dark",
+          "passenger": "Shadow",
+          "effector_bone": "calf_r",
+          "target_patch": "stomach",
+          "contact_point_world_H": null,
+          "contact_normal_world": null,
+          "contact_err_H": null,
+          "force_proxy_N": null,
+          "grip_pin_active": false,
+          "state": "releasing"
+        }
+      ],
+      "props_attachments": [],
+      "environment_contacts": [
+        {
+          "actor": "Dark",
+          "body_part": "foot_l",
+          "surface_asset_id": "wasteland_ground",
+          "surface_patch": "floor",
+          "contact_type": "floor_support",
+          "contact_point_world_H": null,
+          "penetration_cm": 0.0
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "d_clinch_knee",
+        "block_id": "strike.knee.clinch_body_v1",
+        "intent": "drive rising right knee from collar-tie clinch into Shadow stomach",
+        "outcome": "land",
+        "sync_marker": null
+      },
+      "camera": {
+        "camera_id": "cam_main",
+        "pos_world_cm": null,
+        "rot_deg_pyr": null,
+        "focal_length_mm": 68.0,
+        "focus_distance_cm": null,
+        "aperture_fstop": 2.8,
+        "sensor_width_mm": 36.0,
+        "source": "inferred_3d"
+      },
+      "style_layer": {
+        "time_dilation": 1.0,
+        "hit_stop_active": false,
+        "smear_active": false,
+        "smear_type": null,
+        "camera_shake_amp_cm": 0.0,
+        "drawn_hold_step": 1
+      },
+      "vfx_impacts": [],
+      "audio_cues": []
+    }
+  ]
+}

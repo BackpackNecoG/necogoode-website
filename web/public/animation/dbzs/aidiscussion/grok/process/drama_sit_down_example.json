@@ -1,0 +1,745 @@
+{
+  "schema_version": "studio_frame_v1.0",
+  "scene_type": "drama_romcom",
+  "coordinate_system": {
+    "handedness": "left_handed",
+    "up_axis": "+Z",
+    "forward_axis": "+X",
+    "world_unit": "cm",
+    "normalised_unit": "H (character standing height, 1.0 H = character_height_cm)",
+    "rotation_format": "quaternion_xyzw_local_parent_space"
+  },
+  "world_scene": {
+    "scene_id": "cafe_sit_down_dialogue_stub",
+    "fps": 24,
+    "total_frames": 48,
+    "set_asset_id": "cafe_interior_v1",
+    "gravity_cm_s2": -980.0,
+    "ground_plane_z_cm": 0.0,
+    "lights": [
+      {
+        "id": "window_key",
+        "type": "rect",
+        "pos_cm": [
+          220.0,
+          -140.0,
+          180.0
+        ],
+        "rot_deg_pyr": [
+          -20.0,
+          135.0,
+          0.0
+        ],
+        "intensity": 12.0,
+        "color_hex": "#FFF2DC"
+      }
+    ],
+    "static_assets": [
+      {
+        "asset_id": "cafe_chair_01",
+        "role": "furniture_seat",
+        "pos_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot_deg_pyr": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "surface_patches": [
+          "seat_top",
+          "backrest"
+        ]
+      },
+      {
+        "asset_id": "cafe_table_01",
+        "role": "furniture_table",
+        "pos_cm": [
+          65.0,
+          0.0,
+          0.0
+        ],
+        "rot_deg_pyr": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "surface_patches": [
+          "table_top"
+        ]
+      }
+    ]
+  },
+  "characters_meta": {
+    "Elena": {
+      "character_id": "Elena",
+      "rig_profile": "UE5_MetaHuman_55plus",
+      "standing_height_cm": 165.0,
+      "mass_kg": 55.0,
+      "limb_lengths_H": {
+        "thigh": 0.245,
+        "shin": 0.246,
+        "upper_arm": 0.186,
+        "forearm": 0.146,
+        "torso": 0.288,
+        "shoulder_width": 0.225,
+        "hip_width": 0.18
+      },
+      "materials_skin_placeholder": {
+        "note": "Deferred."
+      }
+    }
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "story_time_s": 0.0,
+      "characters": {
+        "Elena": {
+          "skeleton": {
+            "root_world_pos_H": [
+              0.18,
+              0.0,
+              0.0
+            ],
+            "root_world_quat_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "pelvis_world_pos_H": [
+              0.18,
+              0.0,
+              0.53
+            ],
+            "pelvis_2d_proj_H": null,
+            "ik_targets_world_H": {
+              "hand_L": [
+                0.28,
+                -0.14,
+                0.52
+              ],
+              "hand_R": [
+                0.34,
+                0.12,
+                0.49
+              ],
+              "foot_L": [
+                0.2,
+                -0.09,
+                0.0
+              ],
+              "foot_R": [
+                0.16,
+                0.09,
+                0.0
+              ]
+            },
+            "derived_angles_deg": {
+              "knee_L": 168.0,
+              "knee_R": 170.0,
+              "trunk_tilt_deg": 6.0
+            },
+            "bones": {
+              "pelvis": {
+                "rot_quat_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "twist_deg": 0.0,
+                "pos_local_H": [
+                  0.0,
+                  0.0,
+                  0.53
+                ],
+                "source": "script_authored"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": [
+              0.18,
+              0.0,
+              0.55
+            ],
+            "com_vel_Hs": [
+              -0.15,
+              0.0,
+              -0.25
+            ],
+            "foot_contact_L": "planted",
+            "foot_contact_R": "planted",
+            "weight_share_L": 0.5,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.29,
+            "root_accel_Hs2": -0.4,
+            "phase": "anticipation",
+            "active_regions": [
+              "trunk",
+              "leg_L",
+              "leg_R",
+              "arm_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "leg_L": 0,
+              "arm_R": 2
+            },
+            "overshoot_flag": false
+          },
+          "face_dialogue": {
+            "gaze_target_world_H": [
+              0.95,
+              0.0,
+              0.72
+            ],
+            "eye_vergence_deg": 2.4,
+            "viseme_id": "sil",
+            "viseme_weight": 0.0,
+            "audio_timecode_s": 0.0,
+            "arkit_curves": {
+              "mouthSmileLeft": 0.22,
+              "mouthSmileRight": 0.24,
+              "browInnerUp": 0.1
+            }
+          },
+          "provenance": {
+            "overall_source": "script_authored",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 1.0,
+            "notes": "Stub authored to demonstrate non-fight drama/rom-com schema support."
+          }
+        }
+      },
+      "two_body_interactions": [],
+      "props_attachments": [
+        {
+          "prop_id": "coffee_cup_01",
+          "state": "free",
+          "attached_actor": null,
+          "attached_socket": null,
+          "world_pos_H": [
+            0.38,
+            0.12,
+            0.45
+          ],
+          "world_quat_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "local_offset_cm": null
+        }
+      ],
+      "environment_contacts": [
+        {
+          "actor": "Elena",
+          "body_part": "foot_l",
+          "surface_asset_id": "cafe_floor",
+          "surface_patch": "floor",
+          "contact_type": "floor_support",
+          "contact_point_world_H": [
+            0.2,
+            -0.09,
+            0.0
+          ],
+          "penetration_cm": 0.0
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "elena_sit_down",
+        "block_id": "everyday.sit_chair_v1",
+        "intent": "lower hips onto cafe_chair_01 while reaching for coffee_cup_01",
+        "outcome": "none",
+        "sync_marker": "sit_start"
+      },
+      "camera": {
+        "camera_id": "cam_ots_partner",
+        "pos_world_cm": [
+          180.0,
+          -75.0,
+          132.0
+        ],
+        "rot_deg_pyr": [
+          -6.0,
+          158.0,
+          0.0
+        ],
+        "focal_length_mm": 50.0,
+        "focus_distance_cm": 195.0,
+        "aperture_fstop": 2.0,
+        "sensor_width_mm": 36.0,
+        "source": "script_authored"
+      },
+      "style_layer": {
+        "time_dilation": 1.0,
+        "hit_stop_active": false,
+        "smear_active": false,
+        "smear_type": null,
+        "camera_shake_amp_cm": 0.0,
+        "drawn_hold_step": 1
+      },
+      "vfx_impacts": [],
+      "audio_cues": []
+    },
+    {
+      "frame": 18,
+      "story_time_s": 0.75,
+      "characters": {
+        "Elena": {
+          "skeleton": {
+            "root_world_pos_H": [
+              0.04,
+              0.0,
+              0.0
+            ],
+            "root_world_quat_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "pelvis_world_pos_H": [
+              0.04,
+              0.0,
+              0.3
+            ],
+            "pelvis_2d_proj_H": null,
+            "ik_targets_world_H": {
+              "hand_L": [
+                0.24,
+                -0.14,
+                0.44
+              ],
+              "hand_R": [
+                0.38,
+                0.12,
+                0.45
+              ],
+              "foot_L": [
+                0.2,
+                -0.09,
+                0.0
+              ],
+              "foot_R": [
+                0.16,
+                0.09,
+                0.0
+              ]
+            },
+            "derived_angles_deg": {
+              "knee_L": 94.0,
+              "knee_R": 95.0,
+              "trunk_tilt_deg": 12.0
+            },
+            "bones": {
+              "pelvis": {
+                "rot_quat_xyzw": [
+                  0.0,
+                  0.08,
+                  0.0,
+                  0.9968
+                ],
+                "twist_deg": 0.0,
+                "pos_local_H": [
+                  0.0,
+                  0.0,
+                  0.3
+                ],
+                "source": "script_authored"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": [
+              0.05,
+              0.0,
+              0.38
+            ],
+            "com_vel_Hs": [
+              -0.04,
+              0.0,
+              -0.08
+            ],
+            "foot_contact_L": "planted",
+            "foot_contact_R": "planted",
+            "weight_share_L": 0.5,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.09,
+            "root_accel_Hs2": 0.6,
+            "phase": "contact",
+            "active_regions": [
+              "trunk",
+              "arm_R",
+              "leg_L",
+              "leg_R"
+            ],
+            "chain_onset_lag_f": {
+              "trunk": 0,
+              "arm_R": 2
+            },
+            "overshoot_flag": true
+          },
+          "face_dialogue": {
+            "gaze_target_world_H": [
+              0.95,
+              0.0,
+              0.72
+            ],
+            "eye_vergence_deg": 2.4,
+            "viseme_id": "PP",
+            "viseme_weight": 0.65,
+            "audio_timecode_s": 0.75,
+            "arkit_curves": {
+              "mouthSmileLeft": 0.35,
+              "mouthSmileRight": 0.36,
+              "jawOpen": 0.12
+            }
+          },
+          "provenance": {
+            "overall_source": "script_authored",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 1.0,
+            "notes": "Seat contact + cup grasp frame."
+          }
+        }
+      },
+      "two_body_interactions": [],
+      "props_attachments": [
+        {
+          "prop_id": "coffee_cup_01",
+          "state": "grasping",
+          "attached_actor": "Elena",
+          "attached_socket": "hand_r_cup_socket",
+          "world_pos_H": [
+            0.38,
+            0.12,
+            0.45
+          ],
+          "world_quat_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "local_offset_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "environment_contacts": [
+        {
+          "actor": "Elena",
+          "body_part": "pelvis",
+          "surface_asset_id": "cafe_chair_01",
+          "surface_patch": "seat_top",
+          "contact_type": "seat_support",
+          "contact_point_world_H": [
+            0.04,
+            0.0,
+            0.27
+          ],
+          "penetration_cm": 0.2
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "elena_sit_down",
+        "block_id": "everyday.sit_chair_v1",
+        "intent": "seat contact and grasp coffee cup",
+        "outcome": "none",
+        "sync_marker": "seat_contact"
+      },
+      "camera": {
+        "camera_id": "cam_ots_partner",
+        "pos_world_cm": [
+          180.0,
+          -75.0,
+          132.0
+        ],
+        "rot_deg_pyr": [
+          -6.0,
+          158.0,
+          0.0
+        ],
+        "focal_length_mm": 50.0,
+        "focus_distance_cm": 195.0,
+        "aperture_fstop": 2.0,
+        "sensor_width_mm": 36.0,
+        "source": "script_authored"
+      },
+      "style_layer": {
+        "time_dilation": 1.0,
+        "hit_stop_active": false,
+        "smear_active": false,
+        "smear_type": null,
+        "camera_shake_amp_cm": 0.0,
+        "drawn_hold_step": 1
+      },
+      "vfx_impacts": [],
+      "audio_cues": [
+        {
+          "cue_id": "foley_chair_creak_18",
+          "metasound_asset": "MS_WoodChairSettle",
+          "trigger_type": "foley_prop",
+          "world_pos_H": [
+            0.04,
+            0.0,
+            0.27
+          ],
+          "gain_db": -8.0,
+          "pitch_semitones": 0.0
+        }
+      ]
+    },
+    {
+      "frame": 36,
+      "story_time_s": 1.5,
+      "characters": {
+        "Elena": {
+          "skeleton": {
+            "root_world_pos_H": [
+              0.02,
+              0.0,
+              0.0
+            ],
+            "root_world_quat_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "pelvis_world_pos_H": [
+              0.02,
+              0.0,
+              0.28
+            ],
+            "pelvis_2d_proj_H": null,
+            "ik_targets_world_H": {
+              "hand_L": [
+                0.24,
+                -0.14,
+                0.44
+              ],
+              "hand_R": [
+                0.26,
+                0.08,
+                0.56
+              ],
+              "foot_L": [
+                0.2,
+                -0.09,
+                0.0
+              ],
+              "foot_R": [
+                0.16,
+                0.09,
+                0.0
+              ]
+            },
+            "derived_angles_deg": {
+              "knee_L": 90.0,
+              "knee_R": 91.0,
+              "trunk_tilt_deg": -4.0
+            },
+            "bones": {
+              "pelvis": {
+                "rot_quat_xyzw": [
+                  0.0,
+                  -0.03,
+                  0.0,
+                  0.9995
+                ],
+                "twist_deg": 0.0,
+                "pos_local_H": [
+                  0.0,
+                  0.0,
+                  0.28
+                ],
+                "source": "script_authored"
+              }
+            }
+          },
+          "physics_balance": {
+            "com_world_H": [
+              0.02,
+              0.0,
+              0.37
+            ],
+            "com_vel_Hs": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "foot_contact_L": "planted",
+            "foot_contact_R": "planted",
+            "weight_share_L": 0.5,
+            "airborne": false,
+            "phys_anim_blend": 0.0,
+            "ragdoll_blend": 0.0
+          },
+          "timing_dynamics": {
+            "root_speed_Hs": 0.0,
+            "root_accel_Hs2": 0.0,
+            "phase": "recovery",
+            "active_regions": [
+              "arm_R",
+              "head"
+            ],
+            "chain_onset_lag_f": {},
+            "overshoot_flag": false
+          },
+          "face_dialogue": {
+            "gaze_target_world_H": [
+              0.95,
+              0.0,
+              0.72
+            ],
+            "eye_vergence_deg": 2.4,
+            "viseme_id": "aa",
+            "viseme_weight": 0.82,
+            "audio_timecode_s": 1.5,
+            "arkit_curves": {
+              "jawOpen": 0.48,
+              "mouthSmileLeft": 0.4,
+              "mouthSmileRight": 0.42,
+              "browOuterUpLeft": 0.18
+            }
+          },
+          "provenance": {
+            "overall_source": "script_authored",
+            "measured_joint_share": 0.0,
+            "mean_confidence": 1.0,
+            "notes": "Settled seated pose, cup lifted, speaking line."
+          }
+        }
+      },
+      "two_body_interactions": [],
+      "props_attachments": [
+        {
+          "prop_id": "coffee_cup_01",
+          "state": "attached",
+          "attached_actor": "Elena",
+          "attached_socket": "hand_r_cup_socket",
+          "world_pos_H": [
+            0.26,
+            0.08,
+            0.56
+          ],
+          "world_quat_xyzw": [
+            0.0,
+            0.05,
+            0.0,
+            0.9987
+          ],
+          "local_offset_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "environment_contacts": [
+        {
+          "actor": "Elena",
+          "body_part": "pelvis",
+          "surface_asset_id": "cafe_chair_01",
+          "surface_patch": "seat_top",
+          "contact_type": "seat_support",
+          "contact_point_world_H": [
+            0.02,
+            0.0,
+            0.27
+          ],
+          "penetration_cm": 0.1
+        },
+        {
+          "actor": "Elena",
+          "body_part": "spine_03",
+          "surface_asset_id": "cafe_chair_01",
+          "surface_patch": "backrest",
+          "contact_type": "lean_support",
+          "contact_point_world_H": [
+            -0.04,
+            0.0,
+            0.52
+          ],
+          "penetration_cm": 0.0
+        }
+      ],
+      "script_semantics": {
+        "beat_id": "elena_sit_down",
+        "block_id": "everyday.sit_chair_v1",
+        "intent": "settled seated with cup lifted, delivering dialogue line",
+        "outcome": "none",
+        "sync_marker": "dialogue_start"
+      },
+      "camera": {
+        "camera_id": "cam_ots_partner",
+        "pos_world_cm": [
+          180.0,
+          -75.0,
+          132.0
+        ],
+        "rot_deg_pyr": [
+          -6.0,
+          158.0,
+          0.0
+        ],
+        "focal_length_mm": 50.0,
+        "focus_distance_cm": 195.0,
+        "aperture_fstop": 2.0,
+        "sensor_width_mm": 36.0,
+        "source": "script_authored"
+      },
+      "style_layer": {
+        "time_dilation": 1.0,
+        "hit_stop_active": false,
+        "smear_active": false,
+        "smear_type": null,
+        "camera_shake_amp_cm": 0.0,
+        "drawn_hold_step": 1
+      },
+      "vfx_impacts": [],
+      "audio_cues": [
+        {
+          "cue_id": "dlg_elena_01",
+          "metasound_asset": "MS_Dialogue_Elena_Line01",
+          "trigger_type": "dialogue_line",
+          "world_pos_H": [
+            0.04,
+            0.0,
+            0.72
+          ],
+          "gain_db": 0.0,
+          "pitch_semitones": 0.0
+        }
+      ]
+    }
+  ]
+}
