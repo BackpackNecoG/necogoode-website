@@ -1,6 +1,6 @@
 # Move Library v1.1 — Validation & Chaining Report
 
-- **Generated (UTC):** `2027-01-01T20:38:31Z`
+- **Generated (UTC):** `2027-01-01T20:38:32Z`
 - **Schema:** `grok/process/fight_frame_schema.json` (Draft 2020-12: `studio_frame_v1.0` + `move_clip_v1.0`)
 - **Migrated Move Files Validated:** **226** (**226 PASS / 0 FAIL**) — 92 v1.0 moves + 128 v1.1 commercial-OK L4 mocap clips
 - **Backward-Compatibility Scene Checks (`studio_frame_v1.0`):** **3/3 PASS**

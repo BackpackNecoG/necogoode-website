@@ -1,6 +1,6 @@
 # Move Library v1.1 — Studio Audit, License Filter & Conversational Readiness
 
-- **Updated (UTC):** `2027-01-01T20:38:31Z`
+- **Updated (UTC):** `2027-01-01T20:38:32Z`
 - **Converter Tool:** `grok/process/move_library_v1/tools/convert_l4_to_move_clip.py` (23 L4 bones -> UE 5.8 Mannequin names, height-H normalized, 4-decimal normalized quat_xyzw, commercial-OK license filter)
 - **Excluded Clips Manifest:** `grok/process/move_library_v1/excluded_mocap.json` (lists all 749 `private_only` clips + 392 catalogue-rejected clips with exact reasons)
 

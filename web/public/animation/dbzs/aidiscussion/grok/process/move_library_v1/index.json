@@ -1,6 +1,6 @@
 {
   "schema_version": "move_library_index_v1.1",
-  "generated_at_utc": "2027-01-01T20:38:31Z",
+  "generated_at_utc": "2027-01-01T20:38:32Z",
   "schema_path": "grok/process/fight_frame_schema.json",
   "converter_tool": "grok/process/move_library_v1/tools/convert_l4_to_move_clip.py",
   "excluded_log": "grok/process/move_library_v1/excluded_mocap.json",
