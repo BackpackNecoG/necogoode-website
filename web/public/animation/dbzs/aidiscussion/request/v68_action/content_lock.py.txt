@@ -1,0 +1,137 @@
+"""content_lock.py: the ACTION PIPELINE's layer-boundary check (action orchestrator, 2027-01-01).
+
+A beat_sheet/1 file is split into two owned parts:
+  CONTENT (the director's: who does what to whom, when, where, the outcome) =
+      scene (minus STYLE_SCENE_KEYS), actors, beats, events, script entries minus STYLE_SCRIPT_KEYS, notes are ignored
+  STYLE   (the styler's: how it is shown) =
+      camera, pace, grade, fx, scene.screen_frames, script[].camera, script[].lighting
+
+Commands (all print one verdict line + details; exit 0 = PASS, 1 = FAIL):
+  python content_lock.py hash  <sheet.json>            -> the content hash (sha256, 16 hex)
+  python content_lock.py generic <sheet.json>          -> PASS if the sheet carries NO style (a director hand-off)
+  python content_lock.py compare <approved.json> <styled.json>
+                                                       -> PASS if the styled sheet's content == the approved content
+
+General by construction (law 1): no scene, actor, set or style id appears here; the split is by schema key only.
+Canaries: python content_lock.py --canaries (each planted fault must FAIL).
+"""
+import copy, hashlib, json, sys
+
+STYLE_TOP_KEYS = ("camera", "pace", "grade", "fx")
+STYLE_SCENE_KEYS = ("screen_frames",)
+STYLE_SCRIPT_KEYS = ("camera", "lighting")
+IGNORED_TOP_KEYS = ("notes",)
+
+
+def content_of(sheet):
+    c = {}
+    for k, v in sheet.items():
+        if k in STYLE_TOP_KEYS or k in IGNORED_TOP_KEYS:
+            continue
+        c[k] = copy.deepcopy(v)
+    for k in STYLE_SCENE_KEYS:
+        c.get("scene", {}).pop(k, None)
+    for e in c.get("script", []) or []:
+        for k in STYLE_SCRIPT_KEYS:
+            e.pop(k, None)
+    return c
+
+
+def chash(sheet):
+    s = json.dumps(content_of(sheet), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
+
+
+def style_present(sheet):
+    found = [k for k in STYLE_TOP_KEYS if sheet.get(k)]
+    if sheet.get("scene", {}).get("screen_frames") is not None:
+        found.append("scene.screen_frames")
+    for i, e in enumerate(sheet.get("script", []) or []):
+        for k in STYLE_SCRIPT_KEYS:
+            v = e.get(k)
+            if v not in (None, "", "STYLER", "TBD_STYLER"):
+                found.append(f"script[{i}].{k}")
+    return found
+
+
+def diff(a, b, path="$", out=None, limit=40):
+    out = [] if out is None else out
+    if len(out) >= limit:
+        return out
+    if type(a) != type(b):
+        out.append(f"{path}: type {type(a).__name__} -> {type(b).__name__}")
+    elif isinstance(a, dict):
+        for k in sorted(set(a) | set(b)):
+            if k not in a:
+                out.append(f"{path}.{k}: ADDED")
+            elif k not in b:
+                out.append(f"{path}.{k}: REMOVED")
+            else:
+                diff(a[k], b[k], f"{path}.{k}", out, limit)
+    elif isinstance(a, list):
+        if len(a) != len(b):
+            out.append(f"{path}: length {len(a)} -> {len(b)}")
+        for i, (x, y) in enumerate(zip(a, b)):
+            diff(x, y, f"{path}[{i}]", out, limit)
+    elif a != b:
+        out.append(f"{path}: {str(a)[:60]!r} -> {str(b)[:60]!r}")
+    return out
+
+
+def cmd_compare(a, b):
+    ha, hb = chash(a), chash(b)
+    if ha == hb:
+        return True, [f"content {ha} == {hb}"]
+    return False, [f"content {ha} != {hb}"] + diff(content_of(a), content_of(b))
+
+
+def _canaries():
+    base = {"schema_version": "beat_sheet/1",
+            "scene": {"id": "canary", "set": "any", "fps": 24, "duration": 48},
+            "actors": [{"id": "A", "kind": "humanoid"}, {"id": "B", "kind": "humanoid"}],
+            "beats": [{"id": "a1", "block_id": "punch.x", "actor": "A", "t0": 0, "frames": 24},
+                      {"id": "b1", "block_id": "dodge.x", "actor": "B", "t0": 2, "frames": 20}],
+            "events": [{"id": "c1", "kind": "contact", "at": 12}],
+            "script": [{"id": "I1", "beats": ["a1", "b1"], "camera": "STYLER", "lighting": "STYLER"}]}
+    styled = copy.deepcopy(base)
+    styled["camera"] = [{"id": "s1"}]; styled["pace"] = [{"t0": 0}]; styled["fx"] = [{"kind": "spark"}]
+    styled["scene"]["screen_frames"] = 60; styled["script"][0]["camera"] = "s1 profile"; styled["notes"] = ["x"]
+    results = []
+    ok, _ = cmd_compare(base, styled); results.append(("clean restyle passes", ok is True))
+    f1 = copy.deepcopy(styled); f1["beats"][1]["t0"] = 6
+    ok, _ = cmd_compare(base, f1); results.append(("styler retimes a beat -> FAIL", ok is False))
+    f2 = copy.deepcopy(styled); f2["beats"][0]["actor"] = "B"
+    ok, _ = cmd_compare(base, f2); results.append(("styler swaps who strikes -> FAIL", ok is False))
+    f3 = copy.deepcopy(styled); f3["beats"].append({"id": "b2", "block_id": "block.x", "actor": "B", "t0": 30, "frames": 8})
+    ok, _ = cmd_compare(base, f3); results.append(("styler adds a beat -> FAIL", ok is False))
+    results.append(("generic sheet reads generic", style_present(base) == []))
+    results.append(("director sets a camera -> not generic", style_present(styled) != []))
+    allok = all(r for _, r in results)
+    for name, r in results:
+        print(("FIRES " if r else "SILENT ") + name)
+    return allok
+
+
+def main(argv):
+    if not argv:
+        print(__doc__); return 2
+    if argv[0] == "--canaries":
+        ok = _canaries(); print("CANARIES", "PASS" if ok else "FAIL"); return 0 if ok else 1
+    load = lambda p: json.load(open(p, encoding="utf-8"))
+    if argv[0] == "hash":
+        print(chash(load(argv[1]))); return 0
+    if argv[0] == "generic":
+        found = style_present(load(argv[1]))
+        print("GENERIC PASS" if not found else "GENERIC FAIL: style present in " + ", ".join(found))
+        return 0 if not found else 1
+    if argv[0] == "compare":
+        ok, lines = cmd_compare(load(argv[1]), load(argv[2]))
+        print("LOCK PASS" if ok else "LOCK FAIL")
+        for l in lines:
+            print("  " + l)
+        return 0 if ok else 1
+    print(__doc__); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
