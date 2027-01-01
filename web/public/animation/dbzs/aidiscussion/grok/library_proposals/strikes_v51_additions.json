@@ -1,0 +1,159 @@
+{
+  "version": "v51-proposal",
+  "author": "Grok",
+  "status": "PROPOSAL (staged in grok/library_proposals/; all numeric values [HYPOTHESIS])",
+  "frame_F": "Same body-proportional frame_F as grok/process/strikes_v50.json (H = body height, L = limb length, 24 fps story time).",
+  "strikes": {
+    "knee_clinch_body": {
+      "id": "strike.knee.clinch_body_v1",
+      "effector": "knee_R",
+      "target": "stomach",
+      "phases_f": {
+        "load": 2,
+        "launch": 4,
+        "impact": 1,
+        "hold": 1,
+        "retract": 5,
+        "total": 13
+      },
+      "cancel_phase": 0.55,
+      "weight_dir": "center_pivot",
+      "orientation_band_deg": [
+        -60,
+        60
+      ],
+      "path": {
+        "type": "rising_arc",
+        "apex_height_H": 0.56,
+        "forward_pelvis_thrust_H": 0.06,
+        "collar_pull_down_H": -0.08
+      },
+      "angles": {
+        "knee_interior_impact": [
+          45,
+          70
+        ],
+        "hip_flexion_impact": [
+          95,
+          115
+        ],
+        "support_knee_flex": [
+          10,
+          20
+        ],
+        "trunk_lean_back_deg": [
+          10,
+          20
+        ]
+      },
+      "hypothesis": true
+    },
+    "knee_flying": {
+      "id": "strike.knee.flying_v1",
+      "effector": "knee_R",
+      "target": "sternum",
+      "phases_f": {
+        "load": 3,
+        "launch": 7,
+        "impact": 1,
+        "hold": 1,
+        "retract": 6,
+        "total": 18
+      },
+      "cancel_phase": 0.5,
+      "weight_dir": "rear_to_lead",
+      "orientation_band_deg": [
+        -60,
+        60
+      ],
+      "path": {
+        "type": "parabolic_jump",
+        "apex_H": 0.35,
+        "horizontal_carry_H": 0.65
+      },
+      "angles": {
+        "knee_interior_impact": [
+          50,
+          75
+        ],
+        "hip_flexion_impact": [
+          100,
+          120
+        ]
+      },
+      "hypothesis": true
+    },
+    "kick_spinning_back": {
+      "id": "strike.kick.spinning_back_v1",
+      "effector": "heel_R",
+      "target": "solar_plexus",
+      "phases_f": {
+        "load": 4,
+        "launch": 6,
+        "impact": 1,
+        "hold": 1,
+        "retract": 6,
+        "total": 18
+      },
+      "cancel_phase": 0.65,
+      "weight_dir": "center_pivot",
+      "orientation_band_deg": [
+        120,
+        180
+      ],
+      "path": {
+        "type": "linear_thrust_after_spin",
+        "pelvis_yaw_deg": 180,
+        "head_spot_before_launch": true,
+        "extension_reach_frac_H": 0.58
+      },
+      "angles": {
+        "knee_interior_impact": [
+          165,
+          178
+        ],
+        "trunk_counter_lean_deg": [
+          20,
+          35
+        ]
+      },
+      "hypothesis": true
+    },
+    "kick_sweep_low": {
+      "id": "strike.kick.sweep_low_v1",
+      "effector": "foot_R",
+      "target": "ankle",
+      "phases_f": {
+        "load": 3,
+        "launch": 5,
+        "impact": 1,
+        "hold": 1,
+        "retract": 5,
+        "total": 15
+      },
+      "cancel_phase": 0.6,
+      "weight_dir": "center_pivot",
+      "orientation_band_deg": [
+        -75,
+        75
+      ],
+      "path": {
+        "type": "ground_arc",
+        "pelvis_drop_H": -0.32,
+        "sweep_height_H": 0.06,
+        "arc_deg": 140
+      },
+      "angles": {
+        "sweeping_knee_interior": [
+          155,
+          175
+        ],
+        "support_knee_flex": [
+          75,
+          100
+        ]
+      },
+      "hypothesis": true
+    }
+  }
+}

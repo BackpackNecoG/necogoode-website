@@ -1,0 +1,40 @@
+{
+  "proposal_meta": {
+    "target_file": "interactions/interaction_types.json",
+    "based_on_version": "v2.2 (per request/v73_r61/IMPULSE_PROPOSAL.md)",
+    "status": "PROPOSAL (staged in grok/library_proposals/)",
+    "hypothesis": true
+  },
+  "new_contact_types": {
+    "clinch_attach": {
+      "family": "persistent_grab",
+      "persistent": true,
+      "resolved_by": "clinch_release",
+      "transfer": 0,
+      "note": "[HYPOTHESIS] Collar-tie / underhook attachment; keeps both actors coupled through Law 2 single contact path until released."
+    },
+    "clinch_release": {
+      "family": "release",
+      "persistent": false,
+      "ends_state": "clinch_attach",
+      "transfer": 0.5,
+      "note": "[HYPOTHESIS] Ends clinch_attach; shove impulse separates actors."
+    },
+    "throw_release": {
+      "family": "release",
+      "persistent": false,
+      "ends_state": "clinch_attach",
+      "transfer": 1,
+      "default_consequence": "knock_down",
+      "note": "[HYPOTHESIS] Release apex of hip/shoulder throw; hands off velocity to react.knockdown_airborne_back_v1 via from_contact_event."
+    },
+    "sweep_trip": {
+      "family": "hit",
+      "persistent": false,
+      "transfer": 0.85,
+      "forces_support_loss": true,
+      "default_consequence": "knock_down",
+      "note": "[HYPOTHESIS] Ankle-height trip contact; removes foot support so defender topples without requiring vertical launch Δv."
+    }
+  }
+}
