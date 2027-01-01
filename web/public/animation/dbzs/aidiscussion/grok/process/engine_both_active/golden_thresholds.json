@@ -1,0 +1,70 @@
+{
+  "thresholds": {
+    "root_cm_s": 25.0,
+    "limb_deg_s": 180.0
+  },
+  "golden_clips": [
+    {
+      "clip_id": "clinch_knee_clip1",
+      "n_frames": 217,
+      "fps": 24.0,
+      "fighters": {
+        "Dark": {
+          "active_pct": 98.62,
+          "longest_idle_f": 3,
+          "root_med_cm_s": 159.1,
+          "limb_med_deg_s": 1033.4
+        },
+        "Shadow": {
+          "active_pct": 99.08,
+          "longest_idle_f": 2,
+          "root_med_cm_s": 144.5,
+          "limb_med_deg_s": 1262.0
+        }
+      },
+      "both_active_pct": 98.62
+    },
+    {
+      "clip_id": "sweep_throw_clip2",
+      "n_frames": 217,
+      "fps": 24.0,
+      "fighters": {
+        "Dark": {
+          "active_pct": 94.47,
+          "longest_idle_f": 5,
+          "root_med_cm_s": 149.8,
+          "limb_med_deg_s": 1262.5
+        },
+        "Shadow": {
+          "active_pct": 97.7,
+          "longest_idle_f": 5,
+          "root_med_cm_s": 156.0,
+          "limb_med_deg_s": 1639.1
+        }
+      },
+      "both_active_pct": 94.47
+    }
+  ],
+  "old_scene_test2": {
+    "clip_id": "engine_scene_test2",
+    "n_frames": 278,
+    "fps": 30.0,
+    "fighters": {
+      "A": {
+        "active_pct": 70.5,
+        "longest_idle_f": 36,
+        "root_med_cm_s": 20.5,
+        "limb_med_deg_s": 438.0
+      },
+      "B": {
+        "active_pct": 71.22,
+        "longest_idle_f": 40,
+        "root_med_cm_s": 31.0,
+        "limb_med_deg_s": 418.3
+      }
+    },
+    "both_active_pct": 49.28
+  },
+  "golden_both_active_min_pct": 94.47,
+  "golden_both_active_median_pct": 96.55
+}
