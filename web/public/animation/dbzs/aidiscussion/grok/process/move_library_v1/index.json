@@ -1,12 +1,12 @@
 {
   "schema_version": "move_library_index_v1.1",
-  "generated_at_utc": "2027-01-01T20:30:10Z",
+  "generated_at_utc": "2027-01-01T20:38:31Z",
   "schema_path": "grok/process/fight_frame_schema.json",
   "converter_tool": "grok/process/move_library_v1/tools/convert_l4_to_move_clip.py",
   "excluded_log": "grok/process/move_library_v1/excluded_mocap.json",
   "summary": {
-    "migrated_total": 222,
-    "migrated_class_A": 157,
+    "migrated_total": 226,
+    "migrated_class_A": 161,
     "migrated_class_B": 65,
     "mocap_l4_batch_v1_1": {
       "catalogue_total": 1269,
@@ -22,15 +22,15 @@
       "catalogue_rejected": 392
     },
     "jsonschema_validation": {
-      "pass": 222,
+      "pass": 226,
       "fail": 0,
       "backward_compat_scenes_pass": 3,
       "backward_compat_scenes_total": 3
     },
     "chaining_check": {
-      "ordered_pairs_checked": 49062,
-      "compatible_pairs": 40906,
-      "incompatible_pairs": 8156,
+      "ordered_pairs_checked": 50850,
+      "compatible_pairs": 42346,
+      "incompatible_pairs": 8504,
       "sample_chains": [
         {
           "chain": [
@@ -254,6 +254,103 @@
     }
   },
   "moves": [
+    {
+      "move_id": "move.capture.clinch_entry_collar_tie_v1",
+      "file": "moves/move.capture.clinch_entry_collar_tie_v1.json",
+      "display_name": "Muay Thai Collar-Tie Clinch Entry (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 73,
+      "target_region": "neck",
+      "start_posture": "standing",
+      "end_posture": "clinch",
+      "lookup_phrase": "step in from standing guard and lock a two-hand Muay Thai collar-tie clinch",
+      "tags": [
+        "clinch",
+        "clinch.entry_collar_tie_v1",
+        "collar_tie",
+        "muay_thai",
+        "standing_to_clinch",
+        "two_person",
+        "roundtrip_capture",
+        "commercial_ok"
+      ]
+    },
+    {
+      "move_id": "move.capture.dodge_slip_L_v1",
+      "file": "moves/move.capture.dodge_slip_L_v1.json",
+      "display_name": "Head Slip Left vs Lead Jab (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 73,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "slip head left outside an incoming lead jab and return to guard",
+      "tags": [
+        "dodge",
+        "dodge.slip_L_v1",
+        "slip_left",
+        "evasion",
+        "vs_jab",
+        "two_person",
+        "roundtrip_capture",
+        "commercial_ok"
+      ]
+    },
+    {
+      "move_id": "move.capture.dodge_slip_R_v1",
+      "file": "moves/move.capture.dodge_slip_R_v1.json",
+      "display_name": "Head Slip Right vs Lead Jab (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 73,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "slip head right past an incoming lead jab and return to guard",
+      "tags": [
+        "dodge",
+        "dodge.slip_R_v1",
+        "slip_right",
+        "evasion",
+        "vs_jab",
+        "two_person",
+        "roundtrip_capture",
+        "commercial_ok"
+      ]
+    },
+    {
+      "move_id": "move.capture.dodge_sway_back_v1",
+      "file": "moves/move.capture.dodge_sway_back_v1.json",
+      "display_name": "Torso Sway Back vs Lead Jab (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 73,
+      "target_region": "head",
+      "start_posture": "standing",
+      "end_posture": "standing",
+      "lookup_phrase": "sway upper torso back out of range of a lead jab and reset to guard",
+      "tags": [
+        "dodge",
+        "dodge.sway_back_v1",
+        "sway_back",
+        "pull_back",
+        "evasion",
+        "vs_jab",
+        "two_person",
+        "roundtrip_capture",
+        "commercial_ok"
+      ]
+    },
     {
       "move_id": "move.capture.react_get_up_from_prone_v1",
       "file": "moves/move.capture.react_get_up_from_prone_v1.json",

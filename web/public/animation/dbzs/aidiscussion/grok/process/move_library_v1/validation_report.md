@@ -1,10 +1,10 @@
 # Move Library v1.1 — Validation & Chaining Report
 
-- **Generated (UTC):** `2027-01-01T20:30:10Z`
+- **Generated (UTC):** `2027-01-01T20:38:31Z`
 - **Schema:** `grok/process/fight_frame_schema.json` (Draft 2020-12: `studio_frame_v1.0` + `move_clip_v1.0`)
-- **Migrated Move Files Validated:** **222** (**222 PASS / 0 FAIL**) — 92 v1.0 moves + 128 v1.1 commercial-OK L4 mocap clips
+- **Migrated Move Files Validated:** **226** (**226 PASS / 0 FAIL**) — 92 v1.0 moves + 128 v1.1 commercial-OK L4 mocap clips
 - **Backward-Compatibility Scene Checks (`studio_frame_v1.0`):** **3/3 PASS**
-- **Pose-Chaining Matrix:** **49,062** ordered pairs evaluated — **40,906 compatible**, **8,156 incompatible** (supine/downed exits still correctly block standing follow-ups because all 38 mocap getups are `private_only`).
+- **Pose-Chaining Matrix:** **50,850** ordered pairs evaluated — **42,346 compatible**, **8,504 incompatible** (supine/downed exits still correctly block standing follow-ups because all 38 mocap getups are `private_only`).
 
 ## Sample Conversational Fight Chains Tested
 
@@ -18,6 +18,10 @@
 
 | Move ID | Class | Frames | File | Status |
 |---|---|---:|---|---|
+| `move.capture.clinch_entry_collar_tie_v1` | A | 73 | `moves/move.capture.clinch_entry_collar_tie_v1.json` | **PASS** |
+| `move.capture.dodge_slip_L_v1` | A | 73 | `moves/move.capture.dodge_slip_L_v1.json` | **PASS** |
+| `move.capture.dodge_slip_R_v1` | A | 73 | `moves/move.capture.dodge_slip_R_v1.json` | **PASS** |
+| `move.capture.dodge_sway_back_v1` | A | 73 | `moves/move.capture.dodge_sway_back_v1.json` | **PASS** |
 | `move.capture.react_get_up_from_prone_v1` | A | 97 | `moves/move.capture.react_get_up_from_prone_v1.json` | **PASS** |
 | `move.capture.react_get_up_from_supine_v1` | A | 97 | `moves/move.capture.react_get_up_from_supine_v1.json` | **PASS** |
 | `move.choreo.block_composed_test` | A | 23 | `moves/move.choreo.block_composed_test.json` | **PASS** |

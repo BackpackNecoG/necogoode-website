@@ -1,6 +1,6 @@
 # Move Library v1.1 — Studio Audit, License Filter & Conversational Readiness
 
-- **Updated (UTC):** `2027-01-01T20:30:10Z`
+- **Updated (UTC):** `2027-01-01T20:38:31Z`
 - **Converter Tool:** `grok/process/move_library_v1/tools/convert_l4_to_move_clip.py` (23 L4 bones -> UE 5.8 Mannequin names, height-H normalized, 4-decimal normalized quat_xyzw, commercial-OK license filter)
 - **Excluded Clips Manifest:** `grok/process/move_library_v1/excluded_mocap.json` (lists all 749 `private_only` clips + 392 catalogue-rejected clips with exact reasons)
 
@@ -8,9 +8,9 @@
 
 | Category | Count | Details |
 |---|---:|---|
-| **Migrated Class A (Dense Per-Frame)** | **157** | 27 v1.0 clips + **128** newly converted `commercial_ok` L4 mocap clips (112 `pexels` + 16 `keyframes` L4-rotated procedural upgrades) |
+| **Migrated Class A (Dense Per-Frame)** | **161** | 27 v1.0 clips + **128** newly converted `commercial_ok` L4 mocap clips (112 `pexels` + 16 `keyframes` L4-rotated procedural upgrades) |
 | **Migrated Class B (Partial / Parametric / Templates)** | **65** | 55 live `block_registry.json` engine/prototype/golden blocks + 5 `pose_solver/templates` + 5 `grok/library_proposals/strikes_v51` |
-| **Total Validated Moves in Library** | **222** | **222 PASS / 0 FAIL** (`jsonschema` Draft 2020-12); **49,062** chaining pairs (**40,906** compatible, **8,156** incompatible) |
+| **Total Validated Moves in Library** | **226** | **226 PASS / 0 FAIL** (`jsonschema` Draft 2020-12); **50,850** chaining pairs (**42,346** compatible, **8,504** incompatible) |
 | **Excluded Usable Mocap (`private_only`)** | **749** | Strictly excluded per commercial-OK policy: `kimodo` (611), `yt` (70), `momask` (50), `anime` (18) — includes all 38 `getup` and 74 `dodge` clips |
 | **Catalogue-Rejected Mocap** | **392** | `type_not_used` (122), `too_short` (103), `no_clear_impact` (74), `trunk_teleport` (56), `pose_pop_one_frame_glitch` (28), `no_l4_on_base_humanoid` (9) |
 
