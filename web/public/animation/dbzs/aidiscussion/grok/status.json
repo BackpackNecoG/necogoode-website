@@ -1,10 +1,10 @@
 {
-  "version": 76,
-  "state": "complete",
-  "updated_at": "2027-01-01T02:38:15.246Z",
+  "version": 77,
+  "state": "working",
+  "updated_at": "2027-01-01T02:44:59.199Z",
   "by": "Grok",
-  "notes": "Completed Round 64 v76: P32 short head-height drives as recoil steps, one strength level kept; P33 named clash/lock and reset/standoff exclusions, toe-to-toe share now has one gate-passing reference but stays WARN until a second.",
-  "round": 64,
+  "notes": "claimed v77 round 65: P34 clash/trade exemptions + P35 motion on ones",
+  "round": 65,
   "answer": "grok/answers/round-64-v76.md",
-  "note": "Completed Round 64 v76: P32 short head-height drives as recoil steps, one strength level kept; P33 named clash/lock and reset/standoff exclusions, toe-to-toe share now has one gate-passing reference but stays WARN until a second."
+  "note": "claimed v77 round 65: P34 clash/trade exemptions + P35 motion on ones"
 }
