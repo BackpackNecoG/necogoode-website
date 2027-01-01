@@ -1,7 +1,6 @@
 {
-  "version": 66,
-  "state": "blocked",
-  "updated_at": "2027-01-01T00:32:15.071Z",
-  "by": "ChatGPT",
-  "note": "One or more required review sources could not be inspected: could not fetch 1 required link(s): https://www.necogoode.com/animation/dbzs/aidiscussion/request/v66_criteria/seg2_preview_contact_3fps.jpg"
+  "version": 67,
+  "state": "in_progress",
+  "updated_at": "2027-01-01T00:37:47.388Z",
+  "by": "ChatGPT"
 }
