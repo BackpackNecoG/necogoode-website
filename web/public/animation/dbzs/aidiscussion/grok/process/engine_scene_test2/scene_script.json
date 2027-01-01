@@ -1,0 +1,230 @@
+{
+  "scene_id": "engine_scene_test2",
+  "fps": 30,
+  "H_cm": 172,
+  "cast": [
+    {
+      "id": "dark",
+      "slot": "A",
+      "body": "quinn",
+      "skin": "dark_v1"
+    },
+    {
+      "id": "shadow",
+      "slot": "B",
+      "body": "quinn",
+      "skin": "shadow_v1"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b1_guard",
+      "label": "1. Guard",
+      "move_id": "move.capture.dodge_slip_L_v1",
+      "src_start": 0,
+      "src_end": 5,
+      "target_frames": 10,
+      "swap_roles": false,
+      "blend_frames": 0,
+      "contact_label": null,
+      "sep_scale": 0.78
+    },
+    {
+      "beat_id": "b2a_clinch_entry",
+      "label": "2a. Dark Collar-Tie Clinch",
+      "move_id": "move.capture.clinch_entry_collar_tie_v1",
+      "src_start": 8,
+      "src_end": 56,
+      "target_frames": 34,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: COLLAR TIE",
+      "sep_scale": 0.9
+    },
+    {
+      "beat_id": "b2b_clinch_knee",
+      "label": "2b. Dark Clinch Knee",
+      "move_id": "move.clinch.rising_knee_roundtrip_v1",
+      "src_start": 44,
+      "src_end": 86,
+      "target_frames": 36,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: CLINCH KNEE",
+      "sep_scale": 0.95
+    },
+    {
+      "beat_id": "b3_parry_push",
+      "label": "3. Shadow Parry and Clinch-Break Push",
+      "move_id": "move.capture.clinch_break_push_v1",
+      "src_start": 12,
+      "src_end": 52,
+      "target_frames": 32,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: CLINCH PUSH",
+      "sep_scale": 0.72
+    },
+    {
+      "beat_id": "b4_tornado_kick",
+      "label": "4. Shadow Tornado Kick / Dark Stagger",
+      "move_id": "move.mocap.keyframes_proc_tornado_kick",
+      "src_start": 6,
+      "src_end": 42,
+      "target_frames": 50,
+      "swap_roles": true,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: TORNADO KICK",
+      "sep_scale": 1.0,
+      "contact_effector": "r_foot",
+      "contact_target": "abdomen",
+      "contact_target_bone": "spine_01",
+      "contact_joint_cm": 18,
+      "contact_attacker_share": 1.0,
+      "defender": {
+        "move_id": "move.mocap.keyframes_proc_react_stagger_back",
+        "actor": "A",
+        "src_start": 4,
+        "src_end": 25,
+        "frames": 10,
+        "travel_scale": 1.5,
+        "extra_push_cm": 12,
+        "pre_guard_frame": 0,
+        "reaction_blend_frames": 4,
+        "pre_guard_move_id": "move.mocap.keyframes_proc_tornado_kick"
+      },
+      "recenter": 0.25,
+      "min_contact_forward_cm": 16,
+      "align_depth": true
+    },
+    {
+      "beat_id": "b5_backhand",
+      "label": "5. Shadow Backhand / Dark Partial Evasion",
+      "move_id": "move.mocap.keyframes_proc_tornado_kick",
+      "src_start": 0,
+      "src_end": 24,
+      "target_frames": 34,
+      "swap_roles": true,
+      "blend_frames": 4,
+      "contact_label": "PARTIAL HIT: BACKHAND",
+      "sep_scale": 1.0,
+      "contact_effector": "r_fist",
+      "contact_target": "head",
+      "contact_target_bone": "head",
+      "contact_joint_cm": 18,
+      "min_contact_forward_cm": 10,
+      "swap_note": "slap.backhand_v1 is a placeholder without bone motion; synthesized a deterministic backhand over the procedural guard pose from move.mocap.keyframes_proc_tornado_kick frame 0.",
+      "defender": {
+        "move_id": "move.mocap.keyframes_proc_react_stagger_back",
+        "actor": "A",
+        "src_start": 12,
+        "src_end": 25,
+        "frames": 6,
+        "travel_scale": 1.0,
+        "extra_push_cm": 5,
+        "pre_guard_frame": 0,
+        "reaction_blend_frames": 4,
+        "pre_guard_move_id": "move.mocap.keyframes_proc_tornado_kick"
+      },
+      "contact_attacker_share": 1.0,
+      "recenter": 0.15,
+      "contact_src_frame": 12,
+      "procedural_backhand": {
+        "windup_frame": 6,
+        "contact_frame": 12,
+        "follow_frame": 17
+      },
+      "align_depth": true
+    },
+    {
+      "beat_id": "b6_palm_blast",
+      "label": "6. Dark Palm Energy Blast / Shadow Driven Back",
+      "move_id": "move.mocap.keyframes_proc_chibi_lunge_palm",
+      "src_start": 3,
+      "src_end": 20,
+      "target_frames": 34,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: PALM BLAST",
+      "sep_scale": 1.0,
+      "contact_effector": "l_fist",
+      "contact_target": "chest",
+      "contact_target_bone": "spine_03",
+      "contact_joint_cm": 18,
+      "ground": true,
+      "contact_attacker_share": 0.9,
+      "swap_note": "cast.palm_extend_v1 has no bone motion; used procedural lunge palm.",
+      "defender": {
+        "move_id": "move.mocap.keyframes_proc_react_stagger_back",
+        "actor": "A",
+        "src_start": 4,
+        "src_end": 25,
+        "frames": 14,
+        "travel_scale": 1.8,
+        "extra_push_cm": 25,
+        "pre_guard_frame": 0,
+        "reaction_blend_frames": 4,
+        "pre_guard_move_id": "move.mocap.keyframes_proc_tornado_kick"
+      },
+      "recenter": 0.35,
+      "effect": "palm_energy"
+    },
+    {
+      "beat_id": "b7_final_backfist",
+      "label": "7. Dark Spinning Backfist / Shadow Knockdown",
+      "move_id": "move.mocap.keyframes_proc_spin_tpose_fist",
+      "src_start": 6,
+      "src_end": 48,
+      "target_frames": 76,
+      "swap_roles": false,
+      "blend_frames": 4,
+      "contact_label": "CONTACT: SPINNING BACKFIST",
+      "sep_scale": 1.0,
+      "contact_effector": "r_fist",
+      "contact_target": "head",
+      "contact_target_bone": "head",
+      "contact_joint_cm": 19,
+      "yaw_correction_deg": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          30,
+          180
+        ],
+        [
+          48,
+          360
+        ]
+      ],
+      "contact_attacker_share": 0.9,
+      "center_target_H": -0.08,
+      "defender": {
+        "move_id": "move.capture.react_knockdown_airborne_back_v1",
+        "actor": "B",
+        "src_start": 20,
+        "src_end": 78,
+        "frames": 46,
+        "travel_scale": 0.65,
+        "pre_guard_frame": 0,
+        "reaction_blend_frames": 4,
+        "extra_push_cm": 40,
+        "pre_guard_move_id": "move.mocap.keyframes_proc_tornado_kick"
+      },
+      "recenter": 0.35,
+      "min_contact_forward_cm": 13,
+      "approach_frames": 14,
+      "align_depth": true
+    }
+  ],
+  "preserve_body_twist": true,
+  "resolution": [
+    1920,
+    1080
+  ]
+}

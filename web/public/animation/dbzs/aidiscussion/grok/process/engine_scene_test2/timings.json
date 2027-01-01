@@ -1,0 +1,11 @@
+{
+  "compile_s": 2.619,
+  "ue_load_s": 16.959,
+  "ue_load_in_process_s": 1.728,
+  "mrq_s": 15.714,
+  "encode_clean_mp4_s": 1.346,
+  "energy_effect_composite_s": 5.34,
+  "encode_labelled_mp4_s": 3.156,
+  "total_s": 45.174,
+  "note": "Final 1920x1080 render. UE load and MRQ include Unreal startup and shutdown. Total sums processing stages and excludes file transfers."
+}

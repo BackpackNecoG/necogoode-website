@@ -1,0 +1,24 @@
+{
+  "minimum_pelvis_x_separation_cm": 43.4,
+  "minimum_separation_frame": 34,
+  "pelvis_crossing_frames": [],
+  "torso_core_overlap_frames": [],
+  "torso_core_overlap_note": "Frames where a pelvis, spine_03 or head joint comes within 12 cm of the opponent's pelvis-to-neck axis. Limbs are not included.",
+  "near_floor_foot_motion_unfiltered": {
+    "A": {
+      "near_floor_samples": 392,
+      "median_cm_per_frame": 0.65,
+      "p95_cm_per_frame": 8.08,
+      "max_cm_per_frame": 22.6,
+      "samples_at_or_above_5cm": 33
+    },
+    "B": {
+      "near_floor_samples": 332,
+      "median_cm_per_frame": 0.52,
+      "p95_cm_per_frame": 7.18,
+      "max_cm_per_frame": 20.06,
+      "samples_at_or_above_5cm": 28
+    }
+  },
+  "unfiltered_note": "Includes running, stepping and spins; complements the existing planted-foot metric, which excludes steps of 5 cm/frame or more."
+}
