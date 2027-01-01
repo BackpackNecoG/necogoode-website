@@ -1,0 +1,15 @@
+{
+  "n_frames": 145,
+  "preview_both_valid_ge10": 69,
+  "preview_both_valid_share": 0.476,
+  "preview_H_px": 429.1,
+  "mean_joint_err_H": 0.0753,
+  "median_joint_err_H": 0.0445,
+  "p90_joint_err_H": 0.1477,
+  "ref_contact_frame": 65,
+  "preview_contact_frame": 98,
+  "contact_frame_error_f": 33,
+  "ref_knee_to_stomach_H": 0.035,
+  "preview_knee_to_stomach_H": 0.7698,
+  "knee_to_stomach_delta_H": 0.7348
+}
