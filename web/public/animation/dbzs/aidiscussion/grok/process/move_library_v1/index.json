@@ -1,12 +1,12 @@
 {
   "schema_version": "move_library_index_v1.1",
-  "generated_at_utc": "2027-01-01T20:16:36Z",
+  "generated_at_utc": "2027-01-01T20:30:10Z",
   "schema_path": "grok/process/fight_frame_schema.json",
   "converter_tool": "grok/process/move_library_v1/tools/convert_l4_to_move_clip.py",
   "excluded_log": "grok/process/move_library_v1/excluded_mocap.json",
   "summary": {
-    "migrated_total": 220,
-    "migrated_class_A": 155,
+    "migrated_total": 222,
+    "migrated_class_A": 157,
     "migrated_class_B": 65,
     "mocap_l4_batch_v1_1": {
       "catalogue_total": 1269,
@@ -22,15 +22,15 @@
       "catalogue_rejected": 392
     },
     "jsonschema_validation": {
-      "pass": 220,
+      "pass": 222,
       "fail": 0,
       "backward_compat_scenes_pass": 3,
       "backward_compat_scenes_total": 3
     },
     "chaining_check": {
-      "ordered_pairs_checked": 48180,
-      "compatible_pairs": 40483,
-      "incompatible_pairs": 7697,
+      "ordered_pairs_checked": 49062,
+      "compatible_pairs": 40906,
+      "incompatible_pairs": 8156,
       "sample_chains": [
         {
           "chain": [
@@ -254,6 +254,52 @@
     }
   },
   "moves": [
+    {
+      "move_id": "move.capture.react_get_up_from_prone_v1",
+      "file": "moves/move.capture.react_get_up_from_prone_v1.json",
+      "display_name": "Get Up from Prone to Fight Guard (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 97,
+      "target_region": "none",
+      "start_posture": "prone",
+      "end_posture": "standing",
+      "lookup_phrase": "get up from face-down (prone) on the floor to standing fight guard",
+      "tags": [
+        "getup",
+        "react.get_up_from_prone_v1",
+        "prone_to_standing",
+        "recovery",
+        "solo",
+        "roundtrip_capture",
+        "commercial_ok"
+      ]
+    },
+    {
+      "move_id": "move.capture.react_get_up_from_supine_v1",
+      "file": "moves/move.capture.react_get_up_from_supine_v1.json",
+      "display_name": "Get Up from Supine to Fight Guard (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 97,
+      "target_region": "none",
+      "start_posture": "supine",
+      "end_posture": "standing",
+      "lookup_phrase": "get up from flat on back (supine) to standing fight guard",
+      "tags": [
+        "getup",
+        "react.get_up_from_supine_v1",
+        "supine_to_standing",
+        "recovery",
+        "solo",
+        "roundtrip_capture",
+        "commercial_ok"
+      ]
+    },
     {
       "move_id": "move.choreo.block_composed_test",
       "file": "moves/move.choreo.block_composed_test.json",
