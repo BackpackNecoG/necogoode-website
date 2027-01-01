@@ -5,8 +5,8 @@
   "converter_tool": "grok/process/move_library_v1/tools/convert_l4_to_move_clip.py",
   "excluded_log": "grok/process/move_library_v1/excluded_mocap.json",
   "summary": {
-    "migrated_total": 228,
-    "migrated_class_A": 163,
+    "migrated_total": 229,
+    "migrated_class_A": 164,
     "migrated_class_B": 65,
     "mocap_l4_batch_v1_1": {
       "catalogue_total": 1269,
@@ -22,15 +22,15 @@
       "catalogue_rejected": 392
     },
     "jsonschema_validation": {
-      "pass": 228,
+      "pass": 229,
       "fail": 0,
       "backward_compat_scenes_pass": 3,
       "backward_compat_scenes_total": 3
     },
     "chaining_check": {
-      "ordered_pairs_checked": 51756,
-      "compatible_pairs": 42971,
-      "incompatible_pairs": 8785,
+      "ordered_pairs_checked": 52212,
+      "compatible_pairs": 43175,
+      "incompatible_pairs": 9037,
       "sample_chains": [
         {
           "chain": [
@@ -254,18 +254,19 @@
     },
     "capture_followup": {
       "added": [
-        "move.capture.guard_block_high_v1"
+        "move.capture.react_knockdown_airborne_back_v1"
       ],
       "chain_checks": {
         "entry_then_break": true,
         "break_then_jab": true,
         "jab_then_high_block": true,
-        "knockdown_getup_jab": true
+        "knockdown_getup_jab": true,
+        "airborne_knockdown_then_supine_getup": true,
+        "airborne_knockdown_then_getup_then_jab": true
       },
       "not_added": {
-        "punch.lead_hook_v1": "all 4 takes are straight punches, not hooks",
-        "guard.block_low_v1": "defender does not drop to a low body block",
-        "react.knockdown_airborne_back_v1": "best take camera shift 2.701 px exceeds 2 px; take 2 has an impact flash and 15 px shift"
+        "punch.lead_hook_v1": "retry takes 3/3 fail elbow angle 70-110 deg at contact (171.5, 177.1, 178.6); all are straight punches",
+        "guard.block_low_v1": "retry takes 3/3 are not a low body block: attacker strikes high or the defender does not drop the forearm tight against the ribs"
       }
     }
   },
@@ -5572,6 +5573,30 @@
         "block_high",
         "guard.block_high_v1",
         "adult",
+        "two_person",
+        "roundtrip_capture"
+      ]
+    },
+    {
+      "move_id": "move.capture.react_knockdown_airborne_back_v1",
+      "file": "moves/move.capture.react_knockdown_airborne_back_v1.json",
+      "display_name": "Airborne Knockback Landing on Back (Round-Trip Capture)",
+      "quality_class": "A",
+      "source_format": "roundtrip_rtmpose_ue5_mannequin_v1",
+      "layer_mode": "base",
+      "fps": 24.0,
+      "frame_count": 97,
+      "target_region": "body",
+      "start_posture": "standing",
+      "end_posture": "supine",
+      "lookup_phrase": "knocked airborne backward by a heavy body strike and land flat on the back",
+      "tags": [
+        "react",
+        "knockdown",
+        "airborne",
+        "knockback",
+        "react.knockdown_airborne_back_v1",
+        "lands_supine",
         "two_person",
         "roundtrip_capture"
       ]
