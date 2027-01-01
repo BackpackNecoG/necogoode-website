@@ -229,6 +229,26 @@ function sasUrl(stage, name, minutes) {
 
 function configured() { return !!parseConn(); }
 
+const LIVE_STAGE_BLOB = 'config/live_stage.json';
+
+async function getLiveStageConfig() {
+  const acct = parseConn();
+  if (!acct) {
+    return memory.get(LIVE_STAGE_BLOB) || null;
+  }
+  const r = await blobFetch(acct, 'GET', `/${acct.container}/${LIVE_STAGE_BLOB}`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('live stage config read failed ' + r.status);
+  const text = await r.text();
+  try { return JSON.parse(text); } catch { return null; }
+}
+
+function setLiveStageConfigForTest(doc) {
+  if (doc) memory.set(LIVE_STAGE_BLOB, doc);
+  else memory.delete(LIVE_STAGE_BLOB);
+}
+
 module.exports = {
   STAGES, listStage, getBlob, putBlob, deleteBlob, moveBlob, sasUrl, stampName, configured, safeName, safeStage,
+  getLiveStageConfig, setLiveStageConfigForTest,
 };

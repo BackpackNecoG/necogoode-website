@@ -14,7 +14,123 @@ const state = {
   compiled: null,
   stage: 'in_progress',
   currentName: null,
+  live: null,
+  statusTimer: null,
 };
+
+function sceneIdFor(scene) {
+  const raw = String((scene && scene.title) || 'studio_scene').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  return raw.slice(0, 48) || 'studio_scene';
+}
+
+function liveSceneScript() {
+  return {
+    scene_id: sceneIdFor(state.scene),
+    fps: 30,
+    beats: (state.scene.beats || []).map((b) => ({
+      actor: b.actor,
+      action: b.action,
+      target: b.target || null,
+      move_id: b.move_id || null,
+      raw: b.raw || b.action,
+    })),
+  };
+}
+
+function setStageOnline(online) {
+  $('stageView').hidden = !online;
+  $('stageOffline').hidden = online;
+}
+
+async function fetchLiveStage() {
+  const r = await fetch('/api/studio/live-stage', { credentials: 'same-origin', cache: 'no-store' });
+  if (!r.ok) throw new Error('live-stage ' + r.status);
+  return r.json();
+}
+
+async function refreshLiveStage() {
+  $('stageStatus').textContent = 'Checking live stage…';
+  try {
+    const live = await fetchLiveStage();
+    if (!live || !live.online || !live.iframe_url) {
+      state.live = null;
+      setStageOnline(false);
+      $('stageStatus').textContent = 'Offline';
+      return;
+    }
+    state.live = live;
+    const frame = $('stageView');
+    if (frame.getAttribute('src') !== live.iframe_url) frame.setAttribute('src', live.iframe_url);
+    setStageOnline(true);
+    $('stageStatus').textContent = 'Online';
+    pollStageStatus();
+  } catch {
+    state.live = null;
+    setStageOnline(false);
+    $('stageStatus').textContent = 'Offline';
+  }
+}
+
+function waitForAck(requestType, ms) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      window.removeEventListener('message', onMsg);
+      resolve(null);
+    }, ms);
+    function onMsg(ev) {
+      const data = ev.data;
+      if (!data || data.type !== 'stage_ack' || data.request_type !== requestType) return;
+      clearTimeout(timer);
+      window.removeEventListener('message', onMsg);
+      resolve(data);
+    }
+    window.addEventListener('message', onMsg);
+  });
+}
+
+async function sendStageCommand(payload) {
+  if (!state.live || !state.live.online) {
+    $('stageStatus').textContent = 'Offline';
+    return { ok: false, error: 'offline' };
+  }
+  const frame = $('stageView');
+  const ackWait = waitForAck(payload.type, 2500);
+  try {
+    frame.contentWindow.postMessage(payload, '*');
+  } catch { /* cross-origin frame may not be ready */ }
+  const ack = await ackWait;
+  if (ack && ack.ok !== false) {
+    $('stageStatus').textContent = 'Stage ack: ' + payload.type;
+    return ack;
+  }
+  const r = await fetch(state.live.command_url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'X-Stage-Token': state.live.token },
+    body: JSON.stringify(payload),
+  });
+  const body = await r.json().catch(() => ({}));
+  $('stageStatus').textContent = r.ok ? ('Sent ' + payload.type) : ('Command failed ' + r.status);
+  return body;
+}
+
+async function pollStageStatus() {
+  if (!state.live || !state.live.online) return;
+  try {
+    const url = state.live.status_url + '?token=' + encodeURIComponent(state.live.token);
+    const r = await fetch(url, { headers: { 'X-Stage-Token': state.live.token }, cache: 'no-store' });
+    if (!r.ok) return;
+    const s = await r.json();
+    $('stageMeta').textContent = `scene ${s.scene_id || '—'} · frames ${s.n_frames ?? '—'} · last load ${s.last_load_s ?? '—'}s`;
+  } catch { /* tunnel may be restarting */ }
+}
+
+function startStatusPoll() {
+  if (state.statusTimer) return;
+  state.statusTimer = setInterval(() => {
+    if (document.hidden) return;
+    pollStageStatus();
+  }, 3000);
+}
 
 function setTab(name) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
@@ -94,16 +210,29 @@ async function resolveCurrent(fromText) {
     state.scene.title = text.slice(0, 48) || 'Untitled scene';
     state.scene.input_text = text;
   }
-  const compiled = await compileScene(state.scene, {
-    indexMoves: state.index.moves,
-    loadMove,
-  });
-  state.scene.resolved = compiled.resolved;
-  showCompiled(compiled);
-  renderChain();
+  try {
+    const compiled = await compileScene(state.scene, {
+      indexMoves: state.index.moves,
+      loadMove,
+    });
+    state.scene.resolved = compiled.resolved;
+    showCompiled(compiled);
+    renderChain();
+  } catch (e) {
+    $('chainList').innerHTML = '<li class="meta">Skeleton preview unavailable: ' + e.message + '</li>';
+  }
+  await sendStageCommand({ type: 'load_scene', scene_script: liveSceneScript() });
 }
 
 $('btnResolve').onclick = () => resolveCurrent(true).catch((e) => alert(e.message));
+$('btnStageRetry').onclick = () => refreshLiveStage();
+$('btnStagePlay').onclick = () => sendStageCommand({ type: 'play' });
+$('btnStagePause').onclick = () => sendStageCommand({ type: 'pause' });
+$('btnStageRestart').onclick = () => sendStageCommand({ type: 'restart' });
+document.querySelectorAll('[data-camera]').forEach((b) => {
+  b.onclick = () => sendStageCommand({ type: 'camera', mode: b.dataset.camera });
+});
+$('skeletonFallback').addEventListener('toggle', () => player.resize());
 $('btnClear').onclick = () => {
   $('scriptText').value = '';
   state.scene = emptyScene();
@@ -194,6 +323,7 @@ async function refreshLibrary() {
       showCompiled(compiled);
       renderChain();
       setTab('draft');
+      sendStageCommand({ type: 'load_scene', scene_script: liveSceneScript() });
     };
     ul.appendChild(li);
   });
@@ -262,14 +392,18 @@ async function boot() {
   });
   await refreshLibrary();
   await refreshHealth();
+  await refreshLiveStage();
+  startStatusPoll();
   /* Idle two-mannequin stance so the preview is never empty. */
-  const idle = await compileScene({
-    ...emptyScene(),
-    beats: parseScript('Dark guards', DEFAULT_CAST).map((b) => ({ ...b, action: 'guard fighting stance' })),
-  }, { indexMoves: state.index.moves, loadMove });
-  showCompiled(idle);
-  player.pause();
-  $('btnPlay').textContent = 'Play';
+  try {
+    const idle = await compileScene({
+      ...emptyScene(),
+      beats: parseScript('Dark guards', DEFAULT_CAST).map((b) => ({ ...b, action: 'guard fighting stance' })),
+    }, { indexMoves: state.index.moves, loadMove });
+    showCompiled(idle);
+    player.pause();
+    $('btnPlay').textContent = 'Play';
+  } catch { /* live stage is the primary preview */ }
 }
 
 boot().catch((e) => {

@@ -27,16 +27,17 @@ async function fetchMaybeGzip(url) {
       const r = await fetch(u, { cache: 'force-cache' });
       if (!r.ok) { lastErr = new Error(u + ' ' + r.status); continue; }
       if (u.endsWith('.gz')) {
-        if (typeof DecompressionStream === 'function') {
-          const ds = new DecompressionStream('gzip');
-          const stream = r.body.pipeThrough(ds);
-          const text = await new Response(stream).text();
-          return JSON.parse(text);
-        }
         const buf = await r.arrayBuffer();
-        throw new Error('gzip not supported for ' + u + ' (' + buf.byteLength + ' bytes)');
+        const bytes = new Uint8Array(buf);
+        const gzipped = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+        if (!gzipped) return JSON.parse(new TextDecoder().decode(bytes));
+        if (typeof DecompressionStream !== 'function') throw new Error('gzip not supported for ' + u);
+        const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+        return JSON.parse(await new Response(stream).text());
       }
-      return r.json();
+      const text = await r.text();
+      if (text.trim().startsWith('<')) throw new Error('not json ' + u);
+      return JSON.parse(text);
     } catch (e) {
       lastErr = e;
     }
@@ -72,7 +73,8 @@ export function normalizeIndexEntry(m) {
     lookup_phrase: typeof m.lookup_phrase === 'string' ? m.lookup_phrase : '',
     tags,
     scene_role: m.scene_role || m.role || '',
-    intent: m.intent || '',
+    intent: typeof m.intent === 'string' ? m.intent : (m.intent && (m.intent.action || '')) || '',
+    quality: m.quality || '',
     actors: m.actors || (tags.includes('two_actor') || tags.includes('two_person') ? 2 : 1),
   };
 }

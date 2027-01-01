@@ -84,12 +84,22 @@ function expandAction(action) {
   return new Set([...toks, ...extra]);
 }
 
+function tagHaySafe(move) {
+  return ((move.tags || []).join(' ') + ' ' + move.move_id + ' ' + (move.lookup_phrase || '')).toLowerCase();
+}
+
+function intentText(intent) {
+  if (!intent) return '';
+  if (typeof intent === 'string') return intent;
+  return [intent.action, intent.strike_type, intent.target, (intent.keywords || []).join(' ')].join(' ');
+}
+
 function haystack(move) {
   return [
     move.move_id,
     move.display_name,
     move.lookup_phrase,
-    move.intent,
+    intentText(move.intent),
     move.scene_role,
     move.target_region,
     (move.tags || []).join(' '),
@@ -120,6 +130,9 @@ export function scoreMove(beat, move) {
   const act = String(beat.action || '').toLowerCase();
   if (/slip|dodge|sway/.test(act) && /dodge|slip|sway|evasion/.test(hay)) score += 8;
   if (/knee/.test(act) && /knee/.test(hay)) score += 8;
+  if (/knee/.test(act) && /knee_strike|rising_knee/.test(tagHaySafe(move))) score += 14;
+  if (/knee/.test(act) && /struggle|hands_knees/.test(tagHaySafe(move))) score -= 24;
+  if (move.quality === 'catalogue_rejected' || (move.tags || []).includes('catalogue_rejected')) score -= 20;
   if (/jab/.test(act) && /\bjab/.test(hay)) score += 10;
   if (/block|guard/.test(act) && /block|guard/.test(hay)) score += 6;
   const tagHay = ((move.tags || []).join(' ') + ' ' + move.move_id).toLowerCase();
