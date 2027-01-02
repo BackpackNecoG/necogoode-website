@@ -1,0 +1,60 @@
+{
+  "golden_video": {
+    "n_frames": 217,
+    "unique_pose_frames": 201,
+    "unique_pose_ratio": 0.926,
+    "pose_hold_ratio": 0.074,
+    "mean_hold_len": 1.08,
+    "pct_on_2s_or_3s": 0.035,
+    "median_frame_diff": 15.89,
+    "p90_frame_diff": 30.07,
+    "snap_p90_over_median": 1.89,
+    "snap_p95_over_median": 2.23,
+    "spacing_contrast_ease_ratio": 2.64,
+    "smear_burst_frames": 159
+  },
+  "engine_v1_video": {
+    "n_frames": 215,
+    "unique_pose_frames": 195,
+    "unique_pose_ratio": 0.907,
+    "pose_hold_ratio": 0.093,
+    "mean_hold_len": 1.1,
+    "pct_on_2s_or_3s": 0.067,
+    "median_frame_diff": 12.14,
+    "p90_frame_diff": 27.84,
+    "snap_p90_over_median": 2.29,
+    "snap_p95_over_median": 2.9,
+    "spacing_contrast_ease_ratio": 2.01,
+    "smear_burst_frames": 144
+  },
+  "engine_v1_rig": {
+    "contacts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "actors": {
+      "A": {
+        "median_hand_speed_m_s": 1.65,
+        "p95_hand_speed_m_s": 5.7,
+        "snap_into_contact_ratio": 1.0,
+        "anticipation_dip_ratio": 1.0,
+        "post_contact_hitstop_ratio": 1.0,
+        "arc_mean_turn_deg": 30.45,
+        "p95_limb_extension_ratio": 1.28,
+        "p95_line_of_action_tilt_deg": 32.65
+      },
+      "B": {
+        "median_hand_speed_m_s": 1.5,
+        "p95_hand_speed_m_s": 4.19,
+        "snap_into_contact_ratio": 1.0,
+        "anticipation_dip_ratio": 1.0,
+        "post_contact_hitstop_ratio": 1.0,
+        "arc_mean_turn_deg": 33.67,
+        "p95_limb_extension_ratio": 1.23,
+        "p95_line_of_action_tilt_deg": 44.65
+      }
+    }
+  }
+}
