@@ -1,0 +1,34 @@
+{
+  "dark_v2_3_vs_golden_f82": {
+    "full_ssim": 0.4724,
+    "full_delta_e": 3.74,
+    "face_ssim": 0.2127,
+    "face_delta_e": 7.2,
+    "hand_ssim": 0.3197,
+    "hand_delta_e": 10.79
+  },
+  "dark_v2_1": {
+    "full_ssim": 0.4562,
+    "full_delta_e": 6.9,
+    "face_ssim": 0.4615,
+    "face_delta_e": 12.01,
+    "hand_ssim": 0.4051,
+    "hand_delta_e": 11.04
+  },
+  "dark_v2_0": {
+    "full_ssim": 0.4209,
+    "full_delta_e": 7.51,
+    "face_ssim": 0.3994,
+    "face_delta_e": 15.28,
+    "hand_ssim": 0.3267,
+    "hand_delta_e": 14.9
+  },
+  "hero_f82_v1": {
+    "full_ssim": 0.465,
+    "full_delta_e": 3.38,
+    "face_ssim": 0.24,
+    "face_delta_e": 10.69,
+    "hand_ssim": 0.278,
+    "hand_delta_e": 18.76
+  }
+}
