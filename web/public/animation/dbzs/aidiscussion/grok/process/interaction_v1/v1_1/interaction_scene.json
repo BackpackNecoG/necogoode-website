@@ -1,0 +1,440 @@
+{
+  "schema_version": "interaction_engine_v1_1",
+  "scene_id": "golden_clip1_interaction_v1_1",
+  "fps": 24,
+  "segments": [
+    {
+      "segment_id": "shot2_clinch",
+      "label": "Shot 2: Clinch (f50-f110)",
+      "golden_start": 50,
+      "golden_end": 110,
+      "camera": {
+        "focal_mm": 45,
+        "distance_cm": 225,
+        "height_cm": 135,
+        "yaw_offset_deg": 0,
+        "pitch_deg": 0,
+        "target_z_cm": 135,
+        "side_y": 1
+      }
+    },
+    {
+      "segment_id": "shot4_kick",
+      "label": "Shot 4: Kick (f160-f200)",
+      "golden_start": 160,
+      "golden_end": 200,
+      "camera": {
+        "focal_mm": 36,
+        "distance_cm": 320,
+        "height_cm": 95,
+        "yaw_offset_deg": 0,
+        "pitch_deg": 0,
+        "target_z_cm": 95,
+        "side_y": 1
+      }
+    },
+    {
+      "segment_id": "shot2_hand_closeup",
+      "label": "Hand grip close-up (f72-f91)",
+      "golden_start": 72,
+      "golden_end": 91,
+      "repeat_of": "shot2_clinch",
+      "camera": {
+        "focal_mm": 50,
+        "distance_cm": 120,
+        "height_cm": 154,
+        "yaw_offset_deg": 0,
+        "pitch_deg": 0,
+        "target_z_cm": 151,
+        "focus": {
+          "actor": "A",
+          "bone": "neck_02",
+          "offset_cm": [
+            -2,
+            8,
+            2
+          ]
+        },
+        "side_y": 1
+      }
+    }
+  ],
+  "fighters": {
+    "B": {
+      "name": "Shadow",
+      "side": "left",
+      "skm": "/Game/GrokEngineScene/Bodies/Quinn/SKM_Quinn_Simple",
+      "base_color_rgb": [
+        0.025,
+        0.075,
+        0.22
+      ],
+      "accent_color_rgb": [
+        0.045,
+        0.13,
+        0.32
+      ]
+    },
+    "A": {
+      "name": "Dark",
+      "side": "right",
+      "skm": "/Game/GrokEngineScene/Bodies/Quinn/SKM_Quinn_Simple",
+      "base_color_rgb": [
+        0.48,
+        0.16,
+        0.045
+      ],
+      "accent_color_rgb": [
+        0.6,
+        0.23,
+        0.07
+      ]
+    }
+  },
+  "hand_pose_library": {
+    "open": {
+      "curl_index": 0.05,
+      "curl_middle": 0.05,
+      "curl_ring": 0.08,
+      "curl_pinky": 0.1,
+      "curl_thumb": 0.1,
+      "thumb_oppose": 0.15,
+      "spread_deg": 8
+    },
+    "fist": {
+      "curl_index": 0.95,
+      "curl_middle": 0.98,
+      "curl_ring": 0.98,
+      "curl_pinky": 0.98,
+      "curl_thumb": 0.85,
+      "thumb_oppose": 0.8,
+      "spread_deg": 0
+    },
+    "guard": {
+      "curl_index": 0.88,
+      "curl_middle": 0.92,
+      "curl_ring": 0.94,
+      "curl_pinky": 0.95,
+      "curl_thumb": 0.78,
+      "thumb_oppose": 0.72,
+      "spread_deg": 2
+    },
+    "grip_neck": {
+      "curl_index": 0.22,
+      "curl_middle": 0.25,
+      "curl_ring": 0.28,
+      "curl_pinky": 0.3,
+      "curl_thumb": 0.18,
+      "thumb_oppose": 0.75,
+      "spread_deg": 11
+    },
+    "grip_collar": {
+      "curl_index": 0.35,
+      "curl_middle": 0.38,
+      "curl_ring": 0.4,
+      "curl_pinky": 0.42,
+      "curl_thumb": 0.7,
+      "thumb_oppose": 0.85,
+      "spread_deg": 3
+    },
+    "underhook": {
+      "curl_index": 0.55,
+      "curl_middle": 0.58,
+      "curl_ring": 0.6,
+      "curl_pinky": 0.62,
+      "curl_thumb": 0.45,
+      "thumb_oppose": 0.5,
+      "spread_deg": 5
+    }
+  },
+  "hand_poses": [
+    {
+      "actor": "B",
+      "hand": "l",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_collar"
+    },
+    {
+      "actor": "B",
+      "hand": "r",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_neck"
+    },
+    {
+      "actor": "A",
+      "hand": "r",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_collar"
+    },
+    {
+      "actor": "A",
+      "hand": "l",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_neck"
+    },
+    {
+      "actor": "B",
+      "hand": "l",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "guard"
+    },
+    {
+      "actor": "B",
+      "hand": "r",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "guard"
+    },
+    {
+      "actor": "A",
+      "hand": "l",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "fist"
+    },
+    {
+      "actor": "A",
+      "hand": "r",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "fist"
+    }
+  ],
+  "interaction_constraints": [
+    {
+      "id": "B_hand_r_to_A_neck",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "B",
+      "source_bone": "hand_r",
+      "target_actor": "A",
+      "target_bone": "neck_02",
+      "target_offset_cm": [
+        -6.0,
+        12.0,
+        -7.0
+      ],
+      "finger_direction": [
+        0.72,
+        -0.05,
+        0.69
+      ],
+      "palm_inward": true,
+      "strength": 1,
+      "pull_coupling": 0.18
+    },
+    {
+      "id": "A_hand_l_to_B_neck",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "A",
+      "source_bone": "hand_l",
+      "target_actor": "B",
+      "target_bone": "neck_02",
+      "target_offset_cm": [
+        6.0,
+        12.0,
+        -7.0
+      ],
+      "finger_direction": [
+        -0.72,
+        -0.05,
+        0.69
+      ],
+      "palm_inward": true,
+      "strength": 1,
+      "pull_coupling": 0.18
+    },
+    {
+      "id": "B_hand_l_to_A_collar",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "B",
+      "source_bone": "hand_l",
+      "target_actor": "A",
+      "target_bone": "spine_05",
+      "target_offset_cm": [
+        -13,
+        -10,
+        7
+      ],
+      "finger_direction": [
+        0.55,
+        -0.1,
+        0.83
+      ],
+      "palm_inward": true,
+      "strength": 1,
+      "pull_coupling": 0.12
+    },
+    {
+      "id": "A_hand_r_to_B_collar",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "A",
+      "source_bone": "hand_r",
+      "target_actor": "B",
+      "target_bone": "spine_05",
+      "target_offset_cm": [
+        13,
+        -10,
+        7
+      ],
+      "finger_direction": [
+        -0.55,
+        -0.1,
+        0.83
+      ],
+      "palm_inward": true,
+      "strength": 1,
+      "pull_coupling": 0.12
+    }
+  ],
+  "joint_limits": {
+    "pelvis_pitch_deg": [
+      -22,
+      22
+    ],
+    "spine_total_pitch_deg": [
+      -28,
+      30
+    ],
+    "spine_twist_deg": [
+      -42,
+      42
+    ],
+    "head_upright_bias": 0.65,
+    "elbow_hinge_deg": [
+      5,
+      148
+    ],
+    "knee_hinge_deg": [
+      2,
+      145
+    ]
+  },
+  "collision": {
+    "capsules": {
+      "head": {
+        "a": "neck_01",
+        "b": "head",
+        "r_cm": 9.8
+      },
+      "chest": {
+        "a": "spine_02",
+        "b": "spine_05",
+        "r_cm": 13.5
+      },
+      "pelvis": {
+        "a": "pelvis",
+        "b": "spine_02",
+        "r_cm": 14
+      }
+    },
+    "forehead_min_dist_cm": 20,
+    "allowed_contact_pairs": [
+      [
+        "hand_l",
+        "neck_01"
+      ],
+      [
+        "hand_r",
+        "neck_01"
+      ],
+      [
+        "hand_l",
+        "head"
+      ],
+      [
+        "hand_r",
+        "head"
+      ],
+      [
+        "head",
+        "head"
+      ],
+      [
+        "hand_l",
+        "spine_05"
+      ],
+      [
+        "hand_r",
+        "spine_05"
+      ],
+      [
+        "hand_l",
+        "neck_02"
+      ],
+      [
+        "hand_r",
+        "neck_02"
+      ]
+    ]
+  },
+  "gate": {
+    "max_keypoint_err_pct_h": 18,
+    "max_hand_grip_dist_cm": 2,
+    "max_penetration_cm": 0.5,
+    "max_joint_violations": 0
+  },
+  "stage": {
+    "backdrop_rgb": [
+      0.22,
+      0.22,
+      0.22
+    ],
+    "floor_rgb": [
+      0.13,
+      0.13,
+      0.13
+    ],
+    "fog_enabled": false,
+    "exposure_bias": 0,
+    "key": {
+      "direction": [
+        -0.35,
+        0.75,
+        0.55
+      ],
+      "intensity": 4,
+      "color_rgb": [
+        1,
+        0.97,
+        0.92
+      ]
+    },
+    "rim": {
+      "direction": [
+        0.65,
+        -0.55,
+        0.5
+      ],
+      "intensity": 2.5,
+      "color_rgb": [
+        0.75,
+        0.88,
+        1
+      ],
+      "strength": 0.38
+    },
+    "shadow_factor": 0.38,
+    "contour_strength": 0.75,
+    "backdrop_y_cm": -420
+  },
+  "clinch": {
+    "pelvis_half_separation_cm": 31,
+    "pelvis_pitch_deg": 5,
+    "spine_pitch_deg": 8
+  },
+  "shot4": {
+    "kicker": "A",
+    "kicker_side": "screen_right",
+    "direction": "screen_right_to_screen_left",
+    "basis": "Golden visual frames f180-f190 and RTMPose: right-hand fighter kicks leftward"
+  }
+}

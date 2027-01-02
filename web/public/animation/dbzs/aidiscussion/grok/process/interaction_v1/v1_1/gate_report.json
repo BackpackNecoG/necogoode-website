@@ -1,0 +1,42 @@
+{
+  "schema": "interaction_engine_v1_gate_report",
+  "passed": false,
+  "metrics": {
+    "mean_2d_keypoint_err_pct_h": {
+      "ours": 25.93,
+      "shot2_clinch_pct_h": 8.22,
+      "shot4_kick_pct_h": 32.96,
+      "target": "<= 18%",
+      "passed": false,
+      "n_samples": 718
+    },
+    "hand_to_grip_target_cm": {
+      "max": 0.001,
+      "mean": 0.0,
+      "target": "<= 2 cm",
+      "passed": true
+    },
+    "max_capsule_penetration_cm": {
+      "ours": 0.0,
+      "target": "<= 0.5 cm",
+      "passed": true
+    },
+    "joint_limit_violations": {
+      "ours": 0,
+      "target": "== 0",
+      "passed": true
+    }
+  },
+  "visual_review": {
+    "shot2_clinch": "Both fighters' heads and both camera-side neck-gripping hands are visible.",
+    "shot4_kick": "Shadow is on screen left and Dark is on screen right, kicking leftward. The 36 mm camera at 320 cm crops the bottoms of some feet, especially around the peak kick.",
+    "shot2_hand_closeup": "Blue fighter's hand is on the orange fighter's neck; individual spread fingers are visible.",
+    "packaging": "The final rendered frame (121) was severely blurred; the comparison video holds frame 120 for that last frame."
+  },
+  "notes": [
+    "The repeated close-up is excluded from numerical gate samples to avoid double-counting the clinch.",
+    "The gate camera projection now matches Unreal's left-handed orientation.",
+    "Hand-to-grip distance measures wrist bones against their configured offset targets; penetration measures body capsules, not full finger meshes.",
+    "Shot 4 reference contains a close counter-punch at the beginning and a wide kick later; the engine shot uses one wide camera."
+  ]
+}
