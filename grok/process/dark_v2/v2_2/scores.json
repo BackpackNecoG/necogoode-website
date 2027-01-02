@@ -1,0 +1,8 @@
+{
+  "full_ssim": 0.457,
+  "full_delta_e": 18.35,
+  "face_ssim": 0.4595,
+  "face_delta_e": 27.91,
+  "hand_dress_ssim": 0.402,
+  "hand_dress_delta_e": 23.38
+}
