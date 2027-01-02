@@ -1,0 +1,100 @@
+{
+  "scene_id": "engine_reach_rescale_160_195",
+  "fps": 30,
+  "H_cm": 170,
+  "cast": [
+    {
+      "id": "ShortFighter_160",
+      "slot": "A",
+      "body": "quinn",
+      "skin": "dark_v1",
+      "height_m": 1.6
+    },
+    {
+      "id": "TallFighter_195",
+      "slot": "B",
+      "body": "quinn",
+      "skin": "shadow_v1",
+      "height_m": 1.95
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b00_open_stance",
+      "label": "0. Wide Neutral Circling",
+      "move_id": "move.capture.dodge_slip_L_v1",
+      "src_start": 0,
+      "src_end": 18,
+      "target_frames": 20,
+      "blend_in_frames": 0,
+      "spacing_state": "kick"
+    },
+    {
+      "beat_id": "b01_dark_dash_punch",
+      "label": "1. Dark Dash-In Punch",
+      "move_id": "move.mocap.kimodo_dash_in_punch_s1",
+      "move_family": "jab_cross",
+      "src_start": 2,
+      "src_end": 32,
+      "target_frames": 32,
+      "blend_in_frames": 6,
+      "contact_src_frame": 18,
+      "contact_label": "CONTACT: DASH PUNCH",
+      "knockback_cm": 55,
+      "attacker_follow_cm": 42,
+      "defender": {
+        "auto_reaction": true,
+        "force": "light",
+        "actor": "A",
+        "src_start": 2,
+        "src_end": 24,
+        "frames": 12,
+        "travel_scale": 1.2,
+        "extra_push_cm": 18,
+        "reaction_blend_frames": 3
+      }
+    },
+    {
+      "beat_id": "b02_dark_clinch_entry",
+      "label": "2. Dark Collar-Tie Clinch (Combo 2)",
+      "move_id": "move.capture.clinch_entry_collar_tie_v1",
+      "move_family": "clinch_hug",
+      "spacing_state": "clinch",
+      "combo_flurry": true,
+      "src_start": 10,
+      "src_end": 48,
+      "target_frames": 26,
+      "blend_in_frames": 10,
+      "contact_src_frame": 44,
+      "contact_label": "CONTACT: COLLAR TIE",
+      "knockback_cm": 20,
+      "attacker_follow_cm": 28
+    },
+    {
+      "beat_id": "b06_dark_full_kick",
+      "label": "6. Dark Full Front Kick (Foot Contact, Trade 2)",
+      "move_id": "move.mocap.kimodo_back_kick_s2",
+      "move_family": "front_kick",
+      "src_start": 8,
+      "src_end": 46,
+      "target_frames": 34,
+      "blend_in_frames": 8,
+      "contact_src_frame": 26,
+      "contact_label": "CONTACT: FULL KICK",
+      "knockback_cm": 95,
+      "attacker_follow_cm": 36,
+      "break_away_cm": 70,
+      "defender": {
+        "auto_reaction": true,
+        "force": "heavy",
+        "actor": "A",
+        "src_start": 4,
+        "src_end": 34,
+        "frames": 16,
+        "travel_scale": 1.5,
+        "extra_push_cm": 34,
+        "reaction_blend_frames": 3
+      }
+    }
+  ]
+}

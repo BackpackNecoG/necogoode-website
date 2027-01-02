@@ -1,0 +1,244 @@
+{
+  "character_profiles": {
+    "A": {
+      "name": "ShortFighter_160",
+      "height_m": 1.6,
+      "height_cm": 160.0,
+      "scale": 0.9004,
+      "segments_cm": {
+        "upper_arm": 24.39,
+        "forearm": 23.5,
+        "hand": 8.55,
+        "arm_total": 56.44,
+        "thigh": 41.19,
+        "shin": 37.55,
+        "foot": 17.66,
+        "leg_total": 96.41,
+        "torso": 36.83,
+        "neck_head": 34.37,
+        "shoulder_width": 28.91,
+        "hip_width": 20.09,
+        "pelvis_height": 88.86
+      },
+      "capsule_radii_cm": {
+        "head": 8.55,
+        "torso": 11.25,
+        "pelvis": 10.8,
+        "upperarm": 4.14,
+        "lowerarm": 3.42,
+        "hand": 3.78,
+        "thigh": 6.12,
+        "calf": 4.32,
+        "foot": 4.32
+      }
+    },
+    "B": {
+      "name": "TallFighter_195",
+      "height_m": 1.95,
+      "height_cm": 195.0,
+      "scale": 1.0973,
+      "segments_cm": {
+        "upper_arm": 29.73,
+        "forearm": 28.63,
+        "hand": 10.42,
+        "arm_total": 68.78,
+        "thigh": 50.21,
+        "shin": 45.76,
+        "foot": 21.53,
+        "leg_total": 117.5,
+        "torso": 44.88,
+        "neck_head": 41.89,
+        "shoulder_width": 35.24,
+        "hip_width": 24.48,
+        "pelvis_height": 108.3
+      },
+      "capsule_radii_cm": {
+        "head": 10.42,
+        "torso": 13.72,
+        "pelvis": 13.17,
+        "upperarm": 5.05,
+        "lowerarm": 4.17,
+        "hand": 4.61,
+        "thigh": 7.46,
+        "calf": 5.27,
+        "foot": 5.27
+      }
+    }
+  },
+  "reach_table": {
+    "A_to_B": {
+      "attacker": "ShortFighter_160",
+      "defender": "TallFighter_195",
+      "height_diff_cm": -35.0,
+      "families": {
+        "clinch_hug": {
+          "spacing_state": "clinch",
+          "min_cm": 30.0,
+          "ideal_cm": 38.0,
+          "max_cm": 60.0,
+          "effector_radius_cm": 3.78,
+          "target_radius_cm": 13.72
+        },
+        "grab": {
+          "spacing_state": "clinch",
+          "min_cm": 34.0,
+          "ideal_cm": 52.8,
+          "max_cm": 80.5,
+          "effector_radius_cm": 3.78,
+          "target_radius_cm": 13.72
+        },
+        "push": {
+          "spacing_state": "elbow_knee",
+          "min_cm": 36.0,
+          "ideal_cm": 58.4,
+          "max_cm": 93.1,
+          "effector_radius_cm": 3.78,
+          "target_radius_cm": 13.72
+        },
+        "elbow": {
+          "spacing_state": "elbow_knee",
+          "min_cm": 34.0,
+          "ideal_cm": 52.2,
+          "max_cm": 82.9,
+          "effector_radius_cm": 3.42,
+          "target_radius_cm": 10.42
+        },
+        "knee": {
+          "spacing_state": "elbow_knee",
+          "min_cm": 34.0,
+          "ideal_cm": 58.2,
+          "max_cm": 83.6,
+          "effector_radius_cm": 4.32,
+          "target_radius_cm": 13.72
+        },
+        "jab_cross": {
+          "spacing_state": "punch",
+          "min_cm": 42.0,
+          "ideal_cm": 70.1,
+          "max_cm": 100.6,
+          "effector_radius_cm": 3.78,
+          "target_radius_cm": 10.42
+        },
+        "hook": {
+          "spacing_state": "punch",
+          "min_cm": 40.0,
+          "ideal_cm": 64.0,
+          "max_cm": 93.0,
+          "effector_radius_cm": 3.78,
+          "target_radius_cm": 10.42
+        },
+        "front_kick": {
+          "spacing_state": "kick",
+          "min_cm": 48.0,
+          "ideal_cm": 92.8,
+          "max_cm": 128.1,
+          "effector_radius_cm": 4.32,
+          "target_radius_cm": 13.72
+        },
+        "round_kick": {
+          "spacing_state": "kick",
+          "min_cm": 48.0,
+          "ideal_cm": 88.9,
+          "max_cm": 126.2,
+          "effector_radius_cm": 4.32,
+          "target_radius_cm": 13.72
+        },
+        "ki_range": {
+          "spacing_state": "ki_range",
+          "min_cm": 300.0,
+          "ideal_cm": 420.0,
+          "max_cm": 600.0,
+          "effector_radius_cm": 16.0,
+          "target_radius_cm": 13.72
+        }
+      }
+    },
+    "B_to_A": {
+      "attacker": "TallFighter_195",
+      "defender": "ShortFighter_160",
+      "height_diff_cm": 35.0,
+      "families": {
+        "clinch_hug": {
+          "spacing_state": "clinch",
+          "min_cm": 30.0,
+          "ideal_cm": 38.0,
+          "max_cm": 60.0,
+          "effector_radius_cm": 4.61,
+          "target_radius_cm": 11.25
+        },
+        "grab": {
+          "spacing_state": "clinch",
+          "min_cm": 34.0,
+          "ideal_cm": 57.1,
+          "max_cm": 89.2,
+          "effector_radius_cm": 4.61,
+          "target_radius_cm": 11.25
+        },
+        "push": {
+          "spacing_state": "elbow_knee",
+          "min_cm": 36.0,
+          "ideal_cm": 64.0,
+          "max_cm": 105.0,
+          "effector_radius_cm": 4.61,
+          "target_radius_cm": 11.25
+        },
+        "elbow": {
+          "spacing_state": "elbow_knee",
+          "min_cm": 34.0,
+          "ideal_cm": 57.3,
+          "max_cm": 89.9,
+          "effector_radius_cm": 4.17,
+          "target_radius_cm": 8.55
+        },
+        "knee": {
+          "spacing_state": "elbow_knee",
+          "min_cm": 34.0,
+          "ideal_cm": 63.5,
+          "max_cm": 92.7,
+          "effector_radius_cm": 5.27,
+          "target_radius_cm": 11.25
+        },
+        "jab_cross": {
+          "spacing_state": "punch",
+          "min_cm": 42.0,
+          "ideal_cm": 80.0,
+          "max_cm": 113.7,
+          "effector_radius_cm": 4.61,
+          "target_radius_cm": 8.55
+        },
+        "hook": {
+          "spacing_state": "punch",
+          "min_cm": 40.0,
+          "ideal_cm": 73.0,
+          "max_cm": 105.7,
+          "effector_radius_cm": 4.61,
+          "target_radius_cm": 8.55
+        },
+        "front_kick": {
+          "spacing_state": "kick",
+          "min_cm": 48.0,
+          "ideal_cm": 107.6,
+          "max_cm": 146.8,
+          "effector_radius_cm": 5.27,
+          "target_radius_cm": 11.25
+        },
+        "round_kick": {
+          "spacing_state": "kick",
+          "min_cm": 48.0,
+          "ideal_cm": 102.9,
+          "max_cm": 144.4,
+          "effector_radius_cm": 5.27,
+          "target_radius_cm": 11.25
+        },
+        "ki_range": {
+          "spacing_state": "ki_range",
+          "min_cm": 300.0,
+          "ideal_cm": 420.0,
+          "max_cm": 600.0,
+          "effector_radius_cm": 16.0,
+          "target_radius_cm": 11.25
+        }
+      }
+    }
+  }
+}
