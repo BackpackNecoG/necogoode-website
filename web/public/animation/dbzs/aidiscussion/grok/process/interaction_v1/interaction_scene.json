@@ -1,0 +1,318 @@
+{
+  "schema_version": "interaction_engine_v1",
+  "scene_id": "golden_clip1_interaction_v1",
+  "fps": 24,
+  "segments": [
+    {
+      "segment_id": "shot2_clinch",
+      "label": "Shot 2: Clinch (f50-f110)",
+      "golden_start": 50,
+      "golden_end": 110,
+      "camera": {
+        "focal_mm": 52,
+        "distance_cm": 145,
+        "height_cm": 144,
+        "yaw_offset_deg": 0,
+        "pitch_deg": -2,
+        "target_z_cm": 146
+      }
+    },
+    {
+      "segment_id": "shot4_kick",
+      "label": "Shot 4: Spinning Back Kick (f160-f200)",
+      "golden_start": 160,
+      "golden_end": 200,
+      "camera": {
+        "focal_mm": 34,
+        "distance_cm": 235,
+        "height_cm": 96,
+        "yaw_offset_deg": 0,
+        "pitch_deg": 2,
+        "target_z_cm": 98
+      }
+    }
+  ],
+  "fighters": {
+    "B": {
+      "name": "Shadow",
+      "side": "left",
+      "skm": "/Game/GrokEngineScene/Bodies/Quinn/SKM_Quinn_Simple",
+      "base_color_rgb": [
+        0.78,
+        0.8,
+        0.88
+      ],
+      "accent_color_rgb": [
+        0.16,
+        0.17,
+        0.25
+      ]
+    },
+    "A": {
+      "name": "Dark",
+      "side": "right",
+      "skm": "/Game/GrokEngineScene/Bodies/Quinn/SKM_Quinn_Simple",
+      "base_color_rgb": [
+        0.22,
+        0.22,
+        0.34
+      ],
+      "accent_color_rgb": [
+        0.46,
+        0.42,
+        0.62
+      ]
+    }
+  },
+  "hand_pose_library": {
+    "open": {
+      "curl_index": 0.05,
+      "curl_middle": 0.05,
+      "curl_ring": 0.08,
+      "curl_pinky": 0.1,
+      "curl_thumb": 0.1,
+      "thumb_oppose": 0.15,
+      "spread_deg": 8
+    },
+    "fist": {
+      "curl_index": 0.95,
+      "curl_middle": 0.98,
+      "curl_ring": 0.98,
+      "curl_pinky": 0.98,
+      "curl_thumb": 0.85,
+      "thumb_oppose": 0.8,
+      "spread_deg": 0
+    },
+    "guard": {
+      "curl_index": 0.88,
+      "curl_middle": 0.92,
+      "curl_ring": 0.94,
+      "curl_pinky": 0.95,
+      "curl_thumb": 0.78,
+      "thumb_oppose": 0.72,
+      "spread_deg": 2
+    },
+    "grip_neck": {
+      "curl_index": 0.68,
+      "curl_middle": 0.72,
+      "curl_ring": 0.75,
+      "curl_pinky": 0.78,
+      "curl_thumb": 0.55,
+      "thumb_oppose": 0.75,
+      "spread_deg": 6
+    },
+    "grip_collar": {
+      "curl_index": 0.82,
+      "curl_middle": 0.85,
+      "curl_ring": 0.88,
+      "curl_pinky": 0.9,
+      "curl_thumb": 0.7,
+      "thumb_oppose": 0.85,
+      "spread_deg": 3
+    },
+    "underhook": {
+      "curl_index": 0.55,
+      "curl_middle": 0.58,
+      "curl_ring": 0.6,
+      "curl_pinky": 0.62,
+      "curl_thumb": 0.45,
+      "thumb_oppose": 0.5,
+      "spread_deg": 5
+    }
+  },
+  "hand_poses": [
+    {
+      "actor": "B",
+      "hand": "r",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_neck"
+    },
+    {
+      "actor": "B",
+      "hand": "l",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_collar"
+    },
+    {
+      "actor": "A",
+      "hand": "l",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_neck"
+    },
+    {
+      "actor": "A",
+      "hand": "r",
+      "golden_start": 50,
+      "golden_end": 110,
+      "pose": "grip_collar"
+    },
+    {
+      "actor": "B",
+      "hand": "l",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "guard"
+    },
+    {
+      "actor": "B",
+      "hand": "r",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "guard"
+    },
+    {
+      "actor": "A",
+      "hand": "l",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "fist"
+    },
+    {
+      "actor": "A",
+      "hand": "r",
+      "golden_start": 160,
+      "golden_end": 200,
+      "pose": "fist"
+    }
+  ],
+  "interaction_constraints": [
+    {
+      "id": "B_hand_r_to_A_neck_back",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "B",
+      "source_bone": "hand_r",
+      "target_actor": "A",
+      "target_bone": "neck_01",
+      "target_offset_cm": [
+        3.5,
+        -5.5,
+        3
+      ],
+      "strength": 1,
+      "pull_coupling": 0.22
+    },
+    {
+      "id": "B_hand_l_to_A_neck_side",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "B",
+      "source_bone": "hand_l",
+      "target_actor": "A",
+      "target_bone": "neck_01",
+      "target_offset_cm": [
+        2.5,
+        6,
+        -1.5
+      ],
+      "strength": 1,
+      "pull_coupling": 0.18
+    },
+    {
+      "id": "A_hand_l_to_B_neck_back",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "A",
+      "source_bone": "hand_l",
+      "target_actor": "B",
+      "target_bone": "neck_01",
+      "target_offset_cm": [
+        -3.5,
+        -5.5,
+        3
+      ],
+      "strength": 1,
+      "pull_coupling": 0.22
+    },
+    {
+      "id": "A_hand_r_to_B_neck_side",
+      "golden_start": 50,
+      "golden_end": 110,
+      "source_actor": "A",
+      "source_bone": "hand_r",
+      "target_actor": "B",
+      "target_bone": "neck_01",
+      "target_offset_cm": [
+        -2.5,
+        6,
+        -1.5
+      ],
+      "strength": 1,
+      "pull_coupling": 0.18
+    }
+  ],
+  "joint_limits": {
+    "pelvis_pitch_deg": [
+      -22,
+      22
+    ],
+    "spine_total_pitch_deg": [
+      -28,
+      30
+    ],
+    "spine_twist_deg": [
+      -42,
+      42
+    ],
+    "head_upright_bias": 0.65,
+    "elbow_hinge_deg": [
+      5,
+      148
+    ],
+    "knee_hinge_deg": [
+      2,
+      145
+    ]
+  },
+  "collision": {
+    "capsules": {
+      "head": {
+        "a": "neck_01",
+        "b": "head",
+        "r_cm": 9.8
+      },
+      "chest": {
+        "a": "spine_02",
+        "b": "spine_05",
+        "r_cm": 13.5
+      },
+      "pelvis": {
+        "a": "pelvis",
+        "b": "spine_02",
+        "r_cm": 14
+      }
+    },
+    "forehead_min_dist_cm": 20,
+    "allowed_contact_pairs": [
+      [
+        "hand_l",
+        "neck_01"
+      ],
+      [
+        "hand_r",
+        "neck_01"
+      ],
+      [
+        "hand_l",
+        "head"
+      ],
+      [
+        "hand_r",
+        "head"
+      ],
+      [
+        "head",
+        "head"
+      ]
+    ]
+  },
+  "gate": {
+    "max_keypoint_err_pct_h": 18,
+    "max_hand_grip_dist_cm": 2,
+    "max_penetration_cm": 0.5,
+    "max_joint_violations": 0
+  }
+}

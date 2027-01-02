@@ -1,0 +1,30 @@
+{
+  "schema": "interaction_engine_v1_gate_report",
+  "passed": false,
+  "metrics": {
+    "mean_2d_keypoint_err_pct_h": {
+      "ours": 23.83,
+      "shot2_clinch_pct_h": 8.14,
+      "shot4_kick_pct_h": 30.06,
+      "target": "<= 18%",
+      "passed": false,
+      "n_samples": 718
+    },
+    "hand_to_grip_target_cm": {
+      "max": 0.0,
+      "mean": 0.0,
+      "target": "<= 2 cm",
+      "passed": true
+    },
+    "max_capsule_penetration_cm": {
+      "ours": 0.0,
+      "target": "<= 0.5 cm",
+      "passed": true
+    },
+    "joint_limit_violations": {
+      "ours": 0,
+      "target": "== 0",
+      "passed": true
+    }
+  }
+}
