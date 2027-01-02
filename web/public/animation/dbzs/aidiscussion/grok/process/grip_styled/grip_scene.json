@@ -1,0 +1,289 @@
+{
+  "schema_version": "interaction_engine_v1_2",
+  "scene_id": "styled_grip_engage_v1",
+  "fps": 30,
+  "n_main_frames": 105,
+  "segments": [
+    {
+      "segment_id": "grip_engage_main",
+      "label": "Standing Guard -> Mutual Neck Grip -> Forehead Press",
+      "start_frame": 0,
+      "end_frame": 104,
+      "phases": {
+        "standing_guard": [
+          0,
+          24
+        ],
+        "reach_and_lock": [
+          25,
+          59
+        ],
+        "forehead_press": [
+          60,
+          104
+        ]
+      }
+    },
+    {
+      "segment_id": "hand_closeup_replay",
+      "label": "5-Finger Neck Grip Close-Up (f85 replay)",
+      "start_frame": 105,
+      "end_frame": 119,
+      "repeat_of_frame": 85
+    }
+  ],
+  "fighters": {
+    "A": {
+      "name": "Dark",
+      "side": "left",
+      "facing_yaw_deg": -83,
+      "mesh": "/Game/ChoreoLive/Fighters/A/library_showcase_A.library_showcase_A",
+      "skeleton_key": "dark_v17e"
+    },
+    "B": {
+      "name": "Shadow",
+      "side": "right",
+      "facing_yaw_deg": 83,
+      "mesh": "/Game/ChoreoLive/Fighters/B/library_showcase_B.library_showcase_B",
+      "skeleton_key": "shadow_v17e"
+    }
+  },
+  "hand_pose_library": {
+    "open": {
+      "curl_index": 0.08,
+      "curl_middle": 0.08,
+      "curl_ring": 0.1,
+      "curl_pinky": 0.12,
+      "curl_thumb": 0.1,
+      "thumb_oppose": 0.15,
+      "spread_deg": 10
+    },
+    "guard": {
+      "curl_index": 0.72,
+      "curl_middle": 0.76,
+      "curl_ring": 0.8,
+      "curl_pinky": 0.84,
+      "curl_thumb": 0.55,
+      "thumb_oppose": 0.65,
+      "spread_deg": 3
+    },
+    "grip_neck": {
+      "curl_index": 0.42,
+      "curl_middle": 0.46,
+      "curl_ring": 0.5,
+      "curl_pinky": 0.54,
+      "curl_thumb": 0.3,
+      "thumb_oppose": 0.6,
+      "spread_deg": 8
+    },
+    "grip_collar": {
+      "curl_index": 0.48,
+      "curl_middle": 0.52,
+      "curl_ring": 0.56,
+      "curl_pinky": 0.6,
+      "curl_thumb": 0.35,
+      "thumb_oppose": 0.65,
+      "spread_deg": 5
+    }
+  },
+  "interaction_constraints": [
+    {
+      "id": "A_RightHand_to_B_neck",
+      "type": "hand_grip",
+      "start_frame": 25,
+      "lock_frame": 59,
+      "end_frame": 104,
+      "source_actor": "A",
+      "source_side": "Right",
+      "source_bone": "RightHand",
+      "target_actor": "B",
+      "target_bone": "NeckMid",
+      "target_offset_cm": [
+        -3.2,
+        7.2,
+        -4
+      ],
+      "finger_direction": [
+        0.8,
+        -0.28,
+        0.53
+      ],
+      "palm_inward": true,
+      "hand_pose": "grip_neck",
+      "pull_coupling": 0.18
+    },
+    {
+      "id": "B_LeftHand_to_A_neck",
+      "type": "hand_grip",
+      "start_frame": 25,
+      "lock_frame": 59,
+      "end_frame": 104,
+      "source_actor": "B",
+      "source_side": "Left",
+      "source_bone": "LeftHand",
+      "target_actor": "A",
+      "target_bone": "NeckMid",
+      "target_offset_cm": [
+        3.2,
+        7.2,
+        -4
+      ],
+      "finger_direction": [
+        -0.8,
+        -0.28,
+        0.53
+      ],
+      "palm_inward": true,
+      "hand_pose": "grip_neck",
+      "pull_coupling": 0.18
+    },
+    {
+      "id": "A_LeftHand_to_B_collar",
+      "type": "hand_grip",
+      "start_frame": 25,
+      "lock_frame": 59,
+      "end_frame": 104,
+      "source_actor": "A",
+      "source_side": "Left",
+      "source_bone": "LeftHand",
+      "target_actor": "B",
+      "target_bone": "Chest",
+      "target_offset_cm": [
+        -8.5,
+        -8,
+        4
+      ],
+      "finger_direction": [
+        0.58,
+        0.18,
+        0.79
+      ],
+      "palm_inward": true,
+      "hand_pose": "grip_collar",
+      "pull_coupling": 0.12
+    },
+    {
+      "id": "B_RightHand_to_A_collar",
+      "type": "hand_grip",
+      "start_frame": 25,
+      "lock_frame": 59,
+      "end_frame": 104,
+      "source_actor": "B",
+      "source_side": "Right",
+      "source_bone": "RightHand",
+      "target_actor": "A",
+      "target_bone": "Chest",
+      "target_offset_cm": [
+        8.5,
+        -8,
+        4
+      ],
+      "finger_direction": [
+        -0.58,
+        0.18,
+        0.79
+      ],
+      "palm_inward": true,
+      "hand_pose": "grip_collar",
+      "pull_coupling": 0.12
+    },
+    {
+      "id": "AB_forehead_press",
+      "type": "forehead_press",
+      "start_frame": 60,
+      "lock_frame": 78,
+      "end_frame": 104,
+      "actor_a": "A",
+      "actor_b": "B",
+      "bone": "HeadBase",
+      "forehead_offset_local_cm": [
+        0,
+        10.6,
+        11.2
+      ],
+      "target_gap_cm": 0,
+      "max_penetration_cm": 0,
+      "torso_lean_deg": 13,
+      "pelvis_lean_deg": 5
+    }
+  ],
+  "joint_limits": {
+    "pelvis_pitch_deg": [
+      -22,
+      22
+    ],
+    "spine_total_pitch_deg": [
+      -28,
+      30
+    ],
+    "spine_twist_deg": [
+      -42,
+      42
+    ],
+    "head_upright_bias": 0.65,
+    "elbow_hinge_deg": [
+      5,
+      148
+    ],
+    "knee_hinge_deg": [
+      2,
+      145
+    ]
+  },
+  "collision": {
+    "capsules": {
+      "head": {
+        "a": "HeadBase",
+        "b": "HeadTop",
+        "r_cm": 9.8
+      },
+      "chest": {
+        "a": "Spine",
+        "b": "Chest",
+        "r_cm": 12.5
+      },
+      "pelvis": {
+        "a": "LowerTorso",
+        "b": "Spine",
+        "r_cm": 13
+      }
+    },
+    "allowed_contact_pairs": [
+      [
+        "RightHand",
+        "NeckMid"
+      ],
+      [
+        "LeftHand",
+        "NeckMid"
+      ],
+      [
+        "RightHand",
+        "HeadBase"
+      ],
+      [
+        "LeftHand",
+        "HeadBase"
+      ],
+      [
+        "RightHand",
+        "Chest"
+      ],
+      [
+        "LeftHand",
+        "Chest"
+      ],
+      [
+        "HeadBase",
+        "HeadBase"
+      ]
+    ]
+  },
+  "gate": {
+    "max_keypoint_err_pct_h": 18,
+    "max_hand_grip_dist_cm": 2,
+    "max_forehead_gap_cm": 0.5,
+    "max_penetration_cm": 0.5,
+    "max_joint_violations": 0
+  }
+}

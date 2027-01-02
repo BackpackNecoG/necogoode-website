@@ -1,0 +1,167 @@
+{
+  "schema_version": "grok_look_v2_1",
+  "look_id": "styled_grip_engage_v1",
+  "source_reference": "/workspace/aidiscussion-clinch/deliver/clinch_knee_break_clip1_AI_REFERENCE_NOT_ENGINE_OUTPUT.mp4",
+  "golden_lock_frames": [
+    80,
+    81,
+    82
+  ],
+  "camera": {
+    "side_y": 1,
+    "sensor_width_mm": 36,
+    "sensor_height_mm": 20.25,
+    "main_push_in": {
+      "start_frame": 0,
+      "end_frame": 78,
+      "hold_until": 104,
+      "start": {
+        "focal_mm": 35,
+        "distance_cm": 300,
+        "height_cm": 118,
+        "target_z_cm": 118
+      },
+      "end": {
+        "focal_mm": 50,
+        "distance_cm": 184,
+        "height_cm": 141,
+        "target_z_cm": 140
+      }
+    },
+    "hand_closeup": {
+      "start_frame": 105,
+      "end_frame": 119,
+      "focal_mm": 56,
+      "distance_cm": 104,
+      "height_offset_cm": 2,
+      "focus": {
+        "actor": "B",
+        "bone": "NeckMid",
+        "offset_cm": [
+          -6,
+          4,
+          2
+        ]
+      }
+    }
+  },
+  "lighting": {
+    "key": {
+      "pitch_deg": -36,
+      "yaw_deg": -48,
+      "color_rgb": [
+        0.86,
+        0.9,
+        0.98
+      ],
+      "intensity": 3
+    },
+    "char_light_dir": [
+      -0.35,
+      0.85,
+      0.55
+    ]
+  },
+  "environment": {
+    "sky_zenith_rgb": [
+      0.11,
+      0.16,
+      0.24
+    ],
+    "sky_horizon_rgb": [
+      0.35,
+      0.41,
+      0.49
+    ],
+    "cloud_tint_rgb": [
+      0.19,
+      0.24,
+      0.32
+    ],
+    "fog_density": 0.008,
+    "fog_color_rgb": [
+      0.22,
+      0.26,
+      0.33
+    ],
+    "ground_rgb": [
+      0.23,
+      0.21,
+      0.21
+    ],
+    "mesa_rgb": [
+      0.26,
+      0.22,
+      0.2
+    ]
+  },
+  "toon_shading": {
+    "shadow_tint_rgb": [
+      0.1,
+      0.12,
+      0.18
+    ],
+    "custom_normals": {
+      "enabled": true,
+      "weight_hair": 0.65,
+      "weight_cloth": 0.25
+    },
+    "shadow_bias_map": {
+      "enabled": true,
+      "strength": 0.4,
+      "texture_dir": "C:/AI/Tools/anim-studio/grok_engine/look/v2_bake/maps"
+    }
+  },
+  "ink": {
+    "ink_color_rgb": [
+      0.03,
+      0.03,
+      0.05
+    ],
+    "uv_line_mask": {
+      "enabled": true,
+      "texture_dir": "C:/AI/Tools/anim-studio/grok_engine/look/v2_bake/maps",
+      "threshold": 0.68,
+      "weight_by_class": {
+        "CLOTH": 0.35,
+        "HAIR": 0.35
+      }
+    },
+    "preserve_original_slots": [
+      0,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "preserve_reason": "Slot 0 carries ShortsColor/BootColor dark leggings+boots; slots 5..15 carry anime eyes, brows, nose/mouth/ear ink marks."
+  },
+  "post": {
+    "saturation": 0.78,
+    "contrast": 1.15,
+    "gamma": 0.92,
+    "gain_rgb": [
+      0.95,
+      0.97,
+      1.04
+    ],
+    "vignette": 0.35,
+    "bloom_intensity": 0.15
+  },
+  "gate": {
+    "max_palette_de2000": 26,
+    "min_dark_ink_pct": 14,
+    "min_edge_density_pct": 4,
+    "min_framing_fill": 0.58,
+    "min_silhouette_iou": 0.25,
+    "min_lum_ssim": 0.35,
+    "max_hand_jerk_m_s3": 900
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "styled_grip_engage_v1_gate_report",
+  "passed": true,
+  "interaction_passed": true,
+  "fidelity_passed": true,
+  "interaction_metrics": {
+    "mean_2d_keypoint_err_pct_h": {
+      "ours": 9.08,
+      "target": "<= 18%",
+      "passed": true,
+      "n_samples": 204
+    },
+    "hand_to_grip_target_cm": {
+      "max": 0.0,
+      "mean": 0.0,
+      "target": "<= 2 cm",
+      "passed": true
+    },
+    "forehead_press_gap_cm": {
+      "max": 0.0,
+      "mean": 0.0,
+      "target": "<= 0.5 cm",
+      "passed": true
+    },
+    "max_capsule_penetration_cm": {
+      "ours": 0.0,
+      "target": "<= 0.5 cm",
+      "passed": true
+    },
+    "joint_limit_violations": {
+      "ours": 0,
+      "target": "== 0",
+      "passed": true
+    },
+    "ue_pose_readback_delta_cm": {
+      "ours": 0.0016,
+      "target": "<= 0.1 cm",
+      "passed": true
+    }
+  },
+  "fidelity_metrics": {
+    "palette_de2000": {
+      "golden": 0.0,
+      "ours": 6.43,
+      "target": "<= 26",
+      "passed": true
+    },
+    "dark_ink_pct": {
+      "golden": 37.5,
+      "ours": 17.49,
+      "target": ">= 14",
+      "passed": true
+    },
+    "edge_density_pct": {
+      "golden": 5.69,
+      "ours": 4.1,
+      "target": ">= 4",
+      "passed": true
+    },
+    "framing_fill": {
+      "golden": 0.998,
+      "ours": 0.932,
+      "target": ">= 0.58",
+      "passed": true
+    },
+    "silhouette_iou": {
+      "golden": 1.0,
+      "ours": 0.292,
+      "target": ">= 0.25",
+      "passed": true
+    },
+    "lum_ssim": {
+      "golden": 1.0,
+      "ours": 0.38,
+      "target": ">= 0.35",
+      "passed": true
+    },
+    "hand_jerk_m_s3": {
+      "golden": 528.5,
+      "ours": 3.7,
+      "target": "<= 900",
+      "passed": true
+    }
+  },
+  "timings_s": {
+    "compile": 0.4,
+    "ue_load": 50.93,
+    "ue_mrq_1080p_120f": 20.19,
+    "ffmpeg_encode": 0.95,
+    "total_ue_pipeline": 72.07
+  }
+}
