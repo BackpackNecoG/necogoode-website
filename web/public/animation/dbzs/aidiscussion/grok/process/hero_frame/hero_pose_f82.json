@@ -1,0 +1,170 @@
+{
+  "schema_version": "grok_hero_pose_v4",
+  "target_frame": "golden_clip1_f82",
+  "fps": 30,
+  "n_frames": 5,
+  "fighters": {
+    "A": {
+      "name": "Dark",
+      "side": "left",
+      "facing_yaw_deg": -74,
+      "pelvis_x_cm": -32,
+      "pelvis_y_cm": 1.5,
+      "pelvis_z_cm": 98,
+      "pelvis_pitch_deg": 7,
+      "spine_pitch_deg": 16.5,
+      "spine_twist_deg": -6,
+      "head_pitch_deg": 2.5
+    },
+    "B": {
+      "name": "Shadow",
+      "side": "right",
+      "facing_yaw_deg": 74,
+      "pelvis_x_cm": 32,
+      "pelvis_y_cm": -1.5,
+      "pelvis_z_cm": 98,
+      "pelvis_pitch_deg": 7,
+      "spine_pitch_deg": 16.5,
+      "spine_twist_deg": 6,
+      "head_pitch_deg": 2.5
+    }
+  },
+  "head_hair_volume": {
+    "enabled": true,
+    "forehead_offset_local_cm": [
+      0,
+      10.6,
+      11.4
+    ],
+    "hair_crown_radius_cm": 12.6,
+    "target_forehead_gap_cm": 3.6,
+    "min_nose_gap_cm": 4.2
+  },
+  "arm_layering": {
+    "A_camera_arm_y_bias_cm": 3.4,
+    "B_camera_arm_y_bias_cm": -1.6
+  },
+  "hand_poses": {
+    "grip_neck": {
+      "curl_index": 0.6,
+      "curl_middle": 0.64,
+      "curl_ring": 0.68,
+      "curl_pinky": 0.72,
+      "curl_thumb": 0.44,
+      "spread_deg": 5
+    },
+    "grip_collar": {
+      "curl_index": 0.58,
+      "curl_middle": 0.62,
+      "curl_ring": 0.66,
+      "curl_pinky": 0.7,
+      "curl_thumb": 0.42,
+      "spread_deg": 4
+    }
+  },
+  "constraints": [
+    {
+      "id": "A_RightHand_to_B_neck",
+      "source_actor": "A",
+      "source_side": "Right",
+      "target_actor": "B",
+      "target_bone": "NeckMid",
+      "target_offset_cm": [
+        -2.8,
+        5.2,
+        0.2
+      ],
+      "finger_direction": [
+        0.84,
+        -0.36,
+        0.41
+      ],
+      "hand_pose": "grip_neck",
+      "elbow_pole": [
+        0,
+        0.58,
+        -0.81
+      ]
+    },
+    {
+      "id": "B_LeftHand_to_A_neck",
+      "source_actor": "B",
+      "source_side": "Left",
+      "target_actor": "A",
+      "target_bone": "NeckMid",
+      "target_offset_cm": [
+        2.8,
+        4.6,
+        0.2
+      ],
+      "finger_direction": [
+        -0.84,
+        -0.36,
+        0.41
+      ],
+      "hand_pose": "grip_neck",
+      "elbow_pole": [
+        0,
+        0.22,
+        -0.97
+      ]
+    },
+    {
+      "id": "A_LeftHand_to_B_collar",
+      "source_actor": "A",
+      "source_side": "Left",
+      "target_actor": "B",
+      "target_bone": "Chest",
+      "target_offset_cm": [
+        -8.5,
+        -8,
+        4
+      ],
+      "finger_direction": [
+        0.58,
+        0.18,
+        0.79
+      ],
+      "hand_pose": "grip_collar",
+      "elbow_pole": [
+        0,
+        -0.45,
+        -0.89
+      ]
+    },
+    {
+      "id": "B_RightHand_to_A_collar",
+      "source_actor": "B",
+      "source_side": "Right",
+      "target_actor": "A",
+      "target_bone": "Chest",
+      "target_offset_cm": [
+        8.5,
+        -8,
+        4
+      ],
+      "finger_direction": [
+        -0.58,
+        0.18,
+        0.79
+      ],
+      "hand_pose": "grip_collar",
+      "elbow_pole": [
+        0,
+        -0.45,
+        -0.89
+      ]
+    }
+  ],
+  "face_expression": {
+    "brow_fierce_deg": 20,
+    "eyelid_glare_deg": 8,
+    "bang_sweep_deg": 24,
+    "ear_tilt_deg": 11,
+    "ear_scale": [
+      1.18,
+      1.18,
+      1.14
+    ]
+  }
+}

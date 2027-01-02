@@ -1,0 +1,172 @@
+{
+  "iterations": [
+    {
+      "iteration": 1,
+      "note": "v1: head+hair volume, Y-layered arms, CustomStencil+Depth+Normal ink PP, M_Hero_Hair angel-ring, 3-tone M_Hero_Cloth, existing Fcl_BRW/EYE/MTH_Angry morphs + tuned FaceSkin ear/shade, procedural storm sky",
+      "full_frame": {
+        "ssim": 0.359,
+        "edge_density_pct": 3.91,
+        "golden_edge_pct": 5.14,
+        "palette_de2000": 18.84,
+        "dark_ink_pct": 0.7,
+        "golden_dark_pct": 34.58
+      },
+      "face_crop": {
+        "ssim": 0.564,
+        "edge_density_pct": 11.27,
+        "golden_edge_pct": 13.67,
+        "palette_de2000": 11.98,
+        "dark_ink_pct": 0.0,
+        "golden_dark_pct": 26.64
+      },
+      "hand_crop": {
+        "ssim": 0.358,
+        "edge_density_pct": 9.49,
+        "golden_edge_pct": 8.63,
+        "palette_de2000": 13.51,
+        "dark_ink_pct": 0.02,
+        "golden_dark_pct": 59.04
+      }
+    },
+    {
+      "iteration": 2,
+      "note": "v2: fixed Darkness root cm scale, true linear RGB navy-black cloth & dark violet hair, inverted UVLineMask dark fold/strand ink, hid salmon floor, golden f82 camera framing",
+      "full_frame": {
+        "ssim": 0.453,
+        "edge_density_pct": 3.49,
+        "golden_edge_pct": 5.14,
+        "palette_de2000": 18.25,
+        "dark_ink_pct": 2.14,
+        "golden_dark_pct": 34.58
+      },
+      "face_crop": {
+        "ssim": 0.316,
+        "edge_density_pct": 13.0,
+        "golden_edge_pct": 13.67,
+        "palette_de2000": 10.73,
+        "dark_ink_pct": 0.32,
+        "golden_dark_pct": 26.64
+      },
+      "hand_crop": {
+        "ssim": 0.36,
+        "edge_density_pct": 8.52,
+        "golden_edge_pct": 8.63,
+        "palette_de2000": 8.45,
+        "dark_ink_pct": 2.77,
+        "golden_dark_pct": 59.04
+      }
+    },
+    {
+      "iteration": 3,
+      "note": "v3: deep navy-black cel dress (zero UV-seam lines), smooth cel hair + angel-ring, wider A-frame clinch + neck-hugging curled 5-finger grip, sharper elf ears, hid salmon floor, 3/4 glare angle",
+      "full_frame": {
+        "ssim": 0.492,
+        "edge_density_pct": 3.17,
+        "golden_edge_pct": 5.14,
+        "palette_de2000": 17.78,
+        "dark_ink_pct": 5.04,
+        "golden_dark_pct": 34.58
+      },
+      "face_crop": {
+        "ssim": 0.296,
+        "edge_density_pct": 12.64,
+        "golden_edge_pct": 13.67,
+        "palette_de2000": 11.31,
+        "dark_ink_pct": 3.93,
+        "golden_dark_pct": 26.64
+      },
+      "hand_crop": {
+        "ssim": 0.377,
+        "edge_density_pct": 7.89,
+        "golden_edge_pct": 8.63,
+        "palette_de2000": 7.06,
+        "dark_ink_pct": 3.96,
+        "golden_dark_pct": 59.04
+      }
+    },
+    {
+      "iteration": 4,
+      "note": "v4: eliminated salmon floor (sky card at Y=-140), raised 5-finger neck-grip hands cleanly onto neck sides, applied existing Fcl_BRW/EYE/MTH_Angry morphs + eyelid glare bones, deeper navy-black contrast & golden headroom",
+      "full_frame": {
+        "ssim": 0.476,
+        "edge_density_pct": 3.07,
+        "golden_edge_pct": 5.14,
+        "palette_de2000": 3.49,
+        "dark_ink_pct": 17.74,
+        "golden_dark_pct": 34.58
+      },
+      "face_crop": {
+        "ssim": 0.231,
+        "edge_density_pct": 12.27,
+        "golden_edge_pct": 13.67,
+        "palette_de2000": 11.47,
+        "dark_ink_pct": 7.79,
+        "golden_dark_pct": 26.64
+      },
+      "hand_crop": {
+        "ssim": 0.293,
+        "edge_density_pct": 9.71,
+        "golden_edge_pct": 8.63,
+        "palette_de2000": 19.19,
+        "dark_ink_pct": 18.87,
+        "golden_dark_pct": 59.04
+      }
+    },
+    {
+      "iteration": 5,
+      "note": "v5 (final): flipped storm sky right-side up (rock mesa at bottom-right) + activated existing Fcl_BRW_Angry/Fcl_EYE_Angry/Fcl_MTH_Angry avatar morph curves in MRQ",
+      "full_frame": {
+        "ssim": 0.465,
+        "edge_density_pct": 3.11,
+        "golden_edge_pct": 5.14,
+        "palette_de2000": 3.38,
+        "dark_ink_pct": 17.75,
+        "golden_dark_pct": 34.58
+      },
+      "face_crop": {
+        "ssim": 0.24,
+        "edge_density_pct": 12.19,
+        "golden_edge_pct": 13.67,
+        "palette_de2000": 10.69,
+        "dark_ink_pct": 8.9,
+        "golden_dark_pct": 26.64
+      },
+      "hand_crop": {
+        "ssim": 0.278,
+        "edge_density_pct": 9.82,
+        "golden_edge_pct": 8.63,
+        "palette_de2000": 18.76,
+        "dark_ink_pct": 18.95,
+        "golden_dark_pct": 59.04
+      }
+    }
+  ],
+  "latest": {
+    "iteration": 5,
+    "note": "v5 (final): flipped storm sky right-side up (rock mesa at bottom-right) + activated existing Fcl_BRW_Angry/Fcl_EYE_Angry/Fcl_MTH_Angry avatar morph curves in MRQ",
+    "full_frame": {
+      "ssim": 0.465,
+      "edge_density_pct": 3.11,
+      "golden_edge_pct": 5.14,
+      "palette_de2000": 3.38,
+      "dark_ink_pct": 17.75,
+      "golden_dark_pct": 34.58
+    },
+    "face_crop": {
+      "ssim": 0.24,
+      "edge_density_pct": 12.19,
+      "golden_edge_pct": 13.67,
+      "palette_de2000": 10.69,
+      "dark_ink_pct": 8.9,
+      "golden_dark_pct": 26.64
+    },
+    "hand_crop": {
+      "ssim": 0.278,
+      "edge_density_pct": 9.82,
+      "golden_edge_pct": 8.63,
+      "palette_de2000": 18.76,
+      "dark_ink_pct": 18.95,
+      "golden_dark_pct": 59.04
+    }
+  }
+}
