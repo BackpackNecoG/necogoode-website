@@ -1,0 +1,630 @@
+{
+  "version": "2.0",
+  "style_name": "Dragon Ball Super \u2014 approved round-6 targets",
+  "no_ai_on_frames": true,
+  "asset_root": "/Game/GrokEngineScene/DBS",
+  "classes": {
+    "character_skin": {
+      "stencil": 10,
+      "tag": "DBS_CLASS:character_skin",
+      "description": "Flat approved skin palette, one hard shadow band; preserves face marks and costume leg bands.",
+      "shading_model": {
+        "cel_bands": 2,
+        "ShadeThreshold": -0.1,
+        "WarmBounce": 0,
+        "InkInShadow": 1,
+        "Cloth3Tone": 0,
+        "Hair3Tone": 0,
+        "FaceMarks": 1
+      },
+      "rim_light": {
+        "enabled": false,
+        "SkinRim": 0,
+        "SkyRimWidth": 0,
+        "SkyRimAlpha": 0
+      },
+      "outline": {
+        "handled_by": "character_outline",
+        "weight_cm": 0.42
+      },
+      "specular": {
+        "type": "none"
+      },
+      "depth_fade": {
+        "enabled": false,
+        "reason": "Fighters stay crisp at all camera distances."
+      }
+    },
+    "character_hair": {
+      "stencil": 11,
+      "tag": "DBS_CLASS:character_hair",
+      "description": "Flat two-tone hair with one hard stepped highlight crescent.",
+      "shading_model": {
+        "cel_bands": 2,
+        "ShadeThreshold": -0.1,
+        "WarmBounce": 0,
+        "InkInShadow": 1,
+        "Cloth3Tone": 0,
+        "Hair3Tone": 0
+      },
+      "rim_light": {
+        "enabled": false,
+        "SkinRim": 0,
+        "SkyRimWidth": 0,
+        "SkyRimAlpha": 0
+      },
+      "outline": {
+        "handled_by": "character_outline",
+        "weight_cm": 0.34
+      },
+      "specular": {
+        "type": "stepped_crescent",
+        "start": 0.8,
+        "end": 0.88
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "character_eyes": {
+      "stencil": 12,
+      "tag": "DBS_CLASS:character_eyes",
+      "description": "Flat two-tone iris, dark pupil and white catchlight; unshaded eye white.",
+      "shading_model": {
+        "cel_bands": 2,
+        "ShadeThreshold": -0.1,
+        "WarmBounce": 0,
+        "InkInShadow": 1,
+        "Cloth3Tone": 0,
+        "Hair3Tone": 0
+      },
+      "rim_light": {
+        "enabled": false,
+        "SkinRim": 0,
+        "SkyRimWidth": 0,
+        "SkyRimAlpha": 0
+      },
+      "outline": {
+        "weight_cm": 0,
+        "reason": "Inner eye lines are painted on texture/eyeline slot, never inverted-hull."
+      },
+      "specular": {
+        "type": "none"
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "character_clothing": {
+      "stencil": 13,
+      "tag": "DBS_CLASS:character_clothing",
+      "description": "Flat two-tone costume; white trim uses its own approved shadow colour.",
+      "shading_model": {
+        "cel_bands": 2,
+        "ShadeThreshold": -0.1,
+        "WarmBounce": 0,
+        "InkInShadow": 1,
+        "Cloth3Tone": 0,
+        "Hair3Tone": 0
+      },
+      "rim_light": {
+        "enabled": false,
+        "SkinRim": 0,
+        "SkyRimWidth": 0,
+        "SkyRimAlpha": 0
+      },
+      "outline": {
+        "handled_by": "character_outline",
+        "weight_cm": 0.42
+      },
+      "specular": {
+        "type": "none"
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "character_outline": {
+      "stencil": 14,
+      "tag": "DBS_CLASS:character_outline",
+      "description": "Inverted-hull ink pass on fighters: bold DBS line weight that scales with camera distance.",
+      "outline": {
+        "WidthCm_body": 0.56571,
+        "WidthCm_hair": 0.38571,
+        "ScreenScale": 1,
+        "RefDistCm": 480,
+        "outer_px_1080p": 2.2,
+        "inner_px_1080p": 1.2,
+        "hair_px_1080p": 1.5,
+        "color_hex": "#1A1724"
+      }
+    },
+    "environment_canyon": {
+      "stencil": 20,
+      "tag": "DBS_CLASS:environment_canyon",
+      "description": "Bright golden-orange daylight canyon; hard cel masses, vertical buttresses, warm hatching and cracks, no black ink.",
+      "shading_model": {
+        "cel_bands": 2,
+        "hard_edges": true,
+        "hatching": true
+      },
+      "rim_light": {
+        "enabled": false
+      },
+      "outline": {
+        "weight_cm": 0,
+        "LinesOn": 0
+      },
+      "specular": {
+        "type": "hard_flat_patches"
+      },
+      "depth_fade": {
+        "enabled": true,
+        "color_hex": "#F2D5A7",
+        "max_amount": 0.45
+      }
+    },
+    "buildings_props": {
+      "stencil": 30,
+      "tag": "DBS_CLASS:buildings_props",
+      "description": "Bright golden-orange daylight canyon; hard cel masses, vertical buttresses, warm hatching and cracks, no black ink.",
+      "shading_model": {
+        "cel_bands": 2,
+        "hard_edges": true,
+        "hatching": true
+      },
+      "rim_light": {
+        "enabled": false
+      },
+      "outline": {
+        "weight_cm": 0,
+        "LinesOn": 0
+      },
+      "specular": {
+        "type": "hard_flat_patches"
+      },
+      "depth_fade": {
+        "enabled": true,
+        "color_hex": "#F2D5A7",
+        "max_amount": 0.45
+      }
+    },
+    "sky": {
+      "stencil": 40,
+      "tag": "DBS_CLASS:sky",
+      "description": "Cyan daylight sky fading to pale yellow horizon with flat two-tone cumulus clouds.",
+      "shading_model": {
+        "top": "#73BFE3",
+        "horizon": "#FCF3C2",
+        "cloud_tones": 2
+      },
+      "outline": {
+        "weight_cm": 0
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    },
+    "fx": {
+      "stencil": 50,
+      "tag": "DBS_CLASS:fx",
+      "description": "Hard-edged masked anime FX with limited glow and readable fighters.",
+      "shading_model": {
+        "unlit": true,
+        "EmissiveGain_energy": 1,
+        "EmissiveGain_impact": 1,
+        "EmissiveGain_dust": 1
+      },
+      "outline": {
+        "weight_cm": 0
+      },
+      "depth_fade": {
+        "enabled": false
+      }
+    }
+  },
+  "per_frame_touchups_as_rules": {
+    "impact_frames": "Localized two-frame white-core golden starburst; full-screen inversion disabled.",
+    "hit_stop": "Compiler already brakes each hit; preserve contiguous 30 fps frames without Sequencer slomo.",
+    "speed_lines": "Fullscreen speed lines disabled to preserve the approved palette; localized impact effects provide emphasis.",
+    "limb_smear": "Disabled wide smear planes; fast limbs remain readable.",
+    "impact_burst": "One hard-edged starburst followed by one thick shockwave ring.",
+    "dust_debris": "Two-tone lumpy ochre dust and small flying rock fragments.",
+    "camera_shake": "Small damped camera shake on power-up and heavy hits.",
+    "aura_power_up": "Hard-edged cyan flame card behind Dark, rising sparks and ground cracks.",
+    "palm_blast_upgrade": "Two opposing hard-edged beams meet midway, hold at the collision, then burst."
+  },
+  "fx_thresholds": {
+    "limb_smear_speed_cm_per_frame": 26,
+    "heavy_hit_kinds": [
+      "heavy_hit",
+      "knockdown",
+      "energy_impact"
+    ],
+    "impact_frame_duration": 2,
+    "hit_stop_frames": 2,
+    "hit_stop_dilation": 0.25,
+    "power_up_frames": 30
+  },
+  "targets_file": "dbs_style_targets.json",
+  "map_path": "/Game/GrokEngineScene/DBS/L_DBSStage_v2",
+  "characters": {
+    "dark": {
+      "skin": {
+        "lit": "#F6E2D5",
+        "shadow": "#D9B9AA",
+        "highlight": null
+      },
+      "hair": {
+        "lit": "#E7DFF0",
+        "shadow": "#B8B0CC",
+        "highlight": "#F7F4FC"
+      },
+      "eye_iris": {
+        "lit": "#B81D2B",
+        "shadow": "#6E0E18",
+        "highlight": "#FFFFFF"
+      },
+      "eye_white": {
+        "lit": "#FFFFFF",
+        "shadow": "#DCDCE4",
+        "highlight": null
+      },
+      "brow": {
+        "lit": "#847D99",
+        "shadow": "#5C566E",
+        "highlight": null
+      },
+      "mouth_interior": {
+        "lit": "#8A353D",
+        "shadow": "#4F1B21",
+        "highlight": "#FFFFFF"
+      },
+      "dress_bodice": {
+        "lit": "#35304C",
+        "shadow": "#222035",
+        "highlight": null
+      },
+      "dress_skirt": {
+        "lit": "#35304C",
+        "shadow": "#222035",
+        "highlight": null
+      },
+      "sleeve": {
+        "lit": "#35304C",
+        "shadow": "#222035",
+        "highlight": null
+      },
+      "boots": {
+        "lit": "#312C45",
+        "shadow": "#1E1B2E",
+        "highlight": null
+      },
+      "trim": {
+        "lit": "#F2F0F5",
+        "shadow": "#C9C5D4",
+        "highlight": null
+      }
+    },
+    "shadow": {
+      "skin": {
+        "lit": "#F7DFD1",
+        "shadow": "#D9B9AA",
+        "highlight": null
+      },
+      "hair": {
+        "lit": "#817C94",
+        "shadow": "#524D63",
+        "highlight": "#A9A4BC"
+      },
+      "eye_iris": {
+        "lit": "#D6941E",
+        "shadow": "#8C580B",
+        "highlight": "#FFFFFF"
+      },
+      "eye_white": {
+        "lit": "#FFFFFF",
+        "shadow": "#DCDCE4",
+        "highlight": null
+      },
+      "brow": {
+        "lit": "#524D63",
+        "shadow": "#343042",
+        "highlight": null
+      },
+      "mouth_interior": {
+        "lit": "#8A353D",
+        "shadow": "#4F1B21",
+        "highlight": "#FFFFFF"
+      },
+      "dress_bodice": {
+        "lit": "#39334B",
+        "shadow": "#262233",
+        "highlight": null
+      },
+      "dress_skirt": {
+        "lit": "#39334B",
+        "shadow": "#262233",
+        "highlight": null
+      },
+      "sleeve": {
+        "lit": "#39334B",
+        "shadow": "#262233",
+        "highlight": null
+      },
+      "boots": {
+        "lit": "#322D42",
+        "shadow": "#1E1B2B",
+        "highlight": null
+      },
+      "trim": {
+        "lit": "#F0EEF3",
+        "shadow": "#C5C1D0",
+        "highlight": null
+      }
+    },
+    "vroid_e": {
+      "skin": {
+        "lit": "#F3D7C3",
+        "shadow": "#D9B398",
+        "highlight": null
+      },
+      "hair": {
+        "lit": "#C49264",
+        "shadow": "#956B45",
+        "highlight": "#E0B68A"
+      },
+      "eye_iris": {
+        "lit": "#2E9E95",
+        "shadow": "#195E59",
+        "highlight": "#FFFFFF"
+      },
+      "eye_white": {
+        "lit": "#FFFFFF",
+        "shadow": "#DCDCE0",
+        "highlight": null
+      },
+      "brow": {
+        "lit": "#7A5536",
+        "shadow": "#523821",
+        "highlight": null
+      },
+      "mouth_interior": {
+        "lit": "#963E42",
+        "shadow": "#592023",
+        "highlight": "#FFFFFF"
+      },
+      "dress_bodice": {
+        "lit": "#EDE6D8",
+        "shadow": "#CFC6B4",
+        "highlight": null
+      },
+      "dress_skirt": {
+        "lit": "#97B06A",
+        "shadow": "#6D8247",
+        "highlight": null
+      },
+      "sleeve": {
+        "lit": "#EDE6D8",
+        "shadow": "#CFC6B4",
+        "highlight": null
+      },
+      "boots": {
+        "lit": "#7D5236",
+        "shadow": "#523420",
+        "highlight": null
+      },
+      "trim": {
+        "lit": "#3D4F3C",
+        "shadow": "#273326",
+        "highlight": null
+      }
+    },
+    "vroid_f": {
+      "skin": {
+        "lit": "#F3D1B7",
+        "shadow": "#D4AC8E",
+        "highlight": null
+      },
+      "hair": {
+        "lit": "#EAEBEC",
+        "shadow": "#BFC4CA",
+        "highlight": "#FFFFFF"
+      },
+      "eye_iris": {
+        "lit": "#66C72E",
+        "shadow": "#25A9E0",
+        "highlight": "#FFFFFF"
+      },
+      "eye_white": {
+        "lit": "#FFFFFF",
+        "shadow": "#D8DCE2",
+        "highlight": null
+      },
+      "brow": {
+        "lit": "#9CA2AD",
+        "shadow": "#6E7480",
+        "highlight": null
+      },
+      "mouth_interior": {
+        "lit": "#963E42",
+        "shadow": "#592023",
+        "highlight": "#FFFFFF"
+      },
+      "dress_bodice": {
+        "lit": "#9894AA",
+        "shadow": "#6E6982",
+        "highlight": null
+      },
+      "dress_skirt": {
+        "lit": "#1D3263",
+        "shadow": "#122042",
+        "highlight": null
+      },
+      "sleeve": {
+        "lit": "#1D3263",
+        "shadow": "#122042",
+        "highlight": null
+      },
+      "boots": {
+        "lit": "#1B2E59",
+        "shadow": "#101C38",
+        "highlight": null
+      },
+      "trim": {
+        "lit": "#A9EDE4",
+        "shadow": "#73BDB4",
+        "highlight": "#D9FFF9"
+      }
+    },
+    "vroid_g": {
+      "skin": {
+        "lit": "#F6D9C2",
+        "shadow": "#D9B39A",
+        "highlight": null
+      },
+      "hair": {
+        "lit": "#F7EED4",
+        "shadow": "#D4C5A3",
+        "highlight": "#FFFDF2"
+      },
+      "eye_iris": {
+        "lit": "#2E96D9",
+        "shadow": "#16548A",
+        "highlight": "#FFFFFF"
+      },
+      "eye_white": {
+        "lit": "#FFFFFF",
+        "shadow": "#DCDCE2",
+        "highlight": null
+      },
+      "brow": {
+        "lit": "#A89370",
+        "shadow": "#776653",
+        "highlight": null
+      },
+      "mouth_interior": {
+        "lit": "#963E42",
+        "shadow": "#592023",
+        "highlight": "#FFFFFF"
+      },
+      "dress_bodice": {
+        "lit": "#F9E2E8",
+        "shadow": "#D9B4C0",
+        "highlight": null
+      },
+      "dress_skirt": {
+        "lit": "#F9E2E8",
+        "shadow": "#D9B4C0",
+        "highlight": null
+      },
+      "sleeve": {
+        "lit": "#FBF2EF",
+        "shadow": "#DFC4CC",
+        "highlight": null
+      },
+      "boots": {
+        "lit": "#F4DAE2",
+        "shadow": "#CFAAB6",
+        "highlight": null
+      },
+      "trim": {
+        "lit": "#ACE0D6",
+        "shadow": "#7AB3A8",
+        "highlight": null
+      }
+    }
+  },
+  "canyon_palette": {
+    "rock_lit_near": {
+      "lit": "#E4833A",
+      "shadow": "#B85C2A",
+      "highlight": "#F5A855"
+    },
+    "rock_lit_far": {
+      "lit": "#E8A972",
+      "shadow": "#B87A56",
+      "highlight": null
+    },
+    "rock_shadow": {
+      "lit": "#713827",
+      "shadow": "#4D2218",
+      "highlight": null
+    },
+    "ground": {
+      "lit": "#ED9033",
+      "shadow": "#C97228",
+      "highlight": "#F7B454"
+    },
+    "ground_detail": {
+      "lit": "#A85527",
+      "shadow": "#7C3E28",
+      "highlight": null
+    },
+    "sky_top": {
+      "lit": "#73BFE3",
+      "shadow": "#58A5CC",
+      "highlight": null
+    },
+    "sky_horizon": {
+      "lit": "#FCF3C2",
+      "shadow": "#E8D99B",
+      "highlight": "#FFFFFF"
+    },
+    "haze": {
+      "lit": "#F2D5A7",
+      "shadow": "#D9B382",
+      "highlight": null
+    }
+  },
+  "fx_rules": {
+    "impact": "Single localized white-core, golden-yellow asymmetric hard-edged starburst, 2 frames; no full-screen whiteout.",
+    "impact_colors": {
+      "core": "#FFFFFF",
+      "outer": "#FFD23F",
+      "edge": "#F5A623"
+    },
+    "shockwave": "One thick hard-edged ring, approximately 3-5 frames, after the impact star.",
+    "dust": "Two-tone lumpy beige/ochre clouds with warm brown shading; expand, rise and shrink gradually.",
+    "hit_stop_frames_30fps": [
+      2,
+      3,
+      4
+    ],
+    "ki": {
+      "Dark": {
+        "core": "#FFFFFF",
+        "inner": "#BDEFFF",
+        "outer": "#35B6F2"
+      },
+      "Shadow": {
+        "core": "#FFFFFF",
+        "inner": "#F2D5FF",
+        "outer": "#A866E8"
+      }
+    },
+    "ki_note": "The approved target sheets do not specify a ki palette. Ki colours below are implementation choices for distinguishing the fighters unless supported by measured golden-frame candidates.",
+    "glow": "Mostly flat hard-edged colour layers with a narrow, low-intensity glow; preserve character readability.",
+    "sources": [
+      "grok/answers/round-02-v1.md",
+      "grok/answers/round-02-v2.md",
+      "grok/answers/round-03-v3.md",
+      "grok/answers/round-04-v4.md",
+      "grok/answers/round-11-v21.md",
+      "/workspace/aidiscussion-golden/library_proposals/styler_layer_golden.json"
+    ]
+  },
+  "camera": {
+    "tracking": true,
+    "midpoint_follow": 1.0,
+    "distance_cm": 480,
+    "height_cm": 94,
+    "base_focal_mm": 35,
+    "focal_range_mm": [
+      30,
+      40
+    ],
+    "pitch_deg": -1.0,
+    "shake_scale": 0.35
+  }
+}

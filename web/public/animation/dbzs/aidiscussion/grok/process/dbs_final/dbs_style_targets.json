@@ -1,0 +1,2797 @@
+{
+  "version": 2,
+  "authority": "Approved Round 6 targets/index.html, accepted by Neco 2026-12-29 17:58 CT. DBS face rules apply to all characters. Canyon uses Grok's richer hatching and cracks.",
+  "color_convention": "Hex values are display sRGB; Unreal LinearColor values are converted to linear RGB.",
+  "assets": {
+    "dark": {
+      "palette": {
+        "skin": {
+          "lit": "#F6E2D5",
+          "shadow": "#D9B9AA",
+          "highlight": null
+        },
+        "hair": {
+          "lit": "#E7DFF0",
+          "shadow": "#B8B0CC",
+          "highlight": "#F7F4FC"
+        },
+        "eye_iris": {
+          "lit": "#B81D2B",
+          "shadow": "#6E0E18",
+          "highlight": "#FFFFFF"
+        },
+        "eye_white": {
+          "lit": "#FFFFFF",
+          "shadow": "#DCDCE4",
+          "highlight": null
+        },
+        "brow": {
+          "lit": "#847D99",
+          "shadow": "#5C566E",
+          "highlight": null
+        },
+        "mouth_interior": {
+          "lit": "#8A353D",
+          "shadow": "#4F1B21",
+          "highlight": "#FFFFFF"
+        },
+        "dress_bodice": {
+          "lit": "#35304C",
+          "shadow": "#222035",
+          "highlight": null
+        },
+        "dress_skirt": {
+          "lit": "#35304C",
+          "shadow": "#222035",
+          "highlight": null
+        },
+        "sleeve": {
+          "lit": "#35304C",
+          "shadow": "#222035",
+          "highlight": null
+        },
+        "boots": {
+          "lit": "#312C45",
+          "shadow": "#1E1B2E",
+          "highlight": null
+        },
+        "trim": {
+          "lit": "#F2F0F5",
+          "shadow": "#C9C5D4",
+          "highlight": null
+        }
+      },
+      "proportions": {
+        "heads_tall": 7,
+        "eye_width_pct_face_width": 24,
+        "eye_height_pct_face_height": 12.5,
+        "iris_pct_eye_height": 78,
+        "brow_thickness_pct_face_height": 4.5,
+        "outline_px_1080p": {
+          "outer": 2.2,
+          "inner": 1.2
+        }
+      },
+      "shadows": {
+        "skin": "Clean upper-left key light: 0 cheek-shadow pixels in front view (|yaw|<15 deg); crisp under-chin neck shadow and curved far-cheek wedge in 3/4 and profile.",
+        "hair": "Single-mass underside shadow along the lower bob edge and back crown, with one stepped crescent highlight band across upper bangs.",
+        "dress_bodice": "Hard-edged 2-tone cel shadow along right torso flank, under-bust seam, and collar underside.",
+        "dress_skirt": "Vertical pleated cel shadow wedges on right-facing folds and skirt underside, preserving lit-vs-shadow separation without crushing to pure black.",
+        "boots": "Hard shadow along right side of boot shafts and ankle creases."
+      },
+      "outline_rules": [
+        "Outer body and dress contour 2.2 px at 1080p in near-black (#1A1724); inner folds 1.2 px.",
+        "Outer silhouette contour only on hair (1.5 px tinted dark violet-grey); no heavy inner ink lines on individual hair strands.",
+        "Bold tapered upper eyelid line; thin lower lid; no outline on iris or mouth interior."
+      ],
+      "composition": null
+    },
+    "shadow": {
+      "palette": {
+        "skin": {
+          "lit": "#F7DFD1",
+          "shadow": "#D9B9AA",
+          "highlight": null
+        },
+        "hair": {
+          "lit": "#817C94",
+          "shadow": "#524D63",
+          "highlight": "#A9A4BC"
+        },
+        "eye_iris": {
+          "lit": "#D6941E",
+          "shadow": "#8C580B",
+          "highlight": "#FFFFFF"
+        },
+        "eye_white": {
+          "lit": "#FFFFFF",
+          "shadow": "#DCDCE4",
+          "highlight": null
+        },
+        "brow": {
+          "lit": "#524D63",
+          "shadow": "#343042",
+          "highlight": null
+        },
+        "mouth_interior": {
+          "lit": "#8A353D",
+          "shadow": "#4F1B21",
+          "highlight": "#FFFFFF"
+        },
+        "dress_bodice": {
+          "lit": "#39334B",
+          "shadow": "#262233",
+          "highlight": null
+        },
+        "dress_skirt": {
+          "lit": "#39334B",
+          "shadow": "#262233",
+          "highlight": null
+        },
+        "sleeve": {
+          "lit": "#39334B",
+          "shadow": "#262233",
+          "highlight": null
+        },
+        "boots": {
+          "lit": "#322D42",
+          "shadow": "#1E1B2B",
+          "highlight": null
+        },
+        "trim": {
+          "lit": "#F0EEF3",
+          "shadow": "#C5C1D0",
+          "highlight": null
+        }
+      },
+      "proportions": {
+        "heads_tall": 7,
+        "eye_width_pct_face_width": 24,
+        "eye_height_pct_face_height": 12.5,
+        "iris_pct_eye_height": 78,
+        "brow_thickness_pct_face_height": 4.5,
+        "outline_px_1080p": {
+          "outer": 2.2,
+          "inner": 1.2
+        }
+      },
+      "shadows": {
+        "skin": "Identical to Dark (upper-left key light): clean frontal zone (0 cheek shadow), crisp under-chin shadow, and curved far-cheek wedge in 3/4 and profile.",
+        "hair": "Single-mass cool slate-violet shadow on underside and right crown with a crisp stepped highlight band.",
+        "dress_bodice": "Hard-edged 2-tone cel shadow along right flank and under-collar, identical rules to Dark.",
+        "dress_skirt": "Vertical pleated shadow wedges on right-facing folds, keeping lit base above L 0.12.",
+        "boots": "Hard shadow along right side of shafts and heels."
+      },
+      "outline_rules": [
+        "Identical shared outline rule to Dark: 2.2 px outer contour, 1.2 px inner cloth folds.",
+        "Outer silhouette contour on hair (1.5 px); minimal inner clump separation only.",
+        "Bold tapered upper eyelid; flat 2-tone amber iris with 1 tiny highlight."
+      ],
+      "composition": null
+    },
+    "vroid_e": {
+      "palette": {
+        "skin": {
+          "lit": "#F3D7C3",
+          "shadow": "#D9B398",
+          "highlight": null
+        },
+        "hair": {
+          "lit": "#C49264",
+          "shadow": "#956B45",
+          "highlight": "#E0B68A"
+        },
+        "eye_iris": {
+          "lit": "#2E9E95",
+          "shadow": "#195E59",
+          "highlight": "#FFFFFF"
+        },
+        "eye_white": {
+          "lit": "#FFFFFF",
+          "shadow": "#DCDCE0",
+          "highlight": null
+        },
+        "brow": {
+          "lit": "#7A5536",
+          "shadow": "#523821",
+          "highlight": null
+        },
+        "mouth_interior": {
+          "lit": "#963E42",
+          "shadow": "#592023",
+          "highlight": "#FFFFFF"
+        },
+        "dress_bodice": {
+          "lit": "#EDE6D8",
+          "shadow": "#CFC6B4",
+          "highlight": null
+        },
+        "dress_skirt": {
+          "lit": "#97B06A",
+          "shadow": "#6D8247",
+          "highlight": null
+        },
+        "sleeve": {
+          "lit": "#EDE6D8",
+          "shadow": "#CFC6B4",
+          "highlight": null
+        },
+        "boots": {
+          "lit": "#7D5236",
+          "shadow": "#523420",
+          "highlight": null
+        },
+        "trim": {
+          "lit": "#3D4F3C",
+          "shadow": "#273326",
+          "highlight": null
+        }
+      },
+      "proportions": {
+        "heads_tall": 6.5,
+        "eye_width_pct_face_width": 24.5,
+        "eye_height_pct_face_height": 13.5,
+        "iris_pct_eye_height": 80,
+        "brow_thickness_pct_face_height": 4,
+        "outline_px_1080p": {
+          "outer": 2,
+          "inner": 1.1
+        }
+      },
+      "shadows": {
+        "skin": "Upper-left key light: clean front face, warm peach-tan neck shadow under chin, soft-edged cheek wedge in profile.",
+        "hair": "Warm chestnut shadow on inner bob underside and right side; stepped lighter tan highlight band across crown.",
+        "dress_bodice": "Bounded warm beige shadow on right torso and sleeve undersides (hue shift <= 15 deg, no muddy brown).",
+        "dress_skirt": "Olive-green cel shadow along right skirt folds and apron waist seam; no black outline blobs on hem.",
+        "boots": "Darker leather brown shadow on right boot sides and sole edges."
+      },
+      "outline_rules": [
+        "Uniform 2.0 px outer contour, 1.1 px inner folds; open skirt hem uses 1.5 px screen-space edge (0 inverted-hull blobs).",
+        "Outer hair contour 1.5 px tinted dark brown; clean clumped bangs.",
+        "Flat 2-tone teal iris (<= 3 luminance bands, 1 hard highlight); bold tapered upper lid."
+      ],
+      "composition": null
+    },
+    "vroid_f": {
+      "palette": {
+        "skin": {
+          "lit": "#F3D1B7",
+          "shadow": "#D4AC8E",
+          "highlight": null
+        },
+        "hair": {
+          "lit": "#EAEBEC",
+          "shadow": "#BFC4CA",
+          "highlight": "#FFFFFF"
+        },
+        "eye_iris": {
+          "lit": "#66C72E",
+          "shadow": "#25A9E0",
+          "highlight": "#FFFFFF"
+        },
+        "eye_white": {
+          "lit": "#FFFFFF",
+          "shadow": "#D8DCE2",
+          "highlight": null
+        },
+        "brow": {
+          "lit": "#9CA2AD",
+          "shadow": "#6E7480",
+          "highlight": null
+        },
+        "mouth_interior": {
+          "lit": "#963E42",
+          "shadow": "#592023",
+          "highlight": "#FFFFFF"
+        },
+        "dress_bodice": {
+          "lit": "#9894AA",
+          "shadow": "#6E6982",
+          "highlight": null
+        },
+        "dress_skirt": {
+          "lit": "#1D3263",
+          "shadow": "#122042",
+          "highlight": null
+        },
+        "sleeve": {
+          "lit": "#1D3263",
+          "shadow": "#122042",
+          "highlight": null
+        },
+        "boots": {
+          "lit": "#1B2E59",
+          "shadow": "#101C38",
+          "highlight": null
+        },
+        "trim": {
+          "lit": "#A9EDE4",
+          "shadow": "#73BDB4",
+          "highlight": "#D9FFF9"
+        }
+      },
+      "proportions": {
+        "heads_tall": 7,
+        "eye_width_pct_face_width": 24,
+        "eye_height_pct_face_height": 13,
+        "iris_pct_eye_height": 78,
+        "brow_thickness_pct_face_height": 4.2,
+        "outline_px_1080p": {
+          "outer": 2,
+          "inner": 1.1
+        }
+      },
+      "shadows": {
+        "skin": "Upper-left key light: clean front face, crisp under-chin neck shadow and profile cheek wedge.",
+        "hair": "Cool silver-blue shadow mass (#BFC4CA) on underside and right crown against clamped lit white (#EAEBEC) so hair never blows out.",
+        "dress_bodice": "Bounded plum-lavender cel shadow on right bodysuit flank and inner thighs.",
+        "dress_skirt": "Clamped lit navy (#1D3263) vs deep navy shadow (#122042) on split coat tails and flared sleeves \u2014 never crushed to flat black.",
+        "boots": "Deep navy shadow on right boot sides and platform heels."
+      },
+      "outline_rules": [
+        "Thickness-aware outline: thin flared coat sleeves and open coat tails use 1.5-2.0 px screen-space edge (0 black outline blobs).",
+        "1.5 px outer-silhouette-only contour on white hair in cool grey (#6E7480) for >= 2.5:1 sky separation.",
+        "Heterochromia preserved (right eye green #66C72E, left eye cyan #25A9E0), flat 2-tone cel with 1 small highlight."
+      ],
+      "composition": null
+    },
+    "vroid_g": {
+      "palette": {
+        "skin": {
+          "lit": "#F6D9C2",
+          "shadow": "#D9B39A",
+          "highlight": null
+        },
+        "hair": {
+          "lit": "#F7EED4",
+          "shadow": "#D4C5A3",
+          "highlight": "#FFFDF2"
+        },
+        "eye_iris": {
+          "lit": "#2E96D9",
+          "shadow": "#16548A",
+          "highlight": "#FFFFFF"
+        },
+        "eye_white": {
+          "lit": "#FFFFFF",
+          "shadow": "#DCDCE2",
+          "highlight": null
+        },
+        "brow": {
+          "lit": "#A89370",
+          "shadow": "#776653",
+          "highlight": null
+        },
+        "mouth_interior": {
+          "lit": "#963E42",
+          "shadow": "#592023",
+          "highlight": "#FFFFFF"
+        },
+        "dress_bodice": {
+          "lit": "#F9E2E8",
+          "shadow": "#D9B4C0",
+          "highlight": null
+        },
+        "dress_skirt": {
+          "lit": "#F9E2E8",
+          "shadow": "#D9B4C0",
+          "highlight": null
+        },
+        "sleeve": {
+          "lit": "#FBF2EF",
+          "shadow": "#DFC4CC",
+          "highlight": null
+        },
+        "boots": {
+          "lit": "#F4DAE2",
+          "shadow": "#CFAAB6",
+          "highlight": null
+        },
+        "trim": {
+          "lit": "#ACE0D6",
+          "shadow": "#7AB3A8",
+          "highlight": null
+        }
+      },
+      "proportions": {
+        "heads_tall": 6.8,
+        "eye_width_pct_face_width": 24.5,
+        "eye_height_pct_face_height": 13,
+        "iris_pct_eye_height": 78,
+        "brow_thickness_pct_face_height": 4,
+        "outline_px_1080p": {
+          "outer": 2,
+          "inner": 1.1
+        }
+      },
+      "shadows": {
+        "skin": "Upper-left key light: luminance-clamped warm peach skin (#F6D9C2) with readable shadow (#D9B39A) on neck and 3/4/profile cheek.",
+        "hair": "Warm tan-cream underside shadow (#D4C5A3) on ponytail and bangs underside with bright cream highlight (#FFFDF2).",
+        "dress_bodice": "Bounded dusty-rose shadow (#D9B4C0, hue shift <= 18 deg) \u2014 eliminates the orange-salmon shadow drift.",
+        "dress_skirt": "Dusty-rose vertical fold shadows and scalloped lace trim separation; clean 1.5 px hem outline.",
+        "boots": "Dusty-rose shadow along right heel and inner edge."
+      },
+      "outline_rules": [
+        "1.5 px outer-silhouette contour on pale blonde hair in warm taupe (#776653) so ponytail separates >= 2.5:1 from bright sky.",
+        "Uniform 2.0 px outer contour; scalloped skirt hem and puffy cuffs use 1.5 px screen-space edge (0 black clumps).",
+        "Flat 2-tone cel blue iris (<= 3 bands, 1 hard highlight); bold tapered upper lid."
+      ],
+      "composition": null
+    },
+    "canyon": {
+      "palette": {
+        "rock_lit_near": {
+          "lit": "#E4833A",
+          "shadow": "#B85C2A",
+          "highlight": "#F5A855"
+        },
+        "rock_lit_far": {
+          "lit": "#E8A972",
+          "shadow": "#B87A56",
+          "highlight": null
+        },
+        "rock_shadow": {
+          "lit": "#713827",
+          "shadow": "#4D2218",
+          "highlight": null
+        },
+        "ground": {
+          "lit": "#ED9033",
+          "shadow": "#C97228",
+          "highlight": "#F7B454"
+        },
+        "ground_detail": {
+          "lit": "#A85527",
+          "shadow": "#7C3E28",
+          "highlight": null
+        },
+        "sky_top": {
+          "lit": "#73BFE3",
+          "shadow": "#58A5CC",
+          "highlight": null
+        },
+        "sky_horizon": {
+          "lit": "#FCF3C2",
+          "shadow": "#E8D99B",
+          "highlight": "#FFFFFF"
+        },
+        "haze": {
+          "lit": "#F2D5A7",
+          "shadow": "#D9B382",
+          "highlight": null
+        }
+      },
+      "proportions": null,
+      "shadows": {
+        "rock_lit_near": "Hard-edged painted cel shadows from upper-left sun (~42% shadow area on hero walls), following vertical buttress folds and deep vertical clefts.",
+        "rock_shadow": "Deep warm red-brown recesses (#713827) with darker crevice accents (#4D2218); zero black ink outlines on standing scenery.",
+        "ground": "Flat golden-ochre fight floor with crisp diagonal wall cast shadows and clustered perimeter pebbles.",
+        "sky_top": "Smooth 3-stop cyan-to-pale-yellow gradient with flat 2-tone painted cumulus clouds."
+      },
+      "outline_rules": [
+        "Zero black ink outlines on standing canyon walls, mesas, or ground (painted DBZ background style).",
+        "Ink outlines apply only to dynamic flying debris during rock fracture events.",
+        "Vertical buttresses/clefts: 3-8 per hero formation (smoothed radius dip/bump >= 10%, height >= 60%, spacing >= 25 deg); <= 2 horizontal ledge bands > 50% width."
+      ],
+      "composition": {
+        "wide.png": {
+          "wall_pct": 65.4,
+          "sky_pct": 18.5,
+          "notes": "Corridor framing matching goalpost (65.4% wall inside 57-77% target; blue sky+clouds ~14.5%, +4% pale horizon haze); tall sheer vertical walls flanking flat fight floor."
+        },
+        "mid.png": {
+          "wall_pct": 49.3,
+          "sky_pct": 34.6,
+          "notes": "Twin sheer tapering vertical buttes with deep central cleft, vertical striations, and single cumulus cloud behind crest."
+        },
+        "low.png": {
+          "wall_pct": 57.2,
+          "sky_pct": 26.7,
+          "notes": "Dramatic upward corridor view between towering sheer fluted walls into bright cyan sky."
+        },
+        "high.png": {
+          "wall_pct": 60.3,
+          "sky_pct": 14.7,
+          "notes": "Elevated corridor overview with hard-edged diagonal cast shadows across the fight floor and hazy distant canyon."
+        },
+        "close_rock.png": {
+          "wall_pct": 57.5,
+          "sky_pct": 17.4,
+          "notes": "Hero eroded boulder with 4-5 vertical clefts/buttresses, crisp lit/shadow split, painted stress cracks, and grounded cast shadow."
+        },
+        "crash_mesa.png": {
+          "wall_pct": 75.8,
+          "sky_pct": 8.2,
+          "notes": "Imposing sheer vertical crash wall with 5 bold vertical buttresses and deep shadow fissures."
+        }
+      }
+    }
+  },
+  "measurements": {
+    "dark/sheet_body.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#D7D7D7",
+          "pct": 50.04
+        },
+        {
+          "hex": "#34304B",
+          "pct": 25.8
+        },
+        {
+          "hex": "#D8D8D8",
+          "pct": 10.45
+        },
+        {
+          "hex": "#BEBAC3",
+          "pct": 4.43
+        },
+        {
+          "hex": "#DCDCDA",
+          "pct": 4.09
+        },
+        {
+          "hex": "#78757B",
+          "pct": 2.64
+        },
+        {
+          "hex": "#DED8F5",
+          "pct": 1.81
+        },
+        {
+          "hex": "#D7D7D6",
+          "pct": 0.75
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 167.73,
+        "mean_saturation": 0.11,
+        "near_black_pct": 1.59,
+        "near_white_pct": 0.43,
+        "blue_sky_pct": 0.73,
+        "warm_orange_pct": 0.05,
+        "flat_pixel_pct": 85.99,
+        "hard_edge_pct": 3.04,
+        "soft_gradient_pct": 5.57
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 2.0,
+        "p25": 2.0,
+        "p75": 3.0,
+        "samples": 63
+      },
+      "palette_pixels": {
+        "skin": {
+          "lit": {
+            "hex": "#D7D7D7",
+            "pixels": 912698,
+            "pct": 68.774,
+            "delta_e": 11.26
+          },
+          "shadow": {
+            "hex": "#F5DDCC",
+            "pixels": 11221,
+            "pct": 0.846,
+            "delta_e": 12.65
+          }
+        },
+        "hair": {
+          "lit": {
+            "hex": "#D7D7D7",
+            "pixels": 928332,
+            "pct": 69.952,
+            "delta_e": 10.09
+          },
+          "shadow": {
+            "hex": "#D3CEE9",
+            "pixels": 25887,
+            "pct": 1.951,
+            "delta_e": 10.72
+          },
+          "highlight": {
+            "hex": "#D7D7D7",
+            "pixels": 920309,
+            "pct": 69.347,
+            "delta_e": 11.45
+          }
+        },
+        "eye_iris": {
+          "lit": {
+            "hex": "#AC2F39",
+            "pixels": 13,
+            "pct": 0.001,
+            "delta_e": 12.55
+          },
+          "shadow": {
+            "hex": "#6A141A",
+            "pixels": 120,
+            "pct": 0.009,
+            "delta_e": 3.9
+          },
+          "highlight": {
+            "hex": "#D7D7D7",
+            "pixels": 898351,
+            "pct": 67.693,
+            "delta_e": 14.02
+          }
+        },
+        "dress_bodice": {
+          "lit": {
+            "hex": "#34304C",
+            "pixels": 335598,
+            "pct": 25.288,
+            "delta_e": 0.4
+          },
+          "shadow": {
+            "hex": "#34304C",
+            "pixels": 350243,
+            "pct": 26.392,
+            "delta_e": 8.95
+          }
+        }
+      }
+    },
+    "dark/sheet_head.png": {
+      "size": [
+        1536,
+        1152
+      ],
+      "dominant": [
+        {
+          "hex": "#D9D9D9",
+          "pct": 38.18
+        },
+        {
+          "hex": "#E5DFF8",
+          "pct": 19.54
+        },
+        {
+          "hex": "#B8ADB7",
+          "pct": 13.92
+        },
+        {
+          "hex": "#3B3752",
+          "pct": 12.55
+        },
+        {
+          "hex": "#DADADA",
+          "pct": 7.28
+        },
+        {
+          "hex": "#DDDBE0",
+          "pct": 3.53
+        },
+        {
+          "hex": "#D8D8D8",
+          "pct": 3.08
+        },
+        {
+          "hex": "#E5D8C9",
+          "pct": 1.93
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 194.65,
+        "mean_saturation": 0.09,
+        "near_black_pct": 1.25,
+        "near_white_pct": 1.09,
+        "blue_sky_pct": 3.59,
+        "warm_orange_pct": 0.79,
+        "flat_pixel_pct": 72.38,
+        "hard_edge_pct": 6.92,
+        "soft_gradient_pct": 10.22
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 3.0,
+        "p25": 2.0,
+        "p75": 3.0,
+        "samples": 267
+      },
+      "palette_pixels": {
+        "skin": {
+          "lit": {
+            "hex": "#D9D9D9",
+            "pixels": 1103042,
+            "pct": 62.337,
+            "delta_e": 10.95
+          },
+          "shadow": {
+            "hex": "#F6DDCC",
+            "pixels": 187242,
+            "pct": 10.582,
+            "delta_e": 12.63
+          }
+        },
+        "hair": {
+          "lit": {
+            "hex": "#D9D9D9",
+            "pixels": 1251785,
+            "pct": 70.743,
+            "delta_e": 9.84
+          },
+          "shadow": {
+            "hex": "#B6B2D7",
+            "pixels": 99590,
+            "pct": 5.628,
+            "delta_e": 5.04
+          },
+          "highlight": {
+            "hex": "#D9D9D9",
+            "pixels": 1249524,
+            "pct": 70.616,
+            "delta_e": 10.79
+          }
+        },
+        "eye_iris": {
+          "lit": {
+            "hex": "#AD1928",
+            "pixels": 1243,
+            "pct": 0.07,
+            "delta_e": 3.89
+          },
+          "shadow": {
+            "hex": "#73121B",
+            "pixels": 1417,
+            "pct": 0.08,
+            "delta_e": 1.65
+          },
+          "highlight": {
+            "hex": "#D9D9D9",
+            "pixels": 996416,
+            "pct": 56.311,
+            "delta_e": 13.3
+          }
+        },
+        "dress_bodice": {
+          "lit": {
+            "hex": "#3A3651",
+            "pixels": 161376,
+            "pct": 9.12,
+            "delta_e": 2.78
+          },
+          "shadow": {
+            "hex": "#3A3650",
+            "pixels": 166655,
+            "pct": 9.418,
+            "delta_e": 10.89
+          }
+        }
+      }
+    },
+    "shadow/sheet_body.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#D9D9D9",
+          "pct": 42.43
+        },
+        {
+          "hex": "#38334C",
+          "pct": 26.31
+        },
+        {
+          "hex": "#DADADA",
+          "pct": 16.13
+        },
+        {
+          "hex": "#7A7588",
+          "pct": 5.41
+        },
+        {
+          "hex": "#DDDEDC",
+          "pct": 5.16
+        },
+        {
+          "hex": "#C1BDBD",
+          "pct": 3.23
+        },
+        {
+          "hex": "#DBDAD9",
+          "pct": 0.78
+        },
+        {
+          "hex": "#D9D9D8",
+          "pct": 0.55
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 167.06,
+        "mean_saturation": 0.098,
+        "near_black_pct": 1.1,
+        "near_white_pct": 0.28,
+        "blue_sky_pct": 0.15,
+        "warm_orange_pct": 0.01,
+        "flat_pixel_pct": 86.33,
+        "hard_edge_pct": 2.77,
+        "soft_gradient_pct": 5.51
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 3.0,
+        "p25": 2.0,
+        "p75": 3.0,
+        "samples": 55
+      },
+      "palette_pixels": {
+        "skin": {
+          "lit": {
+            "hex": "#D9D9D9",
+            "pixels": 902480,
+            "pct": 68.004,
+            "delta_e": 12.12
+          },
+          "shadow": {
+            "hex": "#EEDBCF",
+            "pixels": 10403,
+            "pct": 0.784,
+            "delta_e": 12.55
+          }
+        },
+        "hair": {
+          "lit": {
+            "hex": "#817C98",
+            "pixels": 34550,
+            "pct": 2.603,
+            "delta_e": 2.31
+          },
+          "shadow": {
+            "hex": "#39334C",
+            "pixels": 302367,
+            "pct": 22.784,
+            "delta_e": 11.52
+          },
+          "highlight": {
+            "hex": "#89849E",
+            "pixels": 15605,
+            "pct": 1.176,
+            "delta_e": 12.21
+          }
+        },
+        "eye_iris": {
+          "lit": {
+            "hex": "#D99B3A",
+            "pixels": 16,
+            "pct": 0.001,
+            "delta_e": 8.45
+          },
+          "shadow": {
+            "hex": "#946322",
+            "pixels": 61,
+            "pct": 0.005,
+            "delta_e": 6.35
+          },
+          "highlight": {
+            "hex": "#D9D9D9",
+            "pixels": 896290,
+            "pct": 67.537,
+            "delta_e": 13.3
+          }
+        },
+        "dress_bodice": {
+          "lit": {
+            "hex": "#38334C",
+            "pixels": 355400,
+            "pct": 26.78,
+            "delta_e": 0.77
+          },
+          "shadow": {
+            "hex": "#38334C",
+            "pixels": 363286,
+            "pct": 27.374,
+            "delta_e": 9.59
+          }
+        }
+      }
+    },
+    "shadow/sheet_head.png": {
+      "size": [
+        1536,
+        1152
+      ],
+      "dominant": [
+        {
+          "hex": "#DFDFDF",
+          "pct": 24.7
+        },
+        {
+          "hex": "#86819B",
+          "pct": 17.3
+        },
+        {
+          "hex": "#DEDEDE",
+          "pct": 13.85
+        },
+        {
+          "hex": "#352F49",
+          "pct": 12.49
+        },
+        {
+          "hex": "#5E5B72",
+          "pct": 11.99
+        },
+        {
+          "hex": "#FCE1D0",
+          "pct": 8.14
+        },
+        {
+          "hex": "#DDDDDD",
+          "pct": 5.88
+        },
+        {
+          "hex": "#BFA19C",
+          "pct": 5.65
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 165.84,
+        "mean_saturation": 0.132,
+        "near_black_pct": 2.06,
+        "near_white_pct": 0.42,
+        "blue_sky_pct": 0.67,
+        "warm_orange_pct": 1.34,
+        "flat_pixel_pct": 69.76,
+        "hard_edge_pct": 6.32,
+        "soft_gradient_pct": 11.77
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 4.0,
+        "p25": 3.0,
+        "p75": 4.0,
+        "samples": 262
+      },
+      "palette_pixels": {
+        "skin": {
+          "lit": {
+            "hex": "#DFDFDE",
+            "pixels": 966469,
+            "pct": 54.619,
+            "delta_e": 11.34
+          },
+          "shadow": {
+            "hex": "#FADECD",
+            "pixels": 201870,
+            "pct": 11.408,
+            "delta_e": 13.0
+          }
+        },
+        "hair": {
+          "lit": {
+            "hex": "#84809B",
+            "pixels": 385711,
+            "pct": 21.798,
+            "delta_e": 2.31
+          },
+          "shadow": {
+            "hex": "#4E4A5D",
+            "pixels": 314990,
+            "pct": 17.801,
+            "delta_e": 2.37
+          },
+          "highlight": {
+            "hex": "#87839E",
+            "pixels": 237624,
+            "pct": 13.429,
+            "delta_e": 12.74
+          }
+        },
+        "eye_iris": {
+          "lit": {
+            "hex": "#D08F2F",
+            "pixels": 959,
+            "pct": 0.054,
+            "delta_e": 7.86
+          },
+          "shadow": {
+            "hex": "#956223",
+            "pixels": 912,
+            "pct": 0.052,
+            "delta_e": 6.44
+          },
+          "highlight": {
+            "hex": "#DFDFDF",
+            "pixels": 823517,
+            "pct": 46.54,
+            "delta_e": 11.18
+          }
+        },
+        "dress_bodice": {
+          "lit": {
+            "hex": "#37314C",
+            "pixels": 241409,
+            "pct": 13.643,
+            "delta_e": 2.21
+          },
+          "shadow": {
+            "hex": "#363049",
+            "pixels": 250299,
+            "pct": 14.145,
+            "delta_e": 8.62
+          }
+        }
+      }
+    },
+    "vroid_e/sheet_body.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#DADADA",
+          "pct": 39.07
+        },
+        {
+          "hex": "#D9D9D9",
+          "pct": 27.41
+        },
+        {
+          "hex": "#9E8F63",
+          "pct": 18.06
+        },
+        {
+          "hex": "#F2D9BE",
+          "pct": 9.5
+        },
+        {
+          "hex": "#F3E8D2",
+          "pct": 3.01
+        },
+        {
+          "hex": "#DADAD9",
+          "pct": 1.85
+        },
+        {
+          "hex": "#DAD9D8",
+          "pct": 0.61
+        },
+        {
+          "hex": "#D9DADA",
+          "pct": 0.47
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 202.91,
+        "mean_saturation": 0.092,
+        "near_black_pct": 0.65,
+        "near_white_pct": 0.24,
+        "blue_sky_pct": 0.01,
+        "warm_orange_pct": 11.1,
+        "flat_pixel_pct": 80.63,
+        "hard_edge_pct": 5.18,
+        "soft_gradient_pct": 6.92
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 3.0,
+        "p25": 3.0,
+        "p75": 3.0,
+        "samples": 203
+      }
+    },
+    "vroid_e/sheet_head.png": {
+      "size": [
+        1536,
+        1152
+      ],
+      "dominant": [
+        {
+          "hex": "#7A6240",
+          "pct": 20.01
+        },
+        {
+          "hex": "#C29061",
+          "pct": 19.52
+        },
+        {
+          "hex": "#DEDDDC",
+          "pct": 16.85
+        },
+        {
+          "hex": "#DDDDDB",
+          "pct": 16.36
+        },
+        {
+          "hex": "#FDD3B2",
+          "pct": 13.06
+        },
+        {
+          "hex": "#F6EBD4",
+          "pct": 6.25
+        },
+        {
+          "hex": "#D0B399",
+          "pct": 4.24
+        },
+        {
+          "hex": "#DCDCDA",
+          "pct": 3.73
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 180.74,
+        "mean_saturation": 0.256,
+        "near_black_pct": 2.11,
+        "near_white_pct": 0.0,
+        "blue_sky_pct": 0.0,
+        "warm_orange_pct": 34.01,
+        "flat_pixel_pct": 63.13,
+        "hard_edge_pct": 9.86,
+        "soft_gradient_pct": 12.73
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 4.0,
+        "p25": 3.0,
+        "p75": 4.0,
+        "samples": 210
+      }
+    },
+    "vroid_f/sheet_body.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#DCDCDC",
+          "pct": 35.12
+        },
+        {
+          "hex": "#DBDBDB",
+          "pct": 26.99
+        },
+        {
+          "hex": "#182C59",
+          "pct": 16.48
+        },
+        {
+          "hex": "#A092B5",
+          "pct": 10.98
+        },
+        {
+          "hex": "#E2E2E1",
+          "pct": 4.93
+        },
+        {
+          "hex": "#DDDBDC",
+          "pct": 2.23
+        },
+        {
+          "hex": "#DEDCDB",
+          "pct": 2.1
+        },
+        {
+          "hex": "#DCDCDB",
+          "pct": 1.16
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 183.08,
+        "mean_saturation": 0.146,
+        "near_black_pct": 2.78,
+        "near_white_pct": 1.01,
+        "blue_sky_pct": 2.8,
+        "warm_orange_pct": 0.66,
+        "flat_pixel_pct": 83.11,
+        "hard_edge_pct": 4.04,
+        "soft_gradient_pct": 6.63
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 3.0,
+        "p25": 2.0,
+        "p75": 3.0,
+        "samples": 134
+      }
+    },
+    "vroid_f/sheet_head.png": {
+      "size": [
+        1536,
+        1152
+      ],
+      "dominant": [
+        {
+          "hex": "#E1E1E1",
+          "pct": 34.15
+        },
+        {
+          "hex": "#CAC4B2",
+          "pct": 23.06
+        },
+        {
+          "hex": "#8F8587",
+          "pct": 22.3
+        },
+        {
+          "hex": "#E8E9EC",
+          "pct": 9.05
+        },
+        {
+          "hex": "#E2E2E2",
+          "pct": 5.14
+        },
+        {
+          "hex": "#D9DADD",
+          "pct": 3.79
+        },
+        {
+          "hex": "#A5EAE1",
+          "pct": 1.36
+        },
+        {
+          "hex": "#E2E2E1",
+          "pct": 1.15
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 195.28,
+        "mean_saturation": 0.121,
+        "near_black_pct": 1.13,
+        "near_white_pct": 2.92,
+        "blue_sky_pct": 2.62,
+        "warm_orange_pct": 12.85,
+        "flat_pixel_pct": 63.81,
+        "hard_edge_pct": 8.84,
+        "soft_gradient_pct": 13.8
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 3.0,
+        "p25": 2.0,
+        "p75": 3.0,
+        "samples": 643
+      }
+    },
+    "vroid_g/sheet_body.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#E1E1E1",
+          "pct": 32.86
+        },
+        {
+          "hex": "#E0E0E0",
+          "pct": 19.52
+        },
+        {
+          "hex": "#FBEFED",
+          "pct": 14.87
+        },
+        {
+          "hex": "#C3B5B1",
+          "pct": 12.83
+        },
+        {
+          "hex": "#E1E1DF",
+          "pct": 10.61
+        },
+        {
+          "hex": "#EDD6D5",
+          "pct": 5.21
+        },
+        {
+          "hex": "#E4E4E3",
+          "pct": 3.32
+        },
+        {
+          "hex": "#D4D5D4",
+          "pct": 0.79
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 220.87,
+        "mean_saturation": 0.039,
+        "near_black_pct": 0.3,
+        "near_white_pct": 3.37,
+        "blue_sky_pct": 0.3,
+        "warm_orange_pct": 0.79,
+        "flat_pixel_pct": 78.78,
+        "hard_edge_pct": 5.32,
+        "soft_gradient_pct": 8.1
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 2.0,
+        "p25": 2.0,
+        "p75": 3.0,
+        "samples": 300
+      }
+    },
+    "vroid_g/sheet_head.png": {
+      "size": [
+        1536,
+        1152
+      ],
+      "dominant": [
+        {
+          "hex": "#DCDDDF",
+          "pct": 25.45
+        },
+        {
+          "hex": "#FAF2DA",
+          "pct": 17.7
+        },
+        {
+          "hex": "#C0B39E",
+          "pct": 13.67
+        },
+        {
+          "hex": "#DACDB6",
+          "pct": 12.68
+        },
+        {
+          "hex": "#FED5B3",
+          "pct": 11.36
+        },
+        {
+          "hex": "#9F927D",
+          "pct": 9.7
+        },
+        {
+          "hex": "#F2E8D0",
+          "pct": 7.74
+        },
+        {
+          "hex": "#9DE0D4",
+          "pct": 1.69
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 209.45,
+        "mean_saturation": 0.15,
+        "near_black_pct": 1.05,
+        "near_white_pct": 1.39,
+        "blue_sky_pct": 2.06,
+        "warm_orange_pct": 13.4,
+        "flat_pixel_pct": 52.98,
+        "hard_edge_pct": 13.0,
+        "soft_gradient_pct": 17.5
+      },
+      "outline_scan_at_1920_width_px": {
+        "median": 3.0,
+        "p25": 2.0,
+        "p75": 3.0,
+        "samples": 352
+      }
+    },
+    "canyon/wide.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#EE913A",
+          "pct": 20.48
+        },
+        {
+          "hex": "#C8E1DD",
+          "pct": 17.03
+        },
+        {
+          "hex": "#803F29",
+          "pct": 14.04
+        },
+        {
+          "hex": "#613124",
+          "pct": 11.83
+        },
+        {
+          "hex": "#DF8037",
+          "pct": 11.71
+        },
+        {
+          "hex": "#C86D30",
+          "pct": 11.44
+        },
+        {
+          "hex": "#9E522E",
+          "pct": 11.32
+        },
+        {
+          "hex": "#69B8E3",
+          "pct": 2.14
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 132.36,
+        "mean_saturation": 0.625,
+        "near_black_pct": 0.02,
+        "near_white_pct": 0.04,
+        "blue_sky_pct": 9.64,
+        "warm_orange_pct": 53.59,
+        "flat_pixel_pct": 61.05,
+        "hard_edge_pct": 2.66,
+        "soft_gradient_pct": 19.02
+      },
+      "palette_pixels": {
+        "rock_lit_near": {
+          "lit": {
+            "hex": "#E98837",
+            "pixels": 516465,
+            "pct": 38.917,
+            "delta_e": 3.76
+          },
+          "shadow": {
+            "hex": "#C0672F",
+            "pixels": 328833,
+            "pct": 24.778,
+            "delta_e": 4.55
+          },
+          "highlight": {
+            "hex": "#ED903B",
+            "pixels": 384269,
+            "pct": 28.955,
+            "delta_e": 11.35
+          }
+        },
+        "rock_lit_far": {
+          "lit": {
+            "hex": "#E89855",
+            "pixels": 54482,
+            "pct": 4.105,
+            "delta_e": 12.51
+          },
+          "shadow": {
+            "hex": "#A85E3A",
+            "pixels": 122562,
+            "pct": 9.235,
+            "delta_e": 11.9
+          }
+        },
+        "rock_shadow": {
+          "lit": {
+            "hex": "#783B28",
+            "pixels": 417475,
+            "pct": 31.458,
+            "delta_e": 2.94
+          },
+          "shadow": {
+            "hex": "#673325",
+            "pixels": 230123,
+            "pct": 17.34,
+            "delta_e": 9.56
+          }
+        },
+        "ground": {
+          "lit": {
+            "hex": "#EB8B38",
+            "pixels": 472411,
+            "pct": 35.597,
+            "delta_e": 4.18
+          },
+          "shadow": {
+            "hex": "#E68536",
+            "pixels": 513928,
+            "pct": 38.726,
+            "delta_e": 9.11
+          },
+          "highlight": {
+            "hex": "#F1973E",
+            "pixels": 204132,
+            "pct": 15.382,
+            "delta_e": 14.02
+          }
+        },
+        "ground_detail": {
+          "lit": {
+            "hex": "#A3552D",
+            "pixels": 330671,
+            "pct": 24.917,
+            "delta_e": 4.47
+          },
+          "shadow": {
+            "hex": "#7F3F29",
+            "pixels": 434556,
+            "pct": 32.745,
+            "delta_e": 1.12
+          }
+        },
+        "sky_top": {
+          "lit": {
+            "hex": "#77C2E3",
+            "pixels": 93491,
+            "pct": 7.045,
+            "delta_e": 1.99
+          },
+          "shadow": {
+            "hex": "#70BEE3",
+            "pixels": 66427,
+            "pct": 5.005,
+            "delta_e": 9.2
+          }
+        },
+        "sky_horizon": {
+          "lit": {
+            "hex": "#FBF2CA",
+            "pixels": 84456,
+            "pct": 6.364,
+            "delta_e": 4.53
+          },
+          "shadow": {
+            "hex": "#FCF3C1",
+            "pixels": 46609,
+            "pct": 3.512,
+            "delta_e": 11.44
+          },
+          "highlight": {
+            "hex": "#DDE9DA",
+            "pixels": 64056,
+            "pct": 4.827,
+            "delta_e": 12.6
+          }
+        },
+        "haze": {
+          "lit": {
+            "hex": "#FBF2C1",
+            "pixels": 54380,
+            "pct": 4.098,
+            "delta_e": 11.78
+          },
+          "shadow": {
+            "hex": "#E3A474",
+            "pixels": 9875,
+            "pct": 0.744,
+            "delta_e": 11.65
+          }
+        }
+      },
+      "rock_detail": {
+        "edge_pct_gt15": 10.7,
+        "mean_gradient": 5.7,
+        "vertical_edge_fraction": 0.866
+      }
+    },
+    "canyon/mid.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#E98D3D",
+          "pct": 16.56
+        },
+        {
+          "hex": "#8B4D33",
+          "pct": 15.45
+        },
+        {
+          "hex": "#F4A24A",
+          "pct": 13.73
+        },
+        {
+          "hex": "#F7F0C4",
+          "pct": 13.37
+        },
+        {
+          "hex": "#A3DEE6",
+          "pct": 11.49
+        },
+        {
+          "hex": "#6C3C2D",
+          "pct": 10.47
+        },
+        {
+          "hex": "#6ABDE9",
+          "pct": 10.32
+        },
+        {
+          "hex": "#C3723A",
+          "pct": 8.6
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 155.26,
+        "mean_saturation": 0.537,
+        "near_black_pct": 0.0,
+        "near_white_pct": 0.0,
+        "blue_sky_pct": 20.57,
+        "warm_orange_pct": 46.52,
+        "flat_pixel_pct": 66.04,
+        "hard_edge_pct": 0.82,
+        "soft_gradient_pct": 18.0
+      },
+      "palette_pixels": {
+        "rock_lit_near": {
+          "lit": {
+            "hex": "#EC9240",
+            "pixels": 399101,
+            "pct": 30.073,
+            "delta_e": 6.53
+          },
+          "shadow": {
+            "hex": "#C46D30",
+            "pixels": 142540,
+            "pct": 10.741,
+            "delta_e": 7.4
+          },
+          "highlight": {
+            "hex": "#EF9743",
+            "pixels": 392601,
+            "pct": 29.583,
+            "delta_e": 7.88
+          }
+        },
+        "rock_lit_far": {
+          "lit": {
+            "hex": "#EDA05F",
+            "pixels": 86302,
+            "pct": 6.503,
+            "delta_e": 9.49
+          },
+          "shadow": {
+            "hex": "#9F5E3D",
+            "pixels": 159604,
+            "pct": 12.026,
+            "delta_e": 10.72
+          }
+        },
+        "rock_shadow": {
+          "lit": {
+            "hex": "#824731",
+            "pixels": 320283,
+            "pct": 24.134,
+            "delta_e": 6.68
+          },
+          "shadow": {
+            "hex": "#6A3B2D",
+            "pixels": 138063,
+            "pct": 10.403,
+            "delta_e": 11.28
+          }
+        },
+        "ground": {
+          "lit": {
+            "hex": "#EE9441",
+            "pixels": 396434,
+            "pct": 29.872,
+            "delta_e": 5.03
+          },
+          "shadow": {
+            "hex": "#EA8E3E",
+            "pixels": 355087,
+            "pct": 26.757,
+            "delta_e": 11.01
+          },
+          "highlight": {
+            "hex": "#F29B46",
+            "pixels": 287746,
+            "pct": 21.682,
+            "delta_e": 12.25
+          }
+        },
+        "ground_detail": {
+          "lit": {
+            "hex": "#9C5430",
+            "pixels": 165217,
+            "pct": 12.449,
+            "delta_e": 8.55
+          },
+          "shadow": {
+            "hex": "#854932",
+            "pixels": 331886,
+            "pct": 25.008,
+            "delta_e": 4.46
+          }
+        },
+        "sky_top": {
+          "lit": {
+            "hex": "#76C5E9",
+            "pixels": 206300,
+            "pct": 15.545,
+            "delta_e": 2.18
+          },
+          "shadow": {
+            "hex": "#6CBEE9",
+            "pixels": 151206,
+            "pct": 11.394,
+            "delta_e": 9.26
+          }
+        },
+        "sky_horizon": {
+          "lit": {
+            "hex": "#FBF0C1",
+            "pixels": 153509,
+            "pct": 11.567,
+            "delta_e": 1.48
+          },
+          "shadow": {
+            "hex": "#FCF1BD",
+            "pixels": 118122,
+            "pct": 8.901,
+            "delta_e": 10.2
+          },
+          "highlight": {
+            "hex": "#D4EBD7",
+            "pixels": 69422,
+            "pct": 5.231,
+            "delta_e": 16.12
+          }
+        },
+        "haze": {
+          "lit": {
+            "hex": "#FCF1BE",
+            "pixels": 137701,
+            "pct": 10.376,
+            "delta_e": 11.18
+          },
+          "shadow": {
+            "hex": "#E5A977",
+            "pixels": 32413,
+            "pct": 2.442,
+            "delta_e": 10.05
+          }
+        }
+      },
+      "rock_detail": {
+        "edge_pct_gt15": 6.25,
+        "mean_gradient": 4.8,
+        "vertical_edge_fraction": 0.707
+      }
+    },
+    "canyon/low.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#E99643",
+          "pct": 18.66
+        },
+        {
+          "hex": "#69C5F1",
+          "pct": 16.43
+        },
+        {
+          "hex": "#C27033",
+          "pct": 14.73
+        },
+        {
+          "hex": "#522A20",
+          "pct": 12.97
+        },
+        {
+          "hex": "#98512D",
+          "pct": 12.83
+        },
+        {
+          "hex": "#763D27",
+          "pct": 11.46
+        },
+        {
+          "hex": "#ECF3DE",
+          "pct": 10.98
+        },
+        {
+          "hex": "#C38E6F",
+          "pct": 1.93
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 134.31,
+        "mean_saturation": 0.591,
+        "near_black_pct": 0.0,
+        "near_white_pct": 0.01,
+        "blue_sky_pct": 19.32,
+        "warm_orange_pct": 41.5,
+        "flat_pixel_pct": 56.05,
+        "hard_edge_pct": 1.63,
+        "soft_gradient_pct": 23.3
+      },
+      "palette_pixels": {
+        "rock_lit_near": {
+          "lit": {
+            "hex": "#E1893C",
+            "pixels": 330773,
+            "pct": 24.924,
+            "delta_e": 4.41
+          },
+          "shadow": {
+            "hex": "#B7652F",
+            "pixels": 287842,
+            "pct": 21.689,
+            "delta_e": 5.36
+          },
+          "highlight": {
+            "hex": "#EB9643",
+            "pixels": 272670,
+            "pct": 20.546,
+            "delta_e": 7.33
+          }
+        },
+        "rock_lit_far": {
+          "lit": {
+            "hex": "#E99D59",
+            "pixels": 109442,
+            "pct": 8.247,
+            "delta_e": 10.75
+          },
+          "shadow": {
+            "hex": "#AB653F",
+            "pixels": 189842,
+            "pct": 14.305,
+            "delta_e": 9.04
+          }
+        },
+        "rock_shadow": {
+          "lit": {
+            "hex": "#6F3925",
+            "pixels": 386497,
+            "pct": 29.123,
+            "delta_e": 1.91
+          },
+          "shadow": {
+            "hex": "#5C2E22",
+            "pixels": 274864,
+            "pct": 20.712,
+            "delta_e": 5.7
+          }
+        },
+        "ground": {
+          "lit": {
+            "hex": "#E7913E",
+            "pixels": 275326,
+            "pct": 20.746,
+            "delta_e": 5.93
+          },
+          "shadow": {
+            "hex": "#D88038",
+            "pixels": 337989,
+            "pct": 25.468,
+            "delta_e": 5.41
+          },
+          "highlight": {
+            "hex": "#EF9C46",
+            "pixels": 186186,
+            "pct": 14.029,
+            "delta_e": 10.91
+          }
+        },
+        "ground_detail": {
+          "lit": {
+            "hex": "#A8592D",
+            "pixels": 304049,
+            "pct": 22.911,
+            "delta_e": 2.95
+          },
+          "shadow": {
+            "hex": "#7C4028",
+            "pixels": 389925,
+            "pct": 29.382,
+            "delta_e": 1.35
+          }
+        },
+        "sky_top": {
+          "lit": {
+            "hex": "#6BC7F2",
+            "pixels": 173282,
+            "pct": 13.057,
+            "delta_e": 5.24
+          },
+          "shadow": {
+            "hex": "#5CBBF1",
+            "pixels": 152321,
+            "pct": 11.478,
+            "delta_e": 11.29
+          }
+        },
+        "sky_horizon": {
+          "lit": {
+            "hex": "#FAF7D6",
+            "pixels": 77328,
+            "pct": 5.827,
+            "delta_e": 8.62
+          },
+          "shadow": {
+            "hex": "#FCF7CD",
+            "pixels": 32103,
+            "pct": 2.419,
+            "delta_e": 15.43
+          },
+          "highlight": {
+            "hex": "#EBF3DE",
+            "pixels": 83802,
+            "pct": 6.315,
+            "delta_e": 12.33
+          }
+        },
+        "haze": {
+          "lit": {
+            "hex": "#FBF7CE",
+            "pixels": 51654,
+            "pct": 3.892,
+            "delta_e": 14.63
+          },
+          "shadow": {
+            "hex": "#E4A877",
+            "pixels": 36384,
+            "pct": 2.742,
+            "delta_e": 10.04
+          }
+        }
+      },
+      "rock_detail": {
+        "edge_pct_gt15": 8.22,
+        "mean_gradient": 4.59,
+        "vertical_edge_fraction": 0.857
+      }
+    },
+    "canyon/high.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#F19231",
+          "pct": 23.17
+        },
+        {
+          "hex": "#C7DCD9",
+          "pct": 15.99
+        },
+        {
+          "hex": "#84482D",
+          "pct": 14.76
+        },
+        {
+          "hex": "#6D3726",
+          "pct": 13.18
+        },
+        {
+          "hex": "#4F291F",
+          "pct": 11.25
+        },
+        {
+          "hex": "#DA7930",
+          "pct": 11.2
+        },
+        {
+          "hex": "#AB6134",
+          "pct": 8.53
+        },
+        {
+          "hex": "#E9A066",
+          "pct": 1.92
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 125.0,
+        "mean_saturation": 0.626,
+        "near_black_pct": 0.0,
+        "near_white_pct": 0.0,
+        "blue_sky_pct": 7.59,
+        "warm_orange_pct": 44.22,
+        "flat_pixel_pct": 52.12,
+        "hard_edge_pct": 1.74,
+        "soft_gradient_pct": 26.28
+      },
+      "palette_pixels": {
+        "rock_lit_near": {
+          "lit": {
+            "hex": "#ED8C32",
+            "pixels": 460173,
+            "pct": 34.675,
+            "delta_e": 7.61
+          },
+          "shadow": {
+            "hex": "#BF682D",
+            "pixels": 167749,
+            "pct": 12.64,
+            "delta_e": 5.57
+          },
+          "highlight": {
+            "hex": "#F19335",
+            "pixels": 349886,
+            "pct": 26.365,
+            "delta_e": 12.66
+          }
+        },
+        "rock_lit_far": {
+          "lit": {
+            "hex": "#EA9957",
+            "pixels": 41416,
+            "pct": 3.121,
+            "delta_e": 12.31
+          },
+          "shadow": {
+            "hex": "#A05D3E",
+            "pixels": 119900,
+            "pct": 9.035,
+            "delta_e": 11.13
+          }
+        },
+        "rock_shadow": {
+          "lit": {
+            "hex": "#753C27",
+            "pixels": 504106,
+            "pct": 37.985,
+            "delta_e": 2.64
+          },
+          "shadow": {
+            "hex": "#613223",
+            "pixels": 334892,
+            "pct": 25.235,
+            "delta_e": 7.9
+          }
+        },
+        "ground": {
+          "lit": {
+            "hex": "#EF8E32",
+            "pixels": 446960,
+            "pct": 33.679,
+            "delta_e": 1.87
+          },
+          "shadow": {
+            "hex": "#EA8631",
+            "pixels": 383443,
+            "pct": 28.893,
+            "delta_e": 11.33
+          },
+          "highlight": {
+            "hex": "#F49A37",
+            "pixels": 199323,
+            "pct": 15.019,
+            "delta_e": 14.02
+          }
+        },
+        "ground_detail": {
+          "lit": {
+            "hex": "#98502B",
+            "pixels": 206801,
+            "pct": 15.583,
+            "delta_e": 8.27
+          },
+          "shadow": {
+            "hex": "#7A3F28",
+            "pixels": 484208,
+            "pct": 36.486,
+            "delta_e": 1.45
+          }
+        },
+        "sky_top": {
+          "lit": {
+            "hex": "#84C8E7",
+            "pixels": 80719,
+            "pct": 6.082,
+            "delta_e": 4.67
+          },
+          "shadow": {
+            "hex": "#7EC4E7",
+            "pixels": 59385,
+            "pct": 4.475,
+            "delta_e": 11.8
+          }
+        },
+        "sky_horizon": {
+          "lit": {
+            "hex": "#F3EEC6",
+            "pixels": 80167,
+            "pct": 6.041,
+            "delta_e": 5.12
+          },
+          "shadow": {
+            "hex": "#F9F0C4",
+            "pixels": 47184,
+            "pct": 3.555,
+            "delta_e": 12.81
+          },
+          "highlight": {
+            "hex": "#D6E7D5",
+            "pixels": 54772,
+            "pct": 4.127,
+            "delta_e": 15.05
+          }
+        },
+        "haze": {
+          "lit": {
+            "hex": "#F5EFC3",
+            "pixels": 69127,
+            "pct": 5.209,
+            "delta_e": 11.97
+          },
+          "shadow": {
+            "hex": "#F2BF89",
+            "pixels": 13088,
+            "pct": 0.986,
+            "delta_e": 8.08
+          }
+        }
+      },
+      "rock_detail": {
+        "edge_pct_gt15": 9.64,
+        "mean_gradient": 5.97,
+        "vertical_edge_fraction": 0.655
+      }
+    },
+    "canyon/close_rock.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#F4A238",
+          "pct": 19.91
+        },
+        {
+          "hex": "#B0D9D6",
+          "pct": 19.47
+        },
+        {
+          "hex": "#9B5739",
+          "pct": 13.62
+        },
+        {
+          "hex": "#79391B",
+          "pct": 12.88
+        },
+        {
+          "hex": "#D07427",
+          "pct": 11.54
+        },
+        {
+          "hex": "#E68D30",
+          "pct": 11.26
+        },
+        {
+          "hex": "#552115",
+          "pct": 10.76
+        },
+        {
+          "hex": "#C3A77C",
+          "pct": 0.56
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 135.01,
+        "mean_saturation": 0.648,
+        "near_black_pct": 0.93,
+        "near_white_pct": 0.0,
+        "blue_sky_pct": 10.84,
+        "warm_orange_pct": 53.08,
+        "flat_pixel_pct": 53.58,
+        "hard_edge_pct": 1.36,
+        "soft_gradient_pct": 23.17
+      },
+      "palette_pixels": {
+        "rock_lit_near": {
+          "lit": {
+            "hex": "#E98F30",
+            "pixels": 428574,
+            "pct": 32.294,
+            "delta_e": 9.43
+          },
+          "shadow": {
+            "hex": "#B46128",
+            "pixels": 228587,
+            "pct": 17.224,
+            "delta_e": 4.59
+          },
+          "highlight": {
+            "hex": "#F19C37",
+            "pixels": 428594,
+            "pct": 32.295,
+            "delta_e": 10.51
+          }
+        },
+        "rock_lit_far": {
+          "lit": {
+            "hex": "#EB9E53",
+            "pixels": 44529,
+            "pct": 3.355,
+            "delta_e": 13.7
+          },
+          "shadow": {
+            "hex": "#A05D3F",
+            "pixels": 152201,
+            "pct": 11.469,
+            "delta_e": 11.17
+          }
+        },
+        "rock_shadow": {
+          "lit": {
+            "hex": "#763721",
+            "pixels": 360129,
+            "pct": 27.136,
+            "delta_e": 5.02
+          },
+          "shadow": {
+            "hex": "#5E2618",
+            "pixels": 195357,
+            "pct": 14.721,
+            "delta_e": 8.48
+          }
+        },
+        "ground": {
+          "lit": {
+            "hex": "#EF9733",
+            "pixels": 497240,
+            "pct": 37.468,
+            "delta_e": 3.83
+          },
+          "shadow": {
+            "hex": "#E1842C",
+            "pixels": 344050,
+            "pct": 25.925,
+            "delta_e": 9.55
+          },
+          "highlight": {
+            "hex": "#F3A039",
+            "pixels": 351328,
+            "pct": 26.473,
+            "delta_e": 10.99
+          }
+        },
+        "ground_detail": {
+          "lit": {
+            "hex": "#9C542A",
+            "pixels": 257348,
+            "pct": 19.392,
+            "delta_e": 6.34
+          },
+          "shadow": {
+            "hex": "#7C3C24",
+            "pixels": 384039,
+            "pct": 28.938,
+            "delta_e": 2.04
+          }
+        },
+        "sky_top": {
+          "lit": {
+            "hex": "#7BC6E0",
+            "pixels": 92968,
+            "pct": 7.005,
+            "delta_e": 6.09
+          },
+          "shadow": {
+            "hex": "#76C3E1",
+            "pixels": 66554,
+            "pct": 5.015,
+            "delta_e": 12.09
+          }
+        },
+        "sky_horizon": {
+          "lit": {
+            "hex": "#F1EBBF",
+            "pixels": 78877,
+            "pct": 5.944,
+            "delta_e": 3.96
+          },
+          "shadow": {
+            "hex": "#F7EDBC",
+            "pixels": 58993,
+            "pct": 4.445,
+            "delta_e": 10.13
+          },
+          "highlight": {
+            "hex": "#DBDECE",
+            "pixels": 3361,
+            "pct": 0.253,
+            "delta_e": 14.77
+          }
+        },
+        "haze": {
+          "lit": {
+            "hex": "#F1EBBB",
+            "pixels": 80872,
+            "pct": 6.094,
+            "delta_e": 10.95
+          },
+          "shadow": {
+            "hex": "#EBC191",
+            "pixels": 11451,
+            "pct": 0.863,
+            "delta_e": 5.64
+          }
+        }
+      },
+      "rock_detail": {
+        "edge_pct_gt15": 10.9,
+        "mean_gradient": 6.98,
+        "vertical_edge_fraction": 0.537
+      }
+    },
+    "canyon/crash_mesa.png": {
+      "size": [
+        1536,
+        864
+      ],
+      "dominant": [
+        {
+          "hex": "#83381B",
+          "pct": 15.72
+        },
+        {
+          "hex": "#E9812A",
+          "pct": 14.26
+        },
+        {
+          "hex": "#F49532",
+          "pct": 12.64
+        },
+        {
+          "hex": "#D36F26",
+          "pct": 12.44
+        },
+        {
+          "hex": "#E0DEC4",
+          "pct": 12.32
+        },
+        {
+          "hex": "#53271B",
+          "pct": 11.7
+        },
+        {
+          "hex": "#6E311D",
+          "pct": 11.25
+        },
+        {
+          "hex": "#A75223",
+          "pct": 9.65
+        }
+      ],
+      "image": {
+        "mean_luma_0_255": 115.87,
+        "mean_saturation": 0.719,
+        "near_black_pct": 0.0,
+        "near_white_pct": 0.0,
+        "blue_sky_pct": 5.13,
+        "warm_orange_pct": 51.99,
+        "flat_pixel_pct": 52.7,
+        "hard_edge_pct": 2.52,
+        "soft_gradient_pct": 26.08
+      },
+      "palette_pixels": {
+        "rock_lit_near": {
+          "lit": {
+            "hex": "#EB832C",
+            "pixels": 514977,
+            "pct": 38.805,
+            "delta_e": 7.44
+          },
+          "shadow": {
+            "hex": "#B15722",
+            "pixels": 296879,
+            "pct": 22.37,
+            "delta_e": 2.57
+          },
+          "highlight": {
+            "hex": "#F39133",
+            "pixels": 259954,
+            "pct": 19.588,
+            "delta_e": 14.35
+          }
+        },
+        "rock_lit_far": {
+          "lit": {
+            "hex": "#E0914E",
+            "pixels": 4823,
+            "pct": 0.363,
+            "delta_e": 13.79
+          },
+          "shadow": {
+            "hex": "#A95A36",
+            "pixels": 30912,
+            "pct": 2.329,
+            "delta_e": 14.34
+          }
+        },
+        "rock_shadow": {
+          "lit": {
+            "hex": "#73321C",
+            "pixels": 497222,
+            "pct": 37.467,
+            "delta_e": 6.52
+          },
+          "shadow": {
+            "hex": "#5C2A1C",
+            "pixels": 280725,
+            "pct": 21.153,
+            "delta_e": 6.19
+          }
+        },
+        "ground": {
+          "lit": {
+            "hex": "#ED872D",
+            "pixels": 476636,
+            "pct": 35.915,
+            "delta_e": 4.95
+          },
+          "shadow": {
+            "hex": "#E77E2A",
+            "pixels": 480181,
+            "pct": 36.183,
+            "delta_e": 11.34
+          },
+          "highlight": {
+            "hex": "#F69A35",
+            "pixels": 124835,
+            "pct": 9.407,
+            "delta_e": 14.97
+          }
+        },
+        "ground_detail": {
+          "lit": {
+            "hex": "#91421D",
+            "pixels": 363277,
+            "pct": 27.374,
+            "delta_e": 8.7
+          },
+          "shadow": {
+            "hex": "#7A341C",
+            "pixels": 509551,
+            "pct": 38.396,
+            "delta_e": 6.19
+          }
+        },
+        "sky_top": {
+          "lit": {
+            "hex": "#68BDE3",
+            "pixels": 48415,
+            "pct": 3.648,
+            "delta_e": 2.32
+          },
+          "shadow": {
+            "hex": "#61BAE3",
+            "pixels": 38196,
+            "pct": 2.878,
+            "delta_e": 7.81
+          }
+        },
+        "sky_horizon": {
+          "lit": {
+            "hex": "#FAECAD",
+            "pixels": 87854,
+            "pct": 6.62,
+            "delta_e": 7.89
+          },
+          "shadow": {
+            "hex": "#FAECAC",
+            "pixels": 83058,
+            "pct": 6.259,
+            "delta_e": 6.61
+          },
+          "highlight": {
+            "hex": "#D7E6D1",
+            "pixels": 711,
+            "pct": 0.054,
+            "delta_e": 15.99
+          }
+        },
+        "haze": {
+          "lit": {
+            "hex": "#FAECAD",
+            "pixels": 85137,
+            "pct": 6.415,
+            "delta_e": 11.83
+          },
+          "shadow": {
+            "hex": "#F4D3AB",
+            "pixels": 20327,
+            "pct": 1.532,
+            "delta_e": 12.81
+          }
+        }
+      },
+      "rock_detail": {
+        "edge_pct_gt15": 9.33,
+        "mean_gradient": 5.87,
+        "vertical_edge_fraction": 0.772
+      }
+    }
+  },
+  "golden_and_fx_measurements": {
+    "clinch_knee_clip1_t2": {
+      "frames": 217,
+      "source_resolution": [
+        736,
+        400
+      ],
+      "fps": 24,
+      "median_metrics": {
+        "mean_luma_0_255": 75.59,
+        "mean_saturation": 0.368,
+        "near_black_pct": 10.63,
+        "near_white_pct": 0.15,
+        "blue_sky_pct": 7.38,
+        "warm_orange_pct": 0.58,
+        "flat_pixel_pct": 40.72,
+        "hard_edge_pct": 4.02,
+        "soft_gradient_pct": 23.68
+      },
+      "brightest_white_frames": [
+        {
+          "frame": 116,
+          "white_pct": 27.83
+        },
+        {
+          "frame": 115,
+          "white_pct": 26.84
+        },
+        {
+          "frame": 123,
+          "white_pct": 22.42
+        },
+        {
+          "frame": 117,
+          "white_pct": 22.37
+        },
+        {
+          "frame": 125,
+          "white_pct": 22.01
+        },
+        {
+          "frame": 124,
+          "white_pct": 21.69
+        }
+      ],
+      "cyan_effect_candidate": {
+        "median_hex": null,
+        "max_frame_pct": 0.0
+      },
+      "yellow_effect_candidate": {
+        "median_hex": "#FBF653",
+        "max_frame_pct": 8.38
+      }
+    },
+    "sweep_throw_clip2_t2": {
+      "frames": 217,
+      "source_resolution": [
+        736,
+        400
+      ],
+      "fps": 24,
+      "median_metrics": {
+        "mean_luma_0_255": 77.79,
+        "mean_saturation": 0.364,
+        "near_black_pct": 10.43,
+        "near_white_pct": 0.06,
+        "blue_sky_pct": 7.36,
+        "warm_orange_pct": 2.82,
+        "flat_pixel_pct": 36.24,
+        "hard_edge_pct": 3.8,
+        "soft_gradient_pct": 29.19
+      },
+      "brightest_white_frames": [
+        {
+          "frame": 85,
+          "white_pct": 7.36
+        },
+        {
+          "frame": 164,
+          "white_pct": 7.08
+        },
+        {
+          "frame": 163,
+          "white_pct": 6.29
+        },
+        {
+          "frame": 165,
+          "white_pct": 5.22
+        },
+        {
+          "frame": 185,
+          "white_pct": 5.02
+        },
+        {
+          "frame": 170,
+          "white_pct": 5.02
+        }
+      ],
+      "cyan_effect_candidate": {
+        "median_hex": null,
+        "max_frame_pct": 0.0
+      },
+      "yellow_effect_candidate": {
+        "median_hex": "#F9DB68",
+        "max_frame_pct": 1.84
+      }
+    },
+    "break_v2/f00.png": {
+      "dominant": [
+        {
+          "hex": "#F59D40",
+          "pct": 26.62
+        },
+        {
+          "hex": "#773925",
+          "pct": 15.74
+        },
+        {
+          "hex": "#834029",
+          "pct": 13.63
+        },
+        {
+          "hex": "#9A5028",
+          "pct": 12.12
+        },
+        {
+          "hex": "#C9672C",
+          "pct": 10.21
+        },
+        {
+          "hex": "#6C3320",
+          "pct": 8.91
+        },
+        {
+          "hex": "#EA8937",
+          "pct": 7.13
+        },
+        {
+          "hex": "#F6B844",
+          "pct": 5.64
+        }
+      ]
+    },
+    "break_v2/f04.png": {
+      "dominant": [
+        {
+          "hex": "#F59D40",
+          "pct": 18.6
+        },
+        {
+          "hex": "#763824",
+          "pct": 17.73
+        },
+        {
+          "hex": "#8E4429",
+          "pct": 14.31
+        },
+        {
+          "hex": "#F59A3D",
+          "pct": 11.06
+        },
+        {
+          "hex": "#803D28",
+          "pct": 10.49
+        },
+        {
+          "hex": "#C6632A",
+          "pct": 9.98
+        },
+        {
+          "hex": "#68301F",
+          "pct": 9.18
+        },
+        {
+          "hex": "#E68134",
+          "pct": 8.66
+        }
+      ]
+    },
+    "break_v2/f10.png": {
+      "dominant": [
+        {
+          "hex": "#F59D40",
+          "pct": 17.5
+        },
+        {
+          "hex": "#884229",
+          "pct": 17.31
+        },
+        {
+          "hex": "#793A25",
+          "pct": 14.11
+        },
+        {
+          "hex": "#713623",
+          "pct": 12.75
+        },
+        {
+          "hex": "#F59A3D",
+          "pct": 11.16
+        },
+        {
+          "hex": "#B75E2A",
+          "pct": 10.93
+        },
+        {
+          "hex": "#E47E32",
+          "pct": 8.66
+        },
+        {
+          "hex": "#612B1C",
+          "pct": 7.59
+        }
+      ]
+    },
+    "break_v2/f14.png": {
+      "dominant": [
+        {
+          "hex": "#F59D40",
+          "pct": 25.0
+        },
+        {
+          "hex": "#763824",
+          "pct": 17.81
+        },
+        {
+          "hex": "#914629",
+          "pct": 13.82
+        },
+        {
+          "hex": "#813E28",
+          "pct": 12.31
+        },
+        {
+          "hex": "#C4642A",
+          "pct": 9.97
+        },
+        {
+          "hex": "#E58335",
+          "pct": 9.43
+        },
+        {
+          "hex": "#652C1D",
+          "pct": 8.15
+        },
+        {
+          "hex": "#F5AE71",
+          "pct": 3.5
+        }
+      ]
+    }
+  },
+  "shading_rules": {
+    "character_shadow_bands": 2,
+    "character_shadow_edge": "hard; transition approximately 1-2 px at 1080p",
+    "rim_light": "No broad glowing rim in approved sheets; separation is provided by thin ink and distinct flat colours.",
+    "highlight_shapes": "Stepped crescent band across upper hair; small white eye catchlights; no broad skin or cloth specular.",
+    "eyes": "Angular tapered eyes, thick dark upper lid, thin lower lid; two-tone flat iris, black pupil and one small white highlight.",
+    "outline_px_1080p": {
+      "body_outer": 2.2,
+      "body_inner": 1.2,
+      "hair_outer": 1.5,
+      "environment": 0,
+      "flying_debris": 4
+    },
+    "outline_colors": {
+      "body": "#1A1724",
+      "flying_debris": "#2B140E"
+    }
+  },
+  "fx_rules": {
+    "impact": "Single localized white-core, golden-yellow asymmetric hard-edged starburst, 2 frames; no full-screen whiteout.",
+    "impact_colors": {
+      "core": "#FFFFFF",
+      "outer": "#FFD23F",
+      "edge": "#F5A623"
+    },
+    "shockwave": "One thick hard-edged ring, approximately 3-5 frames, after the impact star.",
+    "dust": "Two-tone lumpy beige/ochre clouds with warm brown shading; expand, rise and shrink gradually.",
+    "hit_stop_frames_30fps": [
+      2,
+      3,
+      4
+    ],
+    "ki": {
+      "Dark": {
+        "core": "#FFFFFF",
+        "inner": "#BDEFFF",
+        "outer": "#35B6F2"
+      },
+      "Shadow": {
+        "core": "#FFFFFF",
+        "inner": "#F2D5FF",
+        "outer": "#A866E8"
+      }
+    },
+    "ki_note": "The approved target sheets do not specify a ki palette. Ki colours below are implementation choices for distinguishing the fighters unless supported by measured golden-frame candidates.",
+    "glow": "Mostly flat hard-edged colour layers with a narrow, low-intensity glow; preserve character readability.",
+    "sources": [
+      "grok/answers/round-02-v1.md",
+      "grok/answers/round-02-v2.md",
+      "grok/answers/round-03-v3.md",
+      "grok/answers/round-04-v4.md",
+      "grok/answers/round-11-v21.md",
+      "/workspace/aidiscussion-golden/library_proposals/styler_layer_golden.json"
+    ]
+  }
+}

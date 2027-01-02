@@ -1,0 +1,273 @@
+{
+  "render_frame": 120,
+  "render_source": "Lossless Unreal PNG, 1920x1080",
+  "method": "Most frequent colours in corresponding image regions. Delta E is CIE76; lower is closer. Target profiles are mirrored where needed to face the same direction. No identical combat pose exists in the approved turnaround sheets.",
+  "sources": {
+    "dark": "grok/targets/dark/sheet_body.png",
+    "shadow": "grok/targets/shadow/sheet_body.png",
+    "canyon": "grok/targets/canyon/mid.png"
+  },
+  "rows": [
+    {
+      "metric": "Dark hair, lit",
+      "approved": "#E7DFF0",
+      "target": "#DED8F5",
+      "render": "#E7DFEF",
+      "delta_e_target_render": 7.22,
+      "delta_e_approved_render": 0.52,
+      "target_candidate_pixels": 6539,
+      "render_candidate_pixels": 12926,
+      "note": ""
+    },
+    {
+      "metric": "Dark hair, shadow",
+      "approved": "#B8B0CC",
+      "target": "#A9A4BF",
+      "render": "#AEA8B5",
+      "delta_e_target_render": 7.8,
+      "delta_e_approved_render": 8.86,
+      "target_candidate_pixels": 386,
+      "render_candidate_pixels": 49,
+      "note": ""
+    },
+    {
+      "metric": "Dark dress, lit",
+      "approved": "#35304C",
+      "target": "#35314D",
+      "render": "#34304D",
+      "delta_e_target_render": 0.82,
+      "delta_e_approved_render": 0.76,
+      "target_candidate_pixels": 28260,
+      "render_candidate_pixels": 41915,
+      "note": ""
+    },
+    {
+      "metric": "Dark dress, shadow",
+      "approved": "#222035",
+      "target": "#1D1D31",
+      "render": "#2A263A",
+      "delta_e_target_render": 4.97,
+      "delta_e_approved_render": 3.25,
+      "target_candidate_pixels": 13565,
+      "render_candidate_pixels": 4158,
+      "note": ""
+    },
+    {
+      "metric": "Dark skin, lit",
+      "approved": "#F6E2D5",
+      "target": "#FBE1D2",
+      "render": "#F7E2D6",
+      "delta_e_target_render": 2.5,
+      "delta_e_approved_render": 0.63,
+      "target_candidate_pixels": 1371,
+      "render_candidate_pixels": 566,
+      "note": ""
+    },
+    {
+      "metric": "Shadow hair, lit",
+      "approved": "#817C94",
+      "target": "#827D9A",
+      "render": "#817C94",
+      "delta_e_target_render": 2.91,
+      "delta_e_approved_render": 0.0,
+      "target_candidate_pixels": 4998,
+      "render_candidate_pixels": 8574,
+      "note": ""
+    },
+    {
+      "metric": "Shadow hair, shadow",
+      "approved": "#524D63",
+      "target": "#5A5672",
+      "render": "#4A4656",
+      "delta_e_target_render": 10.1,
+      "delta_e_approved_render": 4.92,
+      "target_candidate_pixels": 763,
+      "render_candidate_pixels": 303,
+      "note": ""
+    },
+    {
+      "metric": "Shadow dress, lit",
+      "approved": "#39334B",
+      "target": "#39334C",
+      "render": "#39334A",
+      "delta_e_target_render": 1.32,
+      "delta_e_approved_render": 0.66,
+      "target_candidate_pixels": 30751,
+      "render_candidate_pixels": 48163,
+      "note": ""
+    },
+    {
+      "metric": "Shadow dress, shadow",
+      "approved": "#262233",
+      "target": "#232030",
+      "render": "#2A263A",
+      "delta_e_target_render": 4.07,
+      "delta_e_approved_render": 2.79,
+      "target_candidate_pixels": 9404,
+      "render_candidate_pixels": 2309,
+      "note": ""
+    },
+    {
+      "metric": "Shadow skin, lit",
+      "approved": "#F7DFD1",
+      "target": "#F5E1D6",
+      "render": "#F7DFD1",
+      "delta_e_target_render": 2.27,
+      "delta_e_approved_render": 0.0,
+      "target_candidate_pixels": 1299,
+      "render_candidate_pixels": 2005,
+      "note": ""
+    },
+    {
+      "metric": "Sky, upper",
+      "approved": "#73BFE3",
+      "target": "#5DB4E8",
+      "render": "#73BFE3",
+      "delta_e_target_render": 9.86,
+      "delta_e_approved_render": 0.0,
+      "target_candidate_pixels": 11765,
+      "render_candidate_pixels": 36864,
+      "note": ""
+    },
+    {
+      "metric": "Ground, lit",
+      "approved": "#ED9033",
+      "target": "#F0983A",
+      "render": "#ED9033",
+      "delta_e_target_render": 3.55,
+      "delta_e_approved_render": 0.0,
+      "target_candidate_pixels": 103210,
+      "render_candidate_pixels": 207360,
+      "note": ""
+    },
+    {
+      "metric": "Ground, shadow",
+      "approved": "#C97228",
+      "target": "#CD722D",
+      "render": "#C97228",
+      "delta_e_target_render": 2.38,
+      "delta_e_approved_render": 0.0,
+      "target_candidate_pixels": 34865,
+      "render_candidate_pixels": 167392,
+      "note": ""
+    },
+    {
+      "metric": "Rock, lit",
+      "approved": "#E4833A",
+      "target": "#F5A14E",
+      "render": "#E4833A",
+      "delta_e_target_render": 11.98,
+      "delta_e_approved_render": 0.0,
+      "target_candidate_pixels": 27000,
+      "render_candidate_pixels": 36460,
+      "note": ""
+    },
+    {
+      "metric": "Rock, dark recess",
+      "approved": "#713827",
+      "target": "#8D5D4D",
+      "render": "#713827",
+      "delta_e_target_render": 15.59,
+      "delta_e_approved_render": 0.0,
+      "target_candidate_pixels": 906,
+      "render_candidate_pixels": 51987,
+      "note": ""
+    },
+    {
+      "metric": "Dark outer outline, px",
+      "approved": "2.2",
+      "target": 1.66,
+      "render": 3.28,
+      "note": "Estimated weighted horizontal width at 1920 px image width"
+    },
+    {
+      "metric": "Shadow outer outline, px",
+      "approved": "2.2",
+      "target": 1.54,
+      "render": 2.57,
+      "note": "Estimated weighted horizontal width at 1920 px image width"
+    },
+    {
+      "metric": "Rock detail edges, %",
+      "approved": "\u2014",
+      "target": 2.67,
+      "render": 11.72,
+      "note": "Pixels with luminance gradient >15; different canyon views"
+    },
+    {
+      "metric": "Rock near-black pixels, %",
+      "approved": "0 ink",
+      "target": 0.0,
+      "render": 0.0
+    }
+  ],
+  "outline_measurements": {
+    "dark": {
+      "target": {
+        "median": 1.66,
+        "p25": 1.36,
+        "p75": 1.78,
+        "samples": 46
+      },
+      "render": {
+        "median": 3.28,
+        "p25": 1.71,
+        "p75": 3.79,
+        "samples": 71
+      }
+    },
+    "shadow": {
+      "target": {
+        "median": 1.54,
+        "p25": 1.4,
+        "p75": 1.74,
+        "samples": 53
+      },
+      "render": {
+        "median": 2.57,
+        "p25": 2.3,
+        "p75": 2.83,
+        "samples": 70
+      }
+    }
+  },
+  "canyon_image_metrics": {
+    "target": {
+      "mean_luma_0_255": 155.26,
+      "mean_saturation": 0.537,
+      "near_black_pct": 0.0,
+      "near_white_pct": 0.0,
+      "blue_sky_pct": 20.57,
+      "warm_orange_pct": 46.52,
+      "flat_pixel_pct": 70.72,
+      "hard_edge_pct": 0.48,
+      "soft_gradient_pct": 15.66
+    },
+    "render": {
+      "mean_luma_0_255": 144.19,
+      "mean_saturation": 0.607,
+      "near_black_pct": 0.59,
+      "near_white_pct": 1.15,
+      "blue_sky_pct": 14.06,
+      "warm_orange_pct": 64.4,
+      "flat_pixel_pct": 89.36,
+      "hard_edge_pct": 1.2,
+      "soft_gradient_pct": 3.79
+    }
+  },
+  "impact_frame_365": {
+    "yellow_mode": "#F7B454",
+    "white_mode": "#FFFFFF",
+    "approved": {
+      "core": "#FFFFFF",
+      "outer": "#FFD23F",
+      "edge": "#F5A623"
+    }
+  },
+  "limitations": [
+    "The procedural canyon has a visible horizontal seam and a repeated pattern of rock formations.",
+    "The fight uses a side camera and guards often hide the eyes; facial detail is less visible than in the target portraits.",
+    "Outline values are estimates from antialiased horizontal scans and differ from exact screen-space geometry.",
+    "The power-up aura sits behind Dark but is offset slightly ahead of his torso."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "steps": [
+    {
+      "step": "Compile (scene_compile.py --fight-feel-gate)",
+      "seconds": 5.969,
+      "basis": "wall clock",
+      "note": "Internal compiler time 5.467 s"
+    },
+    {
+      "step": "Retarget",
+      "seconds": 3.429,
+      "basis": "wall clock",
+      "note": "Internal retarget time 3.018 s"
+    },
+    {
+      "step": "DBS prep",
+      "seconds": 0.305,
+      "basis": "wall clock",
+      "note": "Internal prep time 0.231 s"
+    },
+    {
+      "step": "Style and materials rebuild",
+      "seconds": 36.135,
+      "basis": "inside Unreal",
+      "note": "Last full rebuild, reused by final render"
+    },
+    {
+      "step": "Load sequence and write FX/camera",
+      "seconds": 11.055,
+      "basis": "wall clock",
+      "note": "1.253 s inside Unreal; reused existing animations. Initial animation-writing load took 2.08 s inside Unreal. Exit code 3 at shutdown after successful save."
+    },
+    {
+      "step": "Render 399 frames at 1920x1080",
+      "seconds": 21.062,
+      "basis": "wall clock",
+      "note": "Warm shaders; previous full render took 66.73 s"
+    },
+    {
+      "step": "Encode MP4",
+      "seconds": 2.843,
+      "basis": "wall clock",
+      "note": "H.264, CRF 18; video succeeded. Optional overview sheet failed on unsupported -vsync option."
+    }
+  ],
+  "sum_seconds": 80.798,
+  "previous_full_render_seconds": 66.73,
+  "render_frames_per_wall_second": 18.94,
+  "note": "Sum of individual measured steps. Hidden live stage remained running."
+}

@@ -1,0 +1,206 @@
+{
+  "passed": true,
+  "activity": {
+    "thresholds": {
+      "root_cm_s": 25.0,
+      "limb_deg_s": 180.0,
+      "golden_both_active_min_pct": 94.47,
+      "max_idle_streak_f": 4
+    },
+    "fighters": {
+      "A": {
+        "active_pct": 98.5,
+        "longest_idle_f": 1,
+        "median_root_cm_s": 88.3,
+        "median_limb_deg_s": 1105.9
+      },
+      "B": {
+        "active_pct": 98.25,
+        "longest_idle_f": 2,
+        "median_root_cm_s": 98.9,
+        "median_limb_deg_s": 1256.7
+      }
+    },
+    "both_active_pct": 96.76,
+    "max_idle_streak_f": 2,
+    "passed": true
+  },
+  "fight_feel": {
+    "dist_range_H": 1.825,
+    "dist_min_H": 0.244,
+    "dist_max_H": 2.07,
+    "mid_travel_H_per_s": 0.434,
+    "mid_span_H": 1.602,
+    "median_hit_push_cm": 8.6,
+    "median_attacker_follow_cm": 14.9,
+    "median_decel_ratio": 0.65,
+    "rx_unique_ratio": 1.0,
+    "rx_families": [
+      "move.mocap.kimodo_flinch_head",
+      "move.mocap.kimodo_flinch_body",
+      "move.mocap.kimodo_heavy_stagger",
+      "move.mocap.keyframes_proc_react_stagger_back",
+      "move.mocap.kimodo_staggered_guard_knockback",
+      "move.mocap.kimodo_blasted_back_fall_kf",
+      "move.capture.react_knockdown_airborne_back_v1"
+    ],
+    "max_combo_len": 4,
+    "attacker_handoffs": 3,
+    "flurry_count": 2,
+    "strikes_per_s": 0.75,
+    "std_dy_cm": 10.5,
+    "checks": {
+      "dist_range_H": true,
+      "mid_travel_H_s": true,
+      "attacker_follow_cm": true,
+      "hit_stop_decel": true,
+      "reaction_variety": true,
+      "handoffs": true,
+      "flurries": true
+    },
+    "passed": true
+  },
+  "passthrough": 0,
+  "foot_slide": {
+    "A": {
+      "median_frame_slide_cm": 1.77,
+      "p95_frame_slide_cm": 4.48,
+      "max_frame_slide_cm": 5.0
+    },
+    "B": {
+      "median_frame_slide_cm": 2.42,
+      "p95_frame_slide_cm": 4.72,
+      "max_frame_slide_cm": 4.98
+    }
+  },
+  "contacts": [
+    {
+      "label": "CONTACT: SHADOW DASH PUNCH",
+      "frame": 85,
+      "distance_cm": 34.8
+    },
+    {
+      "label": "CONTACT: DASH PUNCH",
+      "frame": 132,
+      "distance_cm": 25.6
+    },
+    {
+      "label": "CONTACT: LEAP-IN PUNCH",
+      "frame": 160,
+      "distance_cm": 11.1
+    },
+    {
+      "label": "CONTACT: COLLAR TIE",
+      "frame": 196,
+      "distance_cm": 35.2
+    },
+    {
+      "label": "CONTACT: CLINCH KNEE",
+      "frame": 207,
+      "distance_cm": 8.2
+    },
+    {
+      "label": "CONTACT: CLINCH PUSH",
+      "frame": 229,
+      "distance_cm": 10.3
+    },
+    {
+      "label": "CONTACT: BACK ELBOW",
+      "frame": 245,
+      "distance_cm": 23.8
+    },
+    {
+      "label": "CONTACT: JUMPING KNEE",
+      "frame": 282,
+      "distance_cm": 31.1
+    },
+    {
+      "label": "CONTACT: PALM BLAST",
+      "frame": 319,
+      "distance_cm": 0.0
+    },
+    {
+      "label": "CONTACT: SPINNING BACKFIST KO",
+      "frame": 364,
+      "distance_cm": 59.7
+    }
+  ],
+  "camera": {
+    "focal_min_mm": 31.5211,
+    "focal_max_mm": 36.6792,
+    "x_min_cm": -104.427,
+    "x_max_cm": 173.362
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 399,
+    "duration_s": 13.3,
+    "scene_frames": [
+      1,
+      399
+    ],
+    "codec": "h264"
+  },
+  "frame_check": {
+    "frames": 399,
+    "min_std": 69.24,
+    "min_frame_diff": 0.664,
+    "median_frame_diff": 5.1585,
+    "max_frame_diff": 15.978,
+    "frozen_frames": [],
+    "large_impact_frames": [
+      86,
+      87,
+      133,
+      134,
+      161,
+      162,
+      208,
+      209,
+      230,
+      231,
+      246,
+      247,
+      283,
+      284,
+      365,
+      366
+    ],
+    "largest_changes": [
+      [
+        15.978,
+        322
+      ],
+      [
+        15.679,
+        369
+      ],
+      [
+        15.364,
+        367
+      ],
+      [
+        15.344,
+        368
+      ],
+      [
+        15.271,
+        370
+      ],
+      [
+        15.065,
+        324
+      ],
+      [
+        14.531,
+        371
+      ],
+      [
+        13.752,
+        43
+      ]
+    ]
+  }
+}

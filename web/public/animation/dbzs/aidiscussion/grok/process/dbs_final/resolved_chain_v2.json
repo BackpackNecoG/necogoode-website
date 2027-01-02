@@ -1,0 +1,692 @@
+{
+  "scene_id": "dbs_canyon_reversal_v2",
+  "fps": 30,
+  "n_frames": 401,
+  "duration_s": 13.367,
+  "compile_time_s": 5.467,
+  "cast": [
+    {
+      "id": "dark",
+      "slot": "A",
+      "body": "quinn",
+      "skin": "dark_v1"
+    },
+    {
+      "id": "shadow",
+      "slot": "B",
+      "body": "quinn",
+      "skin": "shadow_v1"
+    }
+  ],
+  "beats": [
+    {
+      "beat_index": 0,
+      "beat_id": "b00_standoff",
+      "label": "0. Standoff: rivals circle and lock eyes",
+      "move_id": "move.capture.dodge_slip_R_v1",
+      "swap_roles": false,
+      "src_frames": [
+        4,
+        38
+      ],
+      "global_frames": [
+        0,
+        39
+      ],
+      "blend_in_frames": 0,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": null,
+      "contact_label": null,
+      "cancel_overlap_frames": 0,
+      "both_active_fill": null
+    },
+    {
+      "beat_index": 1,
+      "beat_id": "b01_dark_power_up",
+      "label": "1. Dark draws on his ki",
+      "move_id": "move.capture.guard_block_high_v1",
+      "swap_roles": false,
+      "src_frames": [
+        0,
+        39
+      ],
+      "global_frames": [
+        32,
+        79
+      ],
+      "blend_in_frames": 8,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": null,
+      "contact_label": null,
+      "cancel_overlap_frames": 8,
+      "both_active_fill": null
+    },
+    {
+      "beat_index": 2,
+      "beat_id": "b02_shadow_probes",
+      "label": "2. First trade: Shadow dashes in",
+      "move_id": "move.mocap.kimodo_dash_in_punch_s1",
+      "swap_roles": true,
+      "src_frames": [
+        4,
+        32
+      ],
+      "global_frames": [
+        72,
+        103
+      ],
+      "blend_in_frames": 8,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": 85,
+      "contact_label": "CONTACT: SHADOW DASH PUNCH",
+      "cancel_overlap_frames": 8,
+      "both_active_fill": {
+        "pre_contact_tier": "a_counter",
+        "pre_contact_move_id": "move.mocap.anime_ref_krillin_vs_beerus_fighter_b_0122_punch",
+        "reaction_move_id": "move.mocap.kimodo_flinch_head_s1",
+        "recovery_move_id": "move.mocap.kimodo_back_step_guard_s1",
+        "contact_local_frame": 13
+      },
+      "defender": {
+        "auto_reaction": true,
+        "force": "light",
+        "actor": "A",
+        "src_start": 2,
+        "src_end": 26,
+        "frames": 12,
+        "travel_scale": 1.3,
+        "extra_push_cm": 22,
+        "reaction_blend_frames": 3
+      }
+    },
+    {
+      "beat_index": 3,
+      "beat_id": "b03_trade_slip",
+      "label": "3. Dark and Shadow reset, testing range",
+      "move_id": "move.capture.dodge_sway_back_v1",
+      "swap_roles": false,
+      "src_frames": [
+        18,
+        38
+      ],
+      "global_frames": [
+        98,
+        121
+      ],
+      "blend_in_frames": 6,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": null,
+      "contact_label": null,
+      "cancel_overlap_frames": 6,
+      "both_active_fill": null
+    },
+    {
+      "beat_index": 4,
+      "beat_id": "b04_dark_returns_trade",
+      "label": "4. Dark returns a punch to Shadow",
+      "move_id": "move.mocap.kimodo_dash_in_punch_s1",
+      "swap_roles": false,
+      "src_frames": [
+        2,
+        32
+      ],
+      "global_frames": [
+        114,
+        147
+      ],
+      "blend_in_frames": 8,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": 132,
+      "contact_label": "CONTACT: DASH PUNCH",
+      "cancel_overlap_frames": 8,
+      "both_active_fill": {
+        "pre_contact_tier": "a_counter",
+        "pre_contact_move_id": "move.mocap.kimodo_dash_in_punch_s1",
+        "reaction_move_id": "move.mocap.kimodo_flinch_body_s1",
+        "recovery_move_id": "move.mocap.pexels_6296447_left_fighter_0016_stance",
+        "contact_local_frame": 18
+      },
+      "defender": {
+        "auto_reaction": true,
+        "force": "light",
+        "actor": "A",
+        "src_start": 2,
+        "src_end": 24,
+        "frames": 12,
+        "travel_scale": 1.2,
+        "extra_push_cm": 18,
+        "reaction_blend_frames": 3
+      }
+    },
+    {
+      "beat_index": 5,
+      "beat_id": "b05_dark_leap_turns_fight",
+      "label": "5. Dark takes over with a leaping punch",
+      "move_id": "move.mocap.kimodo_leap_in_punch_kf_s1",
+      "swap_roles": false,
+      "src_frames": [
+        8,
+        50
+      ],
+      "global_frames": [
+        140,
+        183
+      ],
+      "blend_in_frames": 8,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": 160,
+      "contact_label": "CONTACT: LEAP-IN PUNCH",
+      "cancel_overlap_frames": 8,
+      "both_active_fill": {
+        "pre_contact_tier": "a_counter",
+        "pre_contact_move_id": "move.mocap.kimodo_jumping_punch_high_s1",
+        "reaction_move_id": "move.mocap.kimodo_heavy_stagger_s1",
+        "recovery_move_id": "move.mocap.pexels_6296447_left_fighter_0398_stance",
+        "contact_local_frame": 20
+      },
+      "defender": {
+        "auto_reaction": true,
+        "force": "heavy",
+        "actor": "A",
+        "src_start": 4,
+        "src_end": 34,
+        "frames": 16,
+        "travel_scale": 1.5,
+        "extra_push_cm": 34,
+        "reaction_blend_frames": 3
+      }
+    },
+    {
+      "beat_index": 6,
+      "beat_id": "b06_dark_clinch",
+      "label": "6. Dark grabs Shadow's collar",
+      "move_id": "move.capture.clinch_entry_collar_tie_v1",
+      "swap_roles": false,
+      "src_frames": [
+        10,
+        50
+      ],
+      "global_frames": [
+        170,
+        197
+      ],
+      "blend_in_frames": 14,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": 196,
+      "contact_label": "CONTACT: COLLAR TIE",
+      "cancel_overlap_frames": 14,
+      "both_active_fill": null
+    },
+    {
+      "beat_index": 7,
+      "beat_id": "b07_dark_knee",
+      "label": "7. Dark drives a knee into Shadow",
+      "move_id": "move.clinch.rising_knee_roundtrip_v1",
+      "swap_roles": false,
+      "src_frames": [
+        46,
+        82
+      ],
+      "global_frames": [
+        192,
+        221
+      ],
+      "blend_in_frames": 6,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": 207,
+      "contact_label": "CONTACT: CLINCH KNEE",
+      "cancel_overlap_frames": 6,
+      "both_active_fill": null
+    },
+    {
+      "beat_index": 8,
+      "beat_id": "b08_shadow_breaks",
+      "label": "8. Shadow breaks free and shoves Dark away",
+      "move_id": "move.capture.clinch_break_push_v1",
+      "swap_roles": false,
+      "src_frames": [
+        12,
+        50
+      ],
+      "global_frames": [
+        215,
+        244
+      ],
+      "blend_in_frames": 7,
+      "can_chain_from_prev": false,
+      "can_chain_reasons": [
+        "posture:standing!=['clinch']"
+      ],
+      "contact_frame": 229,
+      "contact_label": "CONTACT: CLINCH PUSH",
+      "cancel_overlap_frames": 7,
+      "both_active_fill": null
+    },
+    {
+      "beat_index": 9,
+      "beat_id": "b09_shadow_counter_elbow",
+      "label": "9. Shadow counter: back elbow",
+      "move_id": "move.mocap.kimodo_back_elbow_s1",
+      "swap_roles": true,
+      "src_frames": [
+        8,
+        46
+      ],
+      "global_frames": [
+        231,
+        268
+      ],
+      "blend_in_frames": 14,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": 245,
+      "contact_label": "CONTACT: BACK ELBOW",
+      "cancel_overlap_frames": 14,
+      "both_active_fill": {
+        "pre_contact_tier": "a_counter",
+        "pre_contact_move_id": "move.mocap.kimodo_leap_in_punch_kf_s1",
+        "reaction_move_id": "move.mocap.keyframes_proc_react_stagger_back",
+        "recovery_move_id": "move.mocap.pexels_6296447_right_fighter_0305_stance",
+        "contact_local_frame": 14
+      },
+      "defender": {
+        "auto_reaction": true,
+        "force": "medium",
+        "actor": "A",
+        "src_start": 2,
+        "src_end": 28,
+        "frames": 14,
+        "travel_scale": 1.4,
+        "extra_push_cm": 28,
+        "reaction_blend_frames": 3
+      }
+    },
+    {
+      "beat_index": 10,
+      "beat_id": "b10_shadow_counter_knee",
+      "label": "10. Shadow completes the comeback with a jumping knee",
+      "move_id": "move.mocap.kimodo_jumping_knee_chin_s1",
+      "swap_roles": true,
+      "src_frames": [
+        6,
+        42
+      ],
+      "global_frames": [
+        261,
+        304
+      ],
+      "blend_in_frames": 8,
+      "can_chain_from_prev": true,
+      "can_chain_reasons": [],
+      "contact_frame": 282,
+      "contact_label": "CONTACT: JUMPING KNEE",
+      "cancel_overlap_frames": 8,
+      "both_active_fill": {
+        "pre_contact_tier": "a_counter",
+        "pre_contact_move_id": "move.mocap.kimodo_leap_in_punch_tight2_kf_s1",
+        "reaction_move_id": "move.mocap.kimodo_staggered_guard_knockback_s1",
+        "recovery_move_id": "move.mocap.pexels_6296447_right_fighter_0336_stance",
+        "contact_local_frame": 22
+      },
+      "defender": {
+        "auto_reaction": true,
+        "force": "heavy",
+        "actor": "A",
+        "src_start": 4,
+        "src_end": 34,
+        "frames": 14,
+        "travel_scale": 1.4,
+        "extra_push_cm": 28,
+        "reaction_blend_frames": 3
+      }
+    },
+    {
+      "beat_index": 11,
+      "beat_id": "b11_palm_blast_clash",
+      "label": "11. Both fighters fire palm blasts that collide",
+      "move_id": "move.mocap.keyframes_proc_chibi_lunge_palm",
+      "swap_roles": false,
+      "src_frames": [
+        3,
+        20
+      ],
+      "global_frames": [
+        297,
+        350
+      ],
+      "blend_in_frames": 8,
+      "can_chain_from_prev": false,
+      "can_chain_reasons": [
+        "pelvis_height"
+      ],
+      "contact_frame": 319,
+      "contact_label": "CONTACT: PALM BLAST",
+      "cancel_overlap_frames": 8,
+      "both_active_fill": {
+        "pre_contact_tier": "b_defense",
+        "pre_contact_move_id": "move.mocap.kimodo_casual_sway_dodge_kf_s1",
+        "reaction_move_id": "move.mocap.kimodo_blasted_back_fall_kf_s1",
+        "recovery_move_id": null,
+        "contact_local_frame": 22
+      },
+      "defender": {
+        "auto_reaction": true,
+        "force": "heavy",
+        "actor": "A",
+        "src_start": 4,
+        "src_end": 36,
+        "frames": 16,
+        "travel_scale": 1.7,
+        "extra_push_cm": 44,
+        "reaction_blend_frames": 3
+      }
+    },
+    {
+      "beat_index": 12,
+      "beat_id": "b12_dark_finisher",
+      "label": "12. Dark closes in and finishes with a spinning backfist",
+      "move_id": "move.mocap.kimodo_spin_backfist_kf_s1",
+      "swap_roles": false,
+      "src_frames": [
+        8,
+        50
+      ],
+      "global_frames": [
+        337,
+        400
+      ],
+      "blend_in_frames": 14,
+      "can_chain_from_prev": false,
+      "can_chain_reasons": [
+        "pelvis_height"
+      ],
+      "contact_frame": 364,
+      "contact_label": "CONTACT: SPINNING BACKFIST KO",
+      "cancel_overlap_frames": 14,
+      "both_active_fill": {
+        "pre_contact_tier": "b_defense",
+        "pre_contact_move_id": "move.mocap.keyframes_proc_chibi_block_high",
+        "reaction_move_id": "move.capture.react_knockdown_airborne_back_v1",
+        "recovery_move_id": null,
+        "contact_local_frame": 27
+      },
+      "defender": {
+        "move_id": "move.capture.react_knockdown_airborne_back_v1",
+        "actor": "B",
+        "src_start": 20,
+        "src_end": 78,
+        "frames": 34,
+        "travel_scale": 0.72,
+        "extra_push_cm": 48,
+        "reaction_blend_frames": 3
+      }
+    }
+  ],
+  "contact_frames": [
+    {
+      "global_frame": 85,
+      "beat_id": "b02_shadow_probes",
+      "label": "CONTACT: SHADOW DASH PUNCH",
+      "move_id": "move.mocap.kimodo_dash_in_punch_s1",
+      "attacker_slot": "B",
+      "defender_slot": "A",
+      "effector": "l_fist",
+      "target_region": "head",
+      "kind": "hit",
+      "alignment": {
+        "attacker_shift_cm": -196.4,
+        "defender_shift_cm": 22.4,
+        "target_bone": "head",
+        "effector_bone": "hand_l"
+      },
+      "joint_dist_cm": 50.8,
+      "measured_dist_cm": 34.8,
+      "closest_frame": 85
+    },
+    {
+      "global_frame": 132,
+      "beat_id": "b04_dark_returns_trade",
+      "label": "CONTACT: DASH PUNCH",
+      "move_id": "move.mocap.kimodo_dash_in_punch_s1",
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "r_fist",
+      "target_region": "head",
+      "kind": "hit",
+      "alignment": {
+        "attacker_shift_cm": 202.3,
+        "defender_shift_cm": -29.3,
+        "target_bone": "head",
+        "effector_bone": "hand_r"
+      },
+      "joint_dist_cm": 41.6,
+      "measured_dist_cm": 25.6,
+      "closest_frame": 134
+    },
+    {
+      "global_frame": 160,
+      "beat_id": "b05_dark_leap_turns_fight",
+      "label": "CONTACT: LEAP-IN PUNCH",
+      "move_id": "move.mocap.kimodo_leap_in_punch_kf_s1",
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "r_fist",
+      "target_region": "head",
+      "kind": "hit",
+      "alignment": {
+        "attacker_shift_cm": -70.1,
+        "defender_shift_cm": 9.6,
+        "target_bone": "head",
+        "effector_bone": "hand_r"
+      },
+      "joint_dist_cm": 27.1,
+      "measured_dist_cm": 11.1,
+      "closest_frame": 161
+    },
+    {
+      "global_frame": 196,
+      "beat_id": "b06_dark_clinch",
+      "label": "CONTACT: COLLAR TIE",
+      "move_id": "move.capture.clinch_entry_collar_tie_v1",
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "both_hands",
+      "target_region": "neck",
+      "kind": "grab",
+      "joint_dist_cm": 51.2,
+      "measured_dist_cm": 35.2,
+      "closest_frame": 194
+    },
+    {
+      "global_frame": 207,
+      "beat_id": "b07_dark_knee",
+      "label": "CONTACT: CLINCH KNEE",
+      "move_id": "move.clinch.rising_knee_roundtrip_v1",
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "r_knee",
+      "target_region": "body_face",
+      "kind": "hit",
+      "joint_dist_cm": 22.2,
+      "measured_dist_cm": 8.2,
+      "closest_frame": 209
+    },
+    {
+      "global_frame": 229,
+      "beat_id": "b08_shadow_breaks",
+      "label": "CONTACT: CLINCH PUSH",
+      "move_id": "move.capture.clinch_break_push_v1",
+      "attacker_slot": "B",
+      "defender_slot": "A",
+      "effector": "both_forearms",
+      "target_region": "chest",
+      "kind": "push",
+      "joint_dist_cm": 26.3,
+      "measured_dist_cm": 10.3,
+      "closest_frame": 231
+    },
+    {
+      "global_frame": 245,
+      "beat_id": "b09_shadow_counter_elbow",
+      "label": "CONTACT: BACK ELBOW",
+      "move_id": "move.mocap.kimodo_back_elbow_s1",
+      "attacker_slot": "B",
+      "defender_slot": "A",
+      "effector": "l_fist",
+      "target_region": "body",
+      "kind": "hit",
+      "alignment": {
+        "attacker_shift_cm": -89.6,
+        "defender_shift_cm": 15.0,
+        "target_bone": "spine_02",
+        "effector_bone": "hand_l"
+      },
+      "joint_dist_cm": 39.8,
+      "measured_dist_cm": 23.8,
+      "closest_frame": 247
+    },
+    {
+      "global_frame": 282,
+      "beat_id": "b10_shadow_counter_knee",
+      "label": "CONTACT: JUMPING KNEE",
+      "move_id": "move.mocap.kimodo_jumping_knee_chin_s1",
+      "attacker_slot": "B",
+      "defender_slot": "A",
+      "effector": "knee",
+      "target_region": "chest",
+      "kind": "hit",
+      "alignment": {
+        "attacker_shift_cm": -130.9,
+        "defender_shift_cm": 33.5,
+        "target_bone": "spine_03",
+        "effector_bone": "hand_r"
+      },
+      "joint_dist_cm": 45.1,
+      "measured_dist_cm": 31.1,
+      "closest_frame": 282
+    },
+    {
+      "global_frame": 319,
+      "beat_id": "b11_palm_blast_clash",
+      "label": "CONTACT: PALM BLAST",
+      "move_id": "move.mocap.keyframes_proc_chibi_lunge_palm",
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "l_fist",
+      "target_region": "chest",
+      "kind": "hit",
+      "alignment": {
+        "attacker_shift_cm": 122.5,
+        "defender_shift_cm": 4.2,
+        "target_bone": "spine_03",
+        "effector_bone": "hand_l"
+      },
+      "joint_dist_cm": 15.8,
+      "measured_dist_cm": 0.0,
+      "closest_frame": 317
+    },
+    {
+      "global_frame": 364,
+      "beat_id": "b12_dark_finisher",
+      "label": "CONTACT: SPINNING BACKFIST KO",
+      "move_id": "move.mocap.kimodo_spin_backfist_kf_s1",
+      "attacker_slot": "A",
+      "defender_slot": "B",
+      "effector": "r_fist",
+      "target_region": "head",
+      "kind": "hit",
+      "alignment": {
+        "attacker_shift_cm": 256.6,
+        "defender_shift_cm": -62.2,
+        "target_bone": "head",
+        "effector_bone": "hand_r"
+      },
+      "joint_dist_cm": 75.7,
+      "measured_dist_cm": 59.7,
+      "closest_frame": 362
+    }
+  ],
+  "qa": {
+    "passthrough_frames": 0,
+    "foot_slide_planted": {
+      "A": {
+        "median_frame_slide_cm": 1.77,
+        "p95_frame_slide_cm": 4.48,
+        "max_frame_slide_cm": 5.0
+      },
+      "B": {
+        "median_frame_slide_cm": 2.42,
+        "p95_frame_slide_cm": 4.72,
+        "max_frame_slide_cm": 4.98
+      }
+    },
+    "activity": {
+      "thresholds": {
+        "root_cm_s": 25.0,
+        "limb_deg_s": 180.0,
+        "golden_both_active_min_pct": 94.47,
+        "max_idle_streak_f": 4
+      },
+      "fighters": {
+        "A": {
+          "active_pct": 98.5,
+          "longest_idle_f": 1,
+          "median_root_cm_s": 88.3,
+          "median_limb_deg_s": 1105.9
+        },
+        "B": {
+          "active_pct": 98.25,
+          "longest_idle_f": 2,
+          "median_root_cm_s": 98.9,
+          "median_limb_deg_s": 1256.7
+        }
+      },
+      "both_active_pct": 96.76,
+      "max_idle_streak_f": 2,
+      "passed": true
+    },
+    "fight_feel": {
+      "dist_range_H": 1.825,
+      "dist_min_H": 0.244,
+      "dist_max_H": 2.07,
+      "mid_travel_H_per_s": 0.434,
+      "mid_span_H": 1.602,
+      "median_hit_push_cm": 8.6,
+      "median_attacker_follow_cm": 14.9,
+      "median_decel_ratio": 0.65,
+      "rx_unique_ratio": 1.0,
+      "rx_families": [
+        "move.mocap.kimodo_flinch_head",
+        "move.mocap.kimodo_flinch_body",
+        "move.mocap.kimodo_heavy_stagger",
+        "move.mocap.keyframes_proc_react_stagger_back",
+        "move.mocap.kimodo_staggered_guard_knockback",
+        "move.mocap.kimodo_blasted_back_fall_kf",
+        "move.capture.react_knockdown_airborne_back_v1"
+      ],
+      "max_combo_len": 4,
+      "attacker_handoffs": 3,
+      "flurry_count": 2,
+      "strikes_per_s": 0.75,
+      "std_dy_cm": 10.5,
+      "checks": {
+        "dist_range_H": true,
+        "mid_travel_H_s": true,
+        "attacker_follow_cm": true,
+        "hit_stop_decel": true,
+        "reaction_variety": true,
+        "handoffs": true,
+        "flurries": true
+      },
+      "passed": true
+    }
+  }
+}
