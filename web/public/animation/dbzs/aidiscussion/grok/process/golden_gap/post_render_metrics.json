@@ -1,0 +1,8 @@
+{
+  "n_frames": 215,
+  "mean_sat": 113.2,
+  "lum_std": 53.3,
+  "edge_pct": 3.69,
+  "dark_ink_pct": 12.28,
+  "framing_fill_median": 0.538
+}
