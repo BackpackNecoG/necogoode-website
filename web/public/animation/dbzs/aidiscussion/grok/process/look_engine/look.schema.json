@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GrokLookEngineSchemaV1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "look_id",
+    "shots",
+    "lighting",
+    "environment",
+    "toon_shading",
+    "ink",
+    "secondary",
+    "hand_poses",
+    "face",
+    "fx",
+    "post",
+    "gate"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "grok_look_v1"
+    },
+    "look_id": {
+      "type": "string"
+    },
+    "source_reference": {
+      "type": "string"
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "start_frame",
+          "end_frame",
+          "shot_type",
+          "target",
+          "focal_mm",
+          "distance_cm",
+          "height_cm",
+          "pitch_deg",
+          "yaw_offset_deg",
+          "dutch_deg",
+          "shake_amp_cm"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string"
+          },
+          "beat_id": {
+            "type": "string"
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "shot_type": {
+            "enum": [
+              "wide_hero",
+              "medium_two_shot",
+              "clinch_closeup",
+              "impact_tight",
+              "low_angle_action"
+            ]
+          },
+          "target": {
+            "enum": [
+              "pair_midpoint",
+              "attacker_head",
+              "defender_head",
+              "contact_point",
+              "pair_upper"
+            ]
+          },
+          "focal_mm": {
+            "type": "number",
+            "minimum": 18,
+            "maximum": 135
+          },
+          "distance_cm": {
+            "type": "number",
+            "minimum": 120,
+            "maximum": 900
+          },
+          "height_cm": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 240
+          },
+          "pitch_deg": {
+            "type": "number",
+            "minimum": -25,
+            "maximum": 25
+          },
+          "yaw_offset_deg": {
+            "type": "number",
+            "minimum": -45,
+            "maximum": 45
+          },
+          "dutch_deg": {
+            "type": "number",
+            "minimum": -20,
+            "maximum": 20
+          },
+          "shake_amp_cm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "anim_step": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "Stepped/limited anime animation hold (1=smooth, 2=on 2s, 3=on 3s) per shot/beat."
+          },
+          "key_light_dir": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Per-shot toon key light [pitch_deg, yaw_deg, roll_deg] (ArcSys/DBFZ style, independent of scene physics)."
+          },
+          "pose_offsets": {
+            "type": "object",
+            "description": "Optional per-camera fighter silhouette/spacing offsets in cm: { A: { loc_cm: [dx,dy,dz] }, B: { loc_cm: [dx,dy,dz] } }."
+          }
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "required": [
+        "key",
+        "fill",
+        "rim",
+        "hit_rim_flash"
+      ],
+      "properties": {
+        "key": {
+          "type": "object",
+          "required": [
+            "pitch_deg",
+            "yaw_deg",
+            "color_rgb",
+            "intensity"
+          ]
+        },
+        "fill": {
+          "type": "object",
+          "required": [
+            "color_rgb",
+            "intensity"
+          ]
+        },
+        "rim": {
+          "type": "object",
+          "required": [
+            "color_rgb",
+            "intensity"
+          ]
+        },
+        "hit_rim_flash": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "color_rgb",
+            "intensity_mult",
+            "duration_frames"
+          ]
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "sky_zenith_rgb",
+        "sky_horizon_rgb",
+        "cloud_tint_rgb",
+        "ground_rgb",
+        "rock_rgb",
+        "fog_density",
+        "fog_color_rgb"
+      ],
+      "properties": {
+        "sky_zenith_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "sky_horizon_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "cloud_tint_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "ground_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rock_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "fog_density": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "fog_color_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "toon_shading": {
+      "type": "object",
+      "required": [
+        "band_count",
+        "shadow_threshold",
+        "shadow_tint_rgb",
+        "rim_threshold",
+        "per_class"
+      ],
+      "properties": {
+        "band_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 5
+        },
+        "shadow_threshold": {
+          "type": "number"
+        },
+        "shadow_tint_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rim_threshold": {
+          "type": "number"
+        },
+        "per_class": {
+          "type": "object"
+        },
+        "custom_normals": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "method": {
+              "type": "string"
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "shadow_bias_map": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "channel": {
+              "type": "string"
+            },
+            "texture_path": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ink": {
+      "type": "object",
+      "required": [
+        "outline_px_1080p",
+        "interior_sobel_enabled",
+        "normal_threshold",
+        "depth_threshold",
+        "interior_weight",
+        "ink_color_rgb"
+      ],
+      "properties": {
+        "outline_px_1080p": {
+          "type": "object"
+        },
+        "interior_sobel_enabled": {
+          "type": "boolean"
+        },
+        "normal_threshold": {
+          "type": "number"
+        },
+        "depth_threshold": {
+          "type": "number"
+        },
+        "interior_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ink_color_rgb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "uv_line_mask": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "texture_path": {
+              "type": "string"
+            },
+            "weight": {
+              "type": "number"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "secondary": {
+      "type": "object",
+      "required": [
+        "cloth_sim_enabled",
+        "hair_sim_enabled",
+        "cloth_status",
+        "hair_status"
+      ]
+    },
+    "hand_poses": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "fist",
+          "open",
+          "grab",
+          "relaxed"
+        ]
+      }
+    },
+    "face": {
+      "type": "object",
+      "required": [
+        "supported_on_rig",
+        "per_beat"
+      ]
+    },
+    "fx": {
+      "type": "object",
+      "required": [
+        "smear_ribbons",
+        "speed_lines_on_impact",
+        "impact_flash_frames",
+        "sparks_enabled",
+        "dust_enabled"
+      ]
+    },
+    "post": {
+      "type": "object",
+      "required": [
+        "saturation",
+        "contrast",
+        "gamma",
+        "gain_rgb",
+        "vignette",
+        "bloom_intensity",
+        "grain_intensity"
+      ]
+    },
+    "gate": {
+      "type": "object",
+      "required": [
+        "max_palette_de2000",
+        "min_dark_ink_pct",
+        "min_edge_density_pct",
+        "min_framing_fill",
+        "min_silhouette_iou",
+        "min_lum_ssim",
+        "max_hand_jerk_m_s3"
+      ],
+      "properties": {
+        "min_pose_hold_ratio": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

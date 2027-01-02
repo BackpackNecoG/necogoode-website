@@ -1,0 +1,340 @@
+{
+  "schema_version": "grok_look_v1",
+  "look_id": "golden_clip1_autofit_v1",
+  "source_reference": "/workspace/aidiscussion-clinch/deliver/clinch_knee_break_clip1_AI_REFERENCE_NOT_ENGINE_OUTPUT.mp4",
+  "fitted_measurements": {
+    "golden_mean_sat": 98.4,
+    "golden_lum_std": 56.1,
+    "golden_dark_ink_pct": 33.15,
+    "golden_edge_density_pct": 8.09
+  },
+  "shots": [
+    {
+      "shot_id": "S1_wide_hero",
+      "beat": "opening_stance_jab_exchange",
+      "start_frame": 0,
+      "end_frame": 58,
+      "shot_type": "wide_hero",
+      "target": "midpoint",
+      "focal_mm": 35,
+      "distance_cm": 365,
+      "height_cm": 112,
+      "yaw_offset_deg": 0,
+      "pitch_deg": -3,
+      "dutch_deg": 0,
+      "move": "static",
+      "shake_amp_cm": 0,
+      "anim_step": 2,
+      "key_light_dir": [
+        -32,
+        -45,
+        0
+      ],
+      "pose_offsets": {}
+    },
+    {
+      "shot_id": "S2_clinch_closeup",
+      "beat": "collar_tie_underhook_clinch",
+      "start_frame": 59,
+      "end_frame": 112,
+      "shot_type": "clinch_closeup",
+      "target": "midpoint",
+      "focal_mm": 52,
+      "distance_cm": 215,
+      "height_cm": 132,
+      "yaw_offset_deg": -10,
+      "pitch_deg": 2,
+      "dutch_deg": 1.5,
+      "move": "push_in",
+      "shake_amp_cm": 0.3,
+      "anim_step": 2,
+      "key_light_dir": [
+        -24,
+        -72,
+        0
+      ],
+      "pose_offsets": {
+        "A": {
+          "loc_cm": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B": {
+          "loc_cm": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "S3_impact_tight",
+      "beat": "rising_knee_body_impact",
+      "start_frame": 113,
+      "end_frame": 156,
+      "shot_type": "impact_tight",
+      "target": "midpoint",
+      "focal_mm": 56,
+      "distance_cm": 195,
+      "height_cm": 108,
+      "yaw_offset_deg": 14,
+      "pitch_deg": -4,
+      "dutch_deg": -5.5,
+      "move": "shake",
+      "shake_amp_cm": 2.2,
+      "anim_step": 3,
+      "key_light_dir": [
+        -18,
+        -115,
+        0
+      ],
+      "pose_offsets": {}
+    },
+    {
+      "shot_id": "S4_low_angle_action",
+      "beat": "spinning_back_kick_break",
+      "start_frame": 157,
+      "end_frame": 216,
+      "shot_type": "low_angle_action",
+      "target": "midpoint",
+      "focal_mm": 32,
+      "distance_cm": 335,
+      "height_cm": 84,
+      "yaw_offset_deg": -12,
+      "pitch_deg": 5,
+      "dutch_deg": 3,
+      "move": "orbit",
+      "shake_amp_cm": 1,
+      "anim_step": 2,
+      "key_light_dir": [
+        -28,
+        -55,
+        0
+      ],
+      "pose_offsets": {}
+    }
+  ],
+  "lighting": {
+    "key": {
+      "pitch_deg": -38,
+      "yaw_deg": -48,
+      "color_rgb": [
+        0.84,
+        0.88,
+        0.96
+      ],
+      "intensity": 3.2
+    },
+    "fill": {
+      "color_rgb": [
+        0.234,
+        0.264,
+        0.336
+      ],
+      "intensity": 0.75
+    },
+    "rim": {
+      "color_rgb": [
+        0.95,
+        0.97,
+        1
+      ],
+      "intensity": 1.8
+    },
+    "hit_rim_flash": {
+      "enabled": true,
+      "color_rgb": [
+        1,
+        0.62,
+        0.22
+      ],
+      "intensity_mult": 2.4,
+      "duration_frames": 3
+    }
+  },
+  "environment": {
+    "sky_zenith_rgb": [
+      0.16,
+      0.21,
+      0.29
+    ],
+    "sky_horizon_rgb": [
+      0.42,
+      0.48,
+      0.56
+    ],
+    "cloud_tint_rgb": [
+      0.27,
+      0.32,
+      0.4
+    ],
+    "ground_rgb": [
+      0.34,
+      0.31,
+      0.3
+    ],
+    "rock_rgb": [
+      0.31,
+      0.28,
+      0.27
+    ],
+    "fog_density": 0.012,
+    "fog_color_rgb": [
+      0.234,
+      0.264,
+      0.336
+    ],
+    "sky_cloud_rgb": [
+      0.24,
+      0.28,
+      0.35
+    ],
+    "ground_base_rgb": [
+      0.25,
+      0.23,
+      0.24
+    ],
+    "ground_shadow_rgb": [
+      0.14,
+      0.14,
+      0.16
+    ],
+    "rock_base_rgb": [
+      0.26,
+      0.24,
+      0.25
+    ],
+    "rock_shadow_rgb": [
+      0.13,
+      0.13,
+      0.15
+    ]
+  },
+  "toon_shading": {
+    "band_count": 3,
+    "shadow_threshold": 0.42,
+    "shadow_tint_rgb": [
+      0.1,
+      0.12,
+      0.18
+    ],
+    "rim_threshold": 0.72,
+    "per_class": {
+      "fighter_coat": {
+        "albedo_mult": [
+          0.45,
+          0.48,
+          0.62
+        ],
+        "shadow_mult": 0.22
+      },
+      "fighter_skin": {
+        "albedo_mult": [
+          0.96,
+          0.92,
+          0.9
+        ],
+        "shadow_mult": 0.58
+      },
+      "environment": {
+        "albedo_mult": [
+          0.58,
+          0.52,
+          0.48
+        ],
+        "shadow_mult": 0.35
+      }
+    },
+    "custom_normals": {
+      "enabled": false,
+      "method": "sphere_proxy_normal_transfer",
+      "targets": [
+        "face",
+        "hair"
+      ],
+      "status": "planned_asset_bake_on_SKM_Fighter_v17e"
+    },
+    "shadow_bias_map": {
+      "enabled": false,
+      "channel": "vertex_color_R_or_ILM_alpha",
+      "texture_path": "",
+      "status": "planned_asset_bake_on_SKM_Fighter_v17e"
+    }
+  },
+  "ink": {
+    "outline_px_1080p": {
+      "fighter": 3.2,
+      "environment": 2
+    },
+    "interior_sobel_enabled": true,
+    "normal_threshold": 0.28,
+    "depth_threshold": 0.008,
+    "interior_weight": 0.62,
+    "ink_color_rgb": [
+      0.03,
+      0.03,
+      0.05
+    ],
+    "uv_line_mask": {
+      "enabled": false,
+      "texture_path": "",
+      "weight": 0.85,
+      "status": "planned_uv_line_bake_on_SKM_Fighter_v17e"
+    }
+  },
+  "secondary": {
+    "cloth_sim_enabled": false,
+    "hair_sim_enabled": false,
+    "cloth_status": "not_yet_supported_on_v17e_mesh_no_chaos_cloth_asset",
+    "hair_status": "not_yet_supported_on_v17e_mesh_no_hair_physics_bones"
+  },
+  "hand_poses": {
+    "g01_approach_clash": "fist",
+    "g02_collar_clinch": "grab",
+    "g03_rising_knee": "grab",
+    "g04_break_push": "open"
+  },
+  "face": {
+    "supported_on_rig": false,
+    "status": "no_morph_targets_on_v17e_mesh",
+    "per_beat": {
+      "g01_approach_clash": "focus",
+      "g02_collar_clinch": "grit",
+      "g03_rising_knee": "wince",
+      "g04_break_push": "shout"
+    }
+  },
+  "fx": {
+    "smear_ribbons": true,
+    "speed_lines_on_impact": true,
+    "impact_flash_frames": 3,
+    "sparks_enabled": true,
+    "dust_enabled": true
+  },
+  "post": {
+    "saturation": 0.68,
+    "contrast": 1.22,
+    "gamma": 0.86,
+    "gain_rgb": [
+      0.94,
+      0.97,
+      1.05
+    ],
+    "vignette": 0.48,
+    "bloom_intensity": 0.35,
+    "grain_intensity": 0.06
+  },
+  "gate": {
+    "max_palette_de2000": 26,
+    "min_dark_ink_pct": 14,
+    "min_edge_density_pct": 4,
+    "min_framing_fill": 0.58,
+    "min_silhouette_iou": 0.25,
+    "min_lum_ssim": 0.35,
+    "max_hand_jerk_m_s3": 900,
+    "min_pose_hold_ratio": 0.04
+  }
+}

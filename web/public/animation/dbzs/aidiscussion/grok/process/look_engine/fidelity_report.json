@@ -1,0 +1,133 @@
+{
+  "schema": "look_engine_fidelity_report_v1",
+  "golden_reference": "/workspace/aidiscussion-clinch/deliver/clinch_knee_break_clip1_AI_REFERENCE_NOT_ENGINE_OUTPUT.mp4",
+  "before_a84fd4d": {
+    "video": "/workspace/golden-gap/engine_golden_clip1.mp4",
+    "passed": false,
+    "metrics": {
+      "palette_de2000": {
+        "golden": 0.0,
+        "ours": 22.26,
+        "target": "<= 26.0",
+        "passed": true
+      },
+      "dark_ink_pct": {
+        "golden": 31.12,
+        "ours": 11.36,
+        "target": ">= 14.0",
+        "passed": false
+      },
+      "edge_density_pct": {
+        "golden": 9.92,
+        "ours": 9.27,
+        "target": ">= 4.0",
+        "passed": true
+      },
+      "framing_fill": {
+        "golden": 0.965,
+        "ours": 0.517,
+        "target": ">= 0.58",
+        "passed": false
+      },
+      "silhouette_iou": {
+        "golden": 1.0,
+        "ours": 0.142,
+        "target": ">= 0.25",
+        "passed": false
+      },
+      "lum_ssim": {
+        "golden": 1.0,
+        "ours": 0.123,
+        "target": ">= 0.35",
+        "passed": false
+      },
+      "hand_jerk_m_s3": {
+        "golden": 528.5,
+        "ours": 1853.6,
+        "target": "<= 900.0",
+        "passed": false
+      },
+      "pose_hold_ratio": {
+        "golden": 0.074,
+        "ours": 0.07,
+        "target": ">= 0.04",
+        "passed": true
+      }
+    }
+  },
+  "after_look_engine_v1": {
+    "video": "/workspace/look-engine/engine_look_v1.mp4",
+    "look_config": "/workspace/look-engine/look.json",
+    "passed": false,
+    "metrics": {
+      "palette_de2000": {
+        "golden": 0.0,
+        "ours": 6.11,
+        "target": "<= 26",
+        "passed": true
+      },
+      "dark_ink_pct": {
+        "golden": 31.12,
+        "ours": 24.71,
+        "target": ">= 14",
+        "passed": true
+      },
+      "edge_density_pct": {
+        "golden": 9.92,
+        "ours": 2.07,
+        "target": ">= 4",
+        "passed": false
+      },
+      "framing_fill": {
+        "golden": 0.965,
+        "ours": 0.681,
+        "target": ">= 0.58",
+        "passed": true
+      },
+      "silhouette_iou": {
+        "golden": 1.0,
+        "ours": 0.217,
+        "target": ">= 0.25",
+        "passed": false
+      },
+      "lum_ssim": {
+        "golden": 1.0,
+        "ours": 0.089,
+        "target": ">= 0.35",
+        "passed": false
+      },
+      "hand_jerk_m_s3": {
+        "golden": 528.5,
+        "ours": 509.1,
+        "target": "<= 900",
+        "passed": true
+      },
+      "pose_hold_ratio": {
+        "golden": 0.074,
+        "ours": 0.093,
+        "target": ">= 0.04",
+        "passed": true
+      }
+    }
+  },
+  "data_only_variant": {
+    "video": "/workspace/look-engine/variant.mp4",
+    "look_config": "/workspace/look-engine/look_variant.json",
+    "pose_hold_ratio": 0.126,
+    "code_changes_from_v1": 0
+  },
+  "timings_s": {
+    "engine_look_v1": {
+      "ue_load": 27.91,
+      "ue_mrq_1080p": 117.685,
+      "ffmpeg_encode": 2.046,
+      "total": 147.641
+    },
+    "variant": {
+      "ue_load": 29.728,
+      "ue_mrq_1080p": 117.127,
+      "ffmpeg_encode": 2.03,
+      "total": 148.885
+    }
+  }
+}
